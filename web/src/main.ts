@@ -315,7 +315,7 @@ function run(id: string): void {
   worker.onmessage = ({ data }: MessageEvent<Message>) => {
     if (data.type === "error") {
       console.error(data.message);
-      status = "failed";
+      status = data.noDepth ? "noDepth" : "failed";
       $("event").hidden = true;
     } else if (data.type === "scene") {
       scene = data.scene;

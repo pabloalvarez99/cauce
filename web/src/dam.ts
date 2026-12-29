@@ -1,3 +1,4 @@
+import { checkDepth } from "./water.ts";
 import { exact, type DamBreak } from "./exact.ts";
 import type { Scene } from "./scene.ts";
 import { makeEngine } from "./wasm-engine.ts";
@@ -37,6 +38,7 @@ export async function damBreak(module: BufferSource, { hl, hr }: DamBreak): Prom
     const t = (duration * f) / (FRAMES - 1);
     if (f) engine.advanceTo(t);
     const h = f ? engine.depth() : Float32Array.from(still);
+    checkDepth(h);
     depths.set(h, f * CELLS);
     let difference = 0;
     let total = 0;

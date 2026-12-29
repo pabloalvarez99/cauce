@@ -3,7 +3,15 @@
 /** Lower limit of each class in metres: shallow, deep, very deep. */
 export const CLASSES_M = [0.1, 0.5, 1.5] as const;
 
+/** A depth that is not a number of metres. It is missing data, never dry ground. */
+export class InvalidDepth extends Error {}
+
+export function checkDepth(depth: Float32Array): void {
+  if (!depth.every((h) => h >= 0 && h < Infinity)) throw new InvalidDepth("a depth is not a number of metres");
+}
+
 export function classify(depth: Float32Array, out = new Uint8Array(depth.length)): Uint8Array {
+  checkDepth(depth);
   for (let i = 0; i < depth.length; i++) {
     const h = depth[i]!;
     out[i] = h >= CLASSES_M[2] ? 3 : h >= CLASSES_M[1] ? 2 : h >= CLASSES_M[0] ? 1 : 0;
