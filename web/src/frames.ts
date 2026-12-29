@@ -35,3 +35,6 @@ async function pipe(bytes: Uint8Array, through: CompressionStream | Decompressio
   const stream = new Blob([bytes as Uint8Array<ArrayBuffer>]).stream().pipeThrough(through);
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
+
+/** Frames in a whole event, counting the first one. An unfinished run stores fewer. */
+export const WHOLE = 145;

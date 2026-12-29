@@ -12,8 +12,9 @@ emergency follow [SENAPRED](https://senapred.cl/).
 - A page that runs that solver in the browser: lift the gate of a dam on a
   100 m channel and compare with Ritter (dry bed) or Stoker (wet bed). The
   test `web/test/dam.test.ts` requires a mean depth difference under 1.5 %.
-- A viewer for reconstructed events. None is published yet: Atacama, March
-  2015, is being computed.
+- A viewer for reconstructed events. Atacama, March 2015 (Chañaral) shows the
+  relief and the satellite mud footprint; its water is computed only for the
+  first hours.
 
 ## Run
 

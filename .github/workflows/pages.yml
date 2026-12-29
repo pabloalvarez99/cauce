@@ -17,9 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
-      - run: npm ci --no-audit --no-fund && npm run build
-        working-directory: web
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      # Every check must pass; it also leaves the page built in web/dist.
+      - run: ./ci.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

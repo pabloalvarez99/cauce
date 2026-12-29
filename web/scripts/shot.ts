@@ -37,7 +37,7 @@ const send = (method: string, params: object = {}) =>
 await send("Runtime.enable");
 await send("Emulation.setDeviceMetricsOverride", { width: +width, height: +height, deviceScaleFactor: 1, mobile: +width < 600 });
 await send("Emulation.setEmulatedMedia", {
-  features: [{ name: "prefers-color-scheme", value: scheme }, { name: "prefers-reduced-motion", value: "reduce" }],
+  features: [{ name: "prefers-color-scheme", value: scheme }, { name: "prefers-reduced-motion", value: process.env.MOTION ?? "reduce" }],
 });
 await send("Page.navigate", { url });
 await new Promise((r) => setTimeout(r, +wait));

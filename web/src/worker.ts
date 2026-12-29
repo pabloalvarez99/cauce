@@ -1,4 +1,4 @@
-import { unpackFrames } from "./frames.ts";
+import { unpackFrames, WHOLE } from "./frames.ts";
 import { decodeTerrain, parseScene, type Scene } from "./scene.ts";
 import { arrivals, classify } from "./water.ts";
 
@@ -36,6 +36,8 @@ async function open({ id, base, rainFactor }: Load) {
   const terrain = decodeTerrain((await bytes(scene.terrain.file)).buffer, scene);
   const observed = scene.observed ? await bytes(scene.observed.file) : null;
   const frames = await unpackFrames(await bytes(`frames-${Math.round(rainFactor * 100)}.bin`), terrain.length);
+  if (observed && observed.length !== terrain.length) throw new Error("observed: length");
+  if (!frames.length || frames.length > WHOLE) throw new Error("frames: count");
   const frame: Source = (i) => frames[i]!;
   return { scene, terrain, observed, count: frames.length, frame };
 }
@@ -46,7 +48,7 @@ addEventListener("message", async (e: MessageEvent<Load>) => {
     post({ type: "scene", scene, terrain, observed, frames: count });
     const seen: (number | null)[] = scene.places.map(() => null);
     for (let i = 0; i < count; i++) {
-      const t = (scene.duration_s * i) / (count - 1);
+      const t = (scene.duration_s * i) / (WHOLE - 1);
       const classes = frame(i).slice();
       // The sea is not a flood.
       terrain.forEach((z, k) => {

@@ -1,4 +1,5 @@
 import { setupDam } from "./dam-view.ts";
+import { WHOLE } from "./frames.ts";
 import { strings, type Lang } from "./i18n.ts";
 import { Chart } from "./paint.ts";
 import type { Scene, Text } from "./scene.ts";
@@ -48,6 +49,9 @@ function render(): void {
   $("day").textContent = at(frame?.t ?? 0, long);
   timeInput.setAttribute("aria-valuetext", `${$("hour").textContent}, ${$("day").textContent}`);
   $("limits").textContent = pick(scene.limits);
+  const last = Number(timeInput.max);
+  $("partial").hidden = last + 1 >= WHOLE;
+  $("partial").textContent = s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
   canvas.setAttribute("aria-label", `${s.map}: ${pick(scene.title)}`);
   const factor = rainFactor();
   $("factor").textContent = factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`;
@@ -60,7 +64,9 @@ function render(): void {
       const name = document.createElement("span");
       name.textContent = place.name;
       const value = document.createElement("b");
-      value.textContent = when == null ? s.dry : `${at(when, hm)} · ${at(when, { weekday: "short", day: "numeric" })}`;
+      // Frames are 20 minutes apart and the inflow timing was tuned: the hour is enough.
+      const hour = when == null ? "" : s.about.replace("{}", at(Math.round(when / 3600) * 3600, hm));
+      value.textContent = when == null ? s.dry : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
       li.className = when == null ? "" : "wet";
       li.append(name, value);
       return li;
@@ -118,6 +124,7 @@ function run(id: string): void {
       $("event").hidden = false;
       chart = new Chart(canvas, data.scene, data.terrain, data.observed);
       $("seen").hidden = !data.observed;
+      document.querySelector<HTMLElement>(".nodata")!.hidden = !data.observed?.includes(255);
     } else {
       frames.push(data);
       const done = frames.length === Number(timeInput.max) + 1;

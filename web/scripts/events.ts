@@ -1,4 +1,5 @@
 // Copies the published events next to the page and writes their index.
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -21,6 +22,17 @@ const ids = existsSync(from)
       .filter((id) => existsSync(join(from, id, "scene.json")) && factorsOf(id).length)
       .sort()
   : [];
+// Frames computed from another scene or terrain must not be shown under these words.
+for (const id of ids) {
+  const read = (name: string) => readFileSync(join(from, id, name));
+  const scene = JSON.parse(read("scene.json").toString()) as { terrain: { file: string } };
+  const now = createHash("sha256").update(read("scene.json")).update(read(scene.terrain.file)).digest("hex");
+  for (const factor of factorsOf(id)) {
+    const made = JSON.parse(read(`frames-${Math.round(factor * 100)}.json`).toString()) as { inputs_sha256: string };
+    if (made.inputs_sha256 !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
+  }
+}
+
 const index = ids.map((id) => {
   cpSync(join(from, id), join(to, id), { recursive: true });
   const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as { title: unknown };
