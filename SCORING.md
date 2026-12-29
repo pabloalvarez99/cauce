@@ -77,3 +77,27 @@ One footprint per event, from our own processing, is not ground truth.
 ## Running it
 
     cauce-scene score data/events/<id> <frames.raw>
+
+## A third event: Copiapó, March 2015
+
+Written and committed before its footprint was produced or looked at, and
+before any computation of this place existed.
+
+It is the same storm as Chañaral in another river basin, so that Atacama does
+not rest on one place. It was not used to fit anything.
+
+- **Window:** 500 × 300 cells of 30 m, EPSG:32719, west 363 210, south
+  6 965 970, centred on the census blocks of the city of Copiapó and Paipote.
+- **Satellite footprint:** the rule of 2015 with its thresholds and its dates
+  unchanged: Landsat on 20 February against 9 and 25 April, 3 May and 24
+  September 2015, path 001 row 079; slopes over 15 degrees not evaluated.
+- **Simple methods:** the fitted height is the one chosen on Chañaral; equal
+  area as above. Same scoring, same verdict.
+- **Inflow:** none yet, and no score can be computed until one is written here.
+  The daily gauges in CAMELS-CL read at most 19.7 m³/s in the river at Pastillo,
+  some 75 km upstream (25 March); the gauge in the city has no data, and no
+  gauge on Quebrada Paipote is in the set. Whoever chooses the inflow does so
+  without using the footprint.
+
+A city is a harder target than the Chañaral window: streets cleared of mud
+before the later images read as unchanged, and building work reads as change.
