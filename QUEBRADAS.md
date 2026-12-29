@@ -4,8 +4,12 @@
 
 Emergencias: **131** ambulancia (SAMU) · **132** Bomberos · **133** Carabineros · **130** incendios forestales (CONAF) · **134** PDI · **137** rescate marítimo (consultados el 29-12-2026).
 
-**No comprobado:** estas líneas todavía no se han comparado con la red oficial de
-cauces ni en terreno.
+**Comparado con un mapa oficial en 10 poblados (los de más habitantes), no en
+terreno:** de 23 tramos calculados, 17 coinciden con un cauce de la red
+hidrográfica de la Biblioteca del Congreso Nacional y 6 no están en ella (sobran);
+de 16 cauces de esa red, 3 no aparecen en el cálculo (faltan).
+«Coincidir» es estar a 200 m o menos. En los demás poblados: **no comprobado**.
+No es la capa de la DGA ni del IGM. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).
 
 Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa
 lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Solo

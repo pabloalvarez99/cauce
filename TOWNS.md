@@ -9,6 +9,9 @@ by.
 flood depth, no probability. A place with 0 is not thereby safe. In an
 emergency, follow [SENAPRED](https://senapred.cl/) and your municipality.
 
+How the lines compare with an official map in ten places: see
+[CHANNEL_CHECK.md](CHANNEL_CHECK.md). The other places are not checked.
+
 ## Tables
 
 - [`data/towns/atacama-places.csv`](data/towns/atacama-places.csv): the 24

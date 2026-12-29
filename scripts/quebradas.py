@@ -32,6 +32,23 @@ def emergency():
     return f"Emergencias: {numbers} (consultados el {date}-{month}-{year})."
 
 
+def checked():
+    """How the lines of ten places compare with an official map (CHANNEL_CHECK.md)."""
+    rows = [r for r in read("channel-check.csv") if r["tolerance_m"] == "200"]
+    match, extra, covered, missing = (
+        sum(int(r[k]) for r in rows)
+        for k in ("computed_match", "computed_extra", "official_covered", "official_missing")
+    )
+    return [
+        f"**Comparado con un mapa oficial en {len(rows)} poblados (los de más habitantes), no en",
+        f"terreno:** de {match + extra} tramos calculados, {match} coinciden con un cauce de la red",
+        f"hidrográfica de la Biblioteca del Congreso Nacional y {extra} no están en ella (sobran);",
+        f"de {covered + missing} cauces de esa red, {missing} no aparecen en el cálculo (faltan).",
+        "«Coincidir» es estar a 200 m o menos. En los demás poblados: **no comprobado**.",
+        "No es la capa de la DGA ni del IGM. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).",
+    ]
+
+
 def links(documents):
     if not documents:
         return "No hallamos plano ni informe"
@@ -77,8 +94,7 @@ def page():
             "",
             emergency(),
             "",
-            "**No comprobado:** estas líneas todavía no se han comparado con la red oficial de",
-            "cauces ni en terreno.",
+            *checked(),
             "",
             "Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa",
             "lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Solo",

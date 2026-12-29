@@ -21,3 +21,37 @@
   100 m and 400 m.
 
 Matching says that two maps agree. Neither one was checked on the ground.
+
+## Result
+
+`scripts/fetch.py hydro`, then `scripts/channel_check.py`; counts in
+[data/towns/channel-check.csv](data/towns/channel-check.csv). Computed and official
+channels are counted apart: they are not cut into the same pieces.
+
+| Tolerance | Computed: match | Computed: extra | Official: covered | Official: missing |
+|---:|---:|---:|---:|---:|
+| 200 m (the rule) | 17 | 6 | 13 | 3 |
+| 100 m | 14 | 9 | 12 | 4 |
+| 400 m | 20 | 3 | 15 | 1 |
+
+At 200 m, by place:
+
+| Place (comuna) | Match | Extra | Covered | Missing |
+|---|---:|---:|---:|---:|
+| COPIAPÓ (COPIAPÓ) | 2 | 1 | 2 | 0 |
+| VALLENAR (VALLENAR) | 1 | 0 | 1 | 0 |
+| CALDERA (CALDERA) | 1 | 1 | 1 | 0 |
+| CHAÑARAL (CHAÑARAL) | 2 | 0 | 2 | 1 |
+| TIERRA AMARILLA (TIERRA AMARILLA) | 2 | 4 | 0 | 2 |
+| DIEGO DE ALMAGRO (DIEGO DE ALMAGRO) | 2 | 0 | 1 | 0 |
+| HUASCO (HUASCO) | 1 | 0 | 1 | 0 |
+| EL SALVADOR (DIEGO DE ALMAGRO) | 0 | 0 | 0 | 0 |
+| FREIRINA (FREIRINA) | 2 | 0 | 1 | 0 |
+| VICUÑA MACKENNA (FREIRINA) | 4 | 0 | 4 | 0 |
+
+- Where the two differ most is Tierra Amarilla: 4 extra and 2 missing.
+- El Salvador has no line of either network in its area, so it tests nothing.
+- Why they differ was not examined: no case was looked at on a map or on the ground.
+- Ten places, the largest, say little about small villages in narrow ravines.
+- We did not use the DGA's layer (the copies found carried conflicting licences) and
+  did not examine the terms of the IGM's.
