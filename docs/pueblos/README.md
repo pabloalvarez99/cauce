@@ -1,0 +1,37 @@
+# Qué dicen los documentos sobre aluviones, pueblo por pueblo
+
+**Si tu pueblo, tu calle, tu sector o tu quebrada no aparece aquí, no significa
+que estés a salvo.** Son solo doce lugares, y ningún documento es un mapa de
+riesgo ni un plan de evacuación. En una emergencia manda lo que digan SENAPRED y
+la municipalidad.
+
+SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
+definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
+esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
+
+**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
+es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: puede llover en la cordillera o en la precordillera y bajar el
+agua hasta donde estás. Cada documento dice en qué se apoya.
+
+| Pueblo (comuna) | Qué hay |
+| --- | --- |
+| [Copiapó](COPIAPO.md) | El río, la quebrada Paipote y las que rodean la ciudad; llegadas de madrugada |
+| [Chañaral](CHANARAL.md) | La quebrada El Salado y Conchuelas, y una crecida de golpe en marzo de 2015 |
+| [Antofagasta](ANTOFAGASTA.md) | Las quebradas que nombran informes y planes, y las que en 2022 figuraban sin obras de control |
+| [Tierra Amarilla](TIERRA-AMARILLA.md) | La quebrada sobre cuyo cono está el pueblo, Carrizalillo, Nantoco y el río |
+| [Diego de Almagro](DIEGO-DE-ALMAGRO.md) | El río Salado, Caballo Muerto y lo que se recomendó |
+| [Chañaral Alto (Monte Patria)](CHANARAL-ALTO.md) | Región de Coquimbo, cuenca del Huatulame: la quebrada «La Tonta», Las Cardas, el río y lo que marca el plan regulador vigente |
+| [Los Loros (Tierra Amarilla)](LOS-LOROS.md) | La quebrada Sacramento y por qué la lluvia del pueblo puede no anunciar la bajada |
+| [Nantoco (Tierra Amarilla)](NANTOCO.md) | Las quebradas Nantoco y Carrizalillo, y marzo de 2015 |
+| [El Salado (Chañaral)](EL-SALADO.md) | La quebrada El Salado, marzo de 2015 y lo que se recomendó |
+| [Taltal](TALTAL.md) | La quebrada Taltal, marzo de 2015 y las piscinas aluvionales que no bastaron |
+| [El Tránsito (Alto del Carmen)](EL-TRANSITO.md) | Encontramos muy poco: la quebrada Las Pircas y julio de 2026 en la comuna |
+| [Paipote (Copiapó)](PAIPOTE.md) | La quebrada Paipote, sus afluentes y lo que pasó desde 1796 |
+
+## Lo que no sabemos
+
+Cada documento dice al final qué no sabemos. Ninguno trae el plano de evacuación
+vigente: pídelo en tu municipalidad o a SENAPRED.
