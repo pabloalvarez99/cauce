@@ -203,3 +203,25 @@ fn town_maps_agree_with_the_table() {
     }
     assert_eq!(maps, table.lines().count() - 1);
 }
+
+/// A phone number without its official source and date is not published.
+#[test]
+fn every_emergency_number_has_an_official_source_and_a_date() {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/emergency.csv");
+    let csv = fs::read_to_string(path).unwrap();
+    let mut lines = csv.lines();
+    assert_eq!(lines.next(), Some("number,name,source_url,consulted"));
+    let mut numbers = Vec::new();
+    for line in lines {
+        let row: Vec<_> = line.split(',').collect();
+        assert_eq!(row.len(), 4, "{line}");
+        let host = row[2].strip_prefix("https://").unwrap();
+        let host = host.split('/').next().unwrap();
+        assert!(
+            host.ends_with(".cl") && !row[1].is_empty() && row[3].len() == 10,
+            "{line}"
+        );
+        numbers.push(row[0]);
+    }
+    assert!(["131", "132", "133"].iter().all(|n| numbers.contains(n)));
+}
