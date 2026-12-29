@@ -22,6 +22,10 @@
 
 Matching says that two maps agree. Neither one was checked on the ground.
 
+**Added on 2026-12-29, before computing any line of Antofagasta or Coquimbo:**
+the same rule, unchanged, for the ten places with most residents of each of
+those regions.
+
 ## Result
 
 `scripts/fetch.py hydro`, then `scripts/channel_check.py`; counts in
