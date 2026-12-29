@@ -1,6 +1,6 @@
 {
   "rust:cauce-basin": 10,
-  "rust:cauce-bindings": 4,
+  "rust:cauce-bindings": 6,
   "rust:cauce-rain": 3,
   "rust:cauce-run": 2,
   "rust:cauce-scene": 19,
