@@ -143,7 +143,12 @@ const es = {
   townsPeople: "Población: datos del INE, censo 2024, adaptados. Licencia CC BY-SA 4.0. Esta lista tiene la misma licencia.",
   // Copied from https://senapred.cl/aluviones/ (consulted 2026-12-28). No advice of ours goes here.
   before: "¿Qué pasó antes?",
-  toRavine: "¿Qué hago si llueve fuerte?",
+  toRavine: "¿Qué hago si viene un aluvión?",
+  floodAny: "Puede bajar un aluvión aunque donde estás llueva poco. También cuando ya paró de llover: el agua puede venir de arriba. En enero de 2017 llegaron flujos a Paipote. En los valles se había medido muy poca lluvia. En marzo de 2015 llovió fuerte en Taltal el día 25. El barro siguió bajando todo el día 26.",
+  floodNight: "Puede llegar de noche o de madrugada. En marzo de 2015 la quebrada Paipote empezó a inundar de madrugada. Fue entre las 4 y las 5. En Taltal, el día 26, bajaba barro a las 2 de la mañana.",
+  floodRead: "Esto lo leímos en informes de SERNAGEOMIN y en trabajos de congreso.",
+  floodAgain: "Puede venir más de una vez: no vuelvas porque bajó. SENAPRED dice: «Aléjate de la zona afectada por el aluvión, podrían generarse otros en la cercanía.» También: «Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo.»",
+  floodShort: "Puede bajar aunque aquí llueva poco o ya haya parado.",
   ravineFrom: "Son consejos de SENAPRED para quienes viven junto a quebradas. Copiamos su página sin agregar nada. La leímos el 28 de diciembre de 2026.",
   stayWeather: "Mantente informado sobre las condiciones de tiempo en",
   stayAlerts: "y de alertas vigentes en",
@@ -311,7 +316,12 @@ const en: typeof es = {
   townsPeople: "Population: INE data, census 2024, adapted. Licence CC BY-SA 4.0. This list has the same licence.",
   // From SENAPRED's English leaflet.
   before: "What happened before?",
-  toRavine: "What do I do if it rains hard?",
+  toRavine: "What do I do if a debris flow comes?",
+  floodAny: "A debris flow can come even if it rains little where you are. Also after the rain has stopped: water can come from higher up. In January 2017 flows reached Paipote. Very little rain had been measured in the valleys. In March 2015 it rained hard in Taltal on the 25th. Mud kept coming down all through the 26th.",
+  floodNight: "It can come at night or before dawn. In March 2015 the Paipote ravine began flooding before dawn. That was between 4 and 5. In Taltal, mud was coming down at 2 a.m. on the 26th.",
+  floodRead: "We read this in SERNAGEOMIN reports and in conference papers.",
+  floodAgain: 'It can come more than once: do not go back because it dropped. SENAPRED says, in our translation: "Move away from the area hit by the debris flow, others could form nearby." Also: "Go back home when the authorities say it is safe to do so."',
+  floodShort: "It can come down even if it rains little here or has stopped.",
   ravineFrom: "This is SENAPRED's advice for people living next to ravines. SENAPRED is Chile's disaster agency. We copied it and added nothing. We read it on 28 December 2026.",
   // The English leaflet's own sentence; the addresses are those of the Spanish one.
   stayWeather: "Stay informed about weather forecasts and active alerts. Weather:",

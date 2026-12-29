@@ -179,7 +179,9 @@ test("without the script the page still says whom to call and what to do", async
   // innerText holds only what is shown. Evaluating from outside still works.
   const shown = await browser.evaluate<string>("document.body.innerText");
   const s = strings.es;
-  for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6]) {
+  const e = strings.en;
+  const flood = ["floodShort", "floodAny", "floodNight", "floodRead", "floodAgain"] as const;
+  for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6, s.toRavine, ...flood.flatMap((k) => [s[k], e[k]])]) {
     assert.ok(shown.includes(text), text);
   }
   const calls = await browser.evaluate<string[]>(`[...document.querySelectorAll("#sos a")].filter((a) => a.offsetHeight).map((a) => a.getAttribute("href"))`);
