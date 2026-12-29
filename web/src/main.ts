@@ -41,7 +41,18 @@ const past = histories(historyCsv);
 const regionInput = $<HTMLSelectElement>("region");
 const townInput = $<HTMLSelectElement>("town");
 const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps*/*/meta.json", { eager: true, import: "default" }))
-  .map(([path, meta]) => ({ slug: path.split("/").at(-2)!, meta }));
+  .map(([path, meta]) => {
+    const [dir, slug] = path.split("/").slice(-3);
+    const region = dir === "maps" ? "atacama" : dir!.slice("maps-".length);
+    return { region, slug: slug!, file: `${base}towns/${region}/${slug}.bin.gz`, meta };
+  });
+
+/** Asks the service worker to keep every map of a region, to have them with no signal. */
+function keepMaps(region: string): void {
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  const save = maps.filter((m) => m.region === region).map((m) => m.file);
+  navigator.serviceWorker.ready.then((r) => r.active?.postMessage({ save })).catch(() => {});
+}
 
 /** Draws the map of the town picked; without it the sheet still says everything else. */
 async function mapTown(town: { place: string; locality: string; comuna: string }): Promise<void> {
@@ -52,8 +63,9 @@ async function mapTown(town: { place: string; locality: string; comuna: string }
   figure.dataset.slug = map?.slug ?? "";
   figure.hidden = true;
   $("poster-figure").hidden = true;
+  $("town-unsaved").hidden = true;
   if (!map) return;
-  const response = await fetch(`${base}towns/${map.slug}.bin.gz`);
+  const response = await fetch(map.file);
   if (!response.ok) throw new Error(`${map.slug}: ${response.status}`);
   const bytes = await gunzipped(new Uint8Array(await response.arrayBuffer()));
   // Another town may have been picked while this one was on its way.
@@ -123,7 +135,7 @@ function renderTown(): void {
   const heading = computed
     ? { near: s.townsNear, close: s.townsClose, none: s.townsNone }
     : { near: s.townsNearOfficial, close: s.townsCloseOfficial, none: s.townsNone };
-  const how = { near: s.townsNearHow, close: s.townsCloseHow, none: s.townsNoneHow };
+  const how = { near: s.townsNearHow, close: s.townsCloseHow, none: computed ? s.townsNoneHow : s.townsNoneHowOfficial };
   setText($("towns-absent"), fill(s.townsAbsent, { region: region.name }));
   setText($("channel-all"), `${fill(s.channelAll, { places: check.places, ...check.total })}${computed ? "" : ` ${s.channelHidden}`}`);
   const listed = `${lang} ${regionInput.value}`;
@@ -170,6 +182,7 @@ function renderTown(): void {
   mapTown(town).catch((e) => {
     console.error(e);
     delete $("town-figure").dataset.slug;
+    $("town-unsaved").hidden = false;
   });
   $("town-old").hidden = !town.studies?.some((d) => d.kind === "map");
   const rows = (town.studies ?? []).map((d) => [`${d.kind === "map" ? s.townsMap : s.townsReport} ${d.year} (${d.record})`, d.url]);
@@ -412,7 +425,10 @@ async function start(): Promise<void> {
 
 const renderDam = setupDam(() => lang);
 townInput.addEventListener("change", renderTown);
-regionInput.addEventListener("change", renderTown);
+regionInput.addEventListener("change", () => {
+  keepMaps(regionInput.value);
+  renderTown();
+});
 $("print").addEventListener("click", () => print());
 $("lang").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";
