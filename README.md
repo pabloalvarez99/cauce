@@ -59,16 +59,19 @@ Measure it with `scripts/compare_frames.py exact.raw film.raw 150000`.
 
 ## Is there a watercourse near my town?
 
-The page lists the towns of Atacama from `data/towns`. Picking one draws the
-computed drainage line over the relief and shows which of
-the three groups of `QUEBRADAS.md` it is in, in the same words, and its
-SERNAGEOMIN documents, next to what SENAPRED says to do. No address or location
-is asked for. "Print" gives a black-and-white sheet for that town, for a
+The page lists the towns of Atacama from `data/towns`. Picking one first says
+how many watercourses of the official river network the computed lines find and
+miss, then draws that network (Biblioteca del Congreso Nacional de Chile,
+referential) as a solid line and our computed line as a hollow one, over the
+relief. It also shows which of the three groups of `QUEBRADAS.md` the town is in,
+in the same words, and its SERNAGEOMIN documents, next to what SENAPRED says to
+do. No address or location is asked for. "Print" gives a black-and-white sheet
+for that town, for a
 neighbours' board or a school: map and documents on the front; on the back, SENAPRED's advice
 and the national emergency numbers, each with its official source (`data/emergency.csv`). The numbers and the date they
-were checked also head the page and every sheet. Ten towns are compared with the
-official river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)); the rest say
-"not checked". It is not a hazard map, and a town that is not
+were checked also head the page and every sheet. Every town is compared with the
+official network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)), map against map and not
+on the ground. It is not a hazard map, and a town that is not
 listed is not thereby safe.
 
 ## Safety texts

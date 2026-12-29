@@ -10,7 +10,7 @@ import { decodeTown, drawTown, type TownMeta } from "./town-map.ts";
 import { gunzipped } from "./frames.ts";
 import townsCsv from "../../data/towns/atacama-places.csv?raw";
 import numbersCsv from "../../data/emergency.csv?raw";
-import checkCsv from "../../data/towns/channel-check.csv?raw";
+import checkCsv from "../../data/towns/channel-all.csv?raw";
 import { channelCheck, fill } from "./channel.ts";
 import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
@@ -103,9 +103,10 @@ function renderTown(): void {
   setText($("town-name"), `${town.place} (${town.comuna})`);
   setText($("town-group"), heading[group]);
   setText($("town-how"), how[group]);
-  const counts = check.towns.get(`${town.comuna}/${town.place}`);
-  // A watercourse we do not draw is the most dangerous thing on this page: it goes first.
-  setText($("town-channel"), counts ? fill(s.channelTown, { ...counts, found: counts.official - counts.missing }) + (counts.missing ? ` ${s.channelMissing}` : "") : s.channelNot);
+  const counts = check.towns.get(`${town.comuna}/${town.place}`)!;
+  // A watercourse we do not find is the most dangerous thing on this page: it goes first.
+  const said = fill(counts.official ? s.channelTown : s.channelNone, counts);
+  setText($("town-channel"), counts.missing ? `${said} ${s.channelMissing}` : said);
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
   mapTown(town.place, town.comuna).catch((e) => {
     console.error(e);

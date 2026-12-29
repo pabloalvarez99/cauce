@@ -20,4 +20,6 @@ pub use solver::{Budget, Edge, Edges, Error, Grid, Params, Solver};
 ///
 /// 2: no second-order slopes where the ground steps more than the depth, which had
 /// left thin water stuck on steep hillsides.
-pub const ENGINE: u32 = 2;
+/// 3: a step that would overdraw a cell is taken again with half the length; 2 set
+/// the negative depth to zero, which created water.
+pub const ENGINE: u32 = 3;

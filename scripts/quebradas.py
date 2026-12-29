@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write QUEBRADAS.md from the town table and the table of official documents.
+"""Write QUEBRADAS*.md from the town tables, the comparison with the official river
+network and the table of official documents.
 
 `--check` writes nothing and fails if the file is not up to date.
 """
@@ -32,20 +33,61 @@ def emergency():
     return f"Emergencias: {numbers} (consultados el {date}-{month}-{year})."
 
 
-def checked():
-    """How the lines of ten places compare with an official map (CHANNEL_CHECK.md)."""
-    rows = [r for r in read("channel-check.csv") if r["tolerance_m"] == "200"]
+REGIONS = {
+    "atacama": ("Atacama", "QUEBRADAS.md", ""),
+    "antofagasta": ("Antofagasta", "QUEBRADAS-ANTOFAGASTA.md", "antofagasta-"),
+    "coquimbo": ("Coquimbo", "QUEBRADAS-COQUIMBO.md", "coquimbo-"),
+}
+
+
+def comparison(prefix):
+    """The rows of the 200 m rule of CHANNEL_CHECK.md, one per place compared."""
+    return [r for r in read(f"{prefix}channel-check.csv") if r["tolerance_m"] == "200"]
+
+
+def found(row):
+    """What the computation finds of the official watercourses of one place."""
+    total = int(row["official"])
+    if total == 0:
+        return "el mapa oficial no dibuja ninguno aquí"
+    return f"encontramos {row['found']} de {total}"
+
+
+def totals(prefix):
+    """Every place of the region against the official network."""
+    rows = read(f"{prefix}channel-all.csv")
+    return len(rows), *(
+        sum(int(r[k]) for r in rows) for k in ("official", "found", "missing", "computed_extra")
+    )
+
+
+def checked(prefix):
+    """How the computed lines compare with the official network."""
+    rows = comparison(prefix)
     match, extra, covered, missing = (
         sum(int(r[k]) for r in rows)
         for k in ("computed_match", "computed_extra", "official_covered", "official_missing")
     )
+    places, official, seen, lost, surplus = totals(prefix)
+    small = sum(float(r["largest_catchment_km2"]) < 10 for r in read(f"{prefix}channel-missing.csv"))
     return [
-        f"**Comparado con un mapa oficial en {len(rows)} poblados (los de más habitantes), no en",
-        f"terreno:** de {match + extra} tramos calculados, {match} coinciden con un cauce de la red",
-        f"hidrográfica de la Biblioteca del Congreso Nacional y {extra} no están en ella (sobran);",
-        f"de {covered + missing} cauces de esa red, {missing} no aparecen en el cálculo (faltan).",
-        "«Coincidir» es estar a 200 m o menos. En los demás poblados: **no comprobado**.",
-        "No es la capa de la DGA ni del IGM. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).",
+        "### Manda el mapa oficial",
+        "",
+        "**Para saber por dónde hay un cauce, mire primero la red oficial** («Red hidrográfica»,",
+        "Biblioteca del Congreso Nacional de Chile,",
+        "[descarga](https://www.bcn.cl/siit/mapas_vectoriales); es de carácter referencial). Lo",
+        "nuestro es un complemento: **calculado, puede fallar**. Un cauce que no está en ningún",
+        "mapa puede existir igual.",
+        "",
+        f"**En los {places} poblados encontramos {seen} de {official} cauces oficiales: se nos escapan",
+        f"{lost}**, y {surplus} tramos calculados no están en el mapa oficial (sobran). Se cuentan los",
+        "cauces a 500 m o menos de las manzanas; «encontrar» es pasar a 200 m o menos.",
+        "",
+        f"En los {len(rows)} poblados de más habitantes, comparados primero: de {match + extra} tramos calculados, {match} coinciden",
+        f"y {extra} no están en el mapa oficial; de {covered + missing} cauces de esa red, {missing} no aparecen en el",
+        "cálculo. De los que faltan, con menos de 10 km² de cuenca en nuestro relieve (no dibujamos",
+        f"nada tan chico): {small}; con cuenca suficiente, pero nuestra línea va por otro lado: {missing - small}.",
+        "Nadie lo revisó en terreno. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).",
     ]
 
 
@@ -59,42 +101,135 @@ def links(documents):
     )
 
 
-def table(rows, studies):
+def named(r, twice):
+    name = r["place"]
+    if (r["comuna"], name) in twice:
+        name += f", localidad {r['locality']}"
+    return f"{name} ({r['comuna']})"
+
+
+def table(rows, studies, counts, twice):
     out = [
-        "| Poblado (comuna) | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |",
-        "|---|---:|---:|---:|---|",
+        "| Poblado (comuna) | Cauces oficiales | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |",
+        "|---|---|---:|---:|---:|---|",
     ]
     for r in rows:
+        documents = (
+            "Aún no buscamos"
+            if studies is None
+            else links([s for s in studies if s["place"] == r["place"]])
+        )
         out.append(
-            f"| {r['place']} ({r['comuna']}) | {int(r['people_within_200_m']):,} "
+            f"| {named(r, twice)} | {found(counts[key(r)])} "
+            f"| {int(r['people_within_200_m']):,} "
             f"| {int(r['people_within_500_m']):,} | {int(r['people']):,} "
-            f"| {links([s for s in studies if s['place'] == r['place']])} |"
+            f"| {documents} |"
         )
     return out
 
 
-def page():
-    places, studies = read("atacama-places.csv"), read("studies.csv")
-    names = [r["place"] for r in places]
-    unknown = {s["place"] for s in studies} - set(names)
-    assert not unknown and len(names) == len(set(names)), f"places do not match: {unknown}"
-    assert all(
-        not any(s["place"] == r["place"] for s in studies)
-        for r in places
-        if int(r["people_within_500_m"]) == 0
-    ), "a place listed without links has documents"
+def key(r):
+    return r["comuna"], r["locality"], r["place"]
+
+
+def heading(title, region):
+    return [
+        f"# Cauces junto a poblados de {title}",
+        "",
+        "<!-- Generated by scripts/quebradas.py; do not edit. -->",
+        "",
+        emergency(),
+        "",
+        f"**La lista solo trae ciudades, pueblos y aldeas de {title}, no las zonas rurales:"
+        " si tu lugar no aparece, no significa que estés a salvo.**",
+        "",
+        "Otras regiones: " + " · ".join(
+            f"[{t}]({f})" for k, (t, f, _) in REGIONS.items() if k != region
+        ) + ".",
+        "",
+    ]
+
+
+SOURCES = [
+    "## Fuentes",
+    "",
+    "Red hidrográfica: Biblioteca del Congreso Nacional de Chile. Población: adaptado de INE,",
+    "Censo de Población y Vivienda 2024, CC BY-SA 4.0; esta lista se publica con la misma",
+    "licencia. Terreno: Copernicus DEM GLO-30 (aviso en [TOWNS.md](TOWNS.md)).",
+    "",
+]
+
+
+def official_only(region):
+    """A region whose computed lines are not published: the official network only."""
+    title, _, prefix = REGIONS[region]
+    places = read(f"{region}-places.csv")
+    keys = [(r["comuna"], r["place"]) for r in places]
+    twice = {k for k in keys if keys.count(k) > 1}
+    counts = {key(r): r for r in read(f"{prefix}channel-all.csv")}
+    n, official, seen, lost, surplus = totals(prefix)
+    return "\n".join(
+        [
+            *heading(title, region),
+            "**Aquí no publicamos nuestras líneas: fallan demasiado.** Frente a la red oficial,",
+            f"en {n} poblados el cálculo encontraba {seen} de {official} cauces (se le escapaban {lost}) y {surplus} de sus",
+            "tramos no estaban en ella. Para saber por dónde hay un cauce, mire la",
+            "[red hidrográfica de la Biblioteca del Congreso Nacional](https://www.bcn.cl/siit/mapas_vectoriales)",
+            "(de carácter referencial). Un cauce que no está en ningún mapa puede existir igual.",
+            "No es un mapa de riesgo. En una emergencia manda [SENAPRED](https://senapred.cl/).",
+            "",
+            "| Poblado (comuna) | Nuestro cálculo frente al mapa oficial | Habitantes |",
+            "|---|---|---:|",
+            *[
+                f"| {named(r, twice)} | {found(counts[key(r)])} | {int(r['people']):,} |"
+                for r in sorted(places, key=lambda r: (-int(r["people"]), r["place"]))
+            ],
+            "",
+            *SOURCES,
+        ]
+    )
+
+
+ABOUT_LINKS = [
+    "## Sobre los enlaces",
+    "",
+    "Llevan a la ficha del documento en el catálogo de la biblioteca de SERNAGEOMIN.",
+    "Los planos de 2015 muestran zonas afectadas y zonas propuestas para evacuación de",
+    "ese momento; pueden no estar vigentes. No enlazamos los archivos PDF: el",
+    "29-12-2026 respondían «no encontrado», así que hay que pedirlos a la biblioteca.",
+    "**No hallamos plano para Vallenar ni para Caldera**, ni para los otros poblados",
+    "marcados así: nuestra búsqueda no dio con uno, lo que no significa que no exista.",
+    "",
+]
+
+
+def page(region):
+    if region == "antofagasta":
+        return official_only(region)
+    title, _, prefix = REGIONS[region]
+    places = read(f"{region}-places.csv")
+    keys = [(r["comuna"], r["place"]) for r in places]
+    twice = {k for k in keys if keys.count(k) > 1}
+    counts = {key(r): r for r in read(f"{prefix}channel-all.csv")}
+    assert set(counts) == {key(r) for r in places}, "a place without its comparison"
+    # Only Atacama's documents have been searched for.
+    studies = read("studies.csv") if region == "atacama" else None
+    if studies is not None:
+        names = [r["place"] for r in places]
+        unknown = {s["place"] for s in studies} - set(names)
+        assert not unknown and len(names) == len(set(names)), f"places do not match: {unknown}"
+        assert all(
+            not any(s["place"] == r["place"] for s in studies)
+            for r in places
+            if int(r["people_within_500_m"]) == 0
+        ), "a place listed without links has documents"
     near = [r for r in places if int(r["people_within_200_m"]) > 0]
     close = [r for r in places if r not in near and int(r["people_within_500_m"]) > 0]
     none = [r for r in places if int(r["people_within_500_m"]) == 0]
     return "\n".join(
         [
-            "# Cauces calculados junto a poblados de Atacama",
-            "",
-            "<!-- Generated by scripts/quebradas.py; do not edit. -->",
-            "",
-            emergency(),
-            "",
-            *checked(),
+            *heading(title, region),
+            *checked(prefix),
             "",
             "Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa",
             "lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Solo",
@@ -103,53 +238,48 @@ def page():
             "ubicada por más de una cuadra. En una emergencia manda",
             "[SENAPRED](https://senapred.cl/) y tu municipalidad.",
             "",
-            "*English: places of the Atacama region where a drainage line computed from the",
+            f"*English: places of the {title} region where a drainage line computed from the",
             "terrain reaches the town. Not a hazard or risk map: no rain, no probability, no",
             "levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md).*",
             "",
             "## Por aquí pasaría un cauce, según la forma del terreno",
             "",
             "Calculado a 200 m o menos; puede haber obras o errores del mapa.",
+            "En «Cauces oficiales»: cuántos del mapa oficial encuentra nuestro cálculo.",
             "Ordenado por personas a 500 m o menos.",
             "",
-            *table(near, studies),
+            *table(near, studies, counts, twice),
             "",
             "## Un poco más lejos, según la forma del terreno",
             "",
             "Calculado entre 200 y 500 m; puede haber obras o errores del mapa.",
             "",
-            *table(close, studies),
+            *table(close, studies, counts, twice),
             "",
             "## Sin resultado con este método",
             "",
             "No apareció una línea de 10 km² o más a 500 m. **No significa que sean seguros**:",
             "las quebradas chicas no se ven con este método.",
             "",
-            *[f"- {r['place']} ({r['comuna']})" for r in none],
+            "| Poblado (comuna) | Cauces oficiales |",
+            "|---|---|",
+            *[f"| {named(r, twice)} | {found(counts[key(r)])} |" for r in none],
             "",
-            "## Sobre los enlaces",
-            "",
-            "Llevan a la ficha del documento en el catálogo de la biblioteca de SERNAGEOMIN.",
-            "Los planos de 2015 muestran zonas afectadas y zonas propuestas para evacuación de",
-            "ese momento; pueden no estar vigentes. No enlazamos los archivos PDF: el",
-            "29-12-2026 respondían «no encontrado», así que hay que pedirlos a la biblioteca.",
-            "**No hallamos plano para Vallenar ni para Caldera**, ni para los otros poblados",
-            "marcados así: nuestra búsqueda no dio con uno, lo que no significa que no exista.",
-            "",
-            "## Fuentes",
-            "",
-            "Población: adaptado de INE, Censo de Población y Vivienda 2024, CC BY-SA 4.0; esta",
-            "lista se publica con la misma licencia. Terreno: Copernicus DEM GLO-30 (aviso en",
-            "[TOWNS.md](TOWNS.md)). Las cifras cuentan residentes por manzana censal.",
-            "",
+            *(ABOUT_LINKS if studies is not None else
+              ["## Documentos de SERNAGEOMIN", "",
+               "Todavía no buscamos planos ni informes para esta región: que la tabla no los",
+               "muestre no significa que no existan.", ""]),
+            *SOURCES,
         ]
     )
 
 
-text = page()
-path = ROOT / "QUEBRADAS.md"
-if sys.argv[1:] == ["--check"]:
-    if path.read_text(encoding="utf-8") != text:
-        sys.exit("QUEBRADAS.md is out of date: run scripts/quebradas.py")
-else:
-    path.write_text(text, encoding="utf-8")
+stale = []
+for region, (_, name, _) in REGIONS.items():
+    text, path = page(region), ROOT / name
+    if sys.argv[1:] != ["--check"]:
+        path.write_text(text, encoding="utf-8")
+    elif path.read_text(encoding="utf-8") != text:
+        stale.append(name)
+if stale:
+    sys.exit(f"{', '.join(stale)} out of date: run scripts/quebradas.py")

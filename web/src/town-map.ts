@@ -1,5 +1,5 @@
-// The map of one town: relief in fine lines, the computed drainage line in a thick
-// one, the census blocks as small squares. Always black on nothing: CSS inverts it
+// The map of one town: relief in fine lines, the official river network as a solid
+// thick line, our computed drainage line as a hollow one, the census blocks as small squares. Always black on nothing: CSS inverts it
 // on a dark screen, and paper gets it as it is.
 import { contour, interval } from "./contours.ts";
 
@@ -16,15 +16,16 @@ export interface TownGrids {
   terrain: Float32Array;
   lines: Uint8Array;
   blocks: Uint8Array;
+  official: Uint8Array;
 }
 
-/** `bytes` is terrain.u16, lines.u8 and blocks.u8 one after another. */
+/** `bytes` is terrain.u16, lines.u8, blocks.u8 and official.u8 one after another. */
 export function decodeTown(bytes: Uint8Array, meta: TownMeta): TownGrids {
   const n = meta.nx * meta.ny;
-  if (bytes.length !== 4 * n) throw new Error(`town map: ${bytes.length} bytes for ${n} cells`);
+  if (bytes.length !== 5 * n) throw new Error(`town map: ${bytes.length} bytes for ${n} cells`);
   const view = new DataView(bytes.buffer, bytes.byteOffset, 2 * n);
   const terrain = Float32Array.from({ length: n }, (_, i) => meta.terrain.offset_m + view.getUint16(2 * i, true) * meta.terrain.scale_m);
-  return { terrain, lines: bytes.subarray(2 * n, 3 * n), blocks: bytes.subarray(3 * n) };
+  return { terrain, lines: bytes.subarray(2 * n, 3 * n), blocks: bytes.subarray(3 * n, 4 * n), official: bytes.subarray(4 * n) };
 }
 
 /** Segments joining neighbouring line cells; a diagonal only where no corner does it. */
@@ -74,7 +75,14 @@ export function drawTown(canvas: HTMLCanvasElement, meta: TownMeta, grids: TownG
   g.globalAlpha = 1;
   // The coast, where the terrain reaches the sea.
   stroke(contour(grids.terrain, nx, ny, 0.05), 3);
-  stroke(channel(grids.lines, nx, ny), Math.max(7, s * 0.8));
+  const thick = Math.max(10, s * 0.9);
+  // Ours is only a complement: two thin rails, drawn first so the official line covers it.
+  const computed = channel(grids.lines, nx, ny);
+  stroke(computed, thick);
+  g.globalCompositeOperation = "destination-out";
+  stroke(computed, thick * 0.5);
+  g.globalCompositeOperation = "source-over";
+  stroke(channel(grids.official, nx, ny), thick);
   g.lineWidth = 2;
   grids.blocks.forEach((b, i) => {
     if (b) g.strokeRect((i % nx) * s + 1, Math.floor(i / nx) * s + 1, s - 2, s - 2);

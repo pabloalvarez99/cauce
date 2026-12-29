@@ -1,4 +1,4 @@
-//! Which places of the Atacama census lie next to the drainage line of a large
+//! Which places of the census of a region lie next to the drainage line of a large
 //! catchment. This is topography only: no rain, no flood depth, no danger level.
 
 use std::collections::BTreeMap;
@@ -19,6 +19,35 @@ pub const REGION: Frame = Frame {
     west: 249_930.0,
     north: 7_219_980.0,
 };
+const ANTOFAGASTA: Frame = Frame {
+    nx: 4398,
+    ny: 7019,
+    cell: 90.0,
+    west: 317_700.0,
+    north: 7_704_540.0,
+};
+const COQUIMBO: Frame = Frame {
+    nx: 2195,
+    ny: 4222,
+    cell: 90.0,
+    west: 231_930.0,
+    north: 6_797_340.0,
+};
+
+/// The grids of `scripts/prepare.py` (`TOWNS_GRIDS`), by region.
+fn frame_of(region: &str) -> Result<&'static Frame> {
+    match region {
+        "atacama" => Ok(&REGION),
+        "antofagasta" => Ok(&ANTOFAGASTA),
+        "coquimbo" => Ok(&COQUIMBO),
+        _ => Err(format!("unknown region {region}").into()),
+    }
+}
+/// Regions whose computed lines are published. Antofagasta's missed more than half
+/// of the official watercourses: only the official network is shown there.
+fn publishes_lines(region: &str) -> bool {
+    region != "antofagasta"
+}
 /// A drainage line counts from this catchment area up, km2.
 const CHANNEL_KM2: f64 = 10.0;
 /// Distances from the point of a block to the drainage line, m.
@@ -32,6 +61,10 @@ const MAX_SIDE: usize = 200;
 const NOTE: &str = "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro \
     y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level \
     and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md";
+
+/// The same for a table without distances.
+const PEOPLE_NOTE: &str = "Personas por poblado: no es nivel de peligro / People per place: \
+    not a hazard level. INE Censo 2024 (CC BY-SA 4.0): see TOWNS.md";
 
 /// The largest catchment, km2, among the cells with their centre within
 /// `radius` of a point, and the cell that has it.
@@ -126,20 +159,22 @@ fn side(at: &[usize], n: usize) -> (usize, usize, bool) {
     (from, MAX_SIDE, true)
 }
 
-/// `terrain.u16`, `lines.u8`, `blocks.u8` and `meta.json` of one place.
+/// `terrain.u16`, `blocks.u8`, `meta.json` and, if `lines`, `lines.u8` of one place.
 fn map(
+    frame: &Frame,
     out: &Path,
     [comuna, locality, name]: [&str; 3],
     cells: &[usize],
     dem: &Grid<f64>,
     km2: &[f64],
+    lines_too: bool,
 ) -> Result<()> {
-    let columns: Vec<usize> = cells.iter().map(|&k| k % REGION.nx).collect();
-    let lines: Vec<usize> = cells.iter().map(|&k| k / REGION.nx).collect();
-    let (i0, nx, cut_x) = side(&columns, REGION.nx);
-    let (j0, ny, cut_y) = side(&lines, REGION.ny);
+    let columns: Vec<usize> = cells.iter().map(|&k| k % frame.nx).collect();
+    let lines: Vec<usize> = cells.iter().map(|&k| k / frame.nx).collect();
+    let (i0, nx, cut_x) = side(&columns, frame.nx);
+    let (j0, ny, cut_y) = side(&lines, frame.ny);
     let window: Vec<usize> = (j0..j0 + ny)
-        .flat_map(|j| (i0..i0 + nx).map(move |i| j * REGION.nx + i))
+        .flat_map(|j| (i0..i0 + nx).map(move |i| j * frame.nx + i))
         .collect();
     let offset = window
         .iter()
@@ -160,7 +195,9 @@ fn map(
     let block: Vec<u8> = window.iter().map(|k| u8::from(cells.contains(k))).collect();
     fs::create_dir_all(out)?;
     fs::write(out.join("terrain.u16"), terrain)?;
-    fs::write(out.join("lines.u8"), line)?;
+    if lines_too {
+        fs::write(out.join("lines.u8"), line)?;
+    }
     fs::write(out.join("blocks.u8"), block)?;
     let text = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
     let meta = format!(
@@ -175,17 +212,21 @@ fn map(
   "west_m": {west},
   "north_m": {north},
   "terrain": {{"file": "terrain.u16", "offset_m": {offset}, "scale_m": 0.1}},
-  "channel_km2": {CHANNEL_KM2},
-  "cropped": {cropped},
+{channel}  "cropped": {cropped},
   "read_this": "{NOTE}"
 }}
 "#,
         text(name),
         text(locality),
         text(comuna),
-        cell = REGION.cell,
-        west = REGION.west + i0 as f64 * REGION.cell,
-        north = REGION.north - j0 as f64 * REGION.cell,
+        cell = frame.cell,
+        channel = if lines_too {
+            format!("  \"channel_km2\": {CHANNEL_KM2},\n")
+        } else {
+            String::new()
+        },
+        west = frame.west + i0 as f64 * frame.cell,
+        north = frame.north - j0 as f64 * frame.cell,
         cropped = cut_x || cut_y,
     );
     fs::write(out.join("meta.json"), meta)?;
@@ -193,9 +234,9 @@ fn map(
 }
 
 /// The region's elevation, its drainage and how many closed basins it has.
-pub fn drainage(work: &Path) -> Result<(Grid<f64>, Drainage, usize)> {
-    let n = REGION.nx * REGION.ny;
-    let dem = Grid::new(REGION.nx, REGION.ny, io::f32s(&work.join("dem.bin"), n)?);
+pub fn drainage(frame: &Frame, work: &Path) -> Result<(Grid<f64>, Drainage, usize)> {
+    let n = frame.nx * frame.ny;
+    let dem = Grid::new(frame.nx, frame.ny, io::f32s(&work.join("dem.bin"), n)?);
     let mut outlet: Vec<bool> = dem.data.iter().map(|&z| z <= 0.0).collect();
     let spilled = drain(&dem, &outlet);
     let sinks = closed_basins(&dem, &spilled, CLOSED_DEPTH_M, CLOSED_CELLS);
@@ -206,11 +247,15 @@ pub fn drainage(work: &Path) -> Result<(Grid<f64>, Drainage, usize)> {
     Ok((dem, flow, sinks.len()))
 }
 
-pub fn build(work: &Path, out: &Path) -> Result<()> {
-    let n = REGION.nx * REGION.ny;
-    let (dem, flow, sinks) = drainage(work)?;
-    let cell_km2 = REGION.cell * REGION.cell / 1e6;
+pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
+    let frame = frame_of(region)?;
+    let n = frame.nx * frame.ny;
+    let (dem, flow, sinks) = drainage(frame, work)?;
+    let cell_km2 = frame.cell * frame.cell / 1e6;
     let km2 = flow.accumulate(&vec![cell_km2; n]);
+    // For scripts/channel_check.py: how much drains through each cell.
+    let bytes: Vec<u8> = km2.iter().flat_map(|&v| (v as f32).to_le_bytes()).collect();
+    fs::write(work.join("km2.bin"), bytes)?;
     // Catchments that reach the edge of the grid may be larger than computed.
     let edge: Vec<f64> = (0..n)
         .map(|k| f64::from(u8::from(dem.on_edge(k) && dem.data[k] > 0.0)))
@@ -226,7 +271,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     for row in rows(&work.join("blocks.tsv"), 7)? {
         let people: u32 = row[4].parse()?;
         let point = (row[5].parse()?, row[6].parse()?);
-        let Some(cell) = REGION.index(point.0, point.1) else {
+        let Some(cell) = frame.index(point.0, point.1) else {
             return Err(format!("block outside the grid: {row:?}").into());
         };
         let key = [0, 1, 2, 3].map(|i| row[i].clone());
@@ -234,14 +279,14 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         let place = places.entry(key).or_default();
         place.people += people;
         in_blocks += people;
-        let widest = largest_near(&REGION, &km2, point, NEAR_M[1]).map_or(0.0, |v| v.0);
+        let widest = largest_near(frame, &km2, point, NEAR_M[1]).map_or(0.0, |v| v.0);
         for (total, &threshold) in by_threshold.iter_mut().zip(&SENSITIVITY_KM2) {
             if widest >= threshold {
                 *total += people;
             }
         }
         for (i, radius) in NEAR_M.iter().enumerate() {
-            let Some((area, k)) = largest_near(&REGION, &km2, point, *radius) else {
+            let Some((area, k)) = largest_near(frame, &km2, point, *radius) else {
                 continue;
             };
             if area >= CHANNEL_KM2 {
@@ -251,23 +296,51 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
             }
         }
     }
+    // The maps of Atacama keep the folder the page was built with.
+    let maps = if region == "atacama" {
+        out.join("maps")
+    } else {
+        out.join(format!("maps-{region}"))
+    };
     let mut folders = std::collections::BTreeSet::new();
     for ([comuna, locality, name, _], cells) in &blocks {
-        let folder = slug(&format!("{comuna} {name}"));
+        // Two villages of a comuna may share a name: then the locality tells them apart.
+        let shared = blocks
+            .keys()
+            .filter(|k| &k[0] == comuna && &k[2] == name)
+            .count()
+            > 1;
+        let folder = if shared {
+            slug(&format!("{comuna} {name} {locality}"))
+        } else {
+            slug(&format!("{comuna} {name}"))
+        };
         if !folders.insert(folder.clone()) {
             return Err(format!("two places would share the map {folder}").into());
         }
         let names = [comuna.as_str(), locality, name];
-        map(&out.join("maps").join(folder), names, cells, &dem, &km2)?;
+        let ours = publishes_lines(region);
+        map(frame, &maps.join(folder), names, cells, &dem, &km2, ours)?;
     }
     let mut places: Vec<_> = places.into_iter().collect();
     places.sort_by(|a, b| b.1.near[1].cmp(&a.1.near[1]).then_with(|| a.0.cmp(&b.0)));
+    let ours = publishes_lines(region);
     let mut csv = format!(
         "comuna,locality,place,category,people,people_within_{:.0}_m,people_within_{:.0}_m,\
          largest_catchment_km2,catchment_cut_by_grid,read_this\n",
         NEAR_M[0], NEAR_M[1]
     );
+    if !ours {
+        csv = String::from("comuna,locality,place,category,people,read_this\n");
+    }
     for ([comuna, locality, name, category], p) in &places {
+        if !ours {
+            let row = [comuna, locality, name, category]
+                .map(|v| field(v))
+                .join(",");
+            writeln!(csv, "{row},{},{PEOPLE_NOTE}", p.people)?;
+            continue;
+        }
         let largest = if p.near[1] > 0 {
             format!("{:.0}", p.largest_km2)
         } else {
@@ -287,7 +360,12 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         )?;
     }
     fs::create_dir_all(out)?;
-    fs::write(out.join("atacama-places.csv"), csv)?;
+    fs::write(out.join(format!("{region}-places.csv")), csv)?;
+
+    if !ours {
+        println!("{} places; computed lines not published", places.len());
+        return Ok(());
+    }
 
     // Rural census areas: only whether a drainage line crosses them.
     let ids = io::u16s(&work.join("areas.bin"), n)?;
@@ -340,7 +418,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
             row[5]
         )?;
     }
-    fs::write(out.join("atacama-rural.csv"), csv)?;
+    fs::write(out.join(format!("{region}-rural.csv")), csv)?;
     println!(
         "{} closed basins; {} places, {} rural areas",
         sinks,

@@ -1,0 +1,15 @@
+{
+  "place": "HUAMALATA",
+  "locality": "HUAMALATA",
+  "comuna": "OVALLE",
+  "nx": 41,
+  "ny": 49,
+  "cell_m": 90,
+  "epsg": 32719,
+  "west_m": 290430,
+  "north_m": 6617970,
+  "terrain": {"file": "terrain.u16", "offset_m": 217, "scale_m": 0.1},
+  "channel_km2": 10,
+  "cropped": false,
+  "read_this": "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md"
+}

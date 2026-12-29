@@ -2,7 +2,7 @@
 
 mod abi;
 
-use cauce_shallow::{Edges, Error, Solver};
+use cauce_shallow::{Budget, Edges, Error, Solver};
 
 /// Longest stretch of forcing applied in one piece, seconds.
 const PIECE_S: f64 = 60.0;
@@ -41,6 +41,24 @@ impl Series {
     }
 }
 
+/// The water on the grid is not what was put in minus what left: the engine is
+/// wrong and nothing it computed here may be used.
+#[derive(Debug)]
+pub struct Unbalanced(pub Budget);
+
+impl std::fmt::Display for Unbalanced {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let error = self.0.error();
+        write!(
+            f,
+            "stopped: water balance does not close, {error:e} m3 ({:?})",
+            self.0
+        )
+    }
+}
+
+impl std::error::Error for Unbalanced {}
+
 /// One simulation: the solver plus what feeds it. `factor` scales rain and inflows alike.
 pub struct Run {
     pub solver: Solver,
@@ -70,7 +88,18 @@ impl Run {
         })
     }
 
-    pub fn advance_to(&mut self, until: f64) {
+    /// Runs to `until` and checks that the water still adds up.
+    pub fn advance_to(&mut self, until: f64) -> Result<(), Unbalanced> {
+        self.force_to(until);
+        let budget = self.solver.budget();
+        if budget.closes() {
+            Ok(())
+        } else {
+            Err(Unbalanced(budget))
+        }
+    }
+
+    fn force_to(&mut self, until: f64) {
         loop {
             let now = self.solver.time();
             // Also ends the loop on the rounding left over from the last step.
@@ -129,7 +158,7 @@ mod tests {
         let mut inflow = Series::default();
         inflow.push(0.0, 2.0);
         run.inflows.push((5, inflow));
-        run.advance_to(200.0);
+        run.advance_to(200.0).unwrap();
         assert!(
             (run.solver.volume() - 401.6).abs() < 1e-6,
             "{}",
@@ -142,7 +171,7 @@ mod tests {
         let mut run = Run::new(4, 4, 10.0, &[0.0; 16], WALLS, 0.03).unwrap();
         run.rain.push(0.0, 36.0);
         run.factor = 2.0;
-        run.advance_to(100.0);
+        run.advance_to(100.0).unwrap();
         assert!((run.solver.volume() - 3.2).abs() < 1e-9);
     }
 
@@ -161,7 +190,7 @@ mod tests {
         };
         let mut run = Run::new(nx, ny, 10.0, &bed, edges, 0.04).unwrap();
         run.rain.push(0.0, 50.0);
-        run.advance_to(900.0);
+        run.advance_to(900.0).unwrap();
         let hash = run
             .solver
             .depth()

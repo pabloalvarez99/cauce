@@ -1,0 +1,4 @@
+comuna,place,cells,largest_catchment_km2,median_distance_to_computed_m,read_this
+CHAÑARAL,CHAÑARAL,8,0.1,604,"Acuerdo entre dos mapas, no comprobado en terreno ni nivel de peligro / Agreement between two maps, not checked on the ground, not a hazard level. Official layer: Biblioteca del Congreso Nacional de Chile. Census INE (CC BY-SA 4.0); see CHANNEL_CHECK.md"
+TIERRA AMARILLA,TIERRA AMARILLA,78,10262.1,382,"Acuerdo entre dos mapas, no comprobado en terreno ni nivel de peligro / Agreement between two maps, not checked on the ground, not a hazard level. Official layer: Biblioteca del Congreso Nacional de Chile. Census INE (CC BY-SA 4.0); see CHANNEL_CHECK.md"
+TIERRA AMARILLA,TIERRA AMARILLA,29,10262.1,255,"Acuerdo entre dos mapas, no comprobado en terreno ni nivel de peligro / Agreement between two maps, not checked on the ground, not a hazard level. Official layer: Biblioteca del Congreso Nacional de Chile. Census INE (CC BY-SA 4.0); see CHANNEL_CHECK.md"

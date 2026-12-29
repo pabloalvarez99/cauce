@@ -31,11 +31,26 @@ BASINS = {
     "itata": (-72.9, -37.5, -71.2, -36.5),
 }
 
-# The whole Atacama region, for the table of towns: elevation only.
-TOWNS_BOX = (-71.7, -29.6, -68.2, -25.2)
-# Census 2024 map of the region (INE, CC BY-SA 4.0).
-CENSUS = ("https://storage.googleapis.com/bktdescargascenso2024/Cartografia/GPKG/"
-          "Cartografia_censo2024_R03.zip")
+# Whole regions, for the tables of towns: elevation, and the census 2024 map of
+# each (INE, CC BY-SA 4.0). west, south, east, north, and the census region code.
+REGIONS = {
+    "atacama": ((-71.7, -29.6, -68.2, -25.2), "R03"),
+    "antofagasta": ((-70.9, -26.5, -66.8, -20.7), "R02"),
+    "coquimbo": ((-71.8, -32.4, -69.7, -28.9), "R04"),
+}
+CENSUS = "https://storage.googleapis.com/bktdescargascenso2024/Cartografia/GPKG/"
+
+
+def census_file(code):
+    return f"Cartografia_censo2024_{code}.zip"
+
+
+def tile_names(box):
+    """Copernicus DEM tiles that cover a box."""
+    west, south, east, north = box
+    return [f"Copernicus_DSM_COG_10_S{lat:02d}_00_W{lon:03d}_00_DEM"
+            for lat in range(int(-north // 1) + 1, int(-south // 1) + 2)
+            for lon in range(int(-east // 1) + 1, int(-west // 1) + 2)]
 
 
 def get(url, dest, pause=0.5):
@@ -86,16 +101,15 @@ def gdal(dest, *args):
 def dem():
     base = "https://copernicus-dem-30m.s3.amazonaws.com"
     get(f"{base}/readme.html", DATA / "licenses/copernicus-dem-readme.html")
-    for west, south, east, north in (*BASINS.values(), TOWNS_BOX):
-        for lat in range(int(-north // 1) + 1, int(-south // 1) + 2):
-            for lon in range(int(-east // 1) + 1, int(-west // 1) + 2):
-                name = f"Copernicus_DSM_COG_10_S{lat:02d}_00_W{lon:03d}_00_DEM"
-                if not get(f"{base}/{name}/{name}.tif", DATA / "dem" / f"{name}.tif"):
-                    print("no tile (sea)", name)
+    for box in (*BASINS.values(), *(box for box, _ in REGIONS.values())):
+        for name in tile_names(box):
+            if not get(f"{base}/{name}/{name}.tif", DATA / "dem" / f"{name}.tif"):
+                print("no tile (sea)", name)
 
 
 def census():
-    get(CENSUS, DATA / "census" / "Cartografia_censo2024_R03.zip")
+    for _, code in REGIONS.values():
+        get(CENSUS + census_file(code), DATA / "census" / census_file(code))
 
 
 def soil():

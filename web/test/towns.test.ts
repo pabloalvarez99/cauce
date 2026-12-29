@@ -38,7 +38,7 @@ test("every town on the list has its map, of the size it says", () => {
   const maps = readdirSync(dir).map((slug) => {
     const file = (name: string) => readFileSync(new URL(`${slug}/${name}`, dir));
     const meta = JSON.parse(file("meta.json").toString());
-    const grids = decodeTown(Buffer.concat([file("terrain.u16"), file("lines.u8"), file("blocks.u8")]), meta);
+    const grids = decodeTown(Buffer.concat([file("terrain.u16"), file("lines.u8"), file("blocks.u8"), file("official.u8")]), meta);
     assert.ok(grids.blocks.includes(1), slug);
     return `${meta.place} (${meta.comuna})`;
   });
@@ -64,15 +64,23 @@ test("the header's numbers and the comparison with the official map say what QUE
   const day = read("data/emergency.csv").trim().split("\n")[1]!.split(",").at(-1)!.split("-").reverse().join("-");
   for (const n of ["131", "132", "133", "130", "134", "137"]) assert.ok(flat.includes(`${n} ${s[`s${n}` as keyof typeof s]}`), n);
   assert.ok(flat.includes(`consultados el ${day}`));
-  const check = channelCheck(read("data/towns/channel-check.csv"));
+  const check = channelCheck(read("data/towns/channel-all.csv"));
   const { total } = check;
-  for (const part of [`de ${total.computed} tramos calculados, ${total.match} coinciden`, `${total.extra} no están`, `de ${total.official} cauces`, `${total.missing} no aparecen`]) {
-    assert.ok(flat.includes(part), part);
-  }
+  assert.ok(flat.includes(`encontramos ${total.found} de ${total.official} cauces oficiales: se nos escapan ${total.missing}, y ${total.extra} tramos calculados no están`));
   const said = fill(s.channelAll, { places: check.places, ...total });
-  for (const part of [`Comparamos ${check.places} poblados`, `tiene ${total.official} cauces`, `escaparon: ${total.missing}.`, `${total.computed} tramos y ${total.extra} no`, "no comprobado"]) {
+  for (const part of [`Comparamos ${check.places} poblados`, `tiene ${total.official} cauces`, `escaparon: ${total.missing}.`, `${total.extra} tramos que no`, "Nadie lo revisó en terreno"]) {
     assert.ok(said.includes(part), part);
   }
-  assert.equal(check.towns.get("CHAÑARAL/CHAÑARAL")!.missing, 1);
-  assert.ok(!check.towns.has("DIEGO DE ALMAGRO/EL SALVADOR"));
+});
+
+test("every town says what QUEBRADAS.md says about its official watercourses", () => {
+  const check = channelCheck(read("data/towns/channel-all.csv"));
+  const towns = groupTowns(read("data/towns/atacama-places.csv"), read("data/towns/studies.csv"));
+  for (const t of [...towns.near, ...towns.close, ...towns.none]) {
+    const c = check.towns.get(`${t.comuna}/${t.place}`);
+    assert.ok(c, t.place);
+    const cell = c.official ? `encontramos ${c.found} de ${c.official}` : "el mapa oficial no dibuja ninguno aquí";
+    assert.ok(page.includes(`| ${t.place} (${t.comuna}) | ${cell} |`), `${t.place}: ${cell}`);
+    assert.equal(c.found + c.missing, c.official, t.place);
+  }
 });

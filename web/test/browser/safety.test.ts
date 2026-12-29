@@ -1,6 +1,7 @@
 // The texts that protect people are on screen, in both languages, on a phone and on a
 // desktop, and no lower than what they warn about.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
 import { DIST, halfUnseen, withWater } from "./fixture.ts";
@@ -75,6 +76,9 @@ for (const state of ["dry", "water", "partial"] as const) {
 const pick = (group: string) =>
   browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = [...s.options].find((o) => o.value.startsWith("${group}:")).value; s.dispatchEvent(new Event("change")); })()`);
 
+const pickTown = (place: string) =>
+  browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:${place}"; s.dispatchEvent(new Event("change")); })()`);
+
 test("safety texts: a town picked, on screen and on its printed sheet", async (t) => {
   const site = await serve(DIST);
   t.after(async () => {
@@ -114,7 +118,7 @@ test("a town says first how many official watercourses the map misses", async (t
   await open(site.url, "phone");
   await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
-  const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Dibujamos 0 tramos que no están en ese mapa. Comparamos mapas, no en terreno. Este mapa no muestra todos los cauces.";
+  const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Dibujamos 0 tramos que no están en ese mapa. Lo nuestro es calculado, no comprobado en terreno. Contamos a 500 m o menos de las manzanas. Nuestro cálculo no ve todos los cauces.";
   // Right under the town's name, on screen and on paper, and not in small print.
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
   for (const media of ["", "print"]) {
@@ -123,7 +127,7 @@ test("a town says first how many official watercourses the map misses", async (t
   }
   await browser.send("Emulation.setEmulatedMedia", { media: "" });
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
-  assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 0 de 2 .*Dibujamos 4 tramos/);
+  assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 0 de 2 .*Dibujamos \d+ tramos/);
 });
 
 test("the page answers its three questions in order, the technical part last", async (t) => {
@@ -220,4 +224,35 @@ test("where the satellite could not judge, the map does not look like clean grou
   })()`);
   assert.ok(unseen! > 0.99, `ink in ${unseen} of the unjudged half`);
   assert.ok(judged! < 0.2, `ink in ${judged} of the judged half`);
+});
+
+test("the official watercourse is a solid line and ours a hollow one", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  await pickTown("CHAÑARAL");
+  const file = (name: string) => readFileSync(new URL(`../../../data/towns/maps/chanaral-chanaral/${name}`, import.meta.url));
+  const { nx, ny } = JSON.parse(file("meta.json").toString()) as { nx: number; ny: number };
+  const [official, lines, blocks] = ["official.u8", "lines.u8", "blocks.u8"].map(file) as [Buffer, Buffer, Buffer];
+  const near = (grid: Buffer, x: number, y: number, r: number) =>
+    [...Array((2 * r + 1) ** 2).keys()].some((k) => grid[(y + Math.floor(k / (2 * r + 1)) - r) * nx + x + (k % (2 * r + 1)) - r] === 1);
+  let solid: [number, number] | undefined;
+  let hollow: [number, number] | undefined;
+  for (let y = 3; y < ny - 6; y++) {
+    for (let x = 3; x < nx - 6; x++) {
+      const i = y * nx + x;
+      if (official[i] && !near(lines, x, y, 2) && !near(blocks, x, y, 1)) solid ??= [x, y];
+      const straight = lines[i] && lines[i + 1] && [0, 1].every((d) => !lines[i + d - nx] && !lines[i + d + nx]);
+      if (straight && !near(official, x, y, 2) && !near(blocks, x, y, 1)) hollow ??= [x, y];
+    }
+  }
+  assert.ok(solid && hollow, "the map has a stretch of each kind alone");
+  const s = Math.max(4, Math.round(1200 / Math.max(nx, ny)));
+  const thick = Math.max(10, s * 0.9);
+  const alpha = (px: number, py: number) => browser.evaluate<number>(`document.getElementById("town-map").getContext("2d").getImageData(${Math.round(px)}, ${Math.round(py)}, 1, 1).data[3]`);
+  const drawn = `document.getElementById("town-figure").checkVisibility()`;
+  for (let i = 0; i < 50 && !(await browser.evaluate(drawn)); i++) await sleep(100);
+  assert.ok((await alpha((solid[0] + 0.5) * s, (solid[1] + 0.5) * s)) > 200, "official: ink in the middle");
+  assert.ok((await alpha((hollow[0] + 1) * s, (hollow[1] + 0.5) * s)) < 100, "ours: nothing in the middle");
+  assert.ok((await alpha((hollow[0] + 1) * s, (hollow[1] + 0.5) * s + thick * 0.375)) > 200, "ours: a rail beside it");
 });

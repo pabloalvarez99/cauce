@@ -1,0 +1,14 @@
+{
+  "place": "SIERRA GORDA",
+  "locality": "SIERRA GORDA",
+  "comuna": "SIERRA GORDA",
+  "nx": 39,
+  "ny": 40,
+  "cell_m": 90,
+  "epsg": 32719,
+  "west_m": 465480,
+  "north_m": 7470270,
+  "terrain": {"file": "terrain.u16", "offset_m": 1594, "scale_m": 0.1},
+  "cropped": false,
+  "read_this": "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md"
+}
