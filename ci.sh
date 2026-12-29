@@ -45,6 +45,7 @@ rust() {
   checked wasm-build cargo build --locked --workspace --lib --target wasm32-unknown-unknown
   checked licences python3 scripts/third_party.py --check
   checked watercourses python3 scripts/quebradas.py --check
+  checked history python3 scripts/history.py --check
 }
 
 web() {
