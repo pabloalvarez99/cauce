@@ -104,7 +104,8 @@ function renderTown(): void {
   setText($("town-group"), heading[group]);
   setText($("town-how"), how[group]);
   const counts = check.towns.get(`${town.comuna}/${town.place}`);
-  setText($("town-channel"), counts ? fill(s.channelTown, counts) + (counts.missing ? ` ${s.channelMissing}` : "") : s.channelNot);
+  // A watercourse we do not draw is the most dangerous thing on this page: it goes first.
+  setText($("town-channel"), counts ? fill(s.channelTown, { ...counts, found: counts.official - counts.missing }) + (counts.missing ? ` ${s.channelMissing}` : "") : s.channelNot);
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
   mapTown(town.place, town.comuna).catch((e) => {
     console.error(e);

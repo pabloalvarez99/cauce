@@ -13,7 +13,8 @@ test("the page names the towns with the words of QUEBRADAS.md", () => {
   const flat = page.replaceAll("**", "").replace(/\s+/g, " ");
   const s = strings.es;
   for (const heading of [s.townsNear, s.townsClose, s.townsNone]) assert.ok(page.includes(`## ${heading}\n`), heading);
-  for (const line of [s.townsWhat, s.townsNearHow, s.townsCloseHow, s.townsNoneHow, s.townsNoDocs, s.townsOld]) assert.ok(flat.includes(line), line);
+  // The longer lines of QUEBRADAS.md are said here in shorter sentences (test/plain.test.ts).
+  for (const line of [s.townsNearHow, s.townsCloseHow, s.townsNoDocs]) assert.ok(flat.includes(line), line);
 });
 
 test("the towns, their groups and their documents are the ones of QUEBRADAS.md", () => {
@@ -64,11 +65,13 @@ test("the header's numbers and the comparison with the official map say what QUE
   for (const n of ["131", "132", "133", "130", "134", "137"]) assert.ok(flat.includes(`${n} ${s[`s${n}` as keyof typeof s]}`), n);
   assert.ok(flat.includes(`consultados el ${day}`));
   const check = channelCheck(read("data/towns/channel-check.csv"));
-  // The page's sentence without its bracketed words, which QUEBRADAS.md spells its own way.
-  const said = fill(s.channelAll, { places: check.places, ...check.total });
-  for (const part of [`en ${check.places} poblados`, `de ${check.total.computed} tramos calculados, ${check.total.match} coinciden`, `${check.total.extra} no están`, `de ${check.total.official} cauces`, `${check.total.missing} no aparecen`, "no comprobado"]) {
-    assert.ok(said.includes(part), part);
+  const { total } = check;
+  for (const part of [`de ${total.computed} tramos calculados, ${total.match} coinciden`, `${total.extra} no están`, `de ${total.official} cauces`, `${total.missing} no aparecen`]) {
     assert.ok(flat.includes(part), part);
+  }
+  const said = fill(s.channelAll, { places: check.places, ...total });
+  for (const part of [`Comparamos ${check.places} poblados`, `tiene ${total.official} cauces`, `escaparon ${total.missing}.`, `${total.computed} tramos y ${total.extra} no`, "no comprobado"]) {
+    assert.ok(said.includes(part), part);
   }
   assert.equal(check.towns.get("CHAÑARAL/CHAÑARAL")!.missing, 1);
   assert.ok(!check.towns.has("DIEGO DE ALMAGRO/EL SALVADOR"));

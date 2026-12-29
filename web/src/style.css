@@ -63,7 +63,8 @@ button:disabled { opacity: .5; cursor: default; }
 .warning { margin: .75rem 0; font-size: .95rem; }
 .failed { margin: .75rem 0; padding: .5rem .75rem; border: 2px solid var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .warning span { font-weight: 600; margin-right: .4rem; }
-h1, h2 { font-weight: 600; font-size: 1.1rem; margin: 1.2rem 0 0; }
+h2, #title { font-weight: 600; font-size: 1.1rem; margin: 1.2rem 0 0; }
+#before { font-size: 1.3rem; border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 2rem; }
 section h2 { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin: 1.6rem 0 .4rem; }
 .clock { display: flex; flex-direction: column; margin: .2rem 0 .6rem; }
 .big { font-size: clamp(3.5rem, 19vw, 6rem); line-height: 1; font-weight: 200; letter-spacing: -.02em; }
