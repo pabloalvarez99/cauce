@@ -8,8 +8,8 @@ checks. No names of victims and no counts per place.
 The lists have 151 rows, one per census locality. Two localities of Paihuano,
 Pisco Elqui and La Jarilla, hold a place with the same name, Pisco Elqui, and a
 record cannot tell them apart: they share one entry here. So of 150 listed places
-(name and comuna), 13 are named by a record, 41 only have
-one about their comuna, and 96 have none. **"No record" does not mean it never
+(name and comuna), 16 are named by a record, 70 only have
+one about their comuna, and 64 have none. **"No record" does not mean it never
 happened.** This is a short search, not a catalogue:
 
 - MOP, *Diagnóstico de la vulnerabilidad de las obras MOP* (2018): event sheets
