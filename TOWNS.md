@@ -34,7 +34,7 @@ are Atacama's. How the lines compare with the official network in every place:
 In the table of places, a watercourse is near if either layer has one:
 `people_within_200_m` and `people_within_500_m` use the closer of the two,
 `nearest_line` says which one it is (`official`, `computed`, `both` at the same
-distance, empty if neither is within 500 m) and `nearest_m` how far, from the
+distance or when the two are under 100 m, empty if neither is within 500 m) and `nearest_m` how far, from the
 point of a block to the centre of a 90 m cell. Where it is empty: we found none,
 and that does not mean the place is safe. The official network is a reference
 only: a watercourse may be missing from it or be drawn off its true place.
