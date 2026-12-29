@@ -101,6 +101,48 @@ test("text at twice the size on a narrow phone needs no sideways scroll", async 
   }
 });
 
+// A phone's own font may be narrow enough to hide an overflow that another reader gets.
+test("large text with a wide font needs no sideways scroll, in both languages and for every town", async () => {
+  await open(320);
+  const seen = await browser.evaluate<{ font: number; alphabet: number; screens: number; wide: string[] }>(`(async () => {
+    const style = document.createElement("style");
+    style.textContent = '* { font-family: "DejaVu Sans", Verdana, monospace !important }';
+    document.head.append(style);
+    document.documentElement.style.fontSize = "200%";
+    document.querySelectorAll("details").forEach((d) => (d.open = true));
+    const probe = document.body.appendChild(document.createElement("span"));
+    probe.style.cssText = "position:absolute;white-space:nowrap;font-size:100px";
+    probe.textContent = "abcdefghijklmnopqrstuvwxyz";
+    const alphabet = probe.offsetWidth;
+    probe.remove();
+    const town = document.getElementById("town");
+    const wide = new Set();
+    let screens = 0;
+    for (let language = 0; language < 2; language++) {
+      for (const value of [...town.options].map((o) => o.value).filter(Boolean)) {
+        town.value = value;
+        town.dispatchEvent(new Event("change"));
+        dispatchEvent(new Event("resize"));
+        await new Promise(requestAnimationFrame);
+        const limit = document.documentElement.clientWidth + 1;
+        for (const e of document.querySelectorAll("body *")) {
+          if (e.checkVisibility() && !e.closest(".sr") && e.getBoundingClientRect().right > limit) {
+            wide.add(document.documentElement.lang + " " + e.tagName + "#" + e.id + "." + e.className);
+          }
+        }
+        screens++;
+      }
+      document.getElementById("lang").click();
+    }
+    return { font: parseFloat(getComputedStyle(document.documentElement).fontSize), alphabet, screens, wide: [...wide] };
+  })()`);
+  // Without these three the run would prove nothing.
+  assert.equal(seen.font, 32);
+  assert.ok(seen.alphabet >= 1400, `no wide font here: the alphabet is ${seen.alphabet} px at 100 px`);
+  assert.ok(seen.screens >= 20, `${seen.screens} screens`);
+  assert.deepEqual(seen.wide, []);
+});
+
 test("text keeps AA contrast on paper, light and dark", async () => {
   for (const scheme of ["light", "dark"]) {
     await open(390, scheme);
