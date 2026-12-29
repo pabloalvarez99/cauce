@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Put the listed places in the order TOWN_PRIORITY.md states, and print the first ten."""
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DONE = {("CHAÑARAL", "CHAÑARAL"), ("COPIAPÓ", "COPIAPÓ")}
+NAMED = ("nombra este lugar", "nombra el sector o la quebrada")
+
+
+def read(path):
+    with open(ROOT / path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def order():
+    people = {}
+    for region in ("atacama", "coquimbo", "antofagasta"):
+        for row in read(f"data/towns/{region}-places.csv"):
+            key = row["comuna"], row["place"]
+            people[key] = people.get(key, 0) + int(row["people_within_200_m"])
+    history = read("data/towns/history.csv")
+    maps = read("data/official-maps.csv")
+    out = []
+    for key in people.keys() - DONE:
+        mine = [row for row in history if (row["comuna"], row["place"]) == key]
+        records = [row for row in mine if row["date"]]
+        named = [row for row in records if row["scope"] in NAMED]
+        docs = [row for row in maps if (row["comuna"], row["place"]) == key and row["url"]]
+        plans = [row for row in docs if "Plan Regulador" in row["title"] or "Plan Comunal" in row["title"]]
+        record = max(named or records, key=lambda row: (row["date"], row["url"]), default=None)
+        group = 0 if named else 1 if records else 2
+        out.append(((group, bool(plans), -people[key], key), key, group, record, plans, people[key]))
+    return [rest for _, *rest in sorted(out)]
+
+
+def table():
+    words = ("names the place", "comuna only", "none")
+    lines = ["| # | Place (comuna) | Record | Newest such record | Official plan | People within 200 m |",
+             "|---|---|---|---|---|---|"]
+    for number, (key, group, record, plans, count) in enumerate(order()[:10], 1):
+        source = f"[{record['date']}]({record['url']})" if record else "no record found"
+        plan = f"[found]({plans[0]['url']})" if plans else "not found"
+        lines.append(f"| {number} | {key[1]} ({key[0]}) | {words[group]} | {source} | {plan} | {count} |")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    print(table(), end="")
