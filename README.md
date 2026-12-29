@@ -14,7 +14,13 @@ least 5,300 m³/s before it failed. Nothing was adjusted to close the gap; why i
 happens: mostly a runoff coefficient taken from a desert, which does not explain
 all of it. See [LICANTEN.md](LICANTEN.md).
 
-Until that is understood, no danger level is computed from rain.
+We tried one correction, a runoff coefficient for winter. On eight floods of
+another river, the Itata, it beat the coefficient used today and lost to a method
+that does not even look at the rain: the typical error was a factor of 1.48
+today, 1.25 with the correction and 1.09 without rain
+([HYPOTHESIS.md](HYPOTHESIS.md)). The correction is dropped. So cauce does not
+compute discharges from rain to warn or forecast, and no danger level comes from
+rain. The inflow of the past events shown here is an estimate, not a measurement.
 
 ## What works
 
