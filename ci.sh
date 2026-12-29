@@ -40,7 +40,10 @@ rust() {
   cargo fmt --all --check
   cargo clippy --locked --workspace --all-targets -- -D warnings
   # The gate's own tests, then every crate.
-  python3 -B -m unittest discover -s scripts -p 'test_*.py'
+  # Counted, so that a deleted one shows; a skipped one is red.
+  python3 -B -m unittest discover -s scripts -p 'test_*.py' 2>&1 | tee target/scripts-tests.log
+  if grep -q 'skipped=' target/scripts-tests.log; then echo "ci: a script test was skipped" >&2; exit 1; fi
+  printf 'scripts-tests\t%s\n' "$(sed -n 's/^Ran \([0-9]*\) test.*/\1/p' target/scripts-tests.log)" >> "$GATE_REPORT"
   ./scripts/gate.py rust
   checked wasm-build cargo build --locked --workspace --lib --target wasm32-unknown-unknown
   checked licences python3 scripts/third_party.py --check
