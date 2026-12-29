@@ -50,6 +50,9 @@ line crosses somewhere.
   salt flats spill is uncertain. The Chañaral 2015 scene of this repository has
   9,543 km² draining into it, on a smaller grid; this table has 11,119 km² for
   the city, downstream of that point.
+- `census_area_km2` is the size of the census outline as drawn on the 90 m
+  grid, not a figure published by INE. A cell counts if the outline touches it,
+  so a line just outside can be counted as crossing: 21,696 is an upper bound.
 - A large catchment does not mean frequent floods, and a small one does not mean
   harmless ones.
 - The blocks and rural areas with people add up to 294,897 residents.
