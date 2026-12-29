@@ -10,7 +10,7 @@ use cauce_rain::liquid_fraction;
 
 use super::{
     CHANNEL_SPEED, CLOSED_CELLS, CLOSED_DEPTH_M, DT, Frame, HILLSLOPE_SPEED, inflow_cells,
-    route_rain, scene_entry, steep_cells, travel_times, write_terrain,
+    route_rain, scene_entry, steep_cells, travel_times, write_height, write_terrain,
 };
 use crate::io::{self, Result};
 use crate::observed;
@@ -34,10 +34,10 @@ const SCENE: Frame = Frame {
 };
 /// Licantén's hospital, flooded in 2023 (OpenStreetMap: 34.98194 S, 71.98605 W).
 const HOSPITAL: (f64, f64) = (219_000.0 + 280.5 * 30.0, 6_129_000.0 - 137.5 * 30.0);
-/// Animated window: 48 h from 23 June 00:00 UTC, around the predicted peak. A
-/// choice of what to show; it changes no hydrology.
+/// Animated window: 96 h from 23 June 00:00 UTC, around the predicted peak and
+/// reaching the radar pass of 26 June 23:36. It changes no hydrology.
 const START_HOUR: usize = 72;
-const WINDOW_H: usize = 48;
+const WINDOW_H: usize = 96;
 /// Highest discharge the gauge recorded before it failed (CIGIDEN 2023), m3/s:
 /// a lower bound of the peak. Used only by the second, labelled scene.
 const GAUGED_PEAK: f64 = 5300.0;
@@ -108,6 +108,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     let cells = SCENE.nx * SCENE.ny;
     let bed = io::f32s(&work.join("scene_dem.bin"), cells)?;
     let (offset, scale) = write_terrain(out, &bed)?;
+    write_height(out, &SCENE, &BASIN, &bed, &flow, &dem, &upstream)?;
     let hidden: Vec<bool> = bed
         .iter()
         .zip(steep_cells(&SCENE, &bed))
@@ -167,7 +168,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
                 "{comma}{{\"col\":{col},\"row\":{row},\"series\":[{series}]}}"
             )?;
         }
-        // Rain on the scene itself, with the fraction used for the river.
+        // Rain on the scene itself: the same in both, only the river is scaled.
         let fall: Vec<String> = (0..WINDOW_H)
             .map(|h| {
                 let z = bed[town];
@@ -176,11 +177,11 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
                 format!(
                     "{{\"t_s\":{},\"mm_h\":{:.3}}}",
                     h * 3600,
-                    mm * factor.min(1.0)
+                    mm * ATACAMA_COEFFICIENT
                 )
             })
             .collect();
-        let text = Text::new(gauged, top * factor);
+        let text = Text::new(gauged, top * factor, GAUGED_PEAK / top);
         let json = format!(
             r#"{{
   "schema": 1,
@@ -236,16 +237,23 @@ struct Text {
     id: &'static str,
     title: [&'static str; 2],
     limits: [String; 2],
-    detail: [&'static str; 2],
+    detail: [String; 2],
 }
 
 impl Text {
-    fn new(gauged: bool, peak: f64) -> Self {
+    fn new(gauged: bool, peak: f64, scale: f64) -> Self {
         let detail = [
             "La lluvia es del reanálisis ERA5 y la isoterma cero de un modelo de pronóstico, no de pluviómetros. El coeficiente de escorrentía (16 %) y las velocidades son los ajustados en Atacama 2015, sin cambios. El máximo de 5.300 m3/s es lo último que registró la estación antes de fallar (informe de CIGIDEN): el real pudo ser mayor. En el hospital este terreno marca 13,7 m y el agua medida en el pueblo llegó cerca de 10,3 m (las referencias de altura pueden no ser las mismas): el mapa puede mostrar seco un lugar que se inundó. El terreno es de 30 m, incluye techos y árboles, no muestra calles, defensas ni el fondo del río. El radar pasó dos días después del máximo: muestra solo el agua que quedaba, así que falta mucha de la zona que se inundó. No observado no significa seco. No hay margen de error calculado.",
             "Rain is from the ERA5 reanalysis and the freezing level from a forecast model, not from rain gauges. The runoff coefficient (16 %) and the flow speeds are those fitted on Atacama 2015, unchanged. The 5300 m3/s is the last the gauge recorded before it failed (CIGIDEN report): the real peak may have been higher. At the hospital this terrain reads 13.7 m while the water measured in town reached about 10.3 m (the height references may differ): the map can show dry a place that flooded. The terrain is 30 m, includes roofs and trees, and shows no streets, levees or river bed. The radar passed two days after the peak: it shows only the water still there, so much of what flooded is missing. Not observed does not mean dry. No error margin has been computed.",
         ];
+        let mut detail = detail.map(String::from);
         if gauged {
+            detail[0].push_str(&format!(
+                " En esta escena el hidrograma del río se multiplicó por {scale:.1} para llegar a ese máximo; la lluvia sobre el terreno no se cambió."
+            ));
+            detail[1].push_str(&format!(
+                " In this scene the river hydrograph was multiplied by {scale:.1} to reach that peak; the rain on the terrain was not changed."
+            ));
             Self {
                 id: "licanten-2023-gauged",
                 title: [

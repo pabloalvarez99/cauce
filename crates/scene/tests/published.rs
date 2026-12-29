@@ -47,6 +47,7 @@ fn check_grids(event: &str) {
         assert!((height - f64::from(f32::from_le_bytes(*b))).abs() < 1e-3);
     }
     assert!(observed.iter().all(|&v| v == 0 || v == 1 || v == 255));
+    assert_eq!(file(event, "height.u16").len(), 2 * cells);
 }
 
 /// Total inflow of a scene at its highest, m3/s.
@@ -74,4 +75,15 @@ fn licanten_peaks_are_what_the_texts_say() {
     assert!((recorded - 5300.0).abs() < 1.0, "{recorded}");
     assert!(untuned.contains(&format!("{short:.0} m3/s")), "{short}");
     assert!(short < 0.25 * recorded);
+    // Only the river is scaled: the rain on the terrain is the untuned one.
+    let rain = |j: &str| {
+        j.split("\"inflows\"")
+            .next()
+            .unwrap()
+            .split("\"rain\"")
+            .nth(1)
+            .unwrap()
+            .to_owned()
+    };
+    assert_eq!(rain(&untuned), rain(&gauged));
 }

@@ -60,3 +60,20 @@ the test.
   only judges the hydraulics.
 
 One footprint per event, from our own processing, is not ground truth.
+
+## Changes made before any score or finished run existed
+
+- **Licantén window, 48 h to 96 h** (23 to 27 June, a frame every 40 min), so
+  that the computation reaches the radar pass. Raised by the review of the
+  engine role. No hydrological number changed.
+- **Licantén is scored twice:** the water in the frame nearest the radar pass
+  (frame 143, 26 June 23:20 UTC) against the radar, which is the figure to read
+  and where false alarms mean something; and the maximum footprint, as above,
+  whose false alarms include water that drained before the pass. At the radar
+  time the equal-area method floods as many scored cells as that frame.
+- **Local rain in the gauged scene** is the same as in the untuned one
+  (coefficient 0.161); only the river is scaled.
+
+## Running it
+
+    cauce-scene score data/events/<id> <frames.raw>

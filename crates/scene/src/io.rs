@@ -43,11 +43,13 @@ pub struct RainTable {
 }
 
 impl RainTable {
-    /// Precipitation in `hour` with the given point weights; 0 past the end.
+    /// The value in `hour` with the given point weights.
+    ///
+    /// # Panics
+    /// Past the end of the series: a silent 0 would read as no rain, or as a
+    /// freezing level at sea level.
     pub fn at(&self, near: &[(usize, f64); 4], hour: usize) -> f64 {
-        near.iter()
-            .map(|&(p, w)| w * self.mm[p].get(hour).copied().unwrap_or(0.0))
-            .sum()
+        near.iter().map(|&(p, w)| w * self.mm[p][hour]).sum()
     }
 }
 

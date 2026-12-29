@@ -168,3 +168,29 @@ pub fn new_water(
         })
         .collect())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Six columns of backscatter, one value each, three rows.
+    fn image(dir: &Path, date: &str, columns: [f32; 6]) {
+        let bytes: Vec<u8> = (0..18).flat_map(|k| columns[k % 6].to_le_bytes()).collect();
+        std::fs::write(dir.join(format!("sat_{date}_S1A_vv.bin")), bytes).unwrap();
+    }
+
+    #[test]
+    fn only_new_dark_water_counts() {
+        let dir = std::env::temp_dir().join(format!("cauce-radar-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        // Linear power: 0.1 is -10 dB (land), 0.01 is -20 dB (water).
+        image(&dir, "1", [0.1, 0.1, 0.1, 0.01, 0.01, 0.01]);
+        image(&dir, "2", [0.01, 0.01, 0.01, 0.01, 0.01, -32768.0]);
+        let mask = new_water(&dir, "1", "2", 6, &[false; 18]).unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
+        // Middle row: new water, water already there, and outside the pass.
+        assert_eq!(mask[6 + 1], 1);
+        assert_eq!(mask[6 + 4], UNKNOWN);
+        assert_eq!(mask[6 + 5], UNKNOWN);
+    }
+}

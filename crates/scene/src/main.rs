@@ -4,6 +4,7 @@
 mod io;
 mod licanten;
 mod observed;
+mod score;
 
 use std::fmt::Write as _;
 use std::fs;
@@ -140,7 +141,13 @@ fn travel_times(
 }
 
 fn main() -> Result<()> {
-    let mut args = std::env::args_os().skip(1).map(PathBuf::from);
+    let mut args = std::env::args_os().skip(1).map(PathBuf::from).peekable();
+    if args.peek().is_some_and(|a| a.as_os_str() == "score") {
+        let (Some(event), Some(frames)) = (args.nth(1), args.next()) else {
+            return Err("usage: cauce-scene score <event dir> <frames.raw>".into());
+        };
+        return score::run(&event, &frames);
+    }
     let (Some(work), Some(out)) = (args.next(), args.next()) else {
         return Err("usage: cauce-scene <prepared dir> <out dir>".into());
     };
@@ -339,6 +346,39 @@ fn write_terrain(out: &Path, bed: &[f64]) -> Result<(f64, f64)> {
     Ok((offset, scale))
 }
 
+/// Writes `height.u16`, the height above the river in decimetres that the
+/// simple methods of SCORING.md flood by.
+fn write_height(
+    out: &Path,
+    scene: &Frame,
+    basin: &Frame,
+    bed: &[f64],
+    flow: &cauce_basin::Drainage,
+    dem: &Grid<f64>,
+    upstream: &[f64],
+) -> Result<()> {
+    let river = score::RIVER_AREA_M2 / (basin.cell * basin.cell);
+    let mut base = vec![0.0; dem.data.len()];
+    for &k in flow.order.iter().rev() {
+        let k = k as usize;
+        base[k] = match flow.down[k] {
+            Some(d) if upstream[k] < river => base[d as usize],
+            _ => dem.data[k],
+        };
+    }
+    let height: Vec<u8> = (0..bed.len())
+        .flat_map(|k| {
+            let (e, north) = scene.centre(k);
+            let h = basin
+                .index(e, north)
+                .map_or(f64::from(u16::MAX), |b| (bed[k] - base[b]) * 10.0);
+            (h.round().clamp(0.0, f64::from(u16::MAX)) as u16).to_le_bytes()
+        })
+        .collect();
+    fs::write(out.join("height.u16"), height)?;
+    Ok(())
+}
+
 fn steep_cells(frame: &Frame, bed: &[f64]) -> Vec<bool> {
     let slopes = Grid::new(frame.nx, frame.ny, bed.to_vec());
     (0..bed.len())
@@ -384,6 +424,15 @@ fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
     let sea: Vec<bool> = bed.iter().map(|&z| z <= 0.0).collect();
 
     let (offset, scale) = write_terrain(out, &bed)?;
+    write_height(
+        out,
+        &SCENE,
+        &BASIN,
+        &bed,
+        input.flow,
+        input.dem,
+        input.upstream,
+    )?;
 
     let height = above_drainage(input);
     let scene_height: Vec<f64> = (0..cells)

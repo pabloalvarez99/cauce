@@ -17,6 +17,7 @@ not cover them.
 | `atacama-2015-chanaral/bed.json` | grid description written by this repository | MIT | none |
 | `atacama-2015-chanaral/observed.u8` | Landsat 7 and 8 change detection; slopes from the DEM | Landsat: public domain; DEM licence | USGS (courtesy), DEM |
 | `atacama-2015-chanaral/scene.json` | ERA5 rain via Open-Meteo, routed on the DEM; cited flood peak; radiosonde value | CC BY 4.0 (rain), DEM licence, cited figures | DEM, ERA5 / Open-Meteo, Wilcox et al. |
+| `atacama-2015-chanaral/height.u16`, `licanten-2023/height.u16` | height above the river, from the DEM | Copernicus DEM licence | DEM |
 | `licanten-2023/terrain.u16`, `bed.f32` | Copernicus DEM GLO-30, resampled | Copernicus DEM licence | DEM |
 | `licanten-2023/observed.u8` | Sentinel-1 RTC new water; slopes from the DEM | CC BY 4.0; DEM licence | Sentinel, DEM |
 | `licanten-2023/scene.json`, `scene-gauged.json` | ERA5 rain and forecast freezing level via Open-Meteo, routed on the DEM; cited discharge; one OpenStreetMap coordinate | CC BY 4.0, DEM licence, ODbL 1.0 (the hospital location), cited figure | DEM, ERA5 / Open-Meteo, CIGIDEN, OpenStreetMap |
@@ -121,8 +122,13 @@ matching 5300 needs a coefficient of at least 0.69. A coefficient fitted in a
 desert does not transfer to a winter catchment.
 
 `scene.json` carries the untuned inflow. `scene-gauged.json` scales the same
-hydrograph to 5300 m³/s, so the hydraulics can be judged apart from the
+river hydrograph to 5300 m³/s (the rain on the terrain is unchanged), so the hydraulics can be judged apart from the
 rainfall–runoff error; its shape in time is still assumed.
+
+**Missing: the gauge record.** We have no DGA hourly or daily series for June
+2023 under a licence that lets us use it: CAMELS-CL ends in 2018 and the DGA
+portal serves data through a form. The 5300 m³/s above is the figure CIGIDEN
+cites, not a series.
 
 Sources, retrieved 2026-12-28:
 
