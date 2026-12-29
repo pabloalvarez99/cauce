@@ -37,6 +37,7 @@ body {
 a { color: inherit; text-underline-offset: .2em; }
 header {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: space-between;
   align-items: center;
@@ -44,7 +45,7 @@ header {
   border-bottom: 1px solid var(--ink);
   box-shadow: 0 3px 0 -2px var(--line);
 }
-.brand { margin: 0; line-height: 1.3; }
+.brand { margin: 0; line-height: 1.3; min-width: 0; }
 .brand b { display: block; font-size: 1.25rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .brand span { font-size: .9rem; color: var(--soft); }
 button {
@@ -84,13 +85,13 @@ figcaption { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; color:
 .dashed::before { height: 0; width: 1.4em; border-top: 2px dashed var(--ink); vertical-align: .3em; }
 .nodata, .note { font-size: .9rem; color: var(--soft); margin: .5rem 0 0; }
 #seen { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; font-size: .9rem; }
-.controls { display: flex; gap: .75rem; align-items: center; margin-top: .7rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .7rem; }
 .controls button { min-width: 7.5rem; }
-.grow { flex: 1; }
+.grow { flex: 1; min-width: 9rem; }
 input[type="range"] { width: 100%; height: 2.75rem; accent-color: var(--ink); }
 input[type="checkbox"] { accent-color: var(--ink); }
 #places { list-style: none; margin: 0 0 1rem; padding: 0; }
-#places li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+#places li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
 #places b { font-weight: 400; color: var(--soft); }
 #places .wet b { font-weight: 700; color: var(--ink); }
 .amount { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: .6rem; }

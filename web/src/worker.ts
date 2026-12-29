@@ -1,4 +1,4 @@
-import { unpackFrames, WHOLE } from "./frames.ts";
+import { gunzipped, unpackFrames, WHOLE } from "./frames.ts";
 import { decodeTerrain, parseScene, type Scene } from "./scene.ts";
 import { arrivals, classify } from "./water.ts";
 
@@ -34,9 +34,10 @@ async function open({ id, base, rainFactor, computed }: Load) {
     return r;
   };
   const bytes = async (name: string) => new Uint8Array(await (await get(name)).arrayBuffer());
+  const grid = async (name: string) => gunzipped(await bytes(`${name}.gz`));
   const scene = parseScene(await (await get("scene.json")).json());
-  const terrain = decodeTerrain((await bytes(scene.terrain.file)).buffer, scene);
-  const observed = scene.observed ? await bytes(scene.observed.file) : null;
+  const terrain = decodeTerrain((await grid(scene.terrain.file)).buffer, scene);
+  const observed = scene.observed ? await grid(scene.observed.file) : null;
   const file = `frames-${Math.round(rainFactor * 100)}.bin`;
   const frames = computed ? await unpackFrames(await bytes(file), terrain.length) : [];
   if (observed && observed.length !== terrain.length) throw new Error("observed: length");

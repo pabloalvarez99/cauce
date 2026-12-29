@@ -1,6 +1,7 @@
 // Copies the published events next to the page and writes their index.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { fingerprint } from "./inputs.ts";
 
 const from = join(import.meta.dirname, "../../data/events");
@@ -40,8 +41,10 @@ const index = ids.map((id) => {
   };
   mkdirSync(join(to, id), { recursive: true });
   const frames = factorsOf(id).map((f) => `frames-${Math.round(f * 100)}.bin`);
-  for (const file of ["scene.json", scene.terrain.file, ...(scene.observed ? [scene.observed.file] : []), ...frames]) {
-    cpSync(join(from, id, file), join(to, id, file));
+  for (const file of ["scene.json", ...frames]) cpSync(join(from, id, file), join(to, id, file));
+  // Hosts send binary files as they are, so the grids travel already compressed.
+  for (const file of [scene.terrain.file, ...(scene.observed ? [scene.observed.file] : [])]) {
+    writeFileSync(join(to, id, `${file}.gz`), gzipSync(readFileSync(join(from, id, file)), { level: 9 }));
   }
   return { id, title: scene.title, factors: factorsOf(id) };
 });

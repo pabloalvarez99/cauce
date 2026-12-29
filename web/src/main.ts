@@ -3,6 +3,7 @@ import { WHOLE } from "./frames.ts";
 import { strings, type Lang } from "./i18n.ts";
 import { Chart } from "./paint.ts";
 import type { Scene, Text } from "./scene.ts";
+import { setText } from "./text.ts";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
 
@@ -23,16 +24,26 @@ let timer: number | undefined;
 
 const rainFactor = () => factors[Number(rainInput.value)] ?? 1;
 
+/** Replaces a list only when what it says has changed, so focus stays where it was. */
+function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLLIElement): void {
+  const list = $(id);
+  const key = JSON.stringify(rows);
+  if (list.dataset.key === key) return;
+  list.dataset.key = key;
+  list.replaceChildren(...rows.map(item));
+}
+
 function render(): void {
   const s = strings[lang];
   document.documentElement.lang = lang === "es" ? "es-CL" : "en";
   for (const el of document.querySelectorAll<HTMLElement>("[data-t]")) {
-    el.textContent = s[el.dataset.t as keyof typeof s];
+    setText(el, s[el.dataset.t as keyof typeof s]);
   }
-  $("lang").textContent = s.other;
-  const progress = status === "loading" && frames.length ? ` ${Math.floor((100 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
-  $("status").textContent = status ? s[status] + progress : "";
-  $("play").textContent = timer === undefined ? s.play : s.pause;
+  setText($("lang"), s.other);
+  $("lang").lang = lang === "es" ? "en" : "es";
+  const progress = status === "loading" && frames.length ? ` ${25 * Math.floor((4 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
+  setText($("status"), status ? s[status] + progress : "");
+  setText($("play"), timer === undefined ? s.play : s.pause);
   if (!scene) return;
 
   const locale = lang === "es" ? "es-CL" : "en-GB";
@@ -44,48 +55,55 @@ function render(): void {
   const long: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "long", year: "numeric" };
   const frame = frames[Math.min(shown, frames.length - 1)];
   const pick = (text: Text) => text[lang];
-  $("title").textContent = pick(scene.title);
-  $("hour").textContent = at(frame?.t ?? 0, hm);
-  $("day").textContent = at(frame?.t ?? 0, long);
+  setText($("title"), pick(scene.title));
+  setText($("hour"), at(frame?.t ?? 0, hm));
+  setText($("day"), at(frame?.t ?? 0, long));
   timeInput.setAttribute("aria-valuetext", `${$("hour").textContent}, ${$("day").textContent}`);
-  $("limits").textContent = pick(scene.limits);
+  setText($("limits"), pick(scene.limits));
   $("detail").hidden = !scene.limits_detail;
-  $("limits-detail").textContent = scene.limits_detail ? pick(scene.limits_detail) : "";
+  setText($("limits-detail"), scene.limits_detail ? pick(scene.limits_detail) : "");
   const last = Number(timeInput.max);
   // No water computed: no hour to read off it, only the date of the event.
   $("hour").hidden = last < 0;
   $("partial").hidden = last + 1 >= WHOLE;
-  $("partial").textContent =
-    last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
+  setText($("partial"), last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm)));
   canvas.setAttribute("aria-label", `${s.map}: ${pick(scene.title)}`);
   const factor = rainFactor();
-  $("factor").textContent = factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`;
+  setText($("factor"), factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`);
   $("changed").hidden = factor === 1;
+  rainInput.setAttribute("aria-valuetext", $("factor").textContent!);
 
-  $("places").replaceChildren(
-    ...scene.places.map((place, i) => {
-      const li = document.createElement("li");
+  rebuild(
+    "places",
+    scene.places.map((place, i) => {
       const when = frame?.arrivals[i];
-      const name = document.createElement("span");
-      name.textContent = place.name;
-      const value = document.createElement("b");
       // Frames are 20 minutes apart and the inflow timing was tuned: the hour is enough.
       const hour = when == null ? "" : s.about.replace("{}", at(Math.round(when / 3600) * 3600, hm));
-      value.textContent = when == null ? (last + 1 < WHOLE ? s.pending : s.dry) : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
-      li.className = when == null ? "" : "wet";
-      li.append(name, value);
-      return li;
+      const value = when == null ? (last + 1 < WHOLE ? s.pending : s.dry) : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
+      return [place.name, value, when == null ? "" : "wet"];
     }),
+    ([name, value, wet]) => {
+      const li = document.createElement("li");
+      li.className = wet!;
+      const label = document.createElement("span");
+      label.textContent = name!;
+      const when = document.createElement("b");
+      when.textContent = value!;
+      li.append(label, when);
+      return li;
+    },
   );
-  $("sources").replaceChildren(
-    ...scene.sources.map((source) => {
+  rebuild(
+    "sources",
+    scene.sources.map((x) => [x.name, x.url, `${x.license} · ${x.retrieved}`]),
+    ([name, url, about]) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = source.url;
-      a.textContent = source.name;
-      li.append(a, ` · ${source.license} · ${source.retrieved}`);
+      a.href = url!;
+      a.textContent = name!;
+      li.append(a, ` · ${about}`);
       return li;
-    }),
+    },
   );
   chart?.draw(frame?.classes, $<HTMLInputElement>("observed").checked, s.sea);
 }

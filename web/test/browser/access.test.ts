@@ -1,0 +1,120 @@
+// The built page with a keyboard, a screen reader's view of it, and large text.
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { after, before, test } from "node:test";
+import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
+import { serve } from "./serve.ts";
+
+let browser: Browser;
+let site: Awaited<ReturnType<typeof serve>>;
+const errors: string[] = [];
+
+async function open(width: number, scheme = "light"): Promise<void> {
+  await browser.send("Emulation.setDeviceMetricsOverride", { width, height: 800, deviceScaleFactor: 1, mobile: true });
+  await browser.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-color-scheme", value: scheme }, { name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  await browser.send("Page.navigate", { url: site.url });
+  for (let i = 0; i < 100; i++) {
+    await sleep(100);
+    if (await browser.evaluate("!!document.getElementById('title')?.textContent && !document.getElementById('dam-lift').disabled")) return;
+  }
+  throw new Error("the page did not finish loading");
+}
+
+before(async () => {
+  site = await serve(join(import.meta.dirname, "../../dist"));
+  browser = await launch();
+  browser.on((method, params) => {
+    if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.text);
+  });
+});
+after(async () => {
+  await browser.close();
+  site.close();
+});
+
+test("Tab reaches every visible control, each with a name and a visible focus", async () => {
+  await open(390);
+  const expected = await browser.evaluate<number>(
+    `[...document.querySelectorAll('a[href],button,input,summary')].filter((e) => e.checkVisibility() && !e.disabled).length`,
+  );
+  const seen = new Set<string>();
+  for (let i = 0; i < expected; i++) {
+    for (const type of ["rawKeyDown", "keyUp"]) {
+      await browser.send("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+    }
+    const at = await browser.evaluate<{ id: string; ring: boolean }>(`(() => {
+      const e = document.activeElement;
+      const s = getComputedStyle(e);
+      return { id: e.id || e.getAttribute('href') || e.textContent.trim(), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 };
+    })()`);
+    assert.ok(at.ring, `no visible focus on ${at.id}`);
+    seen.add(at.id);
+  }
+  assert.equal(seen.size, expected, `Tab visited ${[...seen].join(", ")}`);
+
+  await browser.send("Accessibility.enable");
+  const { nodes } = await browser.send("Accessibility.getFullAXTree");
+  const unnamed = nodes.filter(
+    (n: any) => !n.ignored && ["button", "link", "slider", "checkbox", "image", "DisclosureTriangle"].includes(n.role.value) && !n.name?.value,
+  );
+  assert.deepEqual(unnamed.map((n: any) => n.role.value), []);
+  // A slider must say its value in words, not the position of the handle.
+  const sliders = nodes.filter((n: any) => !n.ignored && n.role.value === "slider");
+  assert.ok(sliders.length >= 3);
+  for (const n of sliders) {
+    const text = n.properties.find((p: any) => p.name === "valuetext")?.value.value;
+    assert.ok(text, `slider "${n.name.value}" reads only ${n.value?.value}`);
+  }
+});
+
+test("redrawing keeps the reader's place in a list", async () => {
+  await open(390);
+  const kept = await browser.evaluate<boolean>(`(async () => {
+    const link = document.querySelector('#sources a');
+    link.closest('details').open = true;
+    link.focus();
+    dispatchEvent(new Event('resize'));
+    await new Promise(requestAnimationFrame);
+    return document.activeElement === link;
+  })()`);
+  assert.ok(kept);
+});
+
+test("text at twice the size on a narrow phone needs no sideways scroll", async () => {
+  for (const scheme of ["light", "dark"]) {
+    await open(320, scheme);
+    const wide = await browser.evaluate<string[]>(`(async () => {
+      document.documentElement.style.fontSize = '200%';
+      document.querySelectorAll('details').forEach((d) => (d.open = true));
+      dispatchEvent(new Event('resize'));
+      await new Promise((r) => setTimeout(r, 200));
+      const limit = document.documentElement.clientWidth + 1;
+      return [...document.querySelectorAll('body *')]
+        .filter((e) => e.checkVisibility() && !e.closest('.sr') && e.getBoundingClientRect().right > limit)
+        .map((e) => e.tagName + '#' + e.id + '.' + e.className);
+    })()`);
+    assert.deepEqual(wide, []);
+  }
+});
+
+test("text keeps AA contrast on paper, light and dark", async () => {
+  for (const scheme of ["light", "dark"]) {
+    await open(390, scheme);
+    const low = await browser.evaluate<string[]>(`(() => {
+      const light = (c) => {
+        const [r, g, b] = c.match(/[\\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const paper = light(getComputedStyle(document.body).backgroundColor);
+      return [...document.querySelectorAll('body *')]
+        .filter((e) => e.checkVisibility() && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+        .map((e) => [e, light(getComputedStyle(e).color)])
+        .filter(([, l]) => (Math.max(l, paper) + 0.05) / (Math.min(l, paper) + 0.05) < 4.5)
+        .map(([e]) => e.tagName + '#' + e.id);
+    })()`);
+    assert.deepEqual(low, [], scheme);
+  }
+  assert.deepEqual(errors, []);
+});

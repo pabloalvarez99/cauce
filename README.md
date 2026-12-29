@@ -31,6 +31,15 @@ the first 4 h of the Chañaral scene, at the price of up to 5.6 % of the visible
 cells changing class. It is off by default and not used for anything published.
 Measure it with `scripts/compare_frames.py exact.raw film.raw 150000`.
 
+## Keyboard, large text, slow phone
+
+`web/test/browser/` runs the built page in headless Chromium: Tab reaches every
+control, each control has a name and each slider a value in words, text at 200 %
+fits a 320 px screen and keeps AA contrast. On a simulated 3G link (400 ms,
+50 kB/s) with the main thread slowed six times it also requires the warning
+within 5 s, the map within 20 s, under 700 kB, and a reload with the server
+gone. It has not been tried with a real screen reader or on a real phone.
+
 ## Run
 
 Needs Rust with the `wasm32-unknown-unknown` target and Node 22.

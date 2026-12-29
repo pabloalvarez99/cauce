@@ -46,8 +46,8 @@
           <h2 data-t="wakes"></h2>
           <ul id="places"></ul>
           <p class="note" data-t="unreached"></p>
-          <label class="amount" id="rain-control"><span data-t="rain"></span> <output id="factor"></output>
-            <input id="rain" type="range" min="0.25" max="2" value="1" step="0.25" /></label>
+          <label class="amount" id="rain-control" for="rain"><span id="rain-name" data-t="rain"></span> <output id="factor"></output>
+            <input id="rain" aria-labelledby="rain-name" type="range" min="0.25" max="2" value="1" step="0.25" /></label>
           <p id="changed" hidden data-t="changed"></p>
         </section>
         <section>
@@ -103,10 +103,10 @@
         </div>
         <section>
           <p id="dam-error" class="reading"></p>
-          <label class="amount"><span data-t="behind"></span> <output id="dam-behind-value"></output>
-            <input id="dam-behind" type="range" min="1" max="4" value="2" step="0.5" /></label>
-          <label class="amount"><span data-t="ahead"></span> <output id="dam-ahead-value"></output>
-            <input id="dam-ahead" type="range" min="0" max="0.75" value="0" step="0.25" /></label>
+          <label class="amount" for="dam-behind"><span id="dam-behind-name" data-t="behind"></span> <output id="dam-behind-value"></output>
+            <input id="dam-behind" aria-labelledby="dam-behind-name" type="range" min="1" max="4" value="2" step="0.5" /></label>
+          <label class="amount" for="dam-ahead"><span id="dam-ahead-name" data-t="ahead"></span> <output id="dam-ahead-value"></output>
+            <input id="dam-ahead" aria-labelledby="dam-ahead-name" type="range" min="0" max="0.75" value="0" step="0.25" /></label>
           <details>
             <summary data-t="damWhy"></summary>
             <p data-t="damMethod"></p>
