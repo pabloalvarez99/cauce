@@ -1,5 +1,5 @@
 // A headless Chromium driven through the DevTools protocol, software rendering only.
-import { spawn } from "node:child_process";
+import { spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -10,6 +10,26 @@ export interface Browser {
   /** Value of an expression in the page, waiting for it if it is a promise. */
   evaluate<T>(expression: string): Promise<T>;
   close(): Promise<void>;
+}
+
+// Browsers are tied to this process: however it ends, the process group opened here goes with it.
+// Nothing is looked for by name. SIGKILL of this process cannot be covered: nothing runs then.
+const running = new Set<() => void>();
+// Windows has no process groups to signal: only the browser itself is killed there.
+const grouped = process.platform !== "win32";
+const sweep = () => running.forEach((end) => end());
+process.on("exit", sweep);
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) {
+  process.once(signal, () => {
+    sweep();
+    process.kill(process.pid, signal);
+  });
+}
+function killGroup(child: ChildProcess) {
+  try {
+    if (grouped) process.kill(-child.pid!, "SIGKILL");
+    else child.kill("SIGKILL");
+  } catch {} // Already gone.
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -23,7 +43,18 @@ export async function launch({ blockStorage = false } = {}): Promise<Browser> {
   }
   const chrome = spawn(process.env.CHROMIUM ?? "chromium", [
     "--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
-  ]);
+  ], { detached: grouped });
+  const end = () => {
+    killGroup(chrome);
+    try {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    } catch {}
+  };
+  running.add(end);
+  chrome.once("exit", () => {
+    end();
+    running.delete(end);
+  });
   const endpoint = await new Promise<string>((resolve, reject) => {
     chrome.on("error", reject);
     chrome.stderr.on("data", (d) => {
@@ -64,10 +95,6 @@ export async function launch({ blockStorage = false } = {}): Promise<Browser> {
       socket.close();
       chrome.kill();
       await new Promise((r) => chrome.on("exit", r));
-      // Chromium helpers can outlive the browser and still be writing here.
-      try {
-        rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
-      } catch {}
     },
   };
 }
