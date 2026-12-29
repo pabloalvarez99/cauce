@@ -12,7 +12,8 @@ import zipfile
 import subprocess
 from pathlib import Path
 
-from fetch import BASINS, DATA, RAIN, grid_points, PAST_FLOODS
+from fetch import (BASINS, DATA, ITATA_GAUGE, PAST_FLOODS, RAIN, grid_points,
+                   largest_floods)
 
 # EPSG:32719. west, south, east, north, cell size (m)
 EVENTS = {
@@ -46,13 +47,13 @@ def warp(dest, sources, grid, resample, dtype="Float32"):
     )
 
 
-def rain_table(name, dest, variable="precipitation", column="precip_mm"):
+def rain_table(name, dest, variable="precipitation", column="precip_mm", basin=None):
     points = []
     for part in sorted((DATA / "rain" / name).glob("*.json")):
         body = json.loads(part.read_text())
         points += body if isinstance(body, list) else [body]
     # Answers come in request order; keep the requested coordinates.
-    asked = grid_points(*BASINS[RAIN[name][0]])
+    asked = grid_points(*BASINS[basin or RAIN[name][0]])
     assert len(points) == len(asked), f"{name}: {len(points)} of {len(asked)} points"
     rows = [f"lat,lon,elevation_m,hour,{column}"]
     for (lat, lon), point in zip(asked, points):
@@ -75,6 +76,28 @@ def discharge_table(work):
 
 # UTM 19S grid over the whole Atacama region, with the Andes that drain into it.
 TOWNS_GRID = (249930, 6719940, 600030, 7219980, 90)
+
+
+# Test basin of HYPOTHESIS.md, 90 m, UTM 19S.
+ITATA_GRID = (150030, 5842350, 306090, 5960070, 90)
+
+
+def floods_table(dest, floods):
+    rows = ["date,peak_m3_s,six_days_before_m3_s"]
+    rows += [f"{d},{q},{'' if before is None else before}" for d, q, before in floods]
+    dest.write_text("\n".join(rows) + "\n")
+
+
+def itata():
+    work = DATA / "work" / "itata"
+    warp(work / "basin_dem.bin", sorted((DATA / "dem").glob("*.tif")), ITATA_GRID, "average")
+    floods = largest_floods(ITATA_GAUGE)
+    floods_table(work / "floods.csv", floods)
+    # The same rule at Licanten, for the simple method.
+    floods_table(work / "mataquito_floods.csv", largest_floods("7123001"))
+    for day, _, _ in floods:
+        rain_table(f"itata-{day}", work / f"rain_{day}.csv", basin="itata")
+    print("prepared", work)
 
 
 def census_table(source, sql, dest):
@@ -160,6 +183,7 @@ def main():
             discharge_table(work)
         print("prepared", work)
     towns()
+    itata()
 
 
 if __name__ == "__main__":

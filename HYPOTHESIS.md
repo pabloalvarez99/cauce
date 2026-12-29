@@ -46,3 +46,36 @@ published as rejected.
 
 Accepting it would not change the Licantén result already published, would not
 tune anything on 2023, and would not allow any danger level computed from rain.
+
+## Result (2026-12-29): rejected
+
+Run once. `python3 scripts/fetch.py`, `python3 scripts/prepare.py`, then
+`cauce-scene hypothesis <CAUCE_DATA>/work/itata`. The computed area above the
+gauge is 4,553 km² (CAMELS-CL: 4,510). No flood was skipped. Flows in m³/s,
+daily means.
+
+| Peak day | Measured | 0.161 | 0.36 | No rain | Needs |
+|---|---|---|---|---|---|
+| 2006-07-12 | 2929 | 1179 | 2470 | 1607 | 0.43 |
+| 2005-07-02 | 1670 | 1023 | 2013 | 1607 | 0.29 |
+| 2000-07-01 | 1643 | 1454 | 2275 | 1607 | 0.21 |
+| 2002-08-25 | 1593 | 1343 | 2611 | 1607 | 0.20 |
+| 2001-05-29 | 1588 | 1222 | 2070 | 1607 | 0.25 |
+| 2001-07-17 | 1416 | 875 | 1548 | 1607 | 0.32 |
+| 2008-05-21 | 1251 | 928 | 2055 | 1607 | 0.22 |
+| 2006-06-08 | 1172 | 568 | 1146 | 1607 | 0.37 |
+
+| | Median error | As a factor |
+|---|---|---|
+| 0.161 | 0.390 | 1.48 |
+| 0.36 | 0.226 | 1.25 |
+| no rain | **0.082** | **1.09** |
+
+0.36 is closer than 0.161, but **the method with no rain beats both, so the
+hypothesis is rejected**. Nothing in the engine or in any scene changes.
+
+Read with care: the simple method gives the same figure for every flood, and
+wins because most of these eight are alike. On the largest, 2006, it gives 55 %
+of what was measured, and 0.36 gives 84 %. That was not the rule written
+beforehand, so it decides nothing. Itata also needs less than Mataquito (median
+about 0.27): one coefficient for central Chile is not supported.

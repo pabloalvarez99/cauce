@@ -2,6 +2,7 @@
 //! of the prepared directory picks the event.
 
 mod causes;
+mod hypothesis;
 mod io;
 mod licanten;
 mod observed;
@@ -158,6 +159,12 @@ fn main() -> Result<()> {
             return Err("usage: cauce-scene causes <prepared licanten dir>".into());
         };
         return causes::run(&work);
+    }
+    if args.peek().is_some_and(|a| a.as_os_str() == "hypothesis") {
+        let Some(work) = args.nth(1) else {
+            return Err("usage: cauce-scene hypothesis <prepared itata dir>".into());
+        };
+        return hypothesis::run(&work);
     }
     if args.peek().is_some_and(|a| a.as_os_str() == "towns") {
         let (Some(work), Some(out)) = (args.nth(1), args.next()) else {

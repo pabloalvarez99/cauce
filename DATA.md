@@ -139,6 +139,10 @@ Why the peak falls short, cause by cause: [LICANTEN.md](LICANTEN.md). It also
 uses ERA5 rain and soil water of earlier dates (Open-Meteo, CC BY 4.0) and the
 daily discharge of CAMELS-CL; none of that is committed.
 
+The test in [HYPOTHESIS.md](HYPOTHESIS.md) uses the same three sources over the
+Itata basin (Copernicus DEM, ERA5 via Open-Meteo, CAMELS-CL gauge 8135002 and
+its catchment outline); only the figures in that file are committed.
+
 **Missing: the gauge record.** We have no DGA hourly or daily series for June
 2023 under a licence that lets us use it: CAMELS-CL ends in 2018 and the DGA
 portal serves data through a form. The 5300 m³/s above is the figure CIGIDEN

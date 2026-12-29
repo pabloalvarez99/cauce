@@ -62,4 +62,5 @@ record for 2023. Subtracting it would lower those figures and narrow the gap.
   which cannot be right; we discarded it.
 - The eight floods have no freezing level, and daily means hide the peak.
 - Only one basin and one gauge. A winter coefficient taken from this table is a
-  fit to this river and needs its own test before it is used anywhere.
+  fit to this river. It was tested on another river and rejected
+  ([HYPOTHESIS.md](HYPOTHESIS.md)).
