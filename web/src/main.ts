@@ -26,7 +26,8 @@ function render(): void {
     el.textContent = s[el.dataset.t as keyof typeof s];
   }
   $("lang").textContent = s.other;
-  $("status").textContent = status ? s[status] : "";
+  const progress = status === "loading" && frames.length ? ` ${Math.floor((100 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
+  $("status").textContent = status ? s[status] + progress : "";
   $("play").textContent = timer === undefined ? s.play : s.pause;
   if (!scene) return;
 
@@ -91,8 +92,7 @@ function play(): void {
   if (shown >= frames.length - 1) show(0);
   timer = window.setInterval(() => {
     if (shown >= Number(timeInput.max)) stop();
-    else if (shown + 1 < frames.length) shown += 1;
-    show(shown);
+    show(Math.max(shown, Math.min(shown + 1, frames.length - 1)));
   }, 90);
 }
 
@@ -114,19 +114,19 @@ function run(id: string): void {
       chart = new Chart(canvas, data.scene, data.terrain);
     } else {
       frames.push(data);
-      if (frames.length === Number(timeInput.max) + 1) {
+      const done = frames.length === Number(timeInput.max) + 1;
+      // Move on its own from the first frame, unless the reader asked for less motion.
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (first && frames.length === 1 && !still) play();
+      if (done) {
         status = null;
-        // Move on its own the first time, unless the reader asked for less motion.
-        if (first && !matchMedia("(prefers-reduced-motion: reduce)").matches) play();
-        else if (first) shown = frames.length - 1;
+        if (first && still) shown = frames.length - 1;
+        timeInput.value = String(shown);
       }
-      // Redraw while computing only when the frame on screen has just arrived.
-      if (frames.length - 1 !== shown && status) return;
-      timeInput.value = String(shown);
     }
     render();
   };
-  worker.postMessage({ id, base, rainFactor: Number(rainInput.value) } satisfies Load);
+  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: Number(rainInput.value) } satisfies Load);
   render();
 }
 
