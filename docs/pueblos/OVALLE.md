@@ -11,6 +11,9 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Sobre Ovalle encontramos poco.** Eso no quiere decir que haya poco peligro.
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas y los ríos traen agua de lugares más altos. No
 encontramos, en los documentos que abrimos, una frase sobre esto para Ovalle.
@@ -62,9 +65,10 @@ Esta no es la lista de todos los eventos. Ver también
 
 ## Nuestro mapa
 
-Comparamos siete cauces del mapa oficial en Ovalle y nuestro cálculo encontró
-seis: **uno se nos escapa** ([QUEBRADAS-COQUIMBO.md](../../QUEBRADAS-COQUIMBO.md)).
-Mira primero el mapa oficial, que también puede estar incompleto.
+Comparamos siete cauces del mapa oficial de cauces en Ovalle y nuestro cálculo
+encontró seis: **uno se nos escapa**
+([QUEBRADAS-COQUIMBO.md](../../QUEBRADAS-COQUIMBO.md)). El mapa oficial de
+cauces también puede estar incompleto, y no sirve para elegir por dónde salir.
 
 ## Lo que no sabemos
 

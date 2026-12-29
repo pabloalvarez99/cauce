@@ -12,6 +12,9 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **Sobre Maitencillo encontramos muy poco.** Eso no quiere decir que haya poco
 peligro.
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas y el río traen agua de lugares más altos. No
 encontramos, en los documentos que abrimos, una frase sobre esto para
@@ -52,9 +55,10 @@ Esta no es la lista de todos los eventos. Ver también
 
 ## Nuestro mapa
 
-Comparamos dos cauces del mapa oficial en Maitencillo y nuestro cálculo encontró
-los dos ([QUEBRADAS.md](../../QUEBRADAS.md)). Eso no dice hasta dónde llega el
-agua, y el mapa oficial también puede estar incompleto.
+Comparamos dos cauces del mapa oficial de cauces en Maitencillo y nuestro
+cálculo encontró los dos ([QUEBRADAS.md](../../QUEBRADAS.md)). Eso no dice hasta
+dónde llega el agua, y el mapa oficial de cauces también puede estar incompleto
+y no sirve para elegir por dónde salir.
 
 ## Lo que no sabemos
 

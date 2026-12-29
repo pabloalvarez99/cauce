@@ -12,6 +12,9 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **Por Huatulame cruzan quebradas, y hay construcciones en el cauce y a sus
 pies.** También puede inundar el río.
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: según el estudio de riesgos del plan regulador, las quebradas
 del sector norte vienen de partes altas muy empinadas (pág. 85), y arriba puede

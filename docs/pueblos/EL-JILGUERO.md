@@ -11,6 +11,9 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **La quebrada del Jilguero ha traído aluvión.** En 2015 arrastró mucho material.
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: la quebrada recoge agua más arriba de las casas. No
 encontramos, en los documentos que abrimos, una frase sobre esto para este
@@ -63,9 +66,10 @@ Esta no es la lista de todos los eventos. Ver también
 
 ## Nuestro mapa
 
-Comparamos dos cauces del mapa oficial cerca del poblado y nuestro cálculo
-encontró uno: **el otro se nos escapa** ([QUEBRADAS.md](../../QUEBRADAS.md)).
-Mira primero el mapa oficial, que también puede estar incompleto.
+Comparamos dos cauces del mapa oficial de cauces cerca del poblado y nuestro
+cálculo encontró uno: **el otro se nos escapa**
+([QUEBRADAS.md](../../QUEBRADAS.md)). El mapa oficial de cauces también puede
+estar incompleto, y no sirve para elegir por dónde salir.
 
 ## Lo que no sabemos
 

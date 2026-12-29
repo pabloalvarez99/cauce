@@ -12,6 +12,9 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **Hay una observación de que una quebrada cruza el centro de Serón** y puede
 afectar a quienes vivan sobre el abanico que dejan sus aluviones.
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas y el río traen agua de lugares más altos. No
 encontramos, en los documentos que abrimos, una frase sobre esto para Serón.
@@ -82,9 +85,10 @@ abría (error 404). No comprobamos que nombre a Serón.
 
 ## Nuestro mapa
 
-Comparamos dos cauces del mapa oficial en Serón y nuestro cálculo encontró los
-dos ([QUEBRADAS-COQUIMBO.md](../../QUEBRADAS-COQUIMBO.md)). Eso no dice hasta dónde llega el agua,
-y el mapa oficial también puede estar incompleto.
+Comparamos dos cauces del mapa oficial de cauces en Serón y nuestro cálculo
+encontró los dos ([QUEBRADAS-COQUIMBO.md](../../QUEBRADAS-COQUIMBO.md)). Eso no
+dice hasta dónde llega el agua, y el mapa oficial de cauces también puede estar
+incompleto y no sirve para elegir por dónde salir.
 
 ## Lo que no sabemos
 

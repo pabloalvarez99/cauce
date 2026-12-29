@@ -13,6 +13,9 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 Huasco.** Que el embalse Santa Juana regule el río no frena las quebradas que
 llegan aguas abajo de él.
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas y el río traen agua de lugares más altos. No
 encontramos, en los documentos que abrimos, una frase sobre esto para Vallenar.
