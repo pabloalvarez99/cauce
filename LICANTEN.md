@@ -63,4 +63,6 @@ record for 2023. Subtracting it would lower those figures and narrow the gap.
 - The eight floods have no freezing level, and daily means hide the peak.
 - Only one basin and one gauge. A winter coefficient taken from this table is a
   fit to this river. It was tested on another river and rejected
-  ([HYPOTHESIS.md](HYPOTHESIS.md)).
+  ([HYPOTHESIS.md](HYPOTHESIS.md)): the median error was a factor of 1.48 with
+  0.161, 1.25 with 0.36 and 1.09 with a method that uses no rain. It improved on
+  0.161 and lost to the method with no rain.
