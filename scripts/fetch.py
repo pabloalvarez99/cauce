@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download the raw inputs listed in DATA.md into $CAUCE_DATA.
+"""Download the raw inputs listed in DATA.md into $CAUCE_DATA (default: raw-data/).
 
 Standard library only; raster windows are cut with the GDAL command line tools.
 Files already present are never downloaded again.
@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-DATA = Path(os.environ.get("CAUCE_DATA", Path.home() / "aporte/datos/cauce"))
+DATA = Path(os.environ.get("CAUCE_DATA", Path(__file__).resolve().parent.parent / "raw-data"))
 AGENT = {"User-Agent": "cauce-data/0.1"}
 
 # west, south, east, north

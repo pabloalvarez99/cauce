@@ -1,9 +1,44 @@
 # Data
 
 Raw inputs are not stored in the repository. `python3 scripts/fetch.py` downloads
-them into `$CAUCE_DATA`, `python3 scripts/prepare.py` reprojects them (GDAL
+them into `$CAUCE_DATA` (default `raw-data/`, not committed), `python3 scripts/prepare.py` reprojects them (GDAL
 command line tools), and `cauce-scene` writes `data/events/`. All retrieved on
 2026-12-28.
+
+## Files in this repository
+
+Every committed data file, all made on 2026-12-28 from the sources below. Each
+may be redistributed with the attribution listed; the code licence (MIT) does
+not cover them.
+
+| File under `data/events/` | Made from | Licence | Attribution |
+|---|---|---|---|
+| `atacama-2015-chanaral/terrain.u16`, `bed.f32` | Copernicus DEM GLO-30, resampled | Copernicus DEM licence | DEM |
+| `atacama-2015-chanaral/bed.json` | grid description written by this repository | MIT | none |
+| `atacama-2015-chanaral/observed.u8` | Landsat 7 and 8 change detection; slopes from the DEM | Landsat: public domain; DEM licence | USGS (courtesy), DEM |
+| `atacama-2015-chanaral/scene.json` | ERA5 rain via Open-Meteo, routed on the DEM; cited flood peak; radiosonde value | CC BY 4.0 (rain), DEM licence, cited figures | DEM, ERA5 / Open-Meteo, Wilcox et al. |
+| `licanten-2023/terrain.u16`, `bed.f32` | Copernicus DEM GLO-30, resampled | Copernicus DEM licence | DEM |
+| `licanten-2023/observed.u8` | Sentinel-1 RTC new water; slopes from the DEM | CC BY 4.0; DEM licence | Sentinel, DEM |
+| `licanten-2023/scene.json`, `scene-gauged.json` | ERA5 rain and forecast freezing level via Open-Meteo, routed on the DEM; cited discharge; one OpenStreetMap coordinate | CC BY 4.0, DEM licence, ODbL 1.0 (the hospital location), cited figure | DEM, ERA5 / Open-Meteo, CIGIDEN, OpenStreetMap |
+
+Attributions in full:
+
+- **DEM:** "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and
+  © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the
+  European Union and ESA; all rights reserved". "The organisations in charge of
+  the Copernicus programme by law or by delegation do not incur any liability for
+  any use of the Copernicus WorldDEM-30."
+  ([licence](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf), article 6).
+  Neither the providers nor the programme endorse this project.
+- **ERA5 / Open-Meteo:** contains modified Copernicus Climate Change Service
+  information; weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
+- **Sentinel:** contains modified Copernicus Sentinel data 2023.
+- **OpenStreetMap:** © OpenStreetMap contributors, ODbL 1.0.
+- **Wilcox et al. / CIGIDEN:** a number cited from each; their works are not copied.
+
+Test fixtures are synthetic. No raw download is committed.
+
+## Sources
 
 | Data | Source | Licence | In the repository |
 |---|---|---|---|
@@ -17,10 +52,6 @@ command line tools), and `cauce-scene` writes `data/events/`. All retrieved on
 | Radar imagery, 2023 | Sentinel-1 RTC via Microsoft Planetary Computer | CC BY 4.0; contains modified Copernicus Sentinel data 2023 | No |
 | Soil parameters | Rawls, Brakensiek & Miller 1983, table 2 | Published values, cited | In code |
 | 2015 flood peak, about 1000 m3/s | [Wilcox et al. 2016](https://doi.org/10.1002/2016GL069751) | Cited figure | In the scene |
-
-Elevation attribution: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
-2014-2018 provided under COPERNICUS by the European Union and ESA; all rights
-reserved.
 
 ## Flood footprints
 

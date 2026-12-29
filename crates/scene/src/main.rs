@@ -490,7 +490,7 @@ fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
   "places": [{places}],
   "observed": {{"file": "observed.u8", "source": 2}},
   "sources": [
-    {{"name": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA", "url": "https://registry.opendata.aws/copernicus-dem/", "license": "Copernicus DEM licence (free, with attribution)", "retrieved": "2026-12-28"}},
+    {{"name": "Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30", "url": "https://registry.opendata.aws/copernicus-dem/", "license": "Copernicus DEM licence (free, with attribution)", "retrieved": "2026-12-28"}},
     {{"name": "ERA5 hourly precipitation (ECMWF / Copernicus Climate Change Service) via Open-Meteo", "url": "https://open-meteo.com/", "license": "CC BY 4.0", "retrieved": "2026-12-28"}},
     {{"name": "Landsat 7 and 8 Collection 2 surface reflectance, USGS, via Microsoft Planetary Computer", "url": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2", "license": "Public domain", "retrieved": "2026-12-28"}},
     {{"name": "Wilcox et al. 2016, Geophys. Res. Lett. 43, 8035: Salado flood peak of about 1000 m3/s", "url": "https://doi.org/10.1002/2016GL069751", "license": "Cited figure", "retrieved": "2026-12-28"}},
