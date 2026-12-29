@@ -24,7 +24,7 @@ export function channelCheck(csv: string) {
     const n = (name: string) => Number(column(cells, name));
     const counts = { official: n("official"), found: n("found"), missing: n("missing"), extra: n("computed_extra") };
     for (const key of Object.keys(total) as (keyof Counts)[]) total[key] += counts[key];
-    towns.set(`${column(cells, "comuna")}/${column(cells, "place")}`, counts);
+    towns.set(`${column(cells, "comuna")}/${column(cells, "locality")}/${column(cells, "place")}`, counts);
   }
   return { places: towns.size, total, towns };
 }

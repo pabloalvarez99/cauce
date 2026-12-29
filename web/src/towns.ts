@@ -1,4 +1,4 @@
-// The towns of data/towns, in the three groups of QUEBRADAS.md. Distance to the nearer
+// The towns of one region of data/towns, in the three groups of QUEBRADAS.md. Distance to the nearer
 // of two lines, the official network or ours: not a hazard level (CONTRATO.md).
 export interface Study {
   record: string;
@@ -8,10 +8,16 @@ export interface Study {
 }
 export interface Town {
   place: string;
+  locality: string;
   comuna: string;
+  /** The place, with its locality when the comuna has two places of one name. */
+  name: string;
+  /** Tells it apart in the list of its region: with the comuna when another has the name. */
+  id: string;
   /** Which layer the nearest watercourse to the blocks is on, and how far it is. */
   nearest: { line: "official" | "computed" | "both"; metres: number } | undefined;
-  studies: Study[];
+  /** Undefined where nobody has searched for documents yet. */
+  studies: Study[] | undefined;
 }
 export interface Towns {
   near: Town[];
@@ -43,17 +49,24 @@ function nearest(line: string, metres: string): Town["nearest"] {
   return { line, metres: Number(metres) };
 }
 
-export function groupTowns(places: string, studies: string): Towns {
-  const documents = table(studies, ["place", "catalog_record", "year", "kind"]);
+export function groupTowns(places: string, studies?: string): Towns {
+  const documents = studies === undefined ? undefined : table(studies, ["place", "catalog_record", "year", "kind"]);
   const towns: Towns = { near: [], close: [], none: [] };
-  for (const row of table(places, ["place", "comuna", "people_within_200_m", "people_within_500_m", "nearest_line", "nearest_m"])) {
+  const rows = table(places, ["place", "locality", "comuna", "people_within_200_m", "people_within_500_m", "nearest_line", "nearest_m"]);
+  // The page says the list goes by how many people live near.
+  rows.sort((a, b) => Number(b.people_within_500_m) - Number(a.people_within_500_m));
+  for (const row of rows) {
+    const twice = rows.filter((r) => r.comuna === row.comuna && r.place === row.place).length > 1;
     const group = Number(row.people_within_200_m) > 0 ? towns.near : Number(row.people_within_500_m) > 0 ? towns.close : towns.none;
     group.push({
       place: row.place,
+      locality: row.locality,
       comuna: row.comuna,
+      name: twice ? `${row.place}, ${row.locality}` : row.place,
+      id: rows.some((r) => r.place === row.place && r.comuna !== row.comuna) ? `${row.place}/${row.comuna}` : twice ? `${row.place}, ${row.locality}` : row.place,
       nearest: nearest(row.nearest_line, row.nearest_m),
       studies: documents
-        .filter((d) => d.place === row.place)
+        ?.filter((d) => d.place === row.place)
         .map((d) => ({ record: d.catalog_record, year: d.year, kind: d.kind === "map" ? "map" : "report", url: RECORD + d.catalog_record })),
     });
   }

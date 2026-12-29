@@ -9,6 +9,7 @@ import { POSTER, SAFETY } from "./safety-texts.ts";
 import { TIMES } from "../times.ts";
 import { dots } from "../../src/town-map.ts";
 import { channelCheck } from "../../src/channel.ts";
+import { histories } from "../../src/history.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -110,11 +111,16 @@ test("the sheet for the door: every town fits one side and says what protects", 
     site.close();
   });
   await open(site.url, "desktop");
-  const towns = await browser.evaluate<string[]>(`[...document.getElementById("town").options].map((o) => o.value).filter(Boolean)`);
-  assert.ok(towns.length >= 24);
+  const pick = (region: string) =>
+    browser.evaluate<string[]>(`(() => { const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change")); return [...document.getElementById("town").options].map((o) => o.value).filter(Boolean); })()`);
   for (const lang of ["es", "en"] as const) {
     await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
-    for (const value of towns) {
+    const towns: [string, string][] = [];
+    for (const region of ["antofagasta", "atacama", "coquimbo"]) towns.push(...(await pick(region)).map((v): [string, string] => [region, v]));
+    assert.equal(towns.length, 151);
+    assert.equal(new Set(towns.map(([region, value]) => `${region} ${value}`)).size, 151);
+    for (const [region, value] of towns) {
+      await pick(region);
       await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = ${JSON.stringify(value)}; s.dispatchEvent(new Event("change")); })()`);
       for (let i = 0; i < 50 && (await browser.evaluate("document.getElementById('poster-figure').hidden")); i++) await sleep(100);
       await browser.send("Emulation.setEmulatedMedia", { media: "print" });
@@ -130,7 +136,7 @@ test("the sheet for the door: every town fits one side and says what protects", 
           map: document.getElementById("poster-map").checkVisibility(),
         };
       })()`);
-      assert.deepEqual(POSTER.filter((p) => !found.text.includes(p[lang])).map((p) => p.what), [], `${value}, ${lang}`);
+      assert.deepEqual(POSTER.filter((p) => !found.text.includes(((value.startsWith("none:") && p.none) || (region === "antofagasta" && p.official) || p)[lang])).map((p) => p.what), [], `${value}, ${lang}`);
       assert.deepEqual([found.numbers, found.small, found.map], [["131", "132", "133"], [], true], `${value}, ${lang}`);
       assert.doesNotMatch(found.text, TIMES);
       const { data } = await browser.send("Page.printToPDF", { paperWidth: 8.27, paperHeight: 11 });
@@ -300,7 +306,9 @@ test("no town is told there is no watercourse where the official map has one wit
   assert.equal(sheets.length, towns.size);
   for (const [name, group, nearest, sheet] of sheets) {
     const [, place, comuna] = /^(.*) \((.*)\)$/.exec(name)!;
-    if (!towns.get(`${comuna}/${place}`)!.official) continue;
+    // One row per place in Atacama, whatever its locality is called.
+    const [, counts] = [...towns].find(([key]) => key.startsWith(`${comuna}/`) && key.endsWith(`/${place}`))!;
+    if (!counts.official) continue;
     assert.ok(group !== "none" && nearest, name);
     // Under 300 m is near, never far; and the distance is rounded.
     assert.doesNotMatch(sheet, /lejos|further|far from/i, name);
@@ -340,4 +348,45 @@ test("an unusable depth in the channel reads as no data, in both languages", asy
     await page.close();
     await site.close();
   }
+});
+
+test("what happened before: every place says a record names it, only its comuna, or that none was found", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const past = histories(readFileSync(new URL("../../../data/towns/history.csv", import.meta.url), "utf8"));
+  const none = { es: "No encontramos registro. Eso no significa que nunca haya pasado.", en: "We found no record. That does not mean it never happened." };
+  let places = 0;
+  for (const lang of ["es", "en"] as const) {
+    await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+    for (const region of ["antofagasta", "atacama", "coquimbo"]) {
+      const sheets = await browser.evaluate<{ name: string; said: string; named: number; comuna: number; wide: boolean }[]>(`(() => {
+        const r = document.getElementById("region");
+        r.value = "${region}";
+        r.dispatchEvent(new Event("change"));
+        const s = document.getElementById("town");
+        return [...s.options].filter((o) => o.value).map((o) => {
+          s.value = o.value;
+          s.dispatchEvent(new Event("change"));
+          const none = document.getElementById("history-none");
+          return {
+            name: o.text,
+            said: none.checkVisibility() ? none.textContent : "",
+            named: document.querySelectorAll("#town-history li.named").length,
+            comuna: document.querySelectorAll("#town-history li.comuna").length,
+            wide: document.documentElement.scrollWidth > innerWidth,
+          };
+        });
+      })()`);
+      for (const sheet of sheets) {
+        const [, name, comuna] = /^(.*) \((.*)\)$/.exec(sheet.name)!;
+        const records = past.get(`${comuna}/${name!.split(", ")[0]}`)!;
+        const own = records.filter((r) => r.scope !== "comuna").length;
+        assert.deepEqual([sheet.named, sheet.comuna, sheet.wide], [own, records.length - own, false], sheet.name);
+        assert.equal(sheet.said === none[lang], !records.length, sheet.name);
+        places++;
+      }
+    }
+  }
+  assert.equal(places, 2 * 151);
 });

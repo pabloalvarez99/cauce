@@ -163,7 +163,7 @@ export const SAFETY: Safety[] = [
   {
     what: "not on the list is not safe",
     es: "La lista solo trae ciudades, pueblos y aldeas de Atacama. Las zonas rurales no están. ¿Tu lugar no aparece? Eso no significa que estés a salvo.",
-    en: "The list only has Atacama's cities, towns and villages. Rural areas are not on it. Is your place missing? That does not mean you are safe.",
+    en: "The list only has cities, towns and villages of Atacama. Rural areas are not on it. Is your place missing? That does not mean you are safe.",
     above: "#sheet",
     town: "near",
    
@@ -287,9 +287,12 @@ export const SAFETY: Safety[] = [
 ];
 
 /** The sheet for the door: what must be on the paper of every town, in this order. */
-export const POSTER: { what: string; es: string; en: string }[] = [
-  { what: "where the watercourse is", es: "El cauce más cercano está a", en: "The nearest watercourse is" },
-  { what: "what the lines are", es: "Punteada: calculada, puede fallar.", en: "Dotted: computed, may be wrong." },
+export const POSTER: { what: string; es: string; en: string; official?: { es: string; en: string }; none?: { es: string; en: string } }[] = [
+  { what: "where the watercourse is", es: "El cauce más cercano está a", en: "The nearest watercourse is",
+    none: { es: "No encontramos un cauce a 500 m o menos de las manzanas. Eso no significa que estés a salvo.", en: "We found no watercourse within 500 m of the blocks. That does not mean you are safe." } },
+  { what: "what the lines are", es: "Punteada: calculada, puede fallar.", en: "Dotted: computed, may be wrong.",
+    // Antofagasta has no lines of ours: the sheet says the one line there is official.
+    official: { es: "Línea llena: mapa oficial. Cuadritos", en: "Solid line: official map. Squares" } },
   { what: "meeting points", es: "Si debes evacuar, hazlo hacia lugares que la autoridad haya definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.", en: "If you must evacuate, do so to places designated by authorities as Meeting Points. If none are indicated, move away from river courses, streams, and ravines." },
   { what: "go up if you cannot leave", es: "Si el aluvión se está acercando y no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u otra estructura.", en: "If the mudslide is approaching and you cannot evacuate to a Meeting Point, evacuate to higher areas—such as rooftops, upper floors, or sturdy elevated structures." },
   { what: "whose advice", es: "Consejos de SENAPRED:", en: "Advice from SENAPRED:" },

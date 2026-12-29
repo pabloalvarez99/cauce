@@ -8,9 +8,15 @@ import { setText } from "./text.ts";
 import { GROUPS, groupTowns } from "./towns.ts";
 import { decodeTown, drawTown, type TownMeta } from "./town-map.ts";
 import { gunzipped } from "./frames.ts";
-import townsCsv from "../../data/towns/atacama-places.csv?raw";
+import antofagastaCsv from "../../data/towns/antofagasta-places.csv?raw";
+import atacamaCsv from "../../data/towns/atacama-places.csv?raw";
+import coquimboCsv from "../../data/towns/coquimbo-places.csv?raw";
+import historyCsv from "../../data/towns/history.csv?raw";
 import numbersCsv from "../../data/emergency.csv?raw";
-import checkCsv from "../../data/towns/channel-all.csv?raw";
+import antofagastaCheckCsv from "../../data/towns/antofagasta-channel-all.csv?raw";
+import atacamaCheckCsv from "../../data/towns/channel-all.csv?raw";
+import coquimboCheckCsv from "../../data/towns/coquimbo-channel-all.csv?raw";
+import { histories, when, type Past } from "./history.ts";
 import { channelCheck, fill } from "./channel.ts";
 import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
@@ -20,21 +26,27 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const timeInput = $<HTMLInputElement>("time");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
-const towns = groupTowns(townsCsv, studiesCsv);
 // Names come from i18n in both languages (test/towns.test.ts holds them to the file).
 const numbers = numbersCsv.trim().split(/\r?\n/).slice(1).map((row) => {
   const cells = row.split(",");
   return { number: cells[0]!, source: cells.at(-2)!, consulted: cells.at(-1)! };
 });
-const check = channelCheck(checkCsv);
+// `computed` is false where our own lines are not published (TOWNS.md).
+const REGIONS = {
+  antofagasta: { name: "Antofagasta", towns: groupTowns(antofagastaCsv), check: channelCheck(antofagastaCheckCsv), computed: false },
+  atacama: { name: "Atacama", towns: groupTowns(atacamaCsv, studiesCsv), check: channelCheck(atacamaCheckCsv), computed: true },
+  coquimbo: { name: "Coquimbo", towns: groupTowns(coquimboCsv), check: channelCheck(coquimboCheckCsv), computed: true },
+};
+const past = histories(historyCsv);
+const regionInput = $<HTMLSelectElement>("region");
 const townInput = $<HTMLSelectElement>("town");
-const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps/*/meta.json", { eager: true, import: "default" }))
+const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps*/*/meta.json", { eager: true, import: "default" }))
   .map(([path, meta]) => ({ slug: path.split("/").at(-2)!, meta }));
 
 /** Draws the map of the town picked; without it the sheet still says everything else. */
-async function mapTown(place: string, comuna: string): Promise<void> {
+async function mapTown(town: { place: string; locality: string; comuna: string }): Promise<void> {
   const canvas = $<HTMLCanvasElement>("town-map");
-  const map = maps.find((m) => m.meta.place === place && m.meta.comuna === comuna);
+  const map = maps.find((m) => m.meta.place === town.place && m.meta.locality === town.locality && m.meta.comuna === town.comuna);
   const figure = $("town-figure");
   if (figure.dataset.slug === map?.slug) return;
   figure.dataset.slug = map?.slug ?? "";
@@ -80,51 +92,88 @@ function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLElem
   list.replaceChildren(...rows.map(item));
 }
 
+/** What published records say of a place, or that none was found. */
+function renderHistory(records: Past[]): void {
+  const s = strings[lang];
+  const locale = lang === "es" ? "es-CL" : "en-GB";
+  const named = records.filter((r) => r.scope !== "comuna").length;
+  setText($("history-none"), records.length ? (named ? "" : s.historyNoneNamed) : s.historyNone);
+  $("history-none").hidden = !!named;
+  $("history-partial").hidden = !records.length;
+  const badge = { place: s.historyPlace, sector: s.historySector, comuna: s.historyComuna };
+  // Those that name the place go first.
+  const rows = [...records]
+    .sort((a, b) => Number(a.scope === "comuna") - Number(b.scope === "comuna"))
+    .map((r) => [r.scope, badge[r.scope], when(r.date, locale).join(` ${s.historyTo} `), r.what, r.source, r.url]);
+  rebuild("town-history", rows, ([scope, label, date, what, source, url]) => {
+    const li = document.createElement("li");
+    li.className = scope === "comuna" ? "comuna" : "named";
+    const text = Object.assign(document.createElement("p"), { textContent: what!, lang: "es" });
+    const from = Object.assign(document.createElement("a"), { textContent: source!, href: url!, className: "source" });
+    li.append(Object.assign(document.createElement("b"), { textContent: label! }), ` ${date}`, text, from);
+    return li;
+  });
+}
+
 /** The picker, and the sheet of the town picked. No address, no location: a list. */
 function renderTown(): void {
   const s = strings[lang];
-  const heading = { near: s.townsNear, close: s.townsClose, none: s.townsNone };
+  const region = REGIONS[regionInput.value as keyof typeof REGIONS];
+  const { towns, check, computed } = region;
+  const heading = computed
+    ? { near: s.townsNear, close: s.townsClose, none: s.townsNone }
+    : { near: s.townsNearOfficial, close: s.townsCloseOfficial, none: s.townsNone };
   const how = { near: s.townsNearHow, close: s.townsCloseHow, none: s.townsNoneHow };
-  if (townInput.dataset.lang !== lang) {
-    const picked = townInput.value;
+  setText($("towns-absent"), fill(s.townsAbsent, { region: region.name }));
+  setText($("channel-all"), `${fill(s.channelAll, { places: check.places, ...check.total })}${computed ? "" : ` ${s.channelHidden}`}`);
+  const listed = `${lang} ${regionInput.value}`;
+  if (townInput.dataset.listed !== listed) {
+    // The pick survives a change of language, not a change of region.
+    const picked = townInput.dataset.listed?.endsWith(` ${regionInput.value}`) ? townInput.value : "";
     townInput.replaceChildren(
       new Option(s.townsChoose, ""),
       // A group with nobody in it is not offered.
       ...GROUPS.filter((group) => towns[group].length).map((group) => {
         const list = document.createElement("optgroup");
         list.label = heading[group];
-        list.append(...towns[group].map((t) => new Option(`${t.place} (${t.comuna})`, `${group}:${t.place}`)));
+        list.append(...towns[group].map((t) => new Option(`${t.name} (${t.comuna})`, `${group}:${t.id}`)));
         return list;
       }),
     );
     townInput.value = picked;
-    townInput.dataset.lang = lang;
+    townInput.dataset.listed = listed;
   }
   const group = GROUPS.find((g) => townInput.value.startsWith(`${g}:`));
-  const town = group && towns[group].find((t) => `${group}:${t.place}` === townInput.value);
+  const town = group && towns[group].find((t) => `${group}:${t.id}` === townInput.value);
   $("sheet").hidden = !town;
   document.body.classList.toggle("town", !!town);
   if (!group || !town) return;
-  setText($("town-name"), `${town.place} (${town.comuna})`);
+  setText($("town-name"), `${town.name} (${town.comuna})`);
   setText($("town-group"), heading[group]);
   setText($("town-how"), how[group]);
-  const counts = check.towns.get(`${town.comuna}/${town.place}`)!;
+  const counts = check.towns.get(`${town.comuna}/${town.locality}/${town.place}`)!;
   // A watercourse we do not find is the most dangerous thing on this page: it goes first.
-  const said = fill(counts.official ? s.channelTown : s.channelNone, counts);
+  const text = computed
+    ? counts.official ? s.channelTown : s.channelNone
+    : counts.official ? s.channelTownHidden : s.channelNoneHidden;
+  const said = fill(text, counts);
   setText($("town-channel"), counts.missing ? `${said} ${s.channelMissing}` : said);
   const { nearest } = town;
   const distance = nearest && (nearest.metres < 100 ? s.nearestUnder : fill(s.nearestAbout, { metres: Math.round(nearest.metres / 100) * 100 }));
-  setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : "");
-  setText($("poster-name"), `${town.place} (${town.comuna})`);
+  setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : s.nearestNone);
+  setText($("poster-name"), `${town.name} (${town.comuna})`);
   setText($("poster-nearest"), $("town-nearest").textContent!);
-  $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
-  mapTown(town.place, town.comuna).catch((e) => {
+  $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.name));
+  setText($("town-legend"), computed ? s.townsLegend : s.townsLegendOfficial);
+  setText($("poster-legend"), computed ? s.posterLegend : s.posterLegendOfficial);
+  renderHistory(past.get(`${town.comuna}/${town.place}`)!);
+  mapTown(town).catch((e) => {
     console.error(e);
     delete $("town-figure").dataset.slug;
   });
-  $("town-old").hidden = !town.studies.some((d) => d.kind === "map");
-  const rows = town.studies.map((d) => [`${d.kind === "map" ? s.townsMap : s.townsReport} ${d.year} (${d.record})`, d.url]);
-  rebuild("town-docs", rows.length ? rows : [[s.townsNoDocs]], ([text, url]) => {
+  $("town-old").hidden = !town.studies?.some((d) => d.kind === "map");
+  const rows = (town.studies ?? []).map((d) => [`${d.kind === "map" ? s.townsMap : s.townsReport} ${d.year} (${d.record})`, d.url]);
+  rebuild("town-docs", rows.length ? rows : [[town.studies ? s.townsNoDocs : s.townsNotSearched]], ([text, url]) => {
     const li = document.createElement("li");
     if (!url) li.textContent = text!;
     else {
@@ -144,7 +193,6 @@ function render(): void {
     setText(el, s[el.dataset.t as keyof typeof s]);
   }
   setText($("lang"), s.other);
-  setText($("channel-all"), fill(s.channelAll, { places: check.places, ...check.total }));
   const day = numbers[0]!.consulted;
   const date = lang === "es" ? day.split("-").reverse().join("-") : day;
   rebuild("sos", [[fill(s.sos, { date })], ...numbers.map(({ number }) => [`${number} ${s[`s${number}` as keyof typeof s]}`, number])], ([text, number]) => {
@@ -364,6 +412,7 @@ async function start(): Promise<void> {
 
 const renderDam = setupDam(() => lang);
 townInput.addEventListener("change", renderTown);
+regionInput.addEventListener("change", renderTown);
 $("print").addEventListener("click", () => print());
 $("lang").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";

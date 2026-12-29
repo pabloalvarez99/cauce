@@ -5,6 +5,7 @@ import { contour, interval } from "./contours.ts";
 
 export interface TownMeta {
   place: string;
+  locality: string;
   comuna: string;
   nx: number;
   ny: number;
