@@ -22,7 +22,7 @@
       <a href="#ravine" data-t="toRavine">¿Qué hago si viene un aluvión?</a>
       <a href="#before" data-t="before">¿Qué pasó antes?</a>
     </p>
-    <noscript><p lang="en">It can come down even if it rains little here or has stopped.</p></noscript>
+    <noscript><p lang="en">It can come down even if not one drop has fallen here, or the rain has stopped.</p></noscript>
     <p class="short"><a href="#licanten" data-t="licantenShort"></a></p>
     <main>
       <p id="status" role="status"></p>
@@ -42,18 +42,17 @@
         <label class="pick"><span data-t="townsPick"></span>
           <select id="town"></select></label>
         <p class="absent" id="towns-absent"></p>
+        <p><a href="#do" data-t="toTodo"></a></p>
         <p id="town-kept" class="note" hidden><span data-t="townKept"></span> <button id="forget" type="button" data-t="townForget"></button></p>
         <div id="sheet" hidden>
+          <p id="town-restored" class="reading" hidden><span id="town-restored-text"></span> <button id="town-change" type="button" data-t="townChange"></button></p>
           <h3 id="town-name"></h3>
           <p id="town-plan" class="reading" data-t="planNone"></p>
-          <p id="town-nearest" class="reading"></p>
           <div id="town-do">
-            <h4 data-t="posterWalk"></h4>
-            <p data-t="do2"></p>
-            <p data-t="do3"></p>
-            <p class="note"><span data-t="posterFrom"></span> senapred.cl/aluviones. <a href="#ravine" data-t="toRavine"></a></p>
-            <ul id="town-numbers"></ul>
+            <!--todo-->
           </div>
+          <p id="town-nearest" class="reading"></p>
+          <p id="town-edge" class="note" data-t="fromEdge"></p>
           <button id="print-first" type="button" data-t="townsPrint"></button>
           <p id="town-channel" class="reading"></p>
           <p class="note"><a href="https://www.bcn.cl/siit/mapas_vectoriales" data-t="channelSource"></a></p>
@@ -83,7 +82,7 @@
         <p class="reading" data-t="floodNight"></p>
         <p class="note" data-t="floodRead"></p>
         <p class="reading" data-t="floodAgain"></p>
-        <noscript><p lang="en">A debris flow can come even if it rains little where you are. Also after the rain has stopped: water can come from higher up. In January 2017 flows reached Paipote. Very little rain had been measured in the valleys. In March 2015 it rained hard in Taltal on the 25th. Mud kept coming down all through the 26th. It can come at night or before dawn. In March 2015 the Paipote ravine began flooding before dawn. That was between 4 and 5. In Taltal, mud was coming down at 2 a.m. on the 26th. We read this in SERNAGEOMIN reports and in conference papers. It can come more than once: do not go back because it dropped. SENAPRED says, in our translation: "Move away from the area hit by the debris flow, others could form nearby." Also: "Go back home when the authorities say it is safe to do so."</p></noscript>
+        <noscript><p lang="en">A debris flow can come even if not one drop has fallen where you are, or the rain has stopped: water can come from higher up. In January 2017 flows reached Paipote. Very little rain had been measured in the valleys. In March 2015 it rained hard in Taltal on the 25th. Mud kept coming down all through the 26th. It can come at night or before dawn. In March 2015 the Paipote ravine began flooding before dawn. That was between 4 and 5. In Taltal, mud was coming down at 2 a.m. on the 26th. We read this in SERNAGEOMIN reports and in conference papers. It can come more than once: do not go back because it dropped. SENAPRED says, in our translation: "Move away from the area hit by the debris flow, others could form nearby." Also: "Go back home when the authorities say it is safe to do so."</p></noscript>
         <p><a href="#do" data-t="doTitle"></a></p>
         <p class="note" data-t="ravineFrom"></p>
         <p class="stay">
@@ -103,11 +102,13 @@
           <li data-t="sign4"></li>
           <li data-t="sign5"></li>
         </ul>
-        <h3 id="do" data-t="doTitle" tabindex="-1"></h3>
+        <div id="do" tabindex="-1">
+          <!--todo-->
+        </div>
+        <noscript><p lang="en"><!--unsure-en--></p></noscript>
+        <h3 data-t="doTitle"></h3>
         <ul>
           <li data-t="do1"></li>
-          <li data-t="do2"></li>
-          <li data-t="do3"></li>
           <li data-t="do4"></li>
           <li data-t="do5"></li>
           <li data-t="do6"></li>
@@ -204,16 +205,13 @@
     <div id="poster">
       <h1 id="poster-name"></h1>
       <p class="big-line" data-t="planNone"></p>
+      <!--todo-->
       <p id="poster-nearest" class="big-line"></p>
+      <p id="poster-edge" class="from" data-t="fromEdge"></p>
       <figure id="poster-figure" hidden>
         <canvas id="poster-map" aria-hidden="true"></canvas>
         <figcaption id="poster-legend"></figcaption>
       </figure>
-      <h2 data-t="posterWalk"></h2>
-      <p class="big-line" data-t="do2"></p>
-      <p class="big-line" data-t="do3"></p>
-      <p class="from"><span data-t="posterFrom"></span> senapred.cl/aluviones</p>
-      <ul id="poster-numbers"></ul>
       <p id="poster-checked" class="from"></p>
       <p class="limits" data-t="posterLimits"></p>
       <p class="limits" data-t="official"></p>

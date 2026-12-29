@@ -19,6 +19,9 @@ function written(): Plugin {
     name: "written",
     transformIndexHtml: (html) =>
       html
+        // What to do is written once (src/todo.html) and put the same on every place that says it.
+        .replaceAll("<!--todo-->", () => readFileSync(join(import.meta.dirname, "src/todo.html"), "utf8").trimEnd())
+        .replace("<!--unsure-en-->", () => escape(strings.en.unsure))
         .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {
           if (!(key in s)) throw new Error(`index.html: no string "${key}"`);
           return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;

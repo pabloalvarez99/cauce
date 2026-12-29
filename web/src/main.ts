@@ -95,6 +95,9 @@ let frames: Extract<Message, { type: "frame" }>[] = [];
 let shown = 0;
 let timer: number | undefined;
 
+// The sheet shown is of a town picked another day: the reader may be somewhere else now.
+let restored = false;
+
 // The town picked stays on this phone, to have it at hand the next time. Storage can be refused.
 const TOWN = "cauce-town";
 function keepTown(value: string | null): void {
@@ -125,6 +128,7 @@ function recallTown(): void {
   if (!option) return;
   townInput.value = option.value;
   $("town-kept").hidden = false;
+  restored = true;
   keepMaps(region);
   renderTown();
 }
@@ -195,6 +199,8 @@ function renderTown(): void {
   document.body.classList.toggle("town", !!town);
   if (!group || !town) return;
   setText($("town-name"), `${town.name} (${town.comuna})`);
+  $("town-restored").hidden = !restored;
+  setText($("town-restored-text"), s.townRestored.replace("{town}", town.name));
   setText($("town-group"), heading[group]);
   setText($("town-how"), how[group]);
   const counts = check.towns.get(`${town.comuna}/${town.locality}/${town.place}`)!;
@@ -209,6 +215,7 @@ function renderTown(): void {
   setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : s.nearestNone);
   setText($("poster-name"), `${town.name} (${town.comuna})`);
   setText($("poster-nearest"), $("town-nearest").textContent!);
+  $("town-edge").hidden = $("poster-edge").hidden = !nearest;
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.name));
   setText($("town-legend"), computed ? s.townsLegend : s.townsLegendOfficial);
   setText($("poster-legend"), computed ? s.posterLegend : s.posterLegendOfficial);
@@ -248,18 +255,7 @@ function render(): void {
     el.textContent = text!;
     return el;
   });
-  // On the door only ambulance, firefighters and police.
-  rebuild("poster-numbers", numbers.filter((n) => ["131", "132", "133"].includes(n.number)).map(({ number }) => [number, s[`s${number}` as keyof typeof s] as string]), ([number, name]) => {
-    const li = document.createElement("li");
-    li.append(Object.assign(document.createElement("b"), { textContent: number }), name!);
-    return li;
-  });
   setText($("poster-checked"), fill(s.sos, { date }));
-  rebuild("town-numbers", ["131", "132", "133"].map((number) => [`${number} ${s[`s${number}` as keyof typeof s]}`, number]), ([text, number]) => {
-    const li = document.createElement("li");
-    li.append(Object.assign(document.createElement("a"), { textContent: text!, href: `tel:${number}` }));
-    return li;
-  });
   rebuild(
     "numbers",
     numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),
@@ -464,17 +460,29 @@ async function start(): Promise<void> {
 
 const renderDam = setupDam(() => lang);
 townInput.addEventListener("change", () => {
+  restored = false;
   const value = townInput.value;
   keepTown(value && `${regionInput.value}/${value.slice(value.indexOf(":") + 1)}`);
   renderTown();
 });
 $("forget").addEventListener("click", () => {
   keepTown(null);
+  restored = false;
   townInput.value = "";
   renderTown();
   townInput.focus();
 });
+$("town-change").addEventListener("click", () => {
+  townInput.scrollIntoView({ block: "center" });
+  townInput.focus();
+  try {
+    townInput.showPicker();
+  } catch {
+    // The list is in view and focused.
+  }
+});
 regionInput.addEventListener("change", () => {
+  restored = false;
   keepMaps(regionInput.value);
   renderTown();
 });

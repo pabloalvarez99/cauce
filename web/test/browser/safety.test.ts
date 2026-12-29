@@ -191,8 +191,10 @@ test("a town says first how many official watercourses the map misses", async (t
   // for the door draws the official watercourses themselves (its own test).
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
   assert.deepEqual(await browser.evaluate(where), [said, "print-first", true, false]);
-  // Distance, then what to do and whom to call.
-  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-nearest, #town-do, #town-channel')].map((e) => e.id)"), ["town-nearest", "town-do", "town-channel"]);
+  // What to do and whom to call, then the distance.
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-nearest, #town-do, #town-channel')].map((e) => e.id)"), ["town-do", "town-nearest", "town-channel"]);
+  // Written once: the same words on the sheet, the paper and the general advice.
+  assert.equal(await browser.evaluate("new Set([...document.querySelectorAll('.todo')].map((e) => e.textContent.replace(/\\s+/g, ' '))).size + ':' + document.querySelectorAll('.todo').length"), "1:3");
   assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-do a[href^=\"tel:\"]')].filter((a) => a.checkVisibility()).map((a) => a.getAttribute('href'))"), ["tel:131", "tel:132", "tel:133"]);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
   assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 1 de 2 .*no están en ese mapa: 4\./);
@@ -228,6 +230,10 @@ test("the town picked is remembered on this device, until forgotten", async (t) 
   const picked = await shown();
   await open(site.url, "phone");
   assert.deepEqual(await shown(), picked);
+  // Opened another day: the sheet says which town it is and offers another.
+  assert.match(await browser.evaluate<string>("document.getElementById('town-restored').checkVisibility() ? document.getElementById('town-restored-text').textContent : ''"), /que elegiste antes|which you picked before/);
+  await browser.evaluate("document.getElementById('town-change').click()");
+  assert.equal(await browser.evaluate("document.activeElement.id"), "town");
   assert.equal(await browser.evaluate("document.getElementById('region').value"), "coquimbo");
   await browser.evaluate("document.getElementById('forget').click()");
   assert.deepEqual(await shown(), [false, false, ""]);
