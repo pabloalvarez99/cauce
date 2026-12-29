@@ -9,7 +9,6 @@
   "west_m": 504360,
   "north_m": 7521480,
   "terrain": {"file": "terrain.u16", "offset_m": 2210, "scale_m": 0.1},
-  "channel_km2": 10,
   "cropped": false,
   "read_this": "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md"
 }

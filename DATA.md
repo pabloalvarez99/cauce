@@ -28,8 +28,9 @@ not cover them.
 |---|---|---|---|
 | `atacama-places.csv`, `atacama-rural.csv` | Census 2024 populations and outlines; catchment areas from the DEM ([TOWNS.md](TOWNS.md)) | CC BY-SA 4.0 | INE, DEM |
 | `channel-check.csv`, `channel-missing.csv` | Town maps and BCN's river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
-| `antofagasta-*`, `coquimbo-*`, `maps-antofagasta/`, `maps-coquimbo/` | The same as the Atacama files, for those regions | CC BY-SA 4.0 | INE, DEM, BCN |
-| `maps*/<place>/official.u8` (ten places per region) | BCN's «Red hidrográfica» drawn on the grid of the map | Free use citing the source | Biblioteca del Congreso Nacional de Chile |
+| `*channel-all.csv`, `channel-thresholds.csv` | Every place against BCN's network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
+| `antofagasta-*`, `coquimbo-*`, `maps-antofagasta/`, `maps-coquimbo/` | The same as the Atacama files, for those regions; Antofagasta without computed lines or distances | CC BY-SA 4.0 | INE, DEM, BCN |
+| `maps*/<place>/official.u8` (every place; the base of the maps) | BCN's «Red hidrográfica» drawn on the grid of the map | Free use citing the source | Biblioteca del Congreso Nacional de Chile |
 | `maps/<place>/terrain.u16`, `lines.u8`, `blocks.u8`, `meta.json` | DEM at 90 m; cells that drain 10 km² or more; cells that hold the point of a census block | CC BY-SA 4.0 | INE, DEM |
 
 Attributions in full:

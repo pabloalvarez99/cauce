@@ -144,3 +144,27 @@ Biblioteca del Congreso Nacional de Chile»; the material is referential only.
   of a computed line.
 - Already seen when writing this: 1 km² on the five tuning and five check places
   above. 0.3 km² had not been computed anywhere.
+
+### Result, every place
+
+[data/towns/channel-thresholds.csv](data/towns/channel-thresholds.csv), from
+`scripts/channel_check.py`. 24 places in Atacama, 14 in Antofagasta, 113 in Coquimbo.
+
+| Region | Threshold km² | Official found | Official missing | Computed: match | Computed: extra | Area within 200 m |
+|---|---:|---:|---:|---:|---:|---:|
+| Atacama | 10 | 22 | 7 | 28 | 7 | 24 % |
+| Atacama | 1 | 25 | 4 | 26 | 24 | 41 % |
+| Atacama | 0.3 | 25 | 4 | 25 | 40 | 58 % |
+| Antofagasta | 10 | 11 | 12 | 7 | 17 | 14 % |
+| Antofagasta | 1 | 19 | 4 | 10 | 48 | 37 % |
+| Antofagasta | 0.3 | 22 | 1 | 9 | 83 | 61 % |
+| Coquimbo | 10 | 89 | 24 | 89 | 24 | 19 % |
+| Coquimbo | 1 | 101 | 12 | 90 | 125 | 38 % |
+| Coquimbo | 0.3 | 105 | 8 | 86 | 208 | 55 % |
+
+All together, from 10 to 1 to 0.3 km²: missing 43 → 20 → 13; extra 48 → 197 → 331.
+At 0.3 km² more than half of the area of the places is within 200 m of a line, so
+much of what it «finds» could be luck. The maps still draw 10 km² only, as a
+complement to the official network; changing that was not decided.
+
+The first rule's figures: `scripts/channel_tune.py`.

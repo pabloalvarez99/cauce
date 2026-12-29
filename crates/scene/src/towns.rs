@@ -43,6 +43,11 @@ fn frame_of(region: &str) -> Result<&'static Frame> {
         _ => Err(format!("unknown region {region}").into()),
     }
 }
+/// Regions whose computed lines are published. Antofagasta's missed more than half
+/// of the official watercourses: only the official network is shown there.
+fn publishes_lines(region: &str) -> bool {
+    region != "antofagasta"
+}
 /// A drainage line counts from this catchment area up, km2.
 const CHANNEL_KM2: f64 = 10.0;
 /// Distances from the point of a block to the drainage line, m.
@@ -56,6 +61,10 @@ const MAX_SIDE: usize = 200;
 const NOTE: &str = "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro \
     y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level \
     and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md";
+
+/// The same for a table without distances.
+const PEOPLE_NOTE: &str = "Personas por poblado: no es nivel de peligro / People per place: \
+    not a hazard level. INE Censo 2024 (CC BY-SA 4.0): see TOWNS.md";
 
 /// The largest catchment, km2, among the cells with their centre within
 /// `radius` of a point, and the cell that has it.
@@ -150,7 +159,7 @@ fn side(at: &[usize], n: usize) -> (usize, usize, bool) {
     (from, MAX_SIDE, true)
 }
 
-/// `terrain.u16`, `lines.u8`, `blocks.u8` and `meta.json` of one place.
+/// `terrain.u16`, `blocks.u8`, `meta.json` and, if `lines`, `lines.u8` of one place.
 fn map(
     frame: &Frame,
     out: &Path,
@@ -158,6 +167,7 @@ fn map(
     cells: &[usize],
     dem: &Grid<f64>,
     km2: &[f64],
+    lines_too: bool,
 ) -> Result<()> {
     let columns: Vec<usize> = cells.iter().map(|&k| k % frame.nx).collect();
     let lines: Vec<usize> = cells.iter().map(|&k| k / frame.nx).collect();
@@ -185,7 +195,9 @@ fn map(
     let block: Vec<u8> = window.iter().map(|k| u8::from(cells.contains(k))).collect();
     fs::create_dir_all(out)?;
     fs::write(out.join("terrain.u16"), terrain)?;
-    fs::write(out.join("lines.u8"), line)?;
+    if lines_too {
+        fs::write(out.join("lines.u8"), line)?;
+    }
     fs::write(out.join("blocks.u8"), block)?;
     let text = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
     let meta = format!(
@@ -200,8 +212,7 @@ fn map(
   "west_m": {west},
   "north_m": {north},
   "terrain": {{"file": "terrain.u16", "offset_m": {offset}, "scale_m": 0.1}},
-  "channel_km2": {CHANNEL_KM2},
-  "cropped": {cropped},
+{channel}  "cropped": {cropped},
   "read_this": "{NOTE}"
 }}
 "#,
@@ -209,6 +220,11 @@ fn map(
         text(locality),
         text(comuna),
         cell = frame.cell,
+        channel = if lines_too {
+            format!("  \"channel_km2\": {CHANNEL_KM2},\n")
+        } else {
+            String::new()
+        },
         west = frame.west + i0 as f64 * frame.cell,
         north = frame.north - j0 as f64 * frame.cell,
         cropped = cut_x || cut_y,
@@ -303,16 +319,28 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
             return Err(format!("two places would share the map {folder}").into());
         }
         let names = [comuna.as_str(), locality, name];
-        map(frame, &maps.join(folder), names, cells, &dem, &km2)?;
+        let ours = publishes_lines(region);
+        map(frame, &maps.join(folder), names, cells, &dem, &km2, ours)?;
     }
     let mut places: Vec<_> = places.into_iter().collect();
     places.sort_by(|a, b| b.1.near[1].cmp(&a.1.near[1]).then_with(|| a.0.cmp(&b.0)));
+    let ours = publishes_lines(region);
     let mut csv = format!(
         "comuna,locality,place,category,people,people_within_{:.0}_m,people_within_{:.0}_m,\
          largest_catchment_km2,catchment_cut_by_grid,read_this\n",
         NEAR_M[0], NEAR_M[1]
     );
+    if !ours {
+        csv = String::from("comuna,locality,place,category,people,read_this\n");
+    }
     for ([comuna, locality, name, category], p) in &places {
+        if !ours {
+            let row = [comuna, locality, name, category]
+                .map(|v| field(v))
+                .join(",");
+            writeln!(csv, "{row},{},{PEOPLE_NOTE}", p.people)?;
+            continue;
+        }
         let largest = if p.near[1] > 0 {
             format!("{:.0}", p.largest_km2)
         } else {
@@ -333,6 +361,11 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
     }
     fs::create_dir_all(out)?;
     fs::write(out.join(format!("{region}-places.csv")), csv)?;
+
+    if !ours {
+        println!("{} places; computed lines not published", places.len());
+        return Ok(());
+    }
 
     // Rural census areas: only whether a drainage line crosses them.
     let ids = io::u16s(&work.join("areas.bin"), n)?;

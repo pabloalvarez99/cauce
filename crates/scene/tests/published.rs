@@ -106,7 +106,7 @@ fn town_tables_match_known_places() {
                 "VALLENAR",
             ],
         ),
-        ("antofagasta", 606_180, &["CALAMA"]),
+        ("antofagasta", 606_180, &[]),
         ("coquimbo", 696_722, &["LA SERENA", "OVALLE"]),
     ];
     for (region, total, on_rivers) in known {
@@ -120,6 +120,11 @@ fn town_tables_match_known_places() {
             .collect();
         let people = |r: &[&str], i: usize| r[i].parse::<u32>().unwrap();
         assert_eq!(rows.iter().map(|r| people(r, 4)).sum::<u32>(), total);
+        // Antofagasta publishes no distances to computed lines.
+        if region == "antofagasta" {
+            assert!(csv.starts_with("comuna,locality,place,category,people,read_this\n"));
+            continue;
+        }
         assert!(
             rows.iter()
                 .all(|r| { people(r, 5) <= people(r, 6) && people(r, 6) <= people(r, 4) })
@@ -127,6 +132,7 @@ fn town_tables_match_known_places() {
         for name in on_rivers {
             let row = rows.iter().find(|r| r[2] == *name).unwrap();
             assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
+            assert_eq!(row[8], "no", "{name}: {row:?}");
         }
     }
 }
@@ -136,7 +142,8 @@ fn town_tables_match_known_places() {
 fn every_town_row_says_it_is_not_a_hazard_level() {
     let files = REGIONS
         .iter()
-        .flat_map(|r| [format!("{r}-places.csv"), format!("{r}-rural.csv")]);
+        .flat_map(|r| [format!("{r}-places.csv"), format!("{r}-rural.csv")])
+        .filter(|f| f != "antofagasta-rural.csv");
     for file in files {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
         let csv = fs::read_to_string(path.join(&file)).unwrap();
@@ -163,6 +170,27 @@ fn copiapo_footprint_is_the_documented_one() {
     );
 }
 
+/// Every place is compared with the official network, and the counts add up.
+#[test]
+fn every_place_says_how_many_official_watercourses_were_found() {
+    let towns = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
+    for (prefix, region) in [
+        ("", "atacama"),
+        ("antofagasta-", "antofagasta"),
+        ("coquimbo-", "coquimbo"),
+    ] {
+        let read = |name: String| fs::read_to_string(towns.join(name)).unwrap();
+        let all = read(format!("{prefix}channel-all.csv"));
+        let places = read(format!("{region}-places.csv"));
+        assert_eq!(all.lines().count(), places.lines().count(), "{region}");
+        for line in all.lines().skip(1) {
+            let row: Vec<_> = line.split(',').collect();
+            let n = |i: usize| row[i].parse::<u32>().unwrap();
+            assert_eq!(n(3), n(4) + n(5), "{line}");
+        }
+    }
+}
+
 /// Each town map has the size it says, and its blocks sit where the table says
 /// they sit: with a drainage line close by, or without one.
 #[test]
@@ -181,7 +209,7 @@ fn town_maps_agree_with_the_table() {
             .trim_matches('"')
             .to_owned()
     };
-    let (mut maps, mut drawn) = (0, 0);
+    let mut maps = 0;
     let dirs = ["maps", "maps-antofagasta", "maps-coquimbo"];
     for dir in dirs
         .iter()
@@ -192,20 +220,26 @@ fn town_maps_agree_with_the_table() {
         let nx: usize = text(&meta, "nx").parse().unwrap();
         let ny: usize = text(&meta, "ny").parse().unwrap();
         let read = |name: &str| fs::read(dir.join(name)).unwrap();
-        let (lines, blocks) = (read("lines.u8"), read("blocks.u8"));
-        assert!(nx <= 200 && ny <= 200, "{dir:?}");
-        if let Ok(official) = fs::read(dir.join("official.u8")) {
-            assert!(
-                official.len() == nx * ny && official.iter().all(|&v| v <= 1),
-                "{dir:?}"
-            );
-            drawn += 1;
-        }
-        assert_eq!(
-            (read("terrain.u16").len(), lines.len(), blocks.len()),
-            (2 * nx * ny, nx * ny, nx * ny),
+        let blocks = read("blocks.u8");
+        // Every place shows the official network.
+        let official = read("official.u8");
+        assert!(
+            official.len() == nx * ny && official.iter().all(|&v| v <= 1),
             "{dir:?}"
         );
+        assert!(nx <= 200 && ny <= 200, "{dir:?}");
+        assert_eq!(
+            (read("terrain.u16").len(), blocks.len()),
+            (2 * nx * ny, nx * ny),
+            "{dir:?}"
+        );
+        if dir.parent().unwrap().ends_with("maps-antofagasta") {
+            assert!(!dir.join("lines.u8").exists(), "{dir:?}");
+            maps += 1;
+            continue;
+        }
+        let lines = read("lines.u8");
+        assert_eq!(lines.len(), nx * ny, "{dir:?}");
         // Distance in cells from the closest block to the closest line cell.
         let cells = |v: &[u8]| -> Vec<(f64, f64)> {
             (0..v.len())
@@ -236,8 +270,6 @@ fn town_maps_agree_with_the_table() {
         maps += 1;
     }
     assert_eq!(maps, table.lines().count() - REGIONS.len());
-    // The ten places compared with the official network, in each region.
-    assert_eq!(drawn, 10 * REGIONS.len());
 }
 
 /// A phone number without its official source and date is not published.

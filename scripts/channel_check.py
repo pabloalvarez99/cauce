@@ -2,7 +2,9 @@
 """Compare the computed lines of data/towns/maps with BCN's river network.
 
 The rule is in CHANNEL_CHECK.md. Needs `scripts/fetch.py hydro`; writes
-data/towns/channel-check.csv (Atacama) and <region>-channel-check.csv. Standard library and the GDAL command line tools.
+data/towns/channel-check.csv (Atacama) and <region>-channel-check.csv for the ten
+places of the first rule, <prefix>channel-all.csv for every place, channel-thresholds.csv
+and official.u8 in every map folder. Standard library and the GDAL command line tools.
 """
 import array
 import csv
@@ -20,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CAUCE_DATA", ROOT / "raw-data"))
 TOWNS = ROOT / "data" / "towns"
 AREA_M, TOLERANCES_M, SMALLEST = 500, (200, 100, 400), 3
+THRESHOLDS_KM2, DRAWN_KM2 = (10, 1, 0.3), 10
 NOTE = ("Acuerdo entre dos mapas, no comprobado en terreno ni nivel de peligro / Agreement "
         "between two maps, not checked on the ground, not a hazard level. Official layer: "
         "Biblioteca del Congreso Nacional de Chile. Census INE (CC BY-SA 4.0); see CHANNEL_CHECK.md")
@@ -96,12 +99,18 @@ def places(region):
     for meta in (TOWNS / folder).glob("*/meta.json"):
         m = json.loads(meta.read_text(encoding="utf-8"))
         maps[m["comuna"], m["locality"], m["place"]] = (meta.parent, m)
-    return [(r, *maps[r["comuna"], r["locality"], r["place"]]) for r in rows[:10]]
+    return [(r, *maps[r["comuna"], r["locality"], r["place"]]) for r in rows]
+
+
+def write(name, rows):
+    with open(TOWNS / name, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main():
-    for region in TOWNS_GRIDS:
-        check(region)
+    write("channel-thresholds.csv", [row for region in TOWNS_GRIDS for row in check(region)])
 
 
 def check(region):
@@ -110,29 +119,50 @@ def check(region):
     width = (east - west) // CELL
     km2 = array.array("f")
     km2.frombytes((towns_work(region) / "km2.bin").read_bytes())
-    out, lost = [], []
-    for row, folder, meta in places(region):
+    out, lost, every = [], [], []
+    totals = {t: dict.fromkeys(("found", "missing", "match", "extra", "near", "size"), 0)
+              for t in THRESHOLDS_KM2}
+    # The ten places with most residents come first: those of the first rule.
+    for rank, (row, folder, meta) in enumerate(places(region)):
         nx, ny = meta["nx"], meta["ny"]
         i0 = (meta["west_m"] - west) // CELL
         j0 = (north - meta["north_m"]) // CELL
+        everywhere = [(x, y) for y in range(ny) for x in range(nx)]
 
-        def cells(bytes_, at=lambda x, y: y * nx + x):
-            return {(x, y) for y in range(ny) for x in range(nx) if bytes_[at(x, y)]}
+        def at(x, y):
+            return (j0 + y) * width + i0 + x
 
-        computed = cells((folder / "lines.u8").read_bytes())
-        mapped = cells(raster, lambda x, y: (j0 + y) * width + i0 + x)
-        blocks = cells((folder / "blocks.u8").read_bytes())
+        lines = {t: {c for c in everywhere if km2[at(*c)] >= t} for t in THRESHOLDS_KM2}
+        computed = lines[DRAWN_KM2]
+        mapped = {c for c in everywhere if raster[at(*c)]}
+        blocks_file = (folder / "blocks.u8").read_bytes()
+        blocks = {(x, y) for x, y in everywhere if blocks_file[y * nx + x]}
         # The official lines of the whole map, for whoever draws it.
-        (folder / "official.u8").write_bytes(
-            bytes((x, y) in mapped for y in range(ny) for x in range(nx)))
-        area = grow(blocks, AREA_M)
+        (folder / "official.u8").write_bytes(bytes(c in mapped for c in everywhere))
+        area = grow(blocks, AREA_M) & set(everywhere)
+        for t, total in totals.items():
+            match, extra, found, missing = compare(lines[t], mapped, area)[TOLERANCES_M[0]]
+            total["found"] += found
+            total["missing"] += missing
+            total["match"] += match
+            total["extra"] += extra
+            total["near"] += len(grow(lines[t], TOLERANCES_M[0]) & area)
+            total["size"] += len(area)
+        match, extra, found, missing = compare(computed, mapped, area)[TOLERANCES_M[0]]
+        every.append({
+            "comuna": row["comuna"], "locality": row["locality"], "place": row["place"],
+            "official": found + missing, "found": found, "missing": missing,
+            "computed_match": match, "computed_extra": extra, "read_this": NOTE,
+        })
+        if rank >= 10:
+            continue
         # Each official channel the computation does not show, and what the terrain
         # gives it: the largest catchment within 200 m of it, and how far our line is.
         shown = grow(computed, TOLERANCES_M[0])
         for group in channels(mapped & area):
             if mostly_near(group, shown):
                 continue
-            largest = max(km2[(j0 + y + j) * width + i0 + x + i]
+            largest = max(km2[at(x + i, y + j)]
                           for x, y in group for i, j in offsets(TOLERANCES_M[0]))
             away = sorted(min((math.hypot(a - x, b - y) for x, y in computed), default=math.inf)
                           for a, b in group)[len(group) // 2] * CELL
@@ -152,27 +182,20 @@ def check(region):
                 "official_line_within_200_m": "yes" if near & mapped else "no",
                 "read_this": NOTE,
             })
-    name = "channel-check.csv" if region == "atacama" else f"{region}-channel-check.csv"
-    with open(TOWNS / name, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(out[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(out)
     prefix = "" if region == "atacama" else f"{region}-"
-    with open(TOWNS / f"{prefix}channel-missing.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["comuna", "place", "cells", "largest_catchment_km2",
-                                               "median_distance_to_computed_m", "read_this"],
-                                lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(sorted(lost, key=lambda r: (r["comuna"], r["place"], -r["cells"])))
-    small = sum(float(r["largest_catchment_km2"]) < 10 for r in lost)
-    print(region, "missing:", len(lost), "of them under 10 km2:", small)
-    for tolerance in TOLERANCES_M:
-        rows = [r for r in out if r["tolerance_m"] == tolerance]
-        total = {k: sum(r[k] for r in rows) for k in
-                 ("computed_match", "computed_extra", "official_covered", "official_missing")}
-        print(region, tolerance, "m:", total)
-    for r in (r for r in out if r["tolerance_m"] == 200):
-        print(*r.values())
+    write(f"{prefix}channel-check.csv", out)
+    write(f"{prefix}channel-all.csv",
+          sorted(every, key=lambda r: (r["comuna"], r["place"], r["locality"])))
+    write(f"{prefix}channel-missing.csv",
+          sorted(lost, key=lambda r: (r["comuna"], r["place"], -r["cells"])))
+    rows = [{"region": region, "threshold_km2": t, "official_found": v["found"],
+             "official_missing": v["missing"], "computed_match": v["match"],
+             "computed_extra": v["extra"],
+             "area_within_200_m_percent": round(100 * v["near"] / v["size"]),
+             "read_this": NOTE} for t, v in totals.items()]
+    for row in rows:
+        print(*list(row.values())[:-1])
+    return rows
 
 
 if __name__ == "__main__":
