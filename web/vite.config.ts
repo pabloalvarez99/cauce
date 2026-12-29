@@ -2,6 +2,33 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { fill } from "./src/channel.ts";
+import { strings } from "./src/i18n.ts";
+
+/** Writes into the page what protects the reader, in Spanish, so that it is there before the
+ * script arrives, or if it never does. The script then writes the same again, or in English. */
+function written(): Plugin {
+  const s = strings.es as Record<string, string>;
+  const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+  const numbers = readFileSync(join(import.meta.dirname, "../data/emergency.csv"), "utf8")
+    .trim().split(/\r?\n/).slice(1)
+    .map((row) => ({ number: row.split(",")[0]!, consulted: row.split(",").at(-1)! }));
+  const date = numbers[0]!.consulted.split("-").reverse().join("-");
+  const call = (number: string, text: string) => `<a href="tel:${number}">${escape(text)}</a>`;
+  return {
+    name: "written",
+    transformIndexHtml: (html) =>
+      html
+        .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {
+          if (!(key in s)) throw new Error(`index.html: no string "${key}"`);
+          return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;
+        })
+        .replace('<p id="sos"></p>', () =>
+          `<p id="sos"><span>${escape(fill(s.sos!, { date }))}</span>${numbers.map(({ number }) => call(number, `${number} ${s[`s${number}`]}`)).join("")}</p>`)
+        .replace('<ul id="numbers"></ul>', () =>
+          `<ul id="numbers">${numbers.map(({ number }) => `<li>${call(number, `${number} · ${s[`n${number}`]}`)}</li>`).join("")}</ul>`),
+  };
+}
 
 /** Fills the service worker with every file of the build, so one visit is enough. */
 function offline(): Plugin {
@@ -30,4 +57,4 @@ function offline(): Plugin {
   };
 }
 
-export default defineConfig({ base: "./", plugins: [offline()], worker: { format: "es" } });
+export default defineConfig({ base: "./", plugins: [written(), offline()], worker: { format: "es" } });

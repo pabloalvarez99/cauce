@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
+import { strings } from "../../src/i18n.ts";
+import { DIST } from "./fixture.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -161,4 +163,25 @@ test("text keeps AA contrast on paper, light and dark", async () => {
     assert.deepEqual(low, [], scheme);
   }
   assert.deepEqual(errors, []);
+});
+
+// On a bad signal the script can take long, or never come.
+test("without the script the page still says whom to call and what to do", async (t) => {
+  const site = await serve(DIST);
+  const browser = await launch();
+  t.after(async () => {
+    await browser.close();
+    site.close();
+  });
+  await browser.send("Emulation.setScriptExecutionDisabled", { value: true });
+  await browser.send("Page.navigate", { url: site.url });
+  await sleep(2000);
+  // innerText holds only what is shown. Evaluating from outside still works.
+  const shown = await browser.evaluate<string>("document.body.innerText");
+  const s = strings.es;
+  for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6]) {
+    assert.ok(shown.includes(text), text);
+  }
+  const calls = await browser.evaluate<string[]>(`[...document.querySelectorAll("#sos a")].filter((a) => a.offsetHeight).map((a) => a.getAttribute("href"))`);
+  for (const number of ["131", "132", "133"]) assert.ok(calls.includes(`tel:${number}`), number);
 });
