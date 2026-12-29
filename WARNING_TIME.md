@@ -12,7 +12,8 @@ emergency follow [SENAPRED](https://senapred.cl/).
 empezó a llover fuerte en la cordillera. En 2023, unos dos días después de que
 empezó a llover fuerte, Bomberos avisó que Licantén se iba a inundar; ya con
 agua en las calles, en menos de una hora casi toda la comuna quedó bajo el agua,
-según La Tercera. No es un pronóstico.*
+según La Tercera. La próxima puede haber mucho menos tiempo. No es un
+pronóstico.*
 
 "Heavy rain" here means the first hour in which the ERA5 reanalysis averages
 1 mm or more over the area upstream (`scripts/rain_onset.py`). Local time.

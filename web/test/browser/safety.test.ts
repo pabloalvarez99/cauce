@@ -5,6 +5,7 @@ import { after, before, test } from "node:test";
 import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
 import { DIST, halfUnseen, withWater } from "./fixture.ts";
 import { SAFETY } from "./safety-texts.ts";
+import { TIMES } from "../times.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -15,22 +16,23 @@ after(() => browser.close());
 
 const SCREENS = { phone: { width: 390, height: 844, mobile: true }, desktop: { width: 1280, height: 800, mobile: false } };
 
-async function open(url: string, screen: keyof typeof SCREENS): Promise<void> {
-  await browser.send("Emulation.setDeviceMetricsOverride", { ...SCREENS[screen], deviceScaleFactor: 1 });
-  await browser.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
-  await browser.send("Page.navigate", { url });
+async function open(url: string, screen: keyof typeof SCREENS, on = browser): Promise<void> {
+  await on.send("Emulation.setDeviceMetricsOverride", { ...SCREENS[screen], deviceScaleFactor: 1 });
+  await on.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await on.send("Page.navigate", { url });
   for (let i = 0; i < 150; i++) {
     await sleep(100);
     const ready = "!!document.getElementById('title')?.textContent && !document.getElementById('dam-lift').disabled && !document.getElementById('status').textContent";
-    if (await browser.evaluate(ready).catch(() => false)) return;
+    if (await on.evaluate(ready).catch(() => false)) return;
   }
   throw new Error("the page did not finish loading");
 }
 
 /** What is wrong with each text as the page stands. */
-const inspect = (lang: "es" | "en", water: boolean) => {
-  const wanted = SAFETY.filter((s) => !s.when || (s.when === "water") === water).map((s) => ({ what: s.what, text: s[lang], above: s.above, href: s.href?.[lang] }));
-  return browser.evaluate<string[]>(`(() => {
+const SHOWN = { dry: ["dry"], water: ["water"], partial: ["water", "partial"] };
+const inspect = (lang: "es" | "en", state: keyof typeof SHOWN, on = browser, town?: string, printed = false) => {
+  const wanted = SAFETY.filter((s) => (!s.when || SHOWN[state].includes(s.when)) && (!s.town || s.town === town) && (!printed || s.print)).map((s) => ({ what: s.what, text: s[lang], above: printed ? s.print! : s.above, href: s.href?.[lang] }));
+  return on.evaluate<string[]>(`(() => {
     const flat = (e) => e.textContent.replace(/\\s+/g, " ").trim();
     const seen = (e) => {
       const r = e.getBoundingClientRect();
@@ -52,9 +54,9 @@ const inspect = (lang: "es" | "en", water: boolean) => {
   })()`);
 };
 
-for (const water of [false, true]) {
-  test(`safety texts, ${water ? "with" : "without"} computed water`, async (t) => {
-    const page = water ? await withWater() : undefined;
+for (const state of ["dry", "water", "partial"] as const) {
+  test(`safety texts: ${state}`, async (t) => {
+    const page = state === "dry" ? undefined : await withWater(state === "partial" ? 100 : undefined);
     const site = await serve(page?.root ?? DIST);
     t.after(() => {
       site.close();
@@ -64,11 +66,70 @@ for (const water of [false, true]) {
       await open(site.url, screen);
       for (const lang of ["es", "en"] as const) {
         await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
-        assert.deepEqual(await inspect(lang, water), [], `${screen}, ${lang}`);
+        assert.deepEqual(await inspect(lang, state), [], `${screen}, ${lang}`);
       }
     }
   });
 }
+
+const pick = (group: string) =>
+  browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = [...s.options].find((o) => o.value.startsWith("${group}:")).value; s.dispatchEvent(new Event("change")); })()`);
+
+test("safety texts: a town picked, on screen and on its printed sheet", async (t) => {
+  const site = await serve(DIST);
+  t.after(async () => {
+    await browser.send("Emulation.setEmulatedMedia", { media: "" });
+    site.close();
+  });
+  for (const screen of ["phone", "desktop"] as const) {
+    await open(site.url, screen);
+    for (const lang of ["es", "en"] as const) {
+      await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+      for (const group of ["near", "close", "none"]) {
+        await pick(group);
+        // Its map is there, with ink on it.
+        const inked = `(() => { const c = document.getElementById("town-map"); return c.checkVisibility() && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v > 200).length > 500; })()`;
+        for (let i = 0; i < 50 && !(await browser.evaluate(inked)); i++) await sleep(100);
+        assert.equal(await browser.evaluate(inked), true, `map of a ${group} town`);
+        assert.deepEqual(await inspect(lang, "dry", browser, group).then((all) => all.filter((x) => !x.startsWith("estimated") && !x.startsWith("no water"))), [], `${screen}, ${lang}, ${group}`);
+        await browser.send("Emulation.setEmulatedMedia", { media: "print" });
+        assert.deepEqual(await inspect(lang, "water", browser, group, true).then((all) => all.filter((x) => SAFETY.every((s) => !s.when || !x.startsWith(s.what + ":")))), [], `printed, ${lang}, ${group}`);
+        // The sheet is the town and what to do, not the rest of the page.
+        assert.equal(await browser.evaluate("['event','dam','town','print','lang'].some((id) => document.getElementById(id).checkVisibility())"), false);
+        await browser.send("Emulation.setEmulatedMedia", { media: "" });
+        // Outside an event's own story, hidden or not, no travel time of a past flood.
+        const outside = await browser.evaluate<string>("(() => { const b = document.body.cloneNode(true); b.querySelector('#event').remove(); return b.textContent; })()");
+        assert.doesNotMatch(outside, TIMES, `${lang}, ${group}`);
+      }
+    }
+  }
+});
+
+test("a town says first how many official watercourses the map misses", async (t) => {
+  const site = await serve(DIST);
+  t.after(async () => {
+    await browser.send("Emulation.setEmulatedMedia", { media: "" });
+    site.close();
+  });
+  await open(site.url, "phone");
+  await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
+  await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
+  const said = "Cauces del mapa oficial aquí: 3. Encontramos: 2. Se nos escaparon: 1. Este mapa no muestra todos los cauces.";
+  // Right under the town's name, on screen and on paper, and not in small print.
+  const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
+  for (const media of ["", "print"]) {
+    await browser.send("Emulation.setEmulatedMedia", { media });
+    assert.deepEqual(await browser.evaluate(where), [said, "town-name", true, false], media || "screen");
+  }
+});
+
+test("the page answers its three questions in order, the technical part last", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "desktop");
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('.warning a[href^=\"#\"]')].map((a) => a.getAttribute('href'))"), ["#towns", "#ravine", "#before"]);
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#towns, #ravine, #before, #event, #dam')].map((e) => e.id)"), ["towns", "ravine", "before", "event", "dam"]);
+});
 
 test("the chosen language is remembered on this device", async (t) => {
   const site = await serve(DIST);
@@ -79,6 +140,55 @@ test("the chosen language is remembered on this device", async (t) => {
   await browser.evaluate("document.getElementById('lang').click()");
   await open(site.url, "phone");
   assert.equal(await lang(), other);
+});
+
+test("with the browser's storage blocked the page works the same", async (t) => {
+  const blocked = await launch({ blockStorage: true });
+  const page = await withWater();
+  const site = await serve(page.root);
+  t.after(async () => {
+    await blocked.close();
+    site.close();
+    page.remove();
+  });
+  const errors: string[] = [];
+  blocked.on((method, params) => {
+    if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
+  });
+  await open(site.url, "phone", blocked);
+  // The block is real, or this test proves nothing.
+  assert.equal(await blocked.evaluate("(() => { try { localStorage.length; return 'open'; } catch (e) { return e.name; } })()"), "SecurityError");
+  for (const lang of ["es", "en"] as const) {
+    await blocked.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+    assert.deepEqual(await inspect(lang, "water", blocked), [], lang);
+  }
+  await sleep(500);
+  assert.deepEqual(errors, []);
+});
+
+test("the comparison shows each scenario's figures and who won", async (t) => {
+  const page = await withWater();
+  const site = await serve(page.root);
+  t.after(() => {
+    site.close();
+    page.remove();
+  });
+  await open(site.url, "phone");
+  await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
+  const rows = await browser.evaluate<string[]>(`[...document.querySelectorAll("#scores li")].map((li) => li.textContent)`);
+  const figures = (hit: number, wrong: number, csi: string) =>
+    `marca ${hit} % del barro visto. No tenía barro el ${wrong} % de lo marcado. Puntaje ${csi}`;
+  assert.deepEqual(rows, [
+    `Cálculo con caudal × 0,5: ${figures(10, 90, "0,05")}`,
+    `Cálculo con caudal × 1: ${figures(40, 70, "0,2")}`,
+    `Cálculo con caudal × 1,5: ${figures(80, 20, "0,66")}`,
+    `Solo altura, ajustada mirando esta misma huella: ${figures(61, 51, "0,41")}`,
+    `Solo altura, marcando tanta superficie como el cálculo × 1: ${figures(52, 62, "0,31")}`,
+    "Con caudal × 0,5: gana el método simple: mirar solo la altura",
+    "Con caudal × 1: gana el método simple: mirar solo la altura",
+    "Con caudal × 1,5: el cálculo le gana a mirar solo la altura",
+  ]);
+  assert.match(await browser.evaluate<string>(`document.getElementById("verdict").textContent`), /en 2 de 3 casos/);
 });
 
 test("where the satellite could not judge, the map does not look like clean ground", async (t) => {

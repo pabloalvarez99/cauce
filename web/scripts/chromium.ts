@@ -1,6 +1,6 @@
 // A headless Chromium driven through the DevTools protocol, software rendering only.
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -14,8 +14,13 @@ export interface Browser {
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export async function launch(): Promise<Browser> {
+export async function launch({ blockStorage = false } = {}): Promise<Browser> {
   const profile = mkdtempSync(join(tmpdir(), "cauce-chromium-"));
+  if (blockStorage) {
+    // What a person sets as «block all cookies»: no local storage, caches or workers.
+    mkdirSync(join(profile, "Default"));
+    writeFileSync(join(profile, "Default/Preferences"), JSON.stringify({ profile: { default_content_setting_values: { cookies: 2 } } }));
+  }
   const chrome = spawn(process.env.CHROMIUM ?? "chromium", [
     "--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
   ]);

@@ -17,14 +17,20 @@ function copy() {
 }
 
 /** The first event with water in it: the three scenarios of an estimated inflow. */
-export async function withWater() {
+export async function withWater(frames = WHOLE) {
   const page = copy();
   const water = new Uint8Array(page.grid.nx * page.grid.ny);
   water.fill(2, water.length / 2, water.length / 2 + 20 * page.grid.nx);
-  const bytes = await packAsync(Array.from({ length: WHOLE }, () => water));
-  const score = { model: { hit: 0.4, false: 0.7, csi: 0.2 }, fitted: { hit: 0.6, false: 0.5, csi: 0.4 }, equal: { hit: 0.5, false: 0.6, csi: 0.3 }, won: false };
+  const bytes = await packAsync(Array.from({ length: frames }, () => water));
+  // Different figures per scenario, so that a mixed-up row shows.
+  const of = (hit: number, wrong: number, csi: number) => ({ hit, false: wrong, csi });
+  const scores = [
+    { model: of(0.1, 0.9, 0.05), won: false },
+    { model: of(0.4, 0.7, 0.2), won: false },
+    { model: of(0.8, 0.2, 0.66), won: true },
+  ].map((s) => ({ ...s, fitted: of(0.61, 0.51, 0.41), equal: of(0.52, 0.62, 0.31) }));
   for (const percent of [50, 100, 150]) writeFileSync(join(page.dir, `frames-${percent}.bin`), bytes);
-  Object.assign(page.index[0]!, { factors: [0.5, 1, 1.5], scores: [score, score, score] });
+  Object.assign(page.index[0]!, { factors: [0.5, 1, 1.5], scores });
   writeFileSync(join(page.root, "events/index.json"), JSON.stringify(page.index));
   return page;
 }
