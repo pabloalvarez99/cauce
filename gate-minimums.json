@@ -11,5 +11,6 @@
   "web": 28,
   "web-browser/access": 5,
   "web-browser/safety": 12,
-  "web-browser/phone": 1
+  "web-browser/phone": 1,
+  "history": 1
 }
