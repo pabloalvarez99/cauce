@@ -40,7 +40,7 @@ rust() {
   cargo fmt --all --check
   cargo clippy --locked --workspace --all-targets -- -D warnings
   # The gate's own tests, then every crate.
-  python3 -B -m unittest discover -s scripts -p 'test_*.py'
+  ./scripts/gate.py unittest
   ./scripts/gate.py rust
   checked wasm-build cargo build --locked --workspace --lib --target wasm32-unknown-unknown
   checked licences python3 scripts/third_party.py --check
