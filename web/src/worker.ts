@@ -1,53 +1,43 @@
-import wasmUrl from "./cauce.wasm?url";
-import type { Engine } from "./engine.ts";
 import { unpackFrames } from "./frames.ts";
 import { decodeTerrain, parseScene, type Scene } from "./scene.ts";
-import { makeEngine } from "./wasm-engine.ts";
 import { arrivals, classify } from "./water.ts";
 
 export interface Load {
   id: string;
   base: string;
   rainFactor: number;
-  /** Play the frames stored with the event instead of computing them here. */
-  stored: boolean;
 }
 export type Message =
   | { type: "scene"; scene: Scene; terrain: Float32Array; observed: Uint8Array | null; frames: number }
   | { type: "frame"; t: number; classes: Uint8Array; arrivals: (number | null)[] }
   | { type: "error"; message: string };
 
-const FRAMES = 144;
 const post = (m: Message, transfer: Transferable[] = []) => postMessage(m, { transfer });
 
 type Source = (i: number) => Uint8Array;
 
-async function open({ id, base, rainFactor, stored }: Load) {
+/** Real events play frames computed ahead of time (scripts/frames.ts). */
+async function open({ id, base, rainFactor }: Load) {
+  if (import.meta.env.DEV && id === "synthetic") {
+    const { scene, terrain, engine } = (await import("./dev-engine.ts")).synthetic(rainFactor);
+    const frame: Source = (i) => {
+      engine.advanceTo((scene.duration_s * i) / 144);
+      return classify(engine.depth());
+    };
+    return { scene, terrain, observed: null, count: 145, frame };
+  }
   const get = async (name: string) => {
     const r = await fetch(`${base}events/${id}/${name}`);
     if (!r.ok) throw new Error(`${name}: ${r.status}`);
     return r;
   };
   const bytes = async (name: string) => new Uint8Array(await (await get(name)).arrayBuffer());
-  const computed = (scene: Scene, engine: Engine): Source => (i) => {
-    engine.advanceTo((scene.duration_s * i) / FRAMES);
-    return classify(engine.depth());
-  };
-  if (import.meta.env.DEV && id === "synthetic") {
-    const { scene, terrain, engine } = (await import("./dev-engine.ts")).synthetic(rainFactor);
-    return { scene, terrain, observed: null, count: FRAMES + 1, frame: computed(scene, engine) };
-  }
   const scene = parseScene(await (await get("scene.json")).json());
   const terrain = decodeTerrain((await bytes(scene.terrain.file)).buffer, scene);
   const observed = scene.observed ? await bytes(scene.observed.file) : null;
-  if (stored) {
-    const packed = await bytes(`frames-${Math.round(rainFactor * 100)}.bin`);
-    const frames = await unpackFrames(packed, terrain.length);
-    return { scene, terrain, observed, count: frames.length, frame: ((i) => frames[i]!) as Source };
-  }
-  const module = await (await fetch(wasmUrl)).arrayBuffer();
-  const engine = await makeEngine(module, scene, terrain, rainFactor);
-  return { scene, terrain, observed, count: FRAMES + 1, frame: computed(scene, engine) };
+  const frames = await unpackFrames(await bytes(`frames-${Math.round(rainFactor * 100)}.bin`), terrain.length);
+  const frame: Source = (i) => frames[i]!;
+  return { scene, terrain, observed, count: frames.length, frame };
 }
 
 addEventListener("message", async (e: MessageEvent<Load>) => {

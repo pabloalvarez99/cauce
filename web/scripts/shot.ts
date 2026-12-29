@@ -1,11 +1,11 @@
 // Screenshots through the DevTools protocol, software rendering only.
-// node scripts/shot.ts <url> <out.png> <width> <height> [light|dark] [wait_ms]
+// node scripts/shot.ts <url> <out.png> <width> <height> [light|dark] [wait_ms] [script] [after_ms]
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const [url, out, width = "390", height = "844", scheme = "light", wait = "4000"] = process.argv.slice(2);
+const [url, out, width = "390", height = "844", scheme = "light", wait = "4000", script, after = "1500"] = process.argv.slice(2);
 const profile = mkdtempSync(join(tmpdir(), "cauce-shot-"));
 const chrome = spawn("chromium", [
   "--headless=new", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
@@ -41,6 +41,10 @@ await send("Emulation.setEmulatedMedia", {
 });
 await send("Page.navigate", { url });
 await new Promise((r) => setTimeout(r, +wait));
+if (script) {
+  await send("Runtime.evaluate", { expression: script });
+  await new Promise((r) => setTimeout(r, +after));
+}
 const shot = await send("Page.captureScreenshot", { captureBeyondViewport: true });
 writeFileSync(out!, Buffer.from(shot.data, "base64"));
 chrome.kill();

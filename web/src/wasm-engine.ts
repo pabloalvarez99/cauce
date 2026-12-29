@@ -5,6 +5,7 @@ interface Exports {
   memory: WebAssembly.Memory;
   cauce_buffer(len: number): number;
   cauce_new(nx: number, ny: number, dx: number, bed: number, open: number, manning: number, factor: number): number;
+  cauce_fill(run: number, depth: number): number;
   cauce_rain(run: number, t: number, mm_h: number): void;
   cauce_inflow(run: number, cell: number): void;
   cauce_inflow_point(run: number, t: number, m3_s: number): void;
@@ -17,6 +18,7 @@ export async function makeEngine(
   scene: Scene,
   terrain: Float32Array,
   rainFactor: number,
+  still?: Float64Array,
 ): Promise<Engine & { bits(): bigint }> {
   const wasm = (await WebAssembly.instantiate(module)).instance.exports as unknown as Exports;
   const { nx, ny, cell_m } = scene.grid;
@@ -27,6 +29,11 @@ export async function makeEngine(
   const open = [north, south, west, east].reduce((bits, edge, i) => bits | (edge === "open" ? 1 << i : 0), 0);
   const run = wasm.cauce_new(nx, ny, cell_m, bed, open, scene.manning, rainFactor);
   if (!run) throw new Error("the solver rejected the grid");
+  if (still) {
+    const pointer = wasm.cauce_buffer(n);
+    new Float64Array(wasm.memory.buffer, pointer, n).set(still);
+    if (!wasm.cauce_fill(run, pointer)) throw new Error("the solver rejected the water");
+  }
   for (const p of scene.rain) wasm.cauce_rain(run, p.t_s, p.mm_h);
   for (const inflow of scene.inflows) {
     wasm.cauce_inflow(run, inflow.row * nx + inflow.col);

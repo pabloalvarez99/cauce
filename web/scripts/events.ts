@@ -8,17 +8,22 @@ const to = join(import.meta.dirname, "../public/events");
 rmSync(to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
 
+// Rain factors computed ahead of time (scripts/frames.ts).
+const factorsOf = (id: string) =>
+  readdirSync(join(from, id))
+    .flatMap((f) => /^frames-(\d+)\.bin$/.exec(f)?.[1] ?? [])
+    .map((percent) => Number(percent) / 100)
+    .sort((a, b) => a - b);
+
+// An event without frames would keep a phone computing for hours: it is not published.
 const ids = existsSync(from)
-  ? readdirSync(from).filter((id) => existsSync(join(from, id, "scene.json"))).sort()
+  ? readdirSync(from)
+      .filter((id) => existsSync(join(from, id, "scene.json")) && factorsOf(id).length)
+      .sort()
   : [];
 const index = ids.map((id) => {
   cpSync(join(from, id), join(to, id), { recursive: true });
   const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as { title: unknown };
-  // Rain factors computed ahead of time (scripts/frames.ts); none means the page computes.
-  const factors = readdirSync(join(from, id))
-    .flatMap((f) => /^frames-(\d+)\.bin$/.exec(f)?.[1] ?? [])
-    .map((percent) => Number(percent) / 100)
-    .sort((a, b) => a - b);
-  return { id, title: scene.title, factors };
+  return { id, title: scene.title, factors: factorsOf(id) };
 });
 writeFileSync(join(to, "index.json"), JSON.stringify(index));

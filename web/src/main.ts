@@ -1,3 +1,4 @@
+import { setupDam } from "./dam-view.ts";
 import { strings, type Lang } from "./i18n.ts";
 import { Chart } from "./paint.ts";
 import type { Scene, Text } from "./scene.ts";
@@ -19,7 +20,7 @@ let frames: Extract<Message, { type: "frame" }>[] = [];
 let shown = 0;
 let timer: number | undefined;
 
-const rainFactor = () => (factors.length ? factors[Number(rainInput.value)]! : Number(rainInput.value));
+const rainFactor = () => factors[Number(rainInput.value)] ?? 1;
 
 function render(): void {
   const s = strings[lang];
@@ -131,7 +132,7 @@ function run(id: string): void {
     }
     render();
   };
-  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor(), stored: factors.length > 0 } satisfies Load);
+  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor()} satisfies Load);
   render();
 }
 
@@ -148,14 +149,13 @@ async function start(): Promise<void> {
     return render();
   }
   const event = id;
-  if (factors.length) {
-    // The slider walks over the computed scenarios only.
-    rainInput.min = "0";
-    rainInput.max = String(factors.length - 1);
-    rainInput.step = "1";
-    rainInput.value = String(Math.max(0, factors.indexOf(1)));
-    $("rain-control").hidden = factors.length < 2;
-  }
+  // The slider walks over the computed scenarios only.
+  if (!factors.length) factors = [0.5, 1, 1.5, 2]; // the development scene
+  rainInput.min = "0";
+  rainInput.max = String(factors.length - 1);
+  rainInput.step = "1";
+  rainInput.value = String(Math.max(0, factors.indexOf(1)));
+  $("rain-control").hidden = factors.length < 2;
   rainInput.addEventListener("change", () => {
     stop();
     run(event);
@@ -163,9 +163,11 @@ async function start(): Promise<void> {
   run(event);
 }
 
+const renderDam = setupDam(() => lang);
 $("lang").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";
   render();
+  renderDam();
 });
 $("play").addEventListener("click", () => {
   play();

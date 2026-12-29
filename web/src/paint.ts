@@ -66,6 +66,22 @@ export class Chart {
       g.lineTo((coast[i + 2]! + 0.5) * s, (coast[i + 3]! + 0.5) * s);
     }
     g.stroke();
+    // Graduated border: a tick every 500 m, longer every kilometre.
+    const tick = (500 / this.scene.grid.cell_m) * s;
+    g.lineWidth = ratio;
+    g.beginPath();
+    for (let i = 1; i * tick < Math.max(width, height); i++) {
+      const length = (i % 2 ? 4 : 8) * ratio;
+      for (const edge of [0, height]) {
+        g.moveTo(i * tick, edge);
+        g.lineTo(i * tick, edge ? edge - length : length);
+      }
+      for (const edge of [0, width]) {
+        g.moveTo(edge, i * tick);
+        g.lineTo(edge ? edge - length : length, i * tick);
+      }
+    }
+    g.stroke();
     this.drawHatch(width, height, ratio, style.getPropertyValue("--ink"));
   }
 
@@ -119,7 +135,7 @@ export class Chart {
 
     const s = width / this.scene.grid.nx;
     const size = Math.max(12, Math.round(width / 30));
-    g.font = `italic ${size}px ${style.getPropertyValue("--serif")}`;
+    g.font = `600 ${size}px ${style.getPropertyValue("--sans")}`;
     g.lineJoin = "round";
     // Name the sea where the western edge is under it.
     const { nx, ny } = this.scene.grid;

@@ -50,6 +50,20 @@ pub unsafe extern "C" fn cauce_new(
     }
 }
 
+/// Starts from still water of these depths instead of dry ground. False if refused.
+///
+/// # Safety
+/// `run` must come from `cauce_new` and `depth` from `cauce_buffer(nx * ny)`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn cauce_fill(run: *mut Run, depth: *const f64) -> bool {
+    // SAFETY: the caller's contract above.
+    let run = unsafe { &mut *run };
+    let grid = run.solver.grid();
+    // SAFETY: the caller's contract above.
+    let depth = unsafe { std::slice::from_raw_parts(depth, grid.nx * grid.ny) };
+    run.solver.set_depth(depth).is_ok()
+}
+
 /// # Safety
 /// `run` must come from `cauce_new`; the same holds for every function below.
 #[unsafe(no_mangle)]

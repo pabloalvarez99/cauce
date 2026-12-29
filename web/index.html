@@ -2,7 +2,7 @@
 <html lang="es-CL">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Qué quebradas y ríos despiertan con la lluvia. Eventos pasados reconstruidos." />
     <link rel="icon" href="data:," />
@@ -20,10 +20,10 @@
     <main>
       <p id="status" role="status"></p>
       <noscript>Esta página necesita JavaScript. En una emergencia sigue a SENAPRED: https://senapred.cl</noscript>
-      <article id="event" hidden>
+      <article id="event" class="sheet" hidden>
         <div class="when">
           <h1 id="title"></h1>
-          <p id="clock"><span id="hour"></span> <span id="day"></span></p>
+          <p class="clock"><span id="hour" class="big"></span> <span id="day" class="under"></span></p>
         </div>
         <figure>
           <canvas id="chart" role="img"></canvas>
@@ -42,7 +42,7 @@
         <section>
           <h2 data-t="wakes"></h2>
           <ul id="places"></ul>
-          <label class="rain" id="rain-control"><span data-t="rain"></span> <output id="factor"></output>
+          <label class="amount" id="rain-control"><span data-t="rain"></span> <output id="factor"></output>
             <input id="rain" type="range" min="0.25" max="2" value="1" step="0.25" /></label>
           <p id="changed" hidden data-t="changed"></p>
         </section>
@@ -53,6 +53,32 @@
             <summary data-t="sources"></summary>
             <p data-t="method"></p>
             <ul id="sources"></ul>
+          </details>
+        </section>
+      </article>
+      <article class="sheet">
+        <div class="when">
+          <h2 data-t="damTitle"></h2>
+          <p class="clock"><span id="dam-clock" class="big">0,0 s</span> <span class="under" data-t="damWhere"></span></p>
+        </div>
+        <figure>
+          <canvas id="dam" role="img"></canvas>
+          <figcaption><span class="key k2" data-t="computed"></span><span class="key dashed" data-t="exactLine"></span></figcaption>
+        </figure>
+        <div class="controls">
+          <button id="dam-lift" type="button" disabled></button>
+          <label class="grow"><span class="sr" data-t="time"></span>
+            <input id="dam-time" type="range" min="0" value="0" step="1" /></label>
+        </div>
+        <section>
+          <p id="dam-error" class="reading"></p>
+          <label class="amount"><span data-t="behind"></span> <output id="dam-behind-value"></output>
+            <input id="dam-behind" type="range" min="1" max="4" value="2" step="0.5" /></label>
+          <label class="amount"><span data-t="ahead"></span> <output id="dam-ahead-value"></output>
+            <input id="dam-ahead" type="range" min="0" max="0.75" value="0" step="0.25" /></label>
+          <details>
+            <summary data-t="damWhy"></summary>
+            <p data-t="damMethod"></p>
           </details>
         </section>
       </article>
