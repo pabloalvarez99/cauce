@@ -83,8 +83,8 @@ listed is not thereby safe.
 **La línea puede estar corrida; en lo que revisamos, hasta unos 280 metros.**
 The line can be off. We compared 20 official lines with Sentinel-2 images and
 could not confirm their position: in the 16 where something was visible the median
-offset was about 35 m and the largest about 280 m, while lines shuffled at random
-would give about 55 m ([POSITION_CHECK.md](POSITION_CHECK.md)).
+offset was about 35 m and the largest about 280 m, while a reader
+who had seen nothing would get about 55 m ([POSITION_CHECK.md](POSITION_CHECK.md)).
 
 ## Safety texts
 
