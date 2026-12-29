@@ -55,11 +55,13 @@ Measure it with `scripts/compare_frames.py exact.raw film.raw 150000`.
 
 ## Is there a watercourse near my town?
 
-The page lists the towns of Atacama from `data/towns`. Picking one shows which of
+The page lists the towns of Atacama from `data/towns`. Picking one draws the
+computed drainage line over the relief and shows which of
 the three groups of `QUEBRADAS.md` it is in, in the same words, and its
 SERNAGEOMIN documents, next to what SENAPRED says to do. No address or location
-is asked for. "Print" gives one black-and-white page for that town, for a
-neighbours' board or a school. It is not a hazard map, and a town that is not
+is asked for. "Print" gives a black-and-white sheet for that town, for a
+neighbours' board or a school: map and documents on the front, SENAPRED's advice
+on the back. It is not a hazard map, and a town that is not
 listed is not thereby safe.
 
 ## Safety texts

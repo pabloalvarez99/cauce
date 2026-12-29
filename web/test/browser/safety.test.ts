@@ -86,6 +86,10 @@ test("safety texts: a town picked, on screen and on its printed sheet", async (t
       await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
       for (const group of ["near", "close", "none"]) {
         await pick(group);
+        // Its map is there, with ink on it.
+        const inked = `(() => { const c = document.getElementById("town-map"); return c.checkVisibility() && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v > 200).length > 500; })()`;
+        for (let i = 0; i < 50 && !(await browser.evaluate(inked)); i++) await sleep(100);
+        assert.equal(await browser.evaluate(inked), true, `map of a ${group} town`);
         assert.deepEqual(await inspect(lang, "dry", browser, group).then((all) => all.filter((x) => !x.startsWith("estimated") && !x.startsWith("no water"))), [], `${screen}, ${lang}, ${group}`);
         await browser.send("Emulation.setEmulatedMedia", { media: "print" });
         assert.deepEqual(await inspect(lang, "water", browser, group, true).then((all) => all.filter((x) => SAFETY.every((s) => !s.when || !x.startsWith(s.what + ":")))), [], `printed, ${lang}, ${group}`);

@@ -6,6 +6,8 @@ import { onlyFitted, SCENARIOS, spread, type Comparison } from "./range.ts";
 import type { Scene, Text } from "./scene.ts";
 import { setText } from "./text.ts";
 import { GROUPS, groupTowns } from "./towns.ts";
+import { decodeTown, drawTown, type TownMeta } from "./town-map.ts";
+import { gunzipped } from "./frames.ts";
 import townsCsv from "../../data/towns/atacama-places.csv?raw";
 import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
@@ -17,6 +19,27 @@ const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
 const towns = groupTowns(townsCsv, studiesCsv);
 const townInput = $<HTMLSelectElement>("town");
+const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps/*/meta.json", { eager: true, import: "default" }))
+  .map(([path, meta]) => ({ slug: path.split("/").at(-2)!, meta }));
+
+/** Draws the map of the town picked; without it the sheet still says everything else. */
+async function mapTown(place: string, comuna: string): Promise<void> {
+  const canvas = $<HTMLCanvasElement>("town-map");
+  const map = maps.find((m) => m.meta.place === place && m.meta.comuna === comuna);
+  const figure = $("town-figure");
+  if (figure.dataset.slug === map?.slug) return;
+  figure.dataset.slug = map?.slug ?? "";
+  figure.hidden = true;
+  if (!map) return;
+  const response = await fetch(`${base}towns/${map.slug}.bin.gz`);
+  if (!response.ok) throw new Error(`${map.slug}: ${response.status}`);
+  const bytes = await gunzipped(new Uint8Array(await response.arrayBuffer()));
+  // Another town may have been picked while this one was on its way.
+  if (figure.dataset.slug !== map.slug) return;
+  drawTown(canvas, map.meta, decodeTown(bytes, map.meta));
+  $("town-cropped").hidden = !map.meta.cropped;
+  figure.hidden = false;
+}
 
 // The chosen language stays on this phone and goes nowhere. Storage can be refused.
 const remembered = (): string | null => {
@@ -71,6 +94,11 @@ function renderTown(): void {
   setText($("town-name"), `${town.place} (${town.comuna})`);
   setText($("town-group"), heading[group]);
   setText($("town-how"), how[group]);
+  $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
+  mapTown(town.place, town.comuna).catch((e) => {
+    console.error(e);
+    delete $("town-figure").dataset.slug;
+  });
   $("town-old").hidden = !town.studies.some((d) => d.kind === "map");
   const rows = town.studies.map((d) => [`${d.kind === "map" ? s.townsMap : s.townsReport} ${d.year} (${d.record})`, d.url]);
   rebuild("town-docs", rows.length ? rows : [[s.townsNoDocs]], ([text, url]) => {

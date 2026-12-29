@@ -203,4 +203,12 @@ export const SAFETY: Safety[] = [
     town: "near",
     print: "#ravine",
   },
+  {
+    what: "the line on the map is not water or danger",
+    es: "no es agua ni una zona de peligro",
+    en: "it is not water or a danger zone",
+    above: "#town-docs",
+    town: "near",
+    print: "#town-docs",
+  },
 ];

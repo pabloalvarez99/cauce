@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { strings } from "../src/i18n.ts";
+import { channel, decodeTown } from "../src/town-map.ts";
 import { groupTowns } from "../src/towns.ts";
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -27,4 +28,23 @@ test("the towns, their groups and their documents are the ones of QUEBRADAS.md",
   assert.deepEqual(of(towns.near, true), rows(near));
   assert.deepEqual(of(towns.close, true), rows(close));
   assert.deepEqual(of(towns.none, false), rows(none));
+});
+
+test("every town on the list has its map, of the size it says", () => {
+  const towns = groupTowns(read("data/towns/atacama-places.csv"), read("data/towns/studies.csv"));
+  const dir = new URL("../../data/towns/maps/", import.meta.url);
+  const maps = readdirSync(dir).map((slug) => {
+    const file = (name: string) => readFileSync(new URL(`${slug}/${name}`, dir));
+    const meta = JSON.parse(file("meta.json").toString());
+    const grids = decodeTown(Buffer.concat([file("terrain.u16"), file("lines.u8"), file("blocks.u8")]), meta);
+    assert.ok(grids.blocks.includes(1), slug);
+    return `${meta.place} (${meta.comuna})`;
+  });
+  const listed = [...towns.near, ...towns.close, ...towns.none].map((t) => `${t.place} (${t.comuna})`);
+  assert.deepEqual(maps.sort(), listed.sort());
+});
+
+test("the drawn line joins neighbouring cells, without doubling corners", () => {
+  assert.deepEqual(channel(Uint8Array.from([1, 1, 0, 1]), 2, 2), [0, 0, 1, 0, 1, 0, 1, 1]);
+  assert.deepEqual(channel(Uint8Array.from([0, 1, 1, 0]), 2, 2), [1, 0, 0, 1]);
 });
