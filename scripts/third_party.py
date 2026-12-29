@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def cargo_packages():
     """Crates from outside this repository, and whether each goes into the WebAssembly."""
     def run(*args):
-        return subprocess.run(["cargo", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+        return subprocess.run(["cargo", *args], cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout
 
     packages = json.loads(run("metadata", "--format-version", "1", "--locked"))["packages"]
     tree = run("tree", "--locked", "-p", "cauce-bindings", "-e", "normal",
@@ -27,7 +27,7 @@ def cargo_packages():
 
 
 def npm_packages():
-    lock = json.loads((ROOT / "web/package-lock.json").read_text())["packages"]
+    lock = json.loads((ROOT / "web/package-lock.json").read_text(encoding="utf-8"))["packages"]
     return sorted({(path.rsplit("node_modules/", 1)[1], p["version"], p.get("license", "UNKNOWN"),
                     not p.get("dev", False))
                    for path, p in lock.items() if path})
@@ -36,7 +36,7 @@ def npm_packages():
 def data_sources():
     found = {}
     for scene in sorted((ROOT / "data/events").glob("*/scene*.json")):
-        for s in json.loads(scene.read_text())["sources"]:
+        for s in json.loads(scene.read_text(encoding="utf-8"))["sources"]:
             found.setdefault((s["name"], s["url"], s["license"]), set()).add(scene.parent.name)
     return sorted(found.items())
 
@@ -89,8 +89,8 @@ def main():
     target = ROOT / "THIRD_PARTY.md"
     text = render()
     if "--check" not in sys.argv:
-        target.write_text(text)
-    elif not target.exists() or target.read_text() != text:
+        target.write_text(text, encoding="utf-8", newline="\n")
+    elif not target.exists() or target.read_text(encoding="utf-8") != text:
         sys.exit("THIRD_PARTY.md is out of date: run python3 scripts/third_party.py")
 
 
