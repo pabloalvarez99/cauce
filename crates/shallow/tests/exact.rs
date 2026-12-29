@@ -271,3 +271,35 @@ fn x_and_y_are_treated_alike() {
         assert!((x - y).abs() < 1e-9, "{x} {y}");
     }
 }
+
+/// Every cell of this hillside is lower than the one uphill, so no water can be held:
+/// rain must run off however uneven the slope is.
+#[test]
+fn an_uneven_steep_hillside_drains() {
+    let (n, dx) = (200, 30.0);
+    let mut z = 0.0;
+    let mut bed: Vec<f64> = (0..n)
+        .map(|i| {
+            // Drops between 0.3 m and 18 m per cell, in no particular order.
+            z += 0.3 + ((i * 7919) % 101) as f64 / 101.0 * ((i * 31) % 7) as f64 * 3.0;
+            z
+        })
+        .collect();
+    bed.reverse();
+    let edges = Edges {
+        east: Edge::Open,
+        ..Edges::default()
+    };
+    let mut s = Solver::new(n, 1, dx, &bed, edges).unwrap();
+    s.set_manning(0.05);
+    s.add_rain(0.02);
+    s.advance(24.0 * 3600.0);
+    let rained = s.budget().rain;
+    let deepest = s.depth().iter().copied().fold(0.0, f64::max);
+    println!(
+        "left {:.4} of the rain, deepest {deepest:.4} m",
+        s.volume() / rained
+    );
+    assert!(s.volume() < 0.05 * rained, "{}", s.volume() / rained);
+    assert!(deepest < 0.01, "{deepest}");
+}
