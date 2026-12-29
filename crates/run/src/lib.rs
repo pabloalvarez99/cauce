@@ -150,7 +150,7 @@ pub fn write_frames(
     for i in 0..=count {
         scene
             .run
-            .advance_to(scene.duration_s * i as f64 / FRAMES as f64);
+            .advance_to(scene.duration_s * i as f64 / FRAMES as f64)?;
         let classes = classify(scene.run.solver.depth());
         file.write_all(&classes)?;
         progress(i, &scene.run, &classes);

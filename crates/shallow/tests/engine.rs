@@ -27,7 +27,7 @@ fn a_change_of_results_needs_a_new_engine_number() {
         });
     assert_eq!(
         (ENGINE, hash),
-        (2, 0x3c8f95c447fb4f6b),
+        (3, 0x3c8f95c447fb4f6b),
         "raise ENGINE, then record the new bits"
     );
 }
