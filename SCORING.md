@@ -1,0 +1,62 @@
+# How an event is scored against the satellite
+
+Written and committed before any finished run was compared with either
+footprint. Changes after a score exists must be listed at the end with their
+reason.
+
+What had already been seen when this was written: partial Chañaral frames from
+an earlier solver (with a bug, since withdrawn) drawn over the 2015 footprint,
+and a picture of the 2023 radar footprint alone. No model output has been seen
+over the 2023 footprint, and no score has been computed for either event.
+
+## What is compared
+
+- **Model footprint:** every cell that reaches water class 1 or more (0.1 m) in
+  any frame. Only complete runs (145 frames) are scored.
+- **Satellite footprint:** `observed.u8`, 1 marked, 0 not marked.
+- **Scored cells:** satellite 0 or 1, ground above sea level. Cells the satellite
+  could not see (255) are never scored; how many of them each method floods is
+  printed next to the score.
+
+With H hits (both), M misses (satellite only) and F false alarms (method only):
+hit rate H/(H+M), false alarm ratio F/(H+F), critical success index
+CSI = H/(H+M+F). H, M and F are always published with them.
+
+## The simple methods to beat
+
+Both flood every cell whose height above the river is at most h. The height is
+the 30 m terrain minus the 90 m elevation of the first cell along its flow path
+that drains at least 100 km², so only the river counts, not hillside gullies.
+It is in `height.u16` (decimetres). No rain, no discharge, no physics.
+
+- **Fitted height:** h chosen once, to give the best CSI on Chañaral 2015, in
+  steps of 0.5 m up to 30 m, then used unchanged on every other event.
+- **Equal area:** h chosen per event so that it floods as many scored cells as
+  the model (the smallest such h). It uses no footprint at all, and tells
+  whether the model puts its water in better places than height alone.
+
+The empty map and the all-flooded map are printed too.
+
+## Verdict
+
+The model **beats the simple method** on an event only if its CSI is higher than
+both. Otherwise the result is published as the simple method winning.
+
+On Chañaral the fitted height has seen the answer, so it has the advantage
+there; the model's runoff coefficient and speeds were fitted to published peak
+and date, not to the footprint. Chañaral is the development event and Licantén
+the test.
+
+## What each footprint cannot tell
+
+- **2015** marks changed ground, mostly mud, seen weeks later. Water that left no
+  trace is missed.
+- **2023** is water still standing at one radar pass, 26 June 23:36 UTC, two days
+  after the peak and after the 48 h the model computes (which end 25 June 00:00
+  UTC). A model cell that flooded and drained counts here as a false alarm. So
+  for Licantén the false alarm ratio and CSI are lower bounds of skill, and the
+  figure to read is the **hit rate at equal area**, the model against height
+  alone. Both scenes are scored: the untuned one is the test; the gauged one
+  only judges the hydraulics.
+
+One footprint per event, from our own processing, is not ground truth.
