@@ -101,3 +101,5 @@ and are shared under
 MIT licence of the code. Changes: populations were summed by place and catchment
 areas computed from the Copernicus DEM were added. INE did not make this
 analysis and does not endorse it. Elevation attribution: see `DATA.md`.
+
+Official evacuation plans: [EVACUATION.md](EVACUATION.md).
