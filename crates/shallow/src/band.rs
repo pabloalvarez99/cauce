@@ -11,6 +11,10 @@ use crate::flux::{G, LANES, Lane, Side, interface, larger, smaller};
 use crate::math::cbrt;
 use crate::solver::{GHOST, Grid};
 
+/// A stage that would leave a depth below this, in metres, is not taken: clipping it
+/// to zero would create water. Anything above it is round-off.
+const NEGATIVE_M: f64 = 1e-12;
+
 /// Cells along each side of a block; a band is one row of blocks.
 pub(crate) const BLOCK: usize = 8;
 
@@ -322,6 +326,17 @@ impl Stage<'_> {
                 }
             }
         }
+    }
+
+    /// Whether this stage, started from `from`, takes more water out of some cell
+    /// of the band than it holds.
+    pub fn overdraws(&self, band: usize, runs: &[Run], from: &[f64], rate: &[f64]) -> bool {
+        let base = (GHOST + band * BLOCK) * (self.grid.nx + 2 * GHOST);
+        let mut short = false;
+        self.cells(band, runs, rate.len(), |_, i| {
+            short |= from[base + i] + self.dt * rate[i] < -NEGATIVE_M;
+        });
+        short
     }
 
     /// Heun's predictor: `stage = now + dt rate`.

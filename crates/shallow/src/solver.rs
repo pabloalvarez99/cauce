@@ -6,6 +6,9 @@ use crate::flux::G;
 /// Ghost cells on each side; MUSCL needs two.
 pub(crate) const GHOST: usize = 2;
 
+/// A step this short is taken even if it overdraws; the budget then shows it.
+const SHORTEST_S: f64 = 1e-9;
+
 /// Size and spacing of the grid. Cell `(col, row)` has index `row * nx + col`;
 /// row 0 is the north edge and column 0 the west edge.
 #[derive(Clone, Copy, Debug)]
@@ -73,6 +76,11 @@ impl Budget {
     pub fn error(&self) -> f64 {
         self.stored - (self.initial + self.rain + self.inflow - self.infiltrated - self.outflow)
     }
+
+    /// Whether the water adds up to one part in a million of all that was put in.
+    pub fn closes(&self) -> bool {
+        self.error().abs() <= 1e-6 * (self.initial + self.rain + self.inflow) + 1e-6
+    }
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -139,6 +147,7 @@ pub struct Solver {
     budget: Budget,
     time: f64,
     steps: u64,
+    rejected: u64,
 }
 
 impl Solver {
@@ -177,6 +186,7 @@ impl Solver {
             budget: Budget::default(),
             time: 0.0,
             steps: 0,
+            rejected: 0,
         })
     }
 
@@ -231,6 +241,12 @@ impl Solver {
     /// Internal steps taken so far.
     pub fn steps(&self) -> u64 {
         self.steps
+    }
+
+    /// Steps that were tried and taken again with half the length, because a cell
+    /// would have given more water than it held.
+    pub fn rejected_steps(&self) -> u64 {
+        self.rejected
     }
 
     /// Replaces the water with still water of these depths and restarts the budget and records.
@@ -369,8 +385,13 @@ impl Solver {
         let dry = self.params.dry;
         self.activity
             .scan(self.grid, &self.now.h, dry, self.skip_dry);
-        let dt = self.stable_step().min(max_dt);
-        self.heun(dt);
+        // The stable length is that of the state at the start. Water that speeds
+        // up inside the step, as at a step of the bed, can need a shorter one.
+        let mut dt = self.stable_step().min(max_dt);
+        while !self.heun(dt, dt <= SHORTEST_S) {
+            self.rejected += 1;
+            dt *= 0.5;
+        }
         self.time += dt;
         self.record();
         dt
@@ -419,8 +440,10 @@ impl Solver {
         (self.params.cfl / fastest).min(self.params.max_step)
     }
 
-    /// One step of Heun's method with friction, over the active blocks.
-    fn heun(&mut self, dt: f64) {
+    /// One step of Heun's method with friction, over the active blocks. Returns false,
+    /// leaving the water as it was, if a stage would have overdrawn a cell and
+    /// `anyway` is not set.
+    fn heun(&mut self, dt: f64, anyway: bool) -> bool {
         let stride = self.stride;
         // The second stage reads cells just outside the active blocks.
         for (from, to, (c0, c1)) in self.activity.rim(self.grid) {
@@ -443,6 +466,7 @@ impl Solver {
         let interior = GHOST * stride..(GHOST + grid.ny) * stride;
         let chunk = BLOCK * stride;
         let mut outflow = vec![[0.0; 2]; runs.len()];
+        let mut short = vec![[false; 2]; runs.len()];
         #[cfg(not(target_arch = "wasm32"))]
         let pool = self.pool.as_ref();
         #[cfg(target_arch = "wasm32")]
@@ -453,26 +477,42 @@ impl Solver {
         let tasks = bands(&mut self.rate, interior.clone(), chunk)
             .zip(bands(&mut self.stage, interior.clone(), chunk))
             .zip(&mut outflow)
+            .zip(&mut short)
             .enumerate();
         each(
             pool,
             &mut self.work,
             tasks,
-            |work, (b, ((rate, next), out))| {
+            |work, (b, (((rate, next), out), short))| {
                 let Rows { h, hu, hv } = rate;
                 out[0] = tendency(grid, dry, b, &runs[b], now, work, Rows { h, hu, hv });
+                short[0] = stage.overdraws(b, &runs[b], now.h, h);
                 stage.predict(b, &runs[b], now, &Rows { h, hu, hv }, next);
             },
         );
+        if !anyway && short.iter().any(|s| s[0]) {
+            return false;
+        }
 
         fill_ghosts(grid, self.edges, &mut self.z, &mut self.stage);
         let from = view(&self.stage, &self.z);
         let tasks = bands(&mut self.rate, interior.clone(), chunk)
             .zip(&mut outflow)
+            .zip(&mut short)
             .enumerate();
-        each(pool, &mut self.work, tasks, |work, (b, (rate, out))| {
-            out[1] = tendency(grid, dry, b, &runs[b], from, work, rate);
-        });
+        each(
+            pool,
+            &mut self.work,
+            tasks,
+            |work, (b, ((rate, out), short))| {
+                let Rows { h, hu, hv } = rate;
+                out[1] = tendency(grid, dry, b, &runs[b], from, work, Rows { h, hu, hv });
+                short[1] = stage.overdraws(b, &runs[b], from.h, h);
+            },
+        );
+        if !anyway && short.iter().any(|s| s[1]) {
+            return false;
+        }
         // Only now may `stage` change: every band has read its neighbours.
         let tasks = bands(&mut self.rate, interior.clone(), chunk)
             .zip(bands(&mut self.stage, interior.clone(), chunk))
@@ -492,6 +532,7 @@ impl Solver {
             .fold((0.0, 0.0), |sum, o| (sum.0 + o[0], sum.1 + o[1]));
         self.budget.outflow += 0.5 * dt * (out0 + out1);
         self.steps += 1;
+        true
     }
 
     fn record(&mut self) {

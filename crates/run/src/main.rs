@@ -31,13 +31,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     write_frames(&mut scene, out, count, |i, run, classes| {
         let visible = classes.iter().filter(|&&c| c > 0).count();
         eprintln!(
-            "{i}/{count} t {:.1} h wall {:.1} s steps {} computed {:.0} % visible {:.1} % volume error {:.1e} m3",
+            "{i}/{count} t {:.1} h wall {:.1} s steps {} computed {:.0} % visible {:.1} % volume error {:.1e} m3, steps redone {}",
             run.solver.time() / 3600.0,
             start.elapsed().as_secs_f64(),
             run.solver.steps(),
             100.0 * run.solver.active_share(),
             100.0 * visible as f64 / cells as f64,
             run.solver.budget().error(),
+            run.solver.rejected_steps(),
         );
     })?;
     Ok(())
