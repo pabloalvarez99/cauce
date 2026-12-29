@@ -12,6 +12,10 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **Hay una observación de que una quebrada cruza el centro de Serón** y puede
 afectar a quienes vivan sobre el abanico que dejan sus aluviones.
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: las quebradas y el río traen agua de lugares más altos. No
+encontramos, en los documentos que abrimos, una frase sobre esto para Serón.
+
 ## Planos de evacuación
 
 No encontramos un plano de evacuación de Serón. Eso no quiere decir que no
@@ -52,11 +56,11 @@ que esté protegido.**
 
 ## El río: el informe se contradice
 
-- En una página dice que Serón es la única localidad estudiada que **no** se
-  inunda por desborde del río, porque sus construcciones están más altas
-  (pág. 30).
-- En otra dice que Serón **sí** se ve afectada por inundaciones del río Hurtado
+- El informe dice que Serón se ve afectada por inundaciones del río Hurtado
   (pág. 43), y su tabla marca una superficie de inundación (pág. 44).
+- En otra página dice lo contrario: que es la única localidad estudiada que no
+  se inunda por desborde del río, porque sus construcciones están más altas
+  (pág. 30).
 
 **No des por hecho que el río no te alcanza.**
 

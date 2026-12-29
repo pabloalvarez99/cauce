@@ -11,6 +11,10 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Sobre Ovalle encontramos poco.** Eso no quiere decir que haya poco peligro.
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: las quebradas y los ríos traen agua de lugares más altos. No
+encontramos, en los documentos que abrimos, una frase sobre esto para Ovalle.
+
 ## Planos de evacuación
 
 No encontramos un plano de remoción en masa (aluvión) de Ovalle. Eso no quiere
@@ -44,14 +48,13 @@ que esté protegido.**
 - En julio de 2026 hubo viviendas anegadas por las lluvias en los sectores
   Costanera Ovalle y Los Ingleses (MINVU).
 - En el resto de la comuna, SERNAGEOMIN registra en julio de 2022 flujos y
-  quebradas activadas, sobre todo en caminos y sectores rurales. Allí un vehículo
+  quebradas activadas. Allí un vehículo
   fue arrastrado en la quebrada El Ingenio al intentar cruzar un badén (pág. 102).
   **No cruces un badén con agua.**
 
 ## En la ciudad, julio de 2022
 
-En el condominio Altos del Limarí hubo un deslizamiento de suelo, **no un
-aluvión**: volcó un muro de concreto sobre vehículos estacionados, el 15 de
+En el condominio Altos del Limarí hubo un deslizamiento de suelo, no un aluvión: volcó un muro de concreto sobre vehículos estacionados, el 15 de
 julio hacia las 5 de la madrugada según residentes (SERNAGEOMIN, pág. 39).
 
 Esta no es la lista de todos los eventos. Ver también

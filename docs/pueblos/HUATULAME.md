@@ -12,6 +12,11 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **Por Huatulame cruzan quebradas, y hay construcciones en el cauce y a sus
 pies.** También puede inundar el río.
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: según el estudio de riesgos del plan regulador, las quebradas
+del sector norte vienen de partes altas muy empinadas (pág. 85), y arriba puede
+llover aunque abajo no.
+
 ## Planos de evacuación
 
 No encontramos un plano de evacuación de Huatulame. Eso no quiere decir que no
@@ -44,7 +49,7 @@ que esté protegido.**
   quebradas de orientación este que pueden verse afectadas» (pág. 67).
 - Las viviendas más vulnerables están, según el estudio, **junto al río y en el
   sector norte**, donde las quebradas vienen de partes altas muy empinadas
-  (pág. 85).
+  (pág. 85). **Eso no deja a salvo a las demás.**
 - La **parte baja**, hacia el poniente, es una depresión donde se junta el agua:
   se han anegado casas y huertos (pág. 106).
 - Las casas construidas en la salida de las quebradas menores estorban el paso
@@ -60,8 +65,7 @@ ser grave.**
 ## Lo que ha pasado
 
 - Se recuerdan los temporales de 1984 y 1997, con huertos y calles inundados
-  (pág. 106). El mismo estudio dice que no tiene registros de remociones en masa
-  en el pueblo; eso no significa que no hayan ocurrido.
+  (pág. 106).
 - En julio de 2026 se suspendió el tránsito hacia Huatulame porque se activaron
   quebradas, según una
   [noticia del MOP](https://www.mop.gob.cl/biministro-louis-de-grange-no-dejaremos-de-trabajar-hasta-recuperar-la-conectividad-en-las-regiones-de-atacama-y-coquimbo/).

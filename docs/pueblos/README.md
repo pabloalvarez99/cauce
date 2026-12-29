@@ -20,10 +20,10 @@ agua hasta donde estás. Cada documento dice en qué se apoya.
 | --- | --- |
 | [Copiapó](COPIAPO.md) | El río, la quebrada Paipote y las que rodean la ciudad; llegadas de madrugada |
 | [Chañaral](CHANARAL.md) | La quebrada El Salado y Conchuelas, y una crecida de golpe en marzo de 2015 |
-| [Ovalle](OVALLE.md) | Poco: una tabla de un borrador y viviendas anegadas en 2026 |
-| [Quebrada El Jilguero (Vallenar)](EL-JILGUERO.md) | La quebrada arrastró barro en 2015; el poblado está sobre una terraza |
+| [Ovalle](OVALLE.md) | Encontramos poco: una tabla de un borrador y viviendas anegadas en 2026 |
+| [Quebrada El Jilguero (Vallenar)](EL-JILGUERO.md) | La quebrada arrastró barro en 2015; peligro de deslizamientos en los bordes de la terraza |
 | [Serón (Río Hurtado)](SERON.md) | Se observó que una quebrada cruza el centro; el informe se contradice sobre el río |
-| [Maitencillo (Freirina)](MAITENCILLO.md) | Muy poco: está sobre una terraza del río |
+| [Maitencillo (Freirina)](MAITENCILLO.md) | Encontramos muy poco: peligro de derrumbes en el borde de la terraza del río |
 | [Huatulame (Monte Patria)](HUATULAME.md) | Quebradas que cruzan el pueblo y río que puede inundar |
 | [Vallenar](VALLENAR.md) | Quebradas con flujos (Yungay, Santa Fe y otras) e inundación del río Huasco |
 | [Antofagasta](ANTOFAGASTA.md) | Las quebradas que nombran informes y planes, y las que en 2022 figuraban sin obras de control |

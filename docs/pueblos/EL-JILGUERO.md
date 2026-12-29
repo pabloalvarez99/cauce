@@ -11,6 +11,11 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **La quebrada del Jilguero ha traído aluvión.** En 2015 arrastró mucho material.
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: la quebrada recoge agua más arriba de las casas. No
+encontramos, en los documentos que abrimos, una frase sobre esto para este
+lugar.
+
 ## Planos de evacuación
 
 No encontramos un plano de evacuación de este sector. Eso no quiere decir que no
@@ -41,16 +46,17 @@ que esté protegido.**
 - Para el sector «Vallenar-El Jilguero», el informe del Huasco (pág. 124) da:
   peligro **medio** de aluvión por el río Huasco y por quebradas secundarias, y
   peligro **alto** de deslizamientos de suelo en los bordes de las terrazas.
+  **«Medio» no quiere decir que no pueda ser grave.**
 - El mismo informe dice que la localidad de Jilguero está sobre una terraza del
   río, expuesta a erosión, deslizamientos y caída de bloques de suelo y bolones,
   principalmente en el borde (pág. 123). **Ojo si vives cerca del borde.**
 
 ## Marzo de 2015
 
-- La quebrada del Jilguero arrastró mucho material, principalmente limo y gravas
-  pequeñas (estudio de Vallenar, pág. 40).
 - Un vecino de la parte baja contó al equipo del estudio que la quebrada «había
   arrastrado mucho barro, piedras e incluso hasta un vehículo» (pág. 51).
+- La quebrada del Jilguero arrastró mucho material, principalmente limo y gravas
+  pequeñas (estudio de Vallenar, pág. 40).
 
 Esta no es la lista de todos los eventos. Ver también
 [data/history.csv](../../data/history.csv).

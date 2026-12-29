@@ -12,6 +12,11 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **Sobre Maitencillo encontramos muy poco.** Eso no quiere decir que haya poco
 peligro.
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: las quebradas y el río traen agua de lugares más altos. No
+encontramos, en los documentos que abrimos, una frase sobre esto para
+Maitencillo.
+
 ## Planos de evacuación
 
 No encontramos un plano de evacuación de Maitencillo. Eso no quiere decir que no

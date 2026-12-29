@@ -13,6 +13,10 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 Huasco.** Que el embalse Santa Juana regule el río no frena las quebradas que
 llegan aguas abajo de él.
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: las quebradas y el río traen agua de lugares más altos. No
+encontramos, en los documentos que abrimos, una frase sobre esto para Vallenar.
+
 ## Planos de evacuación
 
 No encontramos un plano de evacuación por aluvión de Vallenar. Eso no quiere
@@ -69,11 +73,8 @@ Inundación:
 - 1997 o 1998: el estudio recoge un recuerdo de agua bajando por la quebrada
   Valparaíso que arrasó una casa (pág. 39).
 - Marzo de 2015: el río creció y hubo alarma. **El 25 cayeron cuatro vehículos al
-  río Huasco en la ciudad**, según señaló el alcalde (pág. 39). El estudio no detectó, en la
-  prensa que revisó, casas inundadas por el río, y atribuye al embalse haber
-  evitado una crecida mayor (pág. 40). La quebrada del Jilguero sí arrastró
-  material (págs. 40 y 52). **Que esa vez no pasara más no dice qué pasará la
-  próxima.**
+  río Huasco en la ciudad**, según señaló el alcalde (pág. 39). La
+  quebrada del Jilguero arrastró material (págs. 40 y 52).
 
 Esta no es la lista de todos los eventos. Ver también
 [data/history.csv](../../data/history.csv).
