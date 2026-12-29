@@ -53,6 +53,8 @@ En la ciudad, según la memoria de 2014 (lo que dice puede haber cambiado):
   toda su extensión y en la bajada al río. También afectaban **avenida
   Poniente**, hasta Villa Los Héroes, y **calle Yungay** hasta la población La
   Vega (pág. 152).
+- Con lluvias torrenciales de pocas horas se desbordaba el **canal Bellavista**,
+  al suroriente de la ciudad, y afectaba a avenida Oriente (pág. 118).
 - La memoria estimaba entonces que las condiciones habían mejorado, pero decía
   que **no se podía descartar que se repitieran** (págs. 152 y 153).
 - Advertía que el río Combarbalá podía inundar sus riberas; nombraba El Molino (págs.
@@ -64,11 +66,19 @@ En la ciudad, según la memoria de 2014 (lo que dice puede haber cambiado):
   Cantera, Manzano, Rodeo, Arrayán, La Loba, Los Manantiales, Molloca y
   Tortolilla, y otras sin nombre (pág. 120).
 
+Sobre derrumbes, la memoria se contradice: reconocía un área susceptible a
+remociones al surponiente de la localidad (pág. 64), y en otra parte decía que
+la forma del terreno no permitía ese riesgo (pág. 151). **No des por hecho que
+las laderas sean seguras.**
+
 El informe de Limarí marcaba para Combarbalá flujos, desborde de cauces y procesos
 de laderas (tabla en la pág. 7-64). **Una casilla sin marcar no significa que no
 haya peligro.**
 
-En la comuna, no solo en la ciudad, SERNAGEOMIN vio en julio de 2022 (págs. 64 a
+En la comuna, no solo en la ciudad, SERNAGEOMIN recogía como puntos críticos
+los esteros Cogotí y Chépica, con peligro de flujos, y las localidades de El
+Durazno y Chépica y las rutas D-779 y D-71 (cuesta La Viuda), con peligro de
+deslizamientos y caída de rocas (2022, pág. 11). Además vio en julio de 2022 (págs. 64 a
 78):
 
 - Activadas las quebradas Media Luna, El Huacho y Grande, entre otras.

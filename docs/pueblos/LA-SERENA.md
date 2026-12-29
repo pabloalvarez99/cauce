@@ -69,8 +69,9 @@ En la ciudad, según el estudio comunal:
   de la ruta 5 norte (pág. 36).
 
 **El plan intercomunal marcaba más que el estudio comunal** en tres quebradas
-(pág. 37). Que tu calle quede fuera de una línea no dice que no te puedas
-inundar:
+(pág. 37). El estudio comunal dice que ese plan intercomunal se publicó en el
+Diario Oficial el 10 de abril de 2019 (pág. 35); no comprobamos si sigue igual.
+Que tu calle quede fuera de una línea no dice que no te puedas inundar:
 
 - Al norte del río, la que va desde Agua Salada a la caleta San Pedro: el estudio
   comunal no la reconocía.
@@ -84,6 +85,9 @@ calles de la ciudad. No lo comprobamos.
 
 En el resto de la comuna:
 
+- SERNAGEOMIN recogía como puntos críticos la **quebrada Santa Gracia**, en los
+  sectores Islón y Pelícana, con peligro de flujos, y la desembocadura y las
+  riberas del río Elqui, con peligro de flujos e inundación (2022, pág. 10).
 - El estudio muestra un flujo de detritos en la **quebrada Lambert**, cerca de El
   Islón, y dice haber visto señales de flujos en algunas quebradas y en el río
   Elqui (pág. 17).
