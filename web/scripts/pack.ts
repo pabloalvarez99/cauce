@@ -1,11 +1,12 @@
 // Packs computed frames for the page. The input is one byte per cell (water class),
 // frame after frame, every 1/144 of the event; an unfinished run is accepted.
 // node scripts/pack.ts <event id> <rain factor> <frames.raw>
-import { createHash } from "node:crypto";
+// <frames.raw>.sha256 must hold the fingerprint taken when computing (scripts/inputs.ts).
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { packAsync } from "../src/frames.ts";
 import { parseScene } from "../src/scene.ts";
+import { eventSha } from "./inputs.ts";
 
 const [id, factor, raw] = process.argv.slice(2);
 const dir = join(import.meta.dirname, "../../data/events", id!);
@@ -17,10 +18,11 @@ const count = Math.floor(bytes.length / cells);
 if (!count) throw new Error("no complete frame");
 const frames = Array.from({ length: count }, (_, i) => bytes.subarray(i * cells, (i + 1) * cells));
 const name = `frames-${Math.round(Number(factor) * 100)}`;
-const inputs = createHash("sha256").update(json).update(readFileSync(join(dir, scene.terrain.file)));
+const made = readFileSync(`${raw}.sha256`, "utf8").trim();
+if (made !== eventSha(dir)) throw new Error("these frames were computed from other inputs");
 writeFileSync(join(dir, `${name}.bin`), await packAsync(frames));
 writeFileSync(
   join(dir, `${name}.json`),
-  JSON.stringify({ factor: Number(factor), frames: count, inputs_sha256: inputs.digest("hex") }),
+  JSON.stringify({ factor: Number(factor), frames: count, inputs_sha256: made }),
 );
 console.log(`${name}: ${count} frames`);

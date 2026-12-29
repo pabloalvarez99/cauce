@@ -2,13 +2,13 @@
 // node scripts/frames.ts <event id> <rain factor> [work dir]
 // Frames are written as they are computed (raw, one byte per cell) and, at the end,
 // packed next to the scene: XOR with the previous frame, then gzip.
-import { createHash } from "node:crypto";
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { packAsync } from "../src/frames.ts";
 import { decodeTerrain, parseScene } from "../src/scene.ts";
 import { classify } from "../src/water.ts";
 import { makeEngine } from "../src/wasm-engine.ts";
+import { inputsSha } from "./inputs.ts";
 
 const FRAMES = 144;
 const [id, factorArg = "1", work = join(import.meta.dirname, "../../target/frames")] = process.argv.slice(2);
@@ -25,6 +25,8 @@ mkdirSync(work, { recursive: true });
 const name = `frames-${Math.round(factor * 100)}`;
 const raw = join(work, `${id}-${name}.raw`);
 writeFileSync(raw, "");
+const inputs = inputsSha(scene, terrainBytes);
+writeFileSync(`${raw}.sha256`, inputs);
 const frames: Uint8Array[] = [];
 const start = Date.now();
 for (let i = 0; i <= FRAMES; i++) {
@@ -43,6 +45,6 @@ writeFileSync(
   JSON.stringify({
     factor,
     frames: frames.length,
-    inputs_sha256: createHash("sha256").update(json).update(terrainBytes).digest("hex"),
+    inputs_sha256: inputs,
   }),
 );
