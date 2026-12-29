@@ -8,8 +8,13 @@ Lo que SENAPRED pide hacer, en <https://senapred.cl/aluviones/>: «Si debes
 evacuar, hazlo hacia lugares que la autoridad haya definido como Puntos de
 Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.»
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
+sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas bajan a la ciudad desde los cerros, donde puede
@@ -21,7 +26,8 @@ una frase oficial que lo diga así.
 - **No pudimos abrir un plano oficial vigente de evacuación por aluvión**, así
   que no sabemos qué puntos de encuentro define hoy. Pídelo en la municipalidad
   o a SENAPRED.
-- **El plano de tsunami no sirve para un aluvión.** La página municipal
+- **Un plano o un punto de tsunami no confirma ni una ruta ni un punto para
+  aluviones.** La página municipal
   «[Planos de Evacuación](https://municipalidaddeantofagasta.cl/index.php/campanas/planos-de-evacuacion)»
   muestra planos de tsunami; no encontramos ahí uno de aluviones.
 - SENAPRED tenía en su sitio un plano de «remoción en masa» de Antofagasta

@@ -12,8 +12,13 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **En la comuna de Vicuña han bajado aluviones que causaron muertes. De la ciudad
 misma encontramos poco, y eso no quiere decir que haya poco peligro.**
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
+sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: el informe del plan intercomunal dice que gran parte de los
@@ -70,7 +75,9 @@ que esté protegido.**
 - Julio de 2022: la quebrada La Marquesa se activó. En La Marquesa y Nueva
   Talcuna las obras evitaron daño en la zona poblada **en ese evento**; los
   badenes del acceso a La Marquesa no se pudieron cruzar en lo peor de las
-  lluvias (pág. 26).
+  lluvias (pág. 26). Que las obras sirvieran esa vez no dice
+  que aguanten otra.
+  **No cruces un badén con agua, tampoco cuando amaina.**
 - Julio de 2026: el MOP registra en la comuna nuevos aluviones que dificultaban
   el acceso
   ([noticia del 21 de julio](https://www.mop.gob.cl/biministro-louis-de-grange-no-dejaremos-de-trabajar-hasta-recuperar-la-conectividad-en-las-regiones-de-atacama-y-coquimbo/)).

@@ -9,8 +9,14 @@ INDEX = FOLDER / "README.md"
 TOWNS = sorted(set(FOLDER.glob("*.md")) - {INDEX})
 SENAPRED_END = "aléjate del curso de ríos, esteros y quebradas.»"
 UNKNOWN_POINT = (
-    "Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál es, "
-    "no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas."
+    "Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu sector, "
+    "no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de las calles "
+    "por donde baje agua o barro. No las cruces, ni a pie ni en auto."
+)
+UNKNOWN_POINT_EN = (
+    "If you have to leave and do not know of a Meeting Point for mudflows in your area, "
+    "do not wait to find out: move away now from rivers, streams and ravines, and from "
+    "streets where water or mud is coming down. Do not cross them, on foot or by car."
 )
 
 
@@ -62,6 +68,16 @@ class TownDocs(unittest.TestCase):
 
     def test_the_index_says_what_to_do_without_a_known_meeting_point(self):
         self.assertIn(UNKNOWN_POINT, flat(INDEX).partition(SENAPRED_END)[2])
+
+    def test_the_evacuation_page_gives_the_sentence_in_both_languages(self):
+        said = flat(ROOT / "EVACUATION.md")
+        self.assertIn(UNKNOWN_POINT, said)
+        self.assertIn(UNKNOWN_POINT_EN, said)
+
+    def test_the_web_page_says_the_same_sentence_as_the_documents(self):
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        self.assertIn(UNKNOWN_POINT, texts)
+        self.assertIn(UNKNOWN_POINT_EN, texts)
 
     def test_every_page_says_what_we_do_not_know(self):
         for page in [INDEX, *TOWNS]:

@@ -13,8 +13,13 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 quebradas, también dentro del área urbana de La Serena, no solo en el
 interior.**
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
+sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: el informe del plan intercomunal dice que gran parte de los
@@ -22,8 +27,8 @@ cursos de agua del valle del Elqui nacen en la precordillera y la cordillera
 (pág. 106). No encontramos, en los documentos que abrimos, una frase sobre
 lluvia lejana para La Serena.
 
-Un plano de evacuación por tsunami no sirve por sí solo para un aluvión: pregunta
-para qué amenaza es cada plano.
+Un plano o un punto de tsunami no confirma ni una ruta ni un punto para
+aluviones. Pregunta para qué amenaza es cada plano.
 
 ## Planos de evacuación
 
@@ -41,8 +46,8 @@ Islón, en la comuna; no pudimos abrirlo. Ver
   No comprobamos si rige hoy. **No uses sus figuras como plano de evacuación.**
 - SEREMI MINVU Región de Coquimbo (2024),
   [informe ambiental complementario del Plan Regulador Intercomunal de Elqui](https://eae.mma.gob.cl/storage/documents/02_IAC_PRI_ELQUI.pdf.pdf).
-  De un plan en trámite; no comprobamos si ya rige. Las páginas son las
-  impresas.
+  Es del estudio para actualizar el plan de 2019; no
+  comprobamos si el nuevo ya rige. Las páginas son las impresas.
 - SERNAGEOMIN (2022),
   [remociones en masa y activación de quebradas de julio de 2022 en la región de Coquimbo](https://repositorio.sernageomin.cl/items/0edebcf1-d985-4eb4-a99a-1f72b3b85521).
   Cuenta solo los puntos que visitó; dice que no descarta que pasara en otros, y
@@ -70,7 +75,9 @@ En la ciudad, según el estudio comunal:
 
 **El plan intercomunal marcaba más que el estudio comunal** en tres quebradas
 (pág. 37). El estudio comunal dice que ese plan intercomunal se publicó en el
-Diario Oficial el 10 de abril de 2019 (pág. 35); no comprobamos si sigue igual.
+Diario Oficial el 10 de abril de 2019 (pág. 35). El informe de 2024 es del estudio para
+actualizarlo y todavía lo daba como vigente.
+**No sabemos cuál rige hoy; pregunta en la municipalidad.**
 Que tu calle quede fuera de una línea no dice que no te puedas inundar:
 
 - Al norte del río, la que va desde Agua Salada a la caleta San Pedro: el estudio
@@ -82,6 +89,7 @@ Que tu calle quede fuera de una línea no dice que no te puedas inundar:
 
 El estudio comunal explicaba la diferencia por su mayor detalle y por las obras y
 calles de la ciudad. No lo comprobamos.
+**Que haya obras no significa que no haya peligro.**
 
 En el resto de la comuna:
 
@@ -93,7 +101,7 @@ En el resto de la comuna:
   Elqui (pág. 17).
 - En julio de 2022, la **quebrada Santa Gracia** cortó la ruta D-305
   (SERNAGEOMIN, pág. 27). Ese badén, en Islón, no tenía indicadores de altura
-  del agua. **No cruces un badén con agua.**
+  del agua. **No cruces un badén con agua, tampoco cuando amaina.**
 - El informe del plan intercomunal (2024) decía que había flujos en casi todos
   los cursos de agua y quebradas que llegan al río Elqui (pág. 107).
 

@@ -12,8 +12,13 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 **Sobre Maitencillo encontramos muy poco.** Eso no quiere decir que haya poco
 peligro.
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
+sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas y el río traen agua de lugares más altos. No

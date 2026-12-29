@@ -13,8 +13,17 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 Un plan de 2014 nombraba sobre todo avenida Oriente hacia el río, y no
 descartaba que se repitieran.**
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
+sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+
+En Combarbalá, según un plan de 2014, el agua y el barro bajaban por **avenida
+Oriente** en toda su extensión, y la zona de inundación que ese plan dibujó no
+incluía esas calles.
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: el río y las quebradas traen agua de lugares más altos, y en

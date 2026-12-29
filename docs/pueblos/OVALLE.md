@@ -11,8 +11,13 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Sobre Ovalle encontramos poco.** Eso no quiere decir que haya poco peligro.
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
+sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas y los ríos traen agua de lugares más altos. No
@@ -53,7 +58,7 @@ que esté protegido.**
 - En el resto de la comuna, SERNAGEOMIN registra en julio de 2022 flujos y
   quebradas activadas. Allí un vehículo
   fue arrastrado en la quebrada El Ingenio al intentar cruzar un badén (pág. 102).
-  **No cruces un badén con agua.**
+  **No cruces un badén con agua, tampoco cuando amaina.**
 
 ## En la ciudad, julio de 2022
 

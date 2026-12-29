@@ -30,8 +30,28 @@ From <https://senapred.cl/aluviones/>, read on 29 December 2026, in Spanish:
 Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y
 quebradas.»
 
-This project adds one sentence of its own, not SENAPRED's: «Si tienes que salir
-y no sabes si tu sector tiene un Punto de Encuentro, o cuál es, no esperes a
-averiguarlo: aléjate ya de ríos, esteros y quebradas.»
+In English (our translation): "If you must evacuate, do so to places designated
+by authorities as Meeting Points. If none are indicated, move away from river
+courses, streams, and ravines."
+
+For drivers, the same page says: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.» In English (our
+translation): "If you are driving and reach an area affected by the mudflow, do
+not cross it, and move away."
+
+## What this project adds
+
+This is our own advice, not SENAPRED's: "If you have to leave and do not know of
+a Meeting Point for mudflows in your area, do not wait to find out: move away now
+from rivers, streams and ravines, and from streets where water or mud is coming
+down. Do not cross them, on foot or by car."
+
+In Spanish: «Si tienes que salir y no conoces un Punto de Encuentro para
+aluviones en tu sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y
+quebradas, y de las calles por donde baje agua o barro. No las cruces, ni a pie
+ni en auto.»
+
+A tsunami map or meeting point confirms neither a route nor a meeting point for
+mudflows.
 
 A draft request for the plans, not sent: [SOLICITUD_PLANOS.md](SOLICITUD_PLANOS.md).

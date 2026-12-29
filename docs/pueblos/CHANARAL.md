@@ -9,8 +9,13 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
+sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en marzo de 2015 llovió 24,3 mm en Chañaral y 92,5 mm en la
@@ -21,8 +26,9 @@ precordillera (Garrido y otros, 2015, pág. 781).
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Chañaral,
 según copias archivadas de julio a septiembre de 2026. Hoy su biblioteca pide
 solicitar copia. **Pide el plano vigente en la Municipalidad de Chañaral o a
-SENAPRED.** No lo abrimos ni sabemos su fecha. Un plano de tsunami no sirve para
-un aluvión. Ver también [EVACUATION.md](../../EVACUATION.md).
+SENAPRED.** No lo abrimos ni sabemos su fecha. Un plano o un punto de tsunami no
+confirma ni una ruta ni un punto para aluviones. Ver también
+[EVACUATION.md](../../EVACUATION.md).
 
 En 2015, SERNAGEOMIN propuso zonas de evacuación, campamento y acopio. No las
 copiamos: eran propuestas de entonces y
