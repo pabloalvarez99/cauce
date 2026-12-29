@@ -22,7 +22,7 @@ SCOPE = {"lugar": "nombra este lugar", "sector": "nombra el sector o la quebrada
 
 
 def read(path):
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -52,10 +52,10 @@ def table():
 def main():
     path, text = ROOT / "data/towns/history.csv", table()
     if "--check" in sys.argv[1:]:
-        if path.read_text() != text:
+        if path.read_text(encoding="utf-8") != text:
             sys.exit("data/towns/history.csv is not what data/history.csv gives")
         return
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
