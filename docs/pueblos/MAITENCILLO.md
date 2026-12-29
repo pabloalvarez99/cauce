@@ -43,7 +43,7 @@ informa cortes de caminos y localidades aisladas en la comuna, sin decir si
 Maitencillo fue una.
 
 Esta no es la lista de todos los eventos. Ver también
-[data/history.csv](../../data/history.csv).
+[data/towns/history.csv](../../data/towns/history.csv).
 
 ## Nuestro mapa
 
