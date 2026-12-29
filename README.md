@@ -106,7 +106,8 @@ control, each control has a name and each slider a value in words, text at 200 %
 fits a 320 px screen and keeps AA contrast. On a simulated 3G link (400 ms,
 50 kB/s) with the main thread slowed six times it also requires the warning
 within 5 s, the map within 20 s, under 700 kB, and a reload with the server
-gone. It has not been tried with a real screen reader or on a real phone.
+gone. Those 700 kB save the town maps of Atacama only; the maps of another
+region are saved when it is picked. It has not been tried with a real screen reader or on a real phone.
 
 ## Run
 

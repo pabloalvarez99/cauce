@@ -1,5 +1,6 @@
 // A cheap phone on a bad signal: CPU six times slower and a slow 3G link.
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { launch, sleep } from "../../scripts/chromium.ts";
@@ -33,6 +34,14 @@ test("the first visit is light enough and the page then opens with no signal", a
   const kb = site.sent() / 1000;
   t.diagnostic(`words ${words.toFixed(1)} s, map ${map.toFixed(1)} s, saved for offline ${saved.toFixed(1)} s, ${kb.toFixed(0)} kB`);
 
+  // Picking another region saves its maps too.
+  await browser.evaluate(`(() => { const r = document.getElementById("region"); r.value = "coquimbo"; r.dispatchEvent(new Event("change")); })()`);
+  const kept = `caches.keys().then(async ([k]) => (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/towns/coquimbo/")).length)`;
+  const coquimbo = readdirSync(join(import.meta.dirname, "../../dist/towns/coquimbo")).length;
+  // Asked now and then: counting the cache all the time slows the phone being measured.
+  for (let i = 0; i < 30 && (await browser.evaluate<number>(kept)) < coquimbo; i++) await sleep(2000);
+  assert.equal(await browser.evaluate<number>(kept), coquimbo);
+
   site.close();
   // Without the browser's own cache, only what the service worker saved is left.
   await browser.send("Network.enable");
@@ -43,6 +52,13 @@ test("the first visit is light enough and the page then opens with no signal", a
   // A town never looked at while there was signal still has its map.
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
   await until("!document.getElementById('town-figure').hidden");
+  // So does one of the region picked while there was signal. A region never picked says its map is not there.
+  const first = (region: string) =>
+    browser.evaluate(`(() => { const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change")); const s = document.getElementById("town"); s.selectedIndex = 1; s.dispatchEvent(new Event("change")); })()`);
+  await first("coquimbo");
+  await until("!document.getElementById('town-figure').hidden");
+  await first("antofagasta");
+  await until("document.getElementById('town-unsaved').checkVisibility() && document.getElementById('town-figure').hidden");
 
   assert.ok(words <= 5, `words took ${words} s`);
   assert.ok(map <= 20, `map took ${map} s`);
