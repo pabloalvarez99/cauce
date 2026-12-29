@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { strings } from "../src/i18n.ts";
+import { channelCheck, fill } from "../src/channel.ts";
 import { channel, decodeTown } from "../src/town-map.ts";
 import { groupTowns } from "../src/towns.ts";
 
@@ -54,4 +55,21 @@ test("the emergency numbers and their names are the ones of data/emergency.csv",
   const named = Object.entries(strings.es).filter(([k]) => /^n\d+$/.test(k)).map(([k, v]) => [k.slice(1), v]);
   assert.deepEqual(rows.map((r) => [r[0], r[1]]).sort(), named.sort());
   assert.deepEqual(Object.keys(strings.en).sort(), Object.keys(strings.es).sort());
+});
+
+test("the header's numbers and the comparison with the official map say what QUEBRADAS.md says", () => {
+  const flat = page.replaceAll("**", "").replace(/\s+/g, " ");
+  const s = strings.es;
+  const day = read("data/emergency.csv").trim().split("\n")[1]!.split(",").at(-1)!.split("-").reverse().join("-");
+  for (const n of ["131", "132", "133", "130", "134", "137"]) assert.ok(flat.includes(`${n} ${s[`s${n}` as keyof typeof s]}`), n);
+  assert.ok(flat.includes(`consultados el ${day}`));
+  const check = channelCheck(read("data/towns/channel-check.csv"));
+  // The page's sentence without its bracketed words, which QUEBRADAS.md spells its own way.
+  const said = fill(s.channelAll, { places: check.places, ...check.total });
+  for (const part of [`en ${check.places} poblados`, `de ${check.total.computed} tramos calculados, ${check.total.match} coinciden`, `${check.total.extra} no están`, `de ${check.total.official} cauces`, `${check.total.missing} no aparecen`, "no comprobado"]) {
+    assert.ok(said.includes(part), part);
+    assert.ok(flat.includes(part), part);
+  }
+  assert.equal(check.towns.get("CHAÑARAL/CHAÑARAL")!.missing, 1);
+  assert.ok(!check.towns.has("DIEGO DE ALMAGRO/EL SALVADOR"));
 });

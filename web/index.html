@@ -13,6 +13,7 @@
       <p class="brand"><b>cauce</b> <span data-t="tagline">Qué quebradas y ríos despiertan con la lluvia</span></p>
       <button id="lang" type="button">English</button>
     </header>
+    <p id="sos"></p>
     <p class="warning">
       <span data-t="past">Solo eventos pasados. Esto no es un aviso de peligro.</span>
       <a href="https://senapred.cl/" data-t="official">En una emergencia sigue a SENAPRED</a>
@@ -78,6 +79,8 @@
       <section id="towns" aria-labelledby="towns-title" tabindex="-1">
         <h2 id="towns-title" data-t="townsAsk"></h2>
         <p data-t="townsWhat"></p>
+        <p class="note" data-t="townsOrder"></p>
+        <p id="channel-all"></p>
         <label class="pick"><span data-t="townsPick"></span>
           <select id="town"></select></label>
         <p class="absent" data-t="townsAbsent"></p>
@@ -85,6 +88,7 @@
           <h3 id="town-name"></h3>
           <p id="town-group" class="reading"></p>
           <p id="town-how"></p>
+          <p><span id="town-channel"></span> <a href="https://www.bcn.cl/siit/mapas_vectoriales" data-t="channelSource"></a></p>
           <figure id="town-figure" hidden>
             <canvas id="town-map" role="img"></canvas>
             <figcaption data-t="townsLegend"></figcaption>

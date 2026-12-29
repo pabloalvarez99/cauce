@@ -5,6 +5,7 @@ import { after, before, test } from "node:test";
 import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
 import { DIST, halfUnseen, withWater } from "./fixture.ts";
 import { SAFETY } from "./safety-texts.ts";
+import { TIMES } from "../times.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -96,6 +97,9 @@ test("safety texts: a town picked, on screen and on its printed sheet", async (t
         // The sheet is the town and what to do, not the rest of the page.
         assert.equal(await browser.evaluate("['event','dam','town','print','lang'].some((id) => document.getElementById(id).checkVisibility())"), false);
         await browser.send("Emulation.setEmulatedMedia", { media: "" });
+        // Outside an event's own story, hidden or not, no travel time of a past flood.
+        const outside = await browser.evaluate<string>("(() => { const b = document.body.cloneNode(true); b.querySelector('#event').remove(); return b.textContent; })()");
+        assert.doesNotMatch(outside, TIMES, `${lang}, ${group}`);
       }
     }
   }

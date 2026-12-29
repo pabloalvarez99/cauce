@@ -10,6 +10,8 @@ import { decodeTown, drawTown, type TownMeta } from "./town-map.ts";
 import { gunzipped } from "./frames.ts";
 import townsCsv from "../../data/towns/atacama-places.csv?raw";
 import numbersCsv from "../../data/emergency.csv?raw";
+import checkCsv from "../../data/towns/channel-check.csv?raw";
+import { channelCheck, fill } from "./channel.ts";
 import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
@@ -22,8 +24,9 @@ const towns = groupTowns(townsCsv, studiesCsv);
 // Names come from i18n in both languages (test/towns.test.ts holds them to the file).
 const numbers = numbersCsv.trim().split(/\r?\n/).slice(1).map((row) => {
   const cells = row.split(",");
-  return { number: cells[0]!, source: cells.at(-2)! };
+  return { number: cells[0]!, source: cells.at(-2)!, consulted: cells.at(-1)! };
 });
+const check = channelCheck(checkCsv);
 const townInput = $<HTMLSelectElement>("town");
 const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps/*/meta.json", { eager: true, import: "default" }))
   .map(([path, meta]) => ({ slug: path.split("/").at(-2)!, meta }));
@@ -65,7 +68,7 @@ let shown = 0;
 let timer: number | undefined;
 
 /** Replaces a list only when what it says has changed, so focus stays where it was. */
-function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLLIElement): void {
+function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLElement): void {
   const list = $(id);
   const key = JSON.stringify(rows);
   if (list.dataset.key === key) return;
@@ -100,6 +103,8 @@ function renderTown(): void {
   setText($("town-name"), `${town.place} (${town.comuna})`);
   setText($("town-group"), heading[group]);
   setText($("town-how"), how[group]);
+  const counts = check.towns.get(`${town.comuna}/${town.place}`);
+  setText($("town-channel"), counts ? fill(s.channelTown, counts) + (counts.missing ? ` ${s.channelMissing}` : "") : s.channelNot);
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
   mapTown(town.place, town.comuna).catch((e) => {
     console.error(e);
@@ -127,6 +132,15 @@ function render(): void {
     setText(el, s[el.dataset.t as keyof typeof s]);
   }
   setText($("lang"), s.other);
+  setText($("channel-all"), fill(s.channelAll, { places: check.places, ...check.total }));
+  const day = numbers[0]!.consulted;
+  const date = lang === "es" ? day.split("-").reverse().join("-") : day;
+  rebuild("sos", [[fill(s.sos, { date })], ...numbers.map(({ number }) => [`${number} ${s[`s${number}` as keyof typeof s]}`, number])], ([text, number]) => {
+    const el = document.createElement(number ? "a" : "span");
+    if (number) (el as HTMLAnchorElement).href = `tel:${number}`;
+    el.textContent = text!;
+    return el;
+  });
   rebuild(
     "numbers",
     numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),

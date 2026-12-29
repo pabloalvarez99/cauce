@@ -88,6 +88,7 @@ select { font: inherit; color: inherit; background: var(--paper); border: 1px so
 #ravine li { margin-bottom: .35rem; }
 #numbers a[href^="tel"] { font-weight: 700; }
 #numbers .source { font-size: .85rem; color: var(--soft); }
+#sos { display: flex; flex-wrap: wrap; gap: .1rem .9rem; font-size: .85rem; margin: .5rem 0; }
 .stay { font-weight: 600; overflow-wrap: anywhere; }
 .warning a { display: inline-block; margin-right: 1rem; }
 figure { margin: 0; }
@@ -141,12 +142,15 @@ input[type="checkbox"] { accent-color: var(--ink); }
   body.town h2, body.town #ravine h3, body.town #towns h3, body.town h4 { margin: .5rem 0 .15rem; break-after: avoid; }
   body.town #towns h3 { font-size: 1.4rem; }
   body.town .note { font-size: 8pt; }
-  body.town #town-map { filter: none; max-height: 80mm; }
+  body.town #town-map { filter: none; max-height: 68mm; }
   body.town #town-figure { margin: .25rem 0; }
   /* Front: the town. Back: what to do, so it is never cut in two. */
   body.town #ravine { break-before: page; border-top: 0; font-size: 12pt; }
   body.town li { margin: 0; break-inside: avoid; }
   body.town #town-docs a::after { font-size: 7.5pt; }
+  /* The list is not on paper, nor what is said about it; the town's own count is. */
+  body.town #channel-all, body.town [data-t="townsOrder"] { display: none; }
+  body.town #sos { font-size: 9.5pt; margin: .25rem 0; }
   body.town #numbers .source::after { content: " " attr(href); font-size: 7pt; overflow-wrap: anywhere; }
   body.town #towns a[href^="http"]::after, body.town #ravine > p:last-child a::after { content: " " attr(href); overflow-wrap: anywhere; }
 }
