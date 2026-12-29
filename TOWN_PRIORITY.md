@@ -40,10 +40,13 @@ published and searched than about the place.
 
 Decided on 2026-12-29, **after seeing the list below**. The rule above still
 says which ten; it does not say in what order they are worked. That is by
-`people_within_200_m`, more first: Antofagasta, Tierra Amarilla, Diego de
-Almagro, Chañaral Alto, Los Loros, El Salado, El Tránsito, Paipote, Taltal,
-Nantoco. Nantoco stays in the list. Antofagasta's count uses the official
-network only.
+`people_within_200_m`, more first: Ovalle, Antofagasta, Tierra Amarilla, Diego
+de Almagro, Los Loros, El Salado, El Tránsito, Paipote, Taltal, Nantoco. Nantoco
+stays in the list. Antofagasta's count uses the official network only.
+
+Changed later on 2026-12-29: two published records were found for Ovalle, so the
+rule now places it among the ten and leaves Chañaral Alto out. Chañaral Alto
+already has its document, which stays.
 
 ## The next ten (a proposal, not yet decided)
 
@@ -51,25 +54,24 @@ Written on 2026-12-29 for places with no document of their own yet. Printed by
 `scripts/town-priority --next`. First the places a record names, then places with
 records about their comuna only; within each, more people first. A record is a
 date in `data/towns/history.csv`, which is far from complete. "Within 200 m" is
-the distance to a watercourse or river, not a hazard level. Copiapó and Chañaral
-have an event worked in `data/events` but no document saying what to read.
+the distance to a watercourse or river, not a hazard level.
 
 | # | Place (comuna) | Dates naming the place | Dates about the comuna only | People within 200 m |
 |---|---|---|---|---|
-| 1 | COPIAPÓ (COPIAPÓ) | 3 | 0 | 92707 |
-| 2 | CHAÑARAL (CHAÑARAL) | 2 | 1 | 4044 |
-| 3 | QUEBRADA EL JILGUERO (VALLENAR) | 1 | 1 | 229 |
-| 4 | SERÓN (RÍO HURTADO) | 1 | 0 | 182 |
-| 5 | MAITENCILLO (FREIRINA) | 1 | 1 | 169 |
-| 6 | HUATULAME (MONTE PATRIA) | 1 | 0 | 41 |
-| 7 | LA SERENA (LA SERENA) | 0 | 1 | 51017 |
-| 8 | VALLENAR (VALLENAR) | 0 | 2 | 11176 |
-| 9 | VICUÑA (VICUÑA) | 0 | 2 | 5078 |
-| 10 | COMBARBALÁ (COMBARBALÁ) | 0 | 1 | 2898 |
+| 1 | OVALLE (OVALLE) | 2 | 0 | 18407 |
+| 2 | QUEBRADA EL JILGUERO (VALLENAR) | 1 | 1 | 229 |
+| 3 | SERÓN (RÍO HURTADO) | 1 | 0 | 182 |
+| 4 | MAITENCILLO (FREIRINA) | 1 | 1 | 169 |
+| 5 | HUATULAME (MONTE PATRIA) | 1 | 0 | 41 |
+| 6 | LA SERENA (LA SERENA) | 0 | 1 | 51017 |
+| 7 | VALLENAR (VALLENAR) | 0 | 2 | 11176 |
+| 8 | VICUÑA (VICUÑA) | 0 | 2 | 5078 |
+| 9 | COMBARBALÁ (COMBARBALÁ) | 0 | 1 | 2898 |
+| 10 | TOCOPILLA (TOCOPILLA) | 0 | 1 | 2791 |
 
-Coquimbo (45,302 people within 200 m), Ovalle (18,407) and Caldera (7,210) are
-left out only because the table has no record for them. That is a gap in our
-search, not a sign that nothing happened there.
+Coquimbo (45,302 people within 200 m) and Caldera (7,210) are left out only
+because the table has no record for them. That is a gap in our search, not a sign
+that nothing happened there.
 
 ## The first ten
 
@@ -88,5 +90,5 @@ links of SERNAGEOMIN are catalogue records. People: INE, Censo 2024.
 | 6 | PAIPOTE (COPIAPÓ) | names the place | [2017-01-23](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650) | not found | 209 |
 | 7 | TALTAL (TALTAL) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 106 |
 | 8 | NANTOCO (TIERRA AMARILLA) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 0 |
-| 9 | ANTOFAGASTA (ANTOFAGASTA) | names the place | [1991-06-18](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=261133) | [found](https://municipalidaddeantofagasta.cl/phocadownload/planregulador/MemoriaExplicativaParte1.pdf) | 15514 |
-| 10 | CHAÑARAL ALTO (MONTE PATRIA) | names the place | [2026-07-21](https://www.mop.gob.cl/biministro-louis-de-grange-no-dejaremos-de-trabajar-hasta-recuperar-la-conectividad-en-las-regiones-de-atacama-y-coquimbo/) | [found](http://200.54.71.195:8050/mpatria/Plan_Regulador/2025/Memoria_Explicativa/01_MPA_Estudios_Especialidades/01_03_MPA_Fundado_Riesgos_24_12_23.pdf) | 1805 |
+| 9 | OVALLE (OVALLE) | names the place | [2026-07](https://www.minvu.gob.cl/noticia/ministro-ivan-poduje-mantiene-despliegue-en-la-region-de-coquimbo-para-enfrentar-emergencia-por-sistema-frontal/) | [found](https://eae.mma.gob.cl/storage/documents/02_IA_PRI_Limari.pdf.pdf) | 18407 |
+| 10 | ANTOFAGASTA (ANTOFAGASTA) | names the place | [1991-06-18](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=261133) | [found](https://municipalidaddeantofagasta.cl/phocadownload/planregulador/MemoriaExplicativaParte1.pdf) | 15514 |
