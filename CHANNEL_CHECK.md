@@ -118,3 +118,29 @@ preferred to a hidden watercourse, and are counted.
   Talca, Panguecillo, Caleta Hornos, Huasco Bajo, Rivadavia.
 - The choice is not revised after seeing the check. All other places are compared
   afterwards and reported, whatever they show.
+
+### What that rule gave
+
+It chose 0.5 km² with a 0 m floor. Tuning places: missing 15 → 6 of 24, extra
+14 → 66, share 11 % → 48 %. Check places: missing 1 → 0 of 6, extra 2 → 4, share
+31 % → **61 %**, above the 50 % cap: much of that gain may be luck. It was not
+adopted: the decision below replaced it.
+
+## The official network is the base (decided on 2026-12-29)
+
+The maps draw BCN's network first. Our computed line is only a complement, drawn
+differently and labelled «calculado, puede fallar». Antofagasta is published
+without our lines. Licence, read on 2026-12-29 on the
+[download page](https://www.bcn.cl/siit/mapas_vectoriales): «Las personas o
+instituciones pueden usar libremente esta información, señalando como fuente a la
+Biblioteca del Congreso Nacional de Chile»; the material is referential only.
+
+## Thresholds of 1 and 0.3 km²: rule fixed before computing them in all places
+
+- Thresholds 10 (today), 1 and 0.3 km², no valley floor. No choice is made here.
+- The measure and the 200 m of the first rule, unchanged, in **every** place of
+  the three regions. Reported: official channels found and missing, computed
+  channels that match and that are extra, and the share of the area within 200 m
+  of a computed line.
+- Already seen when writing this: 1 km² on the five tuning and five check places
+  above. 0.3 km² had not been computed anywhere.
