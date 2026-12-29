@@ -1,7 +1,7 @@
 # Qué dicen los documentos sobre aluviones, pueblo por pueblo
 
 **Si tu pueblo, tu calle, tu sector o tu quebrada no aparece aquí, no significa
-que estés a salvo.** Son solo catorce lugares, y ningún documento es un mapa de
+que estés a salvo.** Son solo quince lugares, y ningún documento es un mapa de
 riesgo ni un plan de evacuación. En una emergencia manda lo que digan SENAPRED y
 la municipalidad.
 
@@ -22,6 +22,7 @@ agua hasta donde estás. Cada documento dice en qué se apoya.
 | [Chañaral](CHANARAL.md) | La quebrada El Salado y Conchuelas, y una crecida de golpe en marzo de 2015 |
 | [Ovalle](OVALLE.md) | Poco: una tabla de un borrador y viviendas anegadas en 2026 |
 | [Quebrada El Jilguero (Vallenar)](EL-JILGUERO.md) | La quebrada arrastró barro en 2015; el poblado está sobre una terraza |
+| [Serón (Río Hurtado)](SERON.md) | Una quebrada cruza el centro; el informe se contradice sobre el río |
 | [Antofagasta](ANTOFAGASTA.md) | Las quebradas que nombran informes y planes, y las que en 2022 figuraban sin obras de control |
 | [Tierra Amarilla](TIERRA-AMARILLA.md) | La quebrada sobre cuyo cono está el pueblo, Carrizalillo, Nantoco y el río |
 | [Diego de Almagro](DIEGO-DE-ALMAGRO.md) | El río Salado, Caballo Muerto y lo que se recomendó |
