@@ -217,7 +217,7 @@ no map or data is copied. `covers_*` says when it rests on the catalogue title
 alone. We did not check that any document is still in force.
 
 Every place in the three `data/towns/*-places.csv` lists has at least one row:
-86 of 150 distinct comuna and place names have a document and 64 say `no
+97 of 150 distinct comuna and place names have a document and 53 say `no
 encontramos`. That means not found in what was searched (the SERNAGEOMIN
 catalogue by comuna, and web searches for regulatory plans), which was not
 exhaustive, least of all for the smaller places. It never means that no document
@@ -228,3 +228,11 @@ regulatory plans, and most describe one town inside a study of a whole comuna.
 
 Also not found, for those twelve: the official risk study of the Chañaral,
 El Salado, Diego de Almagro or Copiapó zoning plans.
+
+Links die. `scripts/check-links` opens each one, one at a time with a pause, and
+reports those that are broken, ask for a password, or (catalogue records) changed
+title. It also opens the files a catalogue record offers. On 2026-12-29 the
+files offered by 32 SERNAGEOMIN records answered 404; their rows say so, the
+script counts them apart and reports if one comes back. It stores nothing. It depends on other people's servers, so it is not in
+`ci.sh`: run it once a week. A file replaced by another PDF at the same address
+goes unnoticed.

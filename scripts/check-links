@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Open every link of data/official-maps.csv and say which ones no longer serve.
+
+Needs the network, so it is not part of ci.sh; run it once a week. It writes
+nothing to disk and sends no cookie, referrer or personal detail.
+
+    scripts/check-links [--table FILE] [--pause SECONDS]
+
+Exit code 0 when every link is fine, 1 otherwise.
+"""
+import argparse
+import csv
+import html
+import http.client
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+TABLE = Path(__file__).resolve().parent.parent / "data" / "official-maps.csv"
+AGENT = "link-check/1.0"
+READ = 512 * 1024
+LOGIN = re.compile(r"log[-_]?in|sign[-_]?in|wp-login|/auth/", re.I)
+
+
+KNOWN = "(error 404)"
+
+
+def is_record(url):
+    """A catalogue record: a page with a title of its own, not a file."""
+    return "opac-detail.pl" in url
+
+
+def plain(text):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split()).casefold()
+
+
+def judge(url, title, status, final, body):
+    """What is wrong with one answer, or None."""
+    if status in (401, 403):
+        return "LOCKED", f"HTTP {status}: asks for a password or refuses scripts"
+    if status == 429:
+        return "UNKNOWN", "HTTP 429: too many requests, try again later"
+    if status >= 400:
+        return "BROKEN", f"HTTP {status}"
+    if LOGIN.search(urllib.parse.urlsplit(final).path):
+        return "LOCKED", "sends to a login page"
+    if is_record(url):
+        found = re.search(rb'<h[12][^>]*class="title"[^>]*>(.*?)</h[12]>', body, re.S)
+        if not found:
+            return "CHANGED", "the record shows no title"
+        now = plain(found.group(1).decode("utf-8", "replace"))
+        if now != plain(title):
+            return "CHANGED", f"title is now: {now[:120]}"
+    elif not body.startswith(b"%PDF"):
+        if re.search(rb"""type=["']?password""", body, re.I):
+            return "LOCKED", "a page asking for a password instead of the file"
+        return "BROKEN", "answers with something that is not the PDF"
+    return None
+
+
+def attached(url, body):
+    """The files a catalogue record offers: a live record can point at a dead one."""
+    if not is_record(url):
+        return []
+    found = re.findall(rb"""href=["']([^"']+\.pdf)["']""", body, re.I)
+    return [urllib.parse.urljoin(url, html.unescape(one.decode("utf-8", "replace"))) for one in dict.fromkeys(found)]
+
+
+def fetch(url):
+    """Status, final address and the first bytes of the answer."""
+    safe = urllib.parse.quote(url, safe=":/?&=%#+,;@-._~()")
+    request = urllib.request.Request(safe, headers={"User-Agent": AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as answer:
+            return answer.status, answer.url, answer.read(READ)
+    except urllib.error.HTTPError as error:
+        error.close()
+        return error.code, url, b""
+
+
+def links(table):
+    """Each address once, with its title and the places that show it."""
+    found = {}
+    with open(table, newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row["url"]:
+                entry = found.setdefault(row["url"], (row["title"], []))
+                entry[1].append(row["place"])
+    return found
+
+
+def said_dead(table):
+    """Records whose row already tells the reader that the attached file does not open."""
+    with open(table, newline="", encoding="utf-8") as handle:
+        return {row["url"] for row in csv.DictReader(handle) if KNOWN in row.get("covers_es", "")}
+
+
+def check(table, pause, out=sys.stdout):
+    found = links(table)
+    asked = []
+
+    def ask(url, title):
+        if asked:
+            time.sleep(pause)
+        asked.append(url)
+        try:
+            status, final, body = fetch(url)
+        except (OSError, ValueError, http.client.HTTPException) as error:
+            return ("BROKEN", f"no answer: {getattr(error, 'reason', error)}"), b""
+        return judge(url, title, status, final, body), body
+
+    known = said_dead(table)
+    bad = files = old = 0
+    for url, (title, places) in sorted(found.items()):
+        wrong, body = ask(url, title)
+        problems = [(url, wrong)] if wrong else []
+        offered = [] if wrong else attached(url, body)
+        dead = []
+        for file in offered:
+            files += 1
+            wrong_file, _ = ask(file, title)
+            if wrong_file:
+                dead.append((file, (wrong_file[0], f"{wrong_file[1]}; file offered by {url}")))
+        if url not in known:
+            problems += dead
+        elif dead:
+            old += len(dead)
+        elif offered:
+            problems.append((url, ("CHANGED", "the table says its file does not open; it does now")))
+        for address, (word, why) in problems:
+            bad += 1
+            shown = ", ".join(places[:5]) + (f" and {len(places) - 5} more" if len(places) > 5 else "")
+            print(f"{word}  {address}\n  {why}\n  shown for: {shown}", file=out, flush=True)
+    records = sum(is_record(url) for url in found)
+    print(f"{len(found)} links and {files} attached files, {bad} with a problem, {old} dead files the table already tells about. Titles compared for {records} "
+          f"catalogue records; for the {len(found) - records} file links only that a PDF still comes back.", file=out)
+    return 1 if bad or not found else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--table", type=Path, default=TABLE)
+    parser.add_argument("--pause", type=float, default=3.0, help="seconds between requests")
+    args = parser.parse_args()
+    return check(args.table, args.pause)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
