@@ -142,21 +142,15 @@ test("the sheet for the door: every town fits one side and says what protects", 
 
 test("a town says first how many official watercourses the map misses", async (t) => {
   const site = await serve(DIST);
-  t.after(async () => {
-    await browser.send("Emulation.setEmulatedMedia", { media: "" });
-    site.close();
-  });
+  t.after(() => site.close());
   await open(site.url, "phone");
   await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
   const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Tramos que dibujamos y no están en ese mapa: 1. Lo nuestro es calculado, no comprobado en terreno. Contamos a 500 m o menos de las manzanas. Nuestro cálculo no ve todos los cauces.";
-  // Right under the town's name, on screen and on paper, and not in small print.
+  // Right under the town's name and its plan, and not in small print. The sheet for the
+  // door draws the official watercourses themselves (its own test).
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
-  for (const media of ["", "print"]) {
-    await browser.send("Emulation.setEmulatedMedia", { media });
-    assert.deepEqual(await browser.evaluate(where), [said, "town-name", true, false], media || "screen");
-  }
-  await browser.send("Emulation.setEmulatedMedia", { media: "" });
+  assert.deepEqual(await browser.evaluate(where), [said, "town-plan", true, false]);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
   assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 1 de 2 .*no están en ese mapa: 4\./);
 });
@@ -308,6 +302,9 @@ test("no town is told there is no watercourse where the official map has one wit
     const [, place, comuna] = /^(.*) \((.*)\)$/.exec(name)!;
     if (!towns.get(`${comuna}/${place}`)!.official) continue;
     assert.ok(group !== "none" && nearest, name);
+    // Under 300 m is near, never far; and the distance is rounded.
+    assert.doesNotMatch(sheet, /lejos|further|far from/i, name);
+    assert.match(nearest, /(menos de 100|unos \d+00) metros|(under 100|about \d+00) metres/, name);
     assert.doesNotMatch(sheet, /No encontramos uno|no encontró|No hallamos un cauce|We found none|found no watercourse/, name);
   }
 });
