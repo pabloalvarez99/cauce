@@ -2,6 +2,7 @@ import { setupDam } from "./dam-view.ts";
 import { WHOLE } from "./frames.ts";
 import { strings, type Lang } from "./i18n.ts";
 import { Chart } from "./paint.ts";
+import { SCENARIOS, spread, type Comparison } from "./range.ts";
 import type { Scene, Text } from "./scene.ts";
 import { setText } from "./text.ts";
 import type { Load, Message } from "./worker.ts";
@@ -9,7 +10,6 @@ import "./style.css";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const timeInput = $<HTMLInputElement>("time");
-const rainInput = $<HTMLInputElement>("rain");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
 
@@ -21,8 +21,6 @@ let chart: Chart | undefined;
 let frames: Extract<Message, { type: "frame" }>[] = [];
 let shown = 0;
 let timer: number | undefined;
-
-const rainFactor = () => factors[Number(rainInput.value)] ?? 1;
 
 /** Replaces a list only when what it says has changed, so focus stays where it was. */
 function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLLIElement): void {
@@ -72,19 +70,22 @@ function render(): void {
   $("partial").hidden = last + 1 >= WHOLE;
   setText($("partial"), last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm)));
   canvas.setAttribute("aria-label", `${s.map}: ${pick(scene.title)}`);
-  const factor = rainFactor();
-  setText($("factor"), factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`);
-  $("changed").hidden = factor === 1;
-  rainInput.setAttribute("aria-valuetext", $("factor").textContent!);
-
   rebuild(
     "places",
     scene.places.map((place, i) => {
-      const when = frame?.arrivals[i];
       // Frames are 20 minutes apart and the inflow timing was tuned: the hour is enough.
-      const hour = when == null ? "" : s.about.replace("{}", at(Math.round(when / 3600) * 3600, hm));
-      const value = when == null ? (last + 1 < WHOLE ? s.pending : s.dry) : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
-      return [place.name, value, when == null ? "" : "wet"];
+      const hour = (t: number) => {
+        const round = Math.round(t / 3600) * 3600;
+        return `${at(round, hm)} ${at(round, { weekday: "short", day: "numeric" })}`;
+      };
+      const { n, first, last: latest } = spread(frame?.arrivals.map((scenario) => scenario[i]!) ?? []);
+      const when = n && hour(first) !== hour(latest) ? s.between.replace("{}", hour(first)).replace("{}", hour(latest)) : n ? s.about.replace("{}", hour(first)) : "";
+      const value = n
+        ? `${s.reached.replace("{}", String(n))}: ${when}`
+        : last + 1 < WHOLE
+          ? s.pending
+          : s.dry;
+      return [place.name, value, n ? "wet" : ""];
     }),
     ([name, value, wet]) => {
       const li = document.createElement("li");
@@ -106,6 +107,31 @@ function render(): void {
       a.href = url!;
       a.textContent = name!;
       li.append(a, ` · ${about}`);
+      return li;
+    },
+  );
+  // Only events whose inflow nobody measured are published so far.
+  $("estimated").textContent = `${s.estimated} ${last < 0 ? "" : s.scenarios}`;
+  $("compare").hidden = !scores.length;
+  const share = (x: number) => Math.round(100 * x).toLocaleString(locale);
+  const sentence = (name: string, x: Comparison["model"]) =>
+    [name, s.scored.replace("{}", share(x.hit)).replace("{}", share(x.false)).replace("{}", x.csi.toLocaleString(locale, { maximumFractionDigits: 2 }))];
+  const middle = scores[SCENARIOS.indexOf(1)];
+  rebuild(
+    "scores",
+    middle
+      ? [
+          ...scores.map((c, i) => sentence(s.computation.replace("{}", SCENARIOS[i]!.toLocaleString(locale)), c.model)),
+          sentence(s.byFitted, middle.fitted),
+          sentence(s.byArea, middle.equal),
+          ...scores.map((c, i) => [s.verdict.replace("{}", SCENARIOS[i]!.toLocaleString(locale)), c.won ? s.weWin : s.simpleWins]),
+        ]
+      : [],
+    ([name, value]) => {
+      const li = document.createElement("li");
+      const label = document.createElement("b");
+      label.textContent = `${name}: `;
+      li.append(label, value!);
       return li;
     },
   );
@@ -133,6 +159,7 @@ function play(): void {
 }
 
 let factors: number[] = [];
+let scores: Comparison[] = [];
 
 function run(id: string): void {
   const first = !scene;
@@ -169,7 +196,7 @@ function run(id: string): void {
     }
     render();
   };
-  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor(), computed: factors.length > 0 } satisfies Load);
+  worker.postMessage({ id, base: new URL(base, location.href).href, factors } satisfies Load);
   render();
 }
 
@@ -177,27 +204,17 @@ async function start(): Promise<void> {
   let id = import.meta.env.DEV ? new URLSearchParams(location.search).get("event") : null;
   if (!id) {
     const response = await fetch(`${base}events/index.json`);
-    const index = (await response.json()) as { id: string; factors: number[] }[];
+    const index = (await response.json()) as { id: string; factors: number[]; scores: Comparison[] }[];
     id = index[0]?.id ?? null;
     factors = index[0]?.factors ?? [];
+    scores = index[0]?.scores ?? [];
   }
   if (!id) {
     status = "none";
     return render();
   }
-  const event = id;
-  // The slider walks over the computed scenarios only.
-  if (import.meta.env.DEV && event === "synthetic") factors = [0.5, 1, 1.5, 2];
-  rainInput.min = "0";
-  rainInput.max = String(factors.length - 1);
-  rainInput.step = "1";
-  rainInput.value = String(Math.max(0, factors.indexOf(1)));
-  $("rain-control").hidden = factors.length < 2;
-  rainInput.addEventListener("change", () => {
-    stop();
-    run(event);
-  });
-  run(event);
+  if (import.meta.env.DEV && id === "synthetic") factors = SCENARIOS;
+  run(id);
 }
 
 const renderDam = setupDam(() => lang);

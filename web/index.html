@@ -25,15 +25,16 @@
       <article id="event" class="sheet" hidden>
         <div class="when">
           <h1 id="title"></h1>
+          <p id="estimated" class="reading"></p>
           <p class="clock"><span id="hour" class="big"></span> <span id="day" class="under"></span></p>
         </div>
         <p id="partial" class="reading" hidden></p>
         <figure>
           <canvas id="chart" role="img"></canvas>
           <figcaption>
-            <span class="key k1" data-t="shallow"></span>
-            <span class="key k2" data-t="deep"></span>
-            <span class="key k3" data-t="veryDeep"></span>
+            <span class="key k1" data-t="inOne"></span>
+            <span class="key k2" data-t="inTwo"></span>
+            <span class="key k3" data-t="inThree"></span>
           </figcaption>
           <p class="nodata" data-t="noData" hidden></p>
           <label id="seen" hidden><input id="observed" type="checkbox" checked /> <span data-t="observed"></span></label>
@@ -47,9 +48,11 @@
           <h2 data-t="wakes"></h2>
           <ul id="places"></ul>
           <p class="note" data-t="unreached"></p>
-          <label class="amount" id="rain-control" for="rain"><span id="rain-name" data-t="rain"></span> <output id="factor"></output>
-            <input id="rain" aria-labelledby="rain-name" type="range" min="0.25" max="2" value="1" step="0.25" /></label>
-          <p id="changed" hidden data-t="changed"></p>
+        </section>
+        <section id="compare" hidden>
+          <h2 data-t="compare"></h2>
+          <p class="note" data-t="compareHow"></p>
+          <ul id="scores"></ul>
         </section>
         <section>
           <h2 data-t="limits"></h2>

@@ -2,6 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { publishable, type Packed } from "../src/range.ts";
 import { fingerprint } from "./inputs.ts";
 
 const from = join(import.meta.dirname, "../../data/events");
@@ -10,7 +11,7 @@ const to = join(import.meta.dirname, "../public/events");
 rmSync(to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
 
-// Rain factors computed ahead of time (scripts/frames.ts).
+// Rain factors computed ahead of time (scripts/pack.ts).
 const factorsOf = (id: string) =>
   readdirSync(join(from, id))
     .flatMap((f) => /^frames-(\d+)\.bin$/.exec(f)?.[1] ?? [])
@@ -24,14 +25,15 @@ const ids = existsSync(from)
       .sort()
   : [];
 // Frames from another terrain, forcing or engine must not be shown.
-for (const id of ids) {
-  const read = (name: string) => readFileSync(join(from, id, name));
+const packed = (id: string): Packed[] => {
   const now = fingerprint(join(from, id));
-  for (const factor of factorsOf(id)) {
-    const made = JSON.parse(read(`frames-${Math.round(factor * 100)}.json`).toString()) as { made_from?: string };
-    if (made.made_from !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
-  }
-}
+  return factorsOf(id).map((factor) => {
+    const file = join(from, id, `frames-${Math.round(factor * 100)}.json`);
+    const json = JSON.parse(readFileSync(file, "utf8")) as Packed & { made_from?: string };
+    if (json.made_from !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
+    return json;
+  });
+};
 
 const index = ids.map((id) => {
   const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as {
@@ -46,6 +48,9 @@ const index = ids.map((id) => {
   for (const file of [scene.terrain.file, ...(scene.observed ? [scene.observed.file] : [])]) {
     writeFileSync(join(to, id, `${file}.gz`), gzipSync(readFileSync(join(from, id, file)), { level: 9 }));
   }
-  return { id, title: scene.title, factors: factorsOf(id) };
+  // CAUCE_PREVIEW=1 lets an unfinished run be looked at on this machine; CI never sets it.
+  const computed = packed(id);
+  const scores = process.env.CAUCE_PREVIEW ? [] : publishable(computed);
+  return { id, title: scene.title, factors: factorsOf(id), scores };
 });
 writeFileSync(join(to, "index.json"), JSON.stringify(index));

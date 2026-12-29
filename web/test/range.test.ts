@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { combine, parseScore, publishable, spread } from "../src/range.ts";
+
+// The format of crates/scene/src/score.rs.
+const line = (name: string, hit: string, wrong: string, csi: string) =>
+  `${name.padEnd(28)} H      1 M      1 F      1 | hit rate ${hit} false alarm ratio ${wrong} CSI ${csi} | flooded unseen 0`;
+const text = [
+  "== maximum footprint",
+  line("model", "0.400", "0.700", "0.200"),
+  line("height <= 3.5 m (fitted)", "0.600", "0.500", "0.375"),
+  line("height <= 2.0 m (equal area)", "0.450", "0.650", "0.245"),
+  line("empty map", "0.000", "0.000", "0.000"),
+  "verdict: the simple method wins",
+].join("\n");
+
+test("three scenarios become a count per cell and a span of arrival times", () => {
+  const cells = (...v: number[]) => Uint8Array.from(v);
+  assert.deepEqual([...combine([cells(0, 0, 0, 1), cells(0, 0, 2, 3), cells(0, 1, 3, 3)])], [0, 1, 2, 3]);
+  assert.deepEqual(spread([null, 7200, 3600]), { n: 2, first: 3600, last: 7200 });
+  assert.equal(spread([null, null, null]).n, 0);
+});
+
+test("the comparison is read from the scorer and says who won", () => {
+  assert.deepEqual(parseScore(text), {
+    model: { hit: 0.4, false: 0.7, csi: 0.2 },
+    fitted: { hit: 0.6, false: 0.5, csi: 0.375 },
+    equal: { hit: 0.45, false: 0.65, csi: 0.245 },
+    won: false,
+  });
+  assert.throws(() => parseScore(text.replace("verdict:", "")));
+});
+
+test("an estimated event is published with all three scenarios, finished and scored, or not at all", () => {
+  const all = [0.5, 1, 1.5].map((factor) => ({ factor, frames: 145, score: text }));
+  assert.equal(publishable(all).length, 3);
+  assert.deepEqual(publishable([]), []);
+  assert.throws(() => publishable(all.slice(1)), /scenarios/);
+  assert.throws(() => publishable(all.map((p) => ({ ...p, frames: 100 }))), /unfinished/);
+  assert.throws(() => publishable(all.map(({ score, ...p }) => p)), /footprint/);
+});

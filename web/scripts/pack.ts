@@ -2,9 +2,10 @@
 // frame after frame, every 1/144 of the event; an unfinished run is accepted.
 // node scripts/pack.ts <event id> <rain factor> <frames.raw>
 // <frames.raw>.sha256 must hold the fingerprint taken when computing (scripts/inputs.ts).
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { packAsync } from "../src/frames.ts";
+import { join, resolve } from "node:path";
+import { packAsync, WHOLE } from "../src/frames.ts";
 import { parseScene } from "../src/scene.ts";
 import { fingerprint } from "./inputs.ts";
 
@@ -27,8 +28,16 @@ if (existsSync(`${raw}.engine`)) {
   if (note.factor !== Number(factor)) throw new Error(`computed with factor ${note.factor}, not ${factor}`);
 }
 writeFileSync(join(dir, `${name}.bin`), await packAsync(frames));
+// A finished run is compared with the satellite footprint, by the same raw file.
+let score: string | undefined;
+if (count === WHOLE && existsSync(join(dir, "height.u16"))) {
+  score = execFileSync("cargo", ["run", "--release", "--locked", "-q", "-p", "cauce-scene", "--", "score", dir, resolve(raw!)], {
+    cwd: join(import.meta.dirname, "../.."),
+  }).toString();
+  console.log(score);
+}
 writeFileSync(
   join(dir, `${name}.json`),
-  JSON.stringify({ factor: Number(factor), frames: count, made_from: made }),
+  JSON.stringify({ factor: Number(factor), frames: count, made_from: made, score }),
 );
 console.log(`${name}: ${count} frames`);

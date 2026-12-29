@@ -27,6 +27,10 @@ Until that is understood, no danger level is computed from rain.
   test `web/test/dam.test.ts` requires a mean depth difference under 1.5 %.
 - A viewer for reconstructed events. Atacama, March 2015 (Chañaral) shows the
   relief and the satellite mud footprint; its water is being recomputed.
+  Its inflow was estimated, not measured, so the page says so and shows water
+  only as three scenarios (half, the estimate, one and a half) next to their
+  comparison with the footprint, simple methods included. The build refuses
+  anything less.
 
 ## Compute an event
 
