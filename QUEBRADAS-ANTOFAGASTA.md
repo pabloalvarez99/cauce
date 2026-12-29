@@ -21,12 +21,12 @@ No es un mapa de riesgo. En una emergencia manda [SENAPRED](https://senapred.cl/
 | ANTOFAGASTA (ANTOFAGASTA) | sí | encontramos 5 de 5 | 387,247 |
 | CALAMA (CALAMA) | sí | encontramos 1 de 1 | 154,389 |
 | TOCOPILLA (TOCOPILLA) | sí | encontramos 5 de 8 | 23,765 |
-| MEJILLONES (MEJILLONES) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 13,104 |
+| MEJILLONES (MEJILLONES) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno a 500 m o menos | 13,104 |
 | TALTAL (TALTAL) | sí | encontramos 1 de 2 | 11,120 |
 | SAN PEDRO DE ATACAMA (SAN PEDRO DE ATACAMA) | sí | encontramos 2 de 2 | 5,248 |
-| MARÍA ELENA (MARÍA ELENA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 4,483 |
-| VILLA PAMPA VERDE (CALAMA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 2,493 |
-| CERRO MORENO (ANTOFAGASTA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 1,231 |
+| MARÍA ELENA (MARÍA ELENA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno a 500 m o menos | 4,483 |
+| VILLA PAMPA VERDE (CALAMA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno a 500 m o menos | 2,493 |
+| CERRO MORENO (ANTOFAGASTA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno a 500 m o menos | 1,231 |
 | BAQUEDANO (SIERRA GORDA) | sí | encontramos 1 de 1 | 869 |
 | TOCONAO (SAN PEDRO DE ATACAMA) | sí | encontramos 1 de 1 | 786 |
 | COLOSO (ANTOFAGASTA) | sí | encontramos 1 de 1 | 554 |

@@ -49,7 +49,7 @@ def found(row):
     """What the computation finds of the official watercourses of one place."""
     total = int(row["official"])
     if total == 0:
-        return "el mapa oficial no dibuja ninguno aquí"
+        return "el mapa oficial no dibuja ninguno a 500 m o menos"
     return f"encontramos {row['found']} de {total}"
 
 
@@ -250,8 +250,8 @@ def page(region):
             *checked(prefix),
             "",
             "Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa",
-            "lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Solo",
-            "usa la forma del terreno. «Quebrada» es aquí una línea de drenaje calculada, con",
+            "lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Junta",
+            "el mapa oficial y un cálculo con el relieve. «Quebrada» es aquí una línea de drenaje calculada, con",
             "1 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal",
             "ubicada por más de una cuadra. Las distancias se miden al cauce más cercano, sea del",
             "mapa oficial o calculado; la tabla dice cuál es. En una emergencia manda",

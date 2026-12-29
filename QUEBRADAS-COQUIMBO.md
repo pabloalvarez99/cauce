@@ -27,8 +27,8 @@ nada tan chico): 5; con cuenca suficiente, pero nuestra línea va por otro lado:
 Nadie lo revisó en terreno. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).
 
 Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa
-lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Solo
-usa la forma del terreno. «Quebrada» es aquí una línea de drenaje calculada, con
+lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Junta
+el mapa oficial y un cálculo con el relieve. «Quebrada» es aquí una línea de drenaje calculada, con
 1 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal
 ubicada por más de una cuadra. Las distancias se miden al cauce más cercano, sea del
 mapa oficial o calculado; la tabla dice cuál es. En una emergencia manda
@@ -57,36 +57,36 @@ Ordenado por personas a 500 m o menos.
 | COMBARBALÁ (COMBARBALÁ) | encontramos 1 de 1 | calculado, puede fallar | 2,898 | 5,501 | 5,501 | Aún no buscamos |
 | PUNITAQUI (PUNITAQUI) | encontramos 1 de 1 | mapa oficial | 1,234 | 4,233 | 5,610 | Aún no buscamos |
 | LA CHIMBA - LOS LEICES (OVALLE) | encontramos 2 de 2 | calculado, puede fallar | 1,576 | 4,071 | 4,114 | Aún no buscamos |
-| EL PALQUI (MONTE PATRIA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 1,801 | 3,849 | 4,005 | Aún no buscamos |
+| EL PALQUI (MONTE PATRIA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 1,801 | 3,849 | 4,005 | Aún no buscamos |
 | TONGOY (COQUIMBO) | encontramos 1 de 1 | calculado, puede fallar | 790 | 3,626 | 5,022 | Aún no buscamos |
-| CALETA SAN PEDRO (LA SERENA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 602 | 3,579 | 4,106 | Aún no buscamos |
+| CALETA SAN PEDRO (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 602 | 3,579 | 4,106 | Aún no buscamos |
 | MONTE PATRIA (MONTE PATRIA) | encontramos 1 de 1 | mapa oficial | 723 | 3,006 | 5,516 | Aún no buscamos |
 | SAN ISIDRO (VICUÑA) | encontramos 1 de 1 | mapa oficial | 1,219 | 2,765 | 2,765 | Aún no buscamos |
 | LOS VILOS (LOS VILOS) | encontramos 1 de 1 | calculado, puede fallar | 544 | 2,707 | 13,769 | Aún no buscamos |
 | SOTAQUÍ (OVALLE) | encontramos 1 de 1 | calculado, puede fallar | 1,445 | 2,388 | 3,418 | Aún no buscamos |
 | CHAÑARAL ALTO (MONTE PATRIA) | encontramos 1 de 1 | calculado, puede fallar | 1,805 | 2,220 | 2,220 | Aún no buscamos |
 | CANELA BAJA (CANELA) | encontramos 1 de 1 | mapa oficial y calculado | 1,496 | 1,965 | 1,965 | Aún no buscamos |
-| CRUZ DE CAÑA (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 1,074 | 1,882 | 2,032 | Aún no buscamos |
-| VILLA EL PALQUI (MONTE PATRIA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 810 | 1,832 | 2,303 | Aún no buscamos |
+| CRUZ DE CAÑA (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 1,074 | 1,882 | 2,032 | Aún no buscamos |
+| VILLA EL PALQUI (MONTE PATRIA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 810 | 1,832 | 2,303 | Aún no buscamos |
 | EL TAMBO (SALAMANCA) | encontramos 1 de 1 | calculado, puede fallar | 1,179 | 1,559 | 1,559 | Aún no buscamos |
-| GUANAQUEROS (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 424 | 1,514 | 2,130 | Aún no buscamos |
+| GUANAQUEROS (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 424 | 1,514 | 2,130 | Aún no buscamos |
 | EL PEÑÓN (COQUIMBO) | encontramos 1 de 1 | calculado, puede fallar | 442 | 1,423 | 1,523 | Aún no buscamos |
 | CHILLEPÍN (SALAMANCA) | encontramos 1 de 1 | calculado, puede fallar | 982 | 1,403 | 1,403 | Aún no buscamos |
-| ALTOVALSOL (LA SERENA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 895 | 1,299 | 1,299 | Aún no buscamos |
-| HUAMALATA (OVALLE) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 590 | 1,291 | 1,304 | Aún no buscamos |
+| ALTOVALSOL (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 895 | 1,299 | 1,299 | Aún no buscamos |
+| HUAMALATA (OVALLE) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 590 | 1,291 | 1,304 | Aún no buscamos |
 | QUILIMARÍ (LOS VILOS) | encontramos 1 de 1 | calculado, puede fallar | 115 | 1,225 | 2,079 | Aún no buscamos |
-| CERRILLOS (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 968 | 1,169 | 1,169 | Aún no buscamos |
-| LA HIGUERA (LA HIGUERA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 441 | 1,096 | 1,096 | Aún no buscamos |
+| CERRILLOS (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 968 | 1,169 | 1,169 | Aún no buscamos |
+| LA HIGUERA (LA HIGUERA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 441 | 1,096 | 1,096 | Aún no buscamos |
 | NUEVA TALCUNA (VICUÑA) | encontramos 1 de 1 | mapa oficial y calculado | 425 | 1,039 | 1,039 | Aún no buscamos |
 | LIMARÍ (OVALLE) | encontramos 1 de 1 | mapa oficial | 442 | 1,026 | 1,052 | Aún no buscamos |
 | CANELA ALTA (CANELA) | encontramos 1 de 1 | calculado, puede fallar | 540 | 949 | 949 | Aún no buscamos |
 | PAIHUANO (PAIHUANO) | encontramos 1 de 1 | mapa oficial | 765 | 916 | 916 | Aún no buscamos |
-| TRES VILLAS (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 249 | 893 | 1,168 | Aún no buscamos |
+| TRES VILLAS (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 249 | 893 | 1,168 | Aún no buscamos |
 | ALGARROBITO (LA SERENA) | encontramos 1 de 2 | calculado, puede fallar | 33 | 844 | 844 | Aún no buscamos |
 | TULAHUÉN (MONTE PATRIA) | encontramos 2 de 2 | mapa oficial y calculado | 246 | 836 | 873 | Aún no buscamos |
 | HUENTELAUQUÉN NORTE (CANELA) | encontramos 2 de 2 | mapa oficial | 168 | 834 | 977 | Aún no buscamos |
 | CAIMANES (LOS VILOS) | encontramos 1 de 1 | mapa oficial | 511 | 832 | 864 | Aún no buscamos |
-| LOURDES (VICUÑA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 550 | 816 | 816 | Aún no buscamos |
+| LOURDES (VICUÑA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 550 | 816 | 816 | Aún no buscamos |
 | CALETA HORNOS (LA HIGUERA) | encontramos 2 de 2 | calculado, puede fallar | 784 | 815 | 815 | Aún no buscamos |
 | CUNCUMÉN (SALAMANCA) | encontramos 3 de 3 | calculado, puede fallar | 110 | 809 | 861 | Aún no buscamos |
 | PISCO ELQUI, localidad PISCO ELQUI (PAIHUANO) | encontramos 1 de 1 | calculado, puede fallar | 784 | 804 | 804 | Aún no buscamos |
@@ -98,7 +98,7 @@ Ordenado por personas a 500 m o menos.
 | RIVADAVIA (VICUÑA) | encontramos 1 de 1 | mapa oficial | 392 | 669 | 929 | Aún no buscamos |
 | HUACHALALUME (LA SERENA) | encontramos 1 de 1 | mapa oficial | 393 | 655 | 655 | Aún no buscamos |
 | ASIENTO VIEJO (ILLAPEL) | encontramos 0 de 1 | mapa oficial | 599 | 646 | 646 | Aún no buscamos |
-| ESFUERZO CAMPESINO (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 420 | 638 | 638 | Aún no buscamos |
+| ESFUERZO CAMPESINO (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 420 | 638 | 638 | Aún no buscamos |
 | COLINAS DEL ROMERO SUR (LA SERENA) | encontramos 0 de 1 | mapa oficial | 459 | 638 | 638 | Aún no buscamos |
 | ISLÓN (LA SERENA) | encontramos 1 de 1 | mapa oficial | 285 | 621 | 983 | Aún no buscamos |
 | COGOTÍ 18 (COMBARBALÁ) | encontramos 2 de 2 | calculado, puede fallar | 245 | 617 | 617 | Aún no buscamos |
@@ -108,33 +108,33 @@ Ordenado por personas a 500 m o menos.
 | HUENTELAUQUÉN SUR (CANELA) | encontramos 2 de 2 | calculado, puede fallar | 512 | 557 | 557 | Aún no buscamos |
 | DIAGUITAS (VICUÑA) | encontramos 1 de 1 | mapa oficial | 394 | 550 | 550 | Aún no buscamos |
 | VILLASECA (VICUÑA) | encontramos 1 de 1 | mapa oficial | 548 | 548 | 548 | Aún no buscamos |
-| HUANA (MONTE PATRIA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 170 | 535 | 561 | Aún no buscamos |
+| HUANA (MONTE PATRIA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 170 | 535 | 561 | Aún no buscamos |
 | HUATULAME (MONTE PATRIA) | encontramos 1 de 1 | mapa oficial | 41 | 530 | 996 | Aún no buscamos |
 | SAN MARCOS (COMBARBALÁ) | encontramos 1 de 1 | calculado, puede fallar | 390 | 492 | 492 | Aún no buscamos |
 | LAGUNILLAS (OVALLE) | encontramos 1 de 1 | mapa oficial | 332 | 489 | 489 | Aún no buscamos |
-| PICHIDANGUI (LOS VILOS) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 260 | 485 | 1,907 | Aún no buscamos |
-| EL CARMEN - VENUS (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 232 | 477 | 477 | Aún no buscamos |
-| LA TORRE (OVALLE) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 452 | 464 | 616 | Aún no buscamos |
+| PICHIDANGUI (LOS VILOS) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 260 | 485 | 1,907 | Aún no buscamos |
+| EL CARMEN - VENUS (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 232 | 477 | 477 | Aún no buscamos |
+| LA TORRE (OVALLE) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 452 | 464 | 616 | Aún no buscamos |
 | PICHASCA (RÍO HURTADO) | encontramos 1 de 1 | mapa oficial y calculado | 162 | 461 | 478 | Aún no buscamos |
 | ESTACIÓN RECOLETA (OVALLE) | encontramos 1 de 1 | mapa oficial | 418 | 459 | 459 | Aún no buscamos |
 | QUILITAPIA (COMBARBALÁ) | encontramos 1 de 1 | mapa oficial | 179 | 454 | 454 | Aún no buscamos |
 | LAS ROJAS (LA SERENA) | encontramos 1 de 1 | mapa oficial | 75 | 448 | 606 | Aún no buscamos |
-| GUALLIGUAICA (VICUÑA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 441 | 441 | 441 | Aún no buscamos |
+| GUALLIGUAICA (VICUÑA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 441 | 441 | 441 | Aún no buscamos |
 | LOS NOGALES (OVALLE) | encontramos 1 de 1 | calculado, puede fallar | 195 | 437 | 455 | Aún no buscamos |
 | SERÓN (RÍO HURTADO) | encontramos 2 de 2 | mapa oficial y calculado | 182 | 435 | 435 | Aún no buscamos |
 | EL TOME ALTO (MONTE PATRIA) | encontramos 2 de 2 | calculado, puede fallar | 124 | 430 | 549 | Aún no buscamos |
-| PADRE HURTADO (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 169 | 423 | 423 | Aún no buscamos |
-| GABRIELA MISTRAL (LA SERENA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 308 | 422 | 422 | Aún no buscamos |
-| UNIÓN CAMPESINA (OVALLE) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 200 | 415 | 415 | Aún no buscamos |
-| LAS CAÑAS I (ILLAPEL) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 355 | 398 | 398 | Aún no buscamos |
+| PADRE HURTADO (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 169 | 423 | 423 | Aún no buscamos |
+| GABRIELA MISTRAL (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 308 | 422 | 422 | Aún no buscamos |
+| UNIÓN CAMPESINA (OVALLE) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 200 | 415 | 415 | Aún no buscamos |
+| LAS CAÑAS I (ILLAPEL) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 355 | 398 | 398 | Aún no buscamos |
 | LA LIGUA (COMBARBALÁ) | encontramos 1 de 1 | calculado, puede fallar | 148 | 391 | 391 | Aún no buscamos |
-| VILLA PUCLARO (VICUÑA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 388 | 388 | 388 | Aún no buscamos |
-| EL ROSARIO (LA SERENA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 98 | 379 | 379 | Aún no buscamos |
+| VILLA PUCLARO (VICUÑA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 388 | 388 | 388 | Aún no buscamos |
+| EL ROSARIO (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 98 | 379 | 379 | Aún no buscamos |
 | CHILECITO (MONTE PATRIA) | encontramos 2 de 2 | calculado, puede fallar | 286 | 375 | 375 | Aún no buscamos |
 | JUNTAS (MONTE PATRIA) | encontramos 1 de 1 | mapa oficial | 325 | 372 | 372 | Aún no buscamos |
 | EL TRAPICHE (OVALLE) | encontramos 1 de 1 | mapa oficial | 203 | 371 | 371 | Aún no buscamos |
 | EL TRAPICHE (LA HIGUERA) | encontramos 1 de 1 | calculado, puede fallar | 171 | 369 | 369 | Aún no buscamos |
-| COQUIMBITO ORIENTE (LA SERENA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 65 | 368 | 368 | Aún no buscamos |
+| COQUIMBITO ORIENTE (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 65 | 368 | 368 | Aún no buscamos |
 | CARACHILLA (OVALLE) | encontramos 1 de 1 | calculado, puede fallar | 42 | 364 | 364 | Aún no buscamos |
 | GUANGUALÍ (LOS VILOS) | encontramos 1 de 1 | calculado, puede fallar | 132 | 361 | 361 | Aún no buscamos |
 | PELÍCANA (LA SERENA) | encontramos 1 de 1 | calculado, puede fallar | 189 | 344 | 344 | Aún no buscamos |
@@ -144,11 +144,11 @@ Ordenado por personas a 500 m o menos.
 | SAMO ALTO (RÍO HURTADO) | encontramos 3 de 3 | mapa oficial y calculado | 261 | 302 | 302 | Aún no buscamos |
 | ANDACOLLITO (VICUÑA) | encontramos 1 de 1 | calculado, puede fallar | 297 | 297 | 297 | Aún no buscamos |
 | CHUNGUNGO (LA HIGUERA) | encontramos 1 de 1 | mapa oficial y calculado | 108 | 292 | 304 | Aún no buscamos |
-| LOS OLIVOS (OVALLE) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 58 | 255 | 303 | Aún no buscamos |
-| TRIUNFO CAMPESINO (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 199 | 218 | 1,009 | Aún no buscamos |
+| LOS OLIVOS (OVALLE) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 58 | 255 | 303 | Aún no buscamos |
+| TRIUNFO CAMPESINO (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 199 | 218 | 1,009 | Aún no buscamos |
 | COIRÓN (SALAMANCA) | encontramos 2 de 2 | calculado, puede fallar | 37 | 213 | 386 | Aún no buscamos |
-| TOTORALILLO (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 66 | 205 | 370 | Aún no buscamos |
-| SERENA GOLF (LA SERENA) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 49 | 198 | 469 | Aún no buscamos |
+| TOTORALILLO (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 66 | 205 | 370 | Aún no buscamos |
+| SERENA GOLF (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 49 | 198 | 469 | Aún no buscamos |
 | HUACHALALUME (COQUIMBO) | encontramos 0 de 1 | mapa oficial | 172 | 172 | 172 | Aún no buscamos |
 | PISCO ELQUI, localidad LA JARILLA (PAIHUANO) | encontramos 1 de 1 | mapa oficial | 147 | 147 | 147 | Aún no buscamos |
 
@@ -159,11 +159,11 @@ Cauce entre 200 y 500 m; puede haber obras o errores del mapa.
 | Poblado (comuna) | Cauces oficiales | Cauce más cercano | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |
 |---|---|---|---:|---:|---:|---|
 | CERRILLOS DE TAMAYA (OVALLE) | encontramos 1 de 1 | calculado, puede fallar | 0 | 443 | 1,479 | Aún no buscamos |
-| NUEVA VIDA (COQUIMBO) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 0 | 433 | 433 | Aún no buscamos |
+| NUEVA VIDA (COQUIMBO) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 0 | 433 | 433 | Aún no buscamos |
 | CARÉN (MONTE PATRIA) | encontramos 2 de 2 | calculado, puede fallar | 0 | 351 | 515 | Aún no buscamos |
-| BELLAVISTA (LA SERENA) | el mapa oficial no dibuja ninguno aquí | mapa oficial | 0 | 287 | 323 | Aún no buscamos |
+| BELLAVISTA (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos | mapa oficial | 0 | 287 | 323 | Aún no buscamos |
 | LAS CAÑAS II (ILLAPEL) | encontramos 1 de 1 | mapa oficial y calculado | 0 | 230 | 313 | Aún no buscamos |
-| SAN JULIÁN (OVALLE) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 0 | 59 | 340 | Aún no buscamos |
+| SAN JULIÁN (OVALLE) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 0 | 59 | 340 | Aún no buscamos |
 
 ## Sin resultado con este método
 
@@ -172,9 +172,9 @@ No significa que sean seguros: hay quebradas chicas que no se ven en ninguno.
 
 | Poblado (comuna) | Cauces oficiales |
 |---|---|
-| PUNTA DE CHOROS (LA HIGUERA) | el mapa oficial no dibuja ninguno aquí |
-| SERENA GOLF SUR (LA SERENA) | el mapa oficial no dibuja ninguno aquí |
-| LA CALERA (VICUÑA) | el mapa oficial no dibuja ninguno aquí |
+| PUNTA DE CHOROS (LA HIGUERA) | el mapa oficial no dibuja ninguno a 500 m o menos |
+| SERENA GOLF SUR (LA SERENA) | el mapa oficial no dibuja ninguno a 500 m o menos |
+| LA CALERA (VICUÑA) | el mapa oficial no dibuja ninguno a 500 m o menos |
 
 ## Documentos de SERNAGEOMIN
 

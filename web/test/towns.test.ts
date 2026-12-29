@@ -79,7 +79,7 @@ test("every town says what QUEBRADAS.md says about its official watercourses", (
   for (const t of [...towns.near, ...towns.close, ...towns.none]) {
     const c = check.towns.get(`${t.comuna}/${t.place}`);
     assert.ok(c, t.place);
-    const cell = c.official ? `encontramos ${c.found} de ${c.official}` : "el mapa oficial no dibuja ninguno aquí";
+    const cell = c.official ? `encontramos ${c.found} de ${c.official}` : "el mapa oficial no dibuja ninguno a 500 m o menos";
     assert.ok(page.includes(`| ${t.place} (${t.comuna}) | ${cell} |`), `${t.place}: ${cell}`);
     assert.equal(c.found + c.missing, c.official, t.place);
   }
