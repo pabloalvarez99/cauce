@@ -1,6 +1,8 @@
-//! `cauce-scene <prepared dir> <out dir>`: the Atacama 2015 scene for Chañaral.
+//! `cauce-scene <prepared dir> <out dir>`: the scene of a past flood. The name
+//! of the prepared directory picks the event.
 
 mod io;
+mod licanten;
 mod observed;
 
 use std::fmt::Write as _;
@@ -142,7 +144,10 @@ fn main() -> Result<()> {
     let (Some(work), Some(out)) = (args.next(), args.next()) else {
         return Err("usage: cauce-scene <prepared dir> <out dir>".into());
     };
-    build(&work, &out)
+    match work.file_name().and_then(|n| n.to_str()) {
+        Some("licanten-2023") => licanten::build(&work, &out),
+        _ => build(&work, &out),
+    }
 }
 
 fn build(work: &Path, out: &Path) -> Result<()> {
@@ -162,12 +167,7 @@ fn build(work: &Path, out: &Path) -> Result<()> {
     let flow = drain(&dem, &outlet);
     let upstream = flow.accumulate(&vec![1.0; n]);
 
-    // Where the river enters the scene: the largest drainage on its east side.
-    let east = SCENE.west + SCENE.nx as f64 * SCENE.cell - 60.0;
-    let entry = (0..SCENE.ny)
-        .filter_map(|j| BASIN.index(east, SCENE.centre(j * SCENE.nx).1))
-        .max_by(|&a, &b| upstream[a].total_cmp(&upstream[b]))
-        .ok_or("scene outside the basin grid")?;
+    let entry = scene_entry(&BASIN, &SCENE, &upstream)?;
     let km2 = BASIN.cell * BASIN.cell / 1e6;
     println!(
         "closed basins: {}; area draining into the scene: {:.0} km2 ({:.0} km2 if they spilled)",
@@ -312,11 +312,8 @@ fn above_drainage(input: &SceneInput) -> Vec<f64> {
         .collect()
 }
 
-fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
-    let cells = SCENE.nx * SCENE.ny;
-    let bed = io::f32s(&work.join("scene_dem.bin"), cells)?;
-    let sea: Vec<bool> = bed.iter().map(|&z| z <= 0.0).collect();
-
+/// Writes `terrain.u16` and `bed.f32`; returns their offset and scale, m.
+fn write_terrain(out: &Path, bed: &[f64]) -> Result<(f64, f64)> {
     let lowest = bed.iter().copied().fold(f64::INFINITY, f64::min);
     let offset = lowest.min(0.0).floor();
     let scale = 0.1;
@@ -339,6 +336,54 @@ fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
             .flat_map(|&v| ((offset + f64::from(v) * scale) as f32).to_le_bytes())
             .collect::<Vec<u8>>(),
     )?;
+    Ok((offset, scale))
+}
+
+fn steep_cells(frame: &Frame, bed: &[f64]) -> Vec<bool> {
+    let slopes = Grid::new(frame.nx, frame.ny, bed.to_vec());
+    (0..bed.len())
+        .map(|k| {
+            slopes
+                .neighbours(k)
+                .map(|(m, dist)| (bed[k] - bed[m]).abs() / (dist * frame.cell))
+                .fold(0.0, f64::max)
+                > STEEP_SLOPE
+        })
+        .collect()
+}
+
+/// Where the river comes in: the low cells of the channel two columns in from
+/// the east edge, near `entry_north`.
+fn inflow_cells(frame: &Frame, bed: &[f64], entry_north: f64) -> (usize, Vec<usize>) {
+    let col = frame.nx - 3;
+    let around = ((frame.north - entry_north) / frame.cell) as usize;
+    let rows = around.saturating_sub(15)..(around + 16).min(frame.ny - 1);
+    let floor = rows
+        .clone()
+        .map(|j| bed[j * frame.nx + col])
+        .fold(f64::INFINITY, f64::min);
+    let channel: Vec<usize> = rows
+        .filter(|j| bed[j * frame.nx + col] <= floor + 3.0)
+        .collect();
+    println!("inflow rows {channel:?} at {floor:.0} m");
+    (col, channel)
+}
+
+/// Where the largest drainage crosses the east side of `scene`.
+fn scene_entry(basin: &Frame, scene: &Frame, upstream: &[f64]) -> Result<usize> {
+    let east = scene.west + scene.nx as f64 * scene.cell - 60.0;
+    (0..scene.ny)
+        .filter_map(|j| basin.index(east, scene.centre(j * scene.nx).1))
+        .max_by(|&a, &b| upstream[a].total_cmp(&upstream[b]))
+        .ok_or_else(|| "scene outside the basin grid".into())
+}
+
+fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
+    let cells = SCENE.nx * SCENE.ny;
+    let bed = io::f32s(&work.join("scene_dem.bin"), cells)?;
+    let sea: Vec<bool> = bed.iter().map(|&z| z <= 0.0).collect();
+
+    let (offset, scale) = write_terrain(out, &bed)?;
 
     let height = above_drainage(input);
     let scene_height: Vec<f64> = (0..cells)
@@ -361,14 +406,9 @@ fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
     )?;
     let mut seen = seen;
     // Shadows and vegetation on hillsides change too, and no flood stays there.
-    let slopes = Grid::new(SCENE.nx, SCENE.ny, bed.clone());
-    for k in 0..cells {
-        let steepest = slopes
-            .neighbours(k)
-            .map(|(m, dist)| (bed[k] - bed[m]).abs() / (dist * SCENE.cell))
-            .fold(0.0, f64::max);
-        if steepest > STEEP_SLOPE {
-            seen.mask[k] = observed::UNKNOWN;
+    for (m, steep) in seen.mask.iter_mut().zip(steep_cells(&SCENE, &bed)) {
+        if steep {
+            *m = observed::UNKNOWN;
         }
     }
     fs::write(out.join("observed.u8"), &seen.mask)?;
@@ -381,19 +421,7 @@ fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
         seen.threshold
     );
 
-    // Inflow: the low cells of the channel two columns in from the east edge.
-    let col = SCENE.nx - 3;
-    let entry_north = BASIN.centre(input.entry).1;
-    let around = ((SCENE.north - entry_north) / SCENE.cell) as usize;
-    let rows = around.saturating_sub(15)..(around + 16).min(SCENE.ny - 1);
-    let floor = rows
-        .clone()
-        .map(|j| bed[j * SCENE.nx + col])
-        .fold(f64::INFINITY, f64::min);
-    let channel: Vec<usize> = rows
-        .filter(|j| bed[j * SCENE.nx + col] <= floor + 3.0)
-        .collect();
-    println!("inflow rows {channel:?} at {floor:.0} m");
+    let (col, channel) = inflow_cells(&SCENE, &bed, BASIN.centre(input.entry).1);
 
     let seconds = |step: usize| step * DT as usize;
     let begin = input.start_hour * input.per_hour;

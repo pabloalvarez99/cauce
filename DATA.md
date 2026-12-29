@@ -70,3 +70,42 @@ texture classes, yet the flood happened. Likely reasons, none tested: 0.25 degre
 rain smooths out intensities, and desert crusts and bare rock infiltrate far
 less than their texture suggests. Infiltration from these two sources alone must
 not be used to call a ravine safe.
+
+## Licantén, June 2023: the untuned test
+
+The hydrology is the one fixed on Atacama 2015 (commit `b7f27d8`): runoff
+coefficient 0.161, flow speeds 0.3 and 3.0 m/s, the same snow-line and
+closed-basin rules. Nothing was adjusted after seeing this flood.
+
+| | computed | reported |
+|---|---|---|
+| catchment above Licantén | 5533 km² | not checked |
+| liquid precipitation, 20–27 June, catchment mean | 287 mm | 288 mm (CIGIDEN, 21–26 June) |
+| peak discharge | 1241 m³/s | at least 5300 m³/s (gauge failed) |
+| time of peak | 24 June 02:30 local | water entered the town about 06:00 |
+
+**The method fails on the peak: it gives less than a quarter of the recorded
+discharge.** Had all the liquid rain run off, the peak would be 7710 m³/s, so
+matching 5300 needs a coefficient of at least 0.69. A coefficient fitted in a
+desert does not transfer to a winter catchment.
+
+`scene.json` carries the untuned inflow. `scene-gauged.json` scales the same
+hydrograph to 5300 m³/s, so the hydraulics can be judged apart from the
+rainfall–runoff error; its shape in time is still assumed.
+
+Sources, retrieved 2026-12-28:
+
+- CIGIDEN (2023), *Informe post desastre: inundaciones 21–26 junio 2023*, © CIGIDEN,
+  <https://cigiden.cl/wp-content/uploads/2026/08/CIGIDEN_Informe2023_Inundaciones_v02-1.pdf>.
+  Figures cited only. It also reports a water level of about 10.3 m above sea
+  level in the town; the terrain model reads 13.7 m at the hospital.
+- Sentinel-1 RTC, 2, 14 and 26 June 2023, Microsoft Planetary Computer. Contains
+  modified Copernicus Sentinel data 2023. CC BY 4.0.
+- Freezing level: Open-Meteo historical forecast API, CC BY 4.0.
+- Hospital location: © OpenStreetMap contributors, ODbL 1.0.
+
+The observed layer is new open water: VV below −15 dB on 26 June after a 3×3
+mean, at least 3 dB darker than on 14 June; slopes over 15° are left out. The
+same rule between the two dry dates marks 45 cells, against 5118 for the flood.
+The radar passed two days after the peak, and its pass does not cover the
+south-east of the window, so the layer misses much of what flooded.

@@ -115,3 +115,56 @@ pub fn change(
         threshold: thresholds,
     })
 }
+
+/// Backscatter below this is smooth open water (VV, after a 3×3 mean), dB.
+const WATER_DB: f64 = -15.0;
+/// ... and it must have dropped at least this much to be new water, dB.
+const DROP_DB: f64 = 3.0;
+
+/// VV backscatter in dB, averaged over 3×3 cells in linear power to tame
+/// speckle. `None` where the pass did not cover the whole neighbourhood.
+fn radar(work: &Path, date: &str, nx: usize, cells: usize) -> Result<Vec<Option<f64>>> {
+    let raw = io::f32s(&work.join(format!("sat_{date}_S1A_vv.bin")), cells)?;
+    let ny = cells / nx;
+    Ok((0..cells)
+        .map(|k| {
+            let (i, j) = (k % nx, k / nx);
+            let mut sum = 0.0;
+            let mut count = 0;
+            for y in j.saturating_sub(1)..=(j + 1).min(ny - 1) {
+                for x in i.saturating_sub(1)..=(i + 1).min(nx - 1) {
+                    let v = raw[y * nx + x];
+                    if v <= 0.0 {
+                        return None;
+                    }
+                    sum += v;
+                    count += 1;
+                }
+            }
+            Some(10.0 * (sum / f64::from(count)).log10())
+        })
+        .collect())
+}
+
+/// Open water in the radar image `after` that was not there in `before`
+/// (Sentinel-1, dates as yyyymmdd). Cells already dark before (the river, ponds)
+/// and `hidden` cells (steep ground, sea) count as not observed.
+pub fn new_water(
+    work: &Path,
+    before: &str,
+    after: &str,
+    nx: usize,
+    hidden: &[bool],
+) -> Result<Vec<u8>> {
+    let cells = hidden.len();
+    let pre = radar(work, before, nx, cells)?;
+    let post = radar(work, after, nx, cells)?;
+    Ok((0..cells)
+        .map(|k| match (pre[k], post[k]) {
+            (Some(a), Some(b)) if !hidden[k] && a >= WATER_DB => {
+                u8::from(b < WATER_DB && a - b >= DROP_DB)
+            }
+            _ => UNKNOWN,
+        })
+        .collect())
+}

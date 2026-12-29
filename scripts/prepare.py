@@ -20,6 +20,13 @@ EVENTS = {
         "rain": "atacama-2015",
         "sat": "chanaral-2015",
     },
+    "licanten-2023": {
+        "basin": (199_980, 6_039_990, 400_050, 6_180_030, 90),
+        "scene": (219_000, 6_120_000, 234_000, 6_129_000, 30),
+        "rain": "mataquito-2023-06",
+        "freezing": "mataquito-2023-06-freezing",
+        "sat": "licanten-2023",
+    },
 }
 
 
@@ -36,7 +43,7 @@ def warp(dest, sources, grid, resample, dtype="Float32"):
     )
 
 
-def rain_table(name, dest):
+def rain_table(name, dest, variable="precipitation", column="precip_mm"):
     points = []
     for part in sorted((DATA / "rain" / name).glob("*.json")):
         body = json.loads(part.read_text())
@@ -44,9 +51,9 @@ def rain_table(name, dest):
     # Answers come in request order; keep the requested coordinates.
     asked = grid_points(*BASINS[RAIN[name][0]])
     assert len(points) == len(asked), f"{name}: {len(points)} of {len(asked)} points"
-    rows = ["lat,lon,elevation_m,hour,precip_mm"]
+    rows = [f"lat,lon,elevation_m,hour,{column}"]
     for (lat, lon), point in zip(asked, points):
-        for hour, mm in enumerate(point["hourly"]["precipitation"]):
+        for hour, mm in enumerate(point["hourly"][variable]):
             rows.append(f"{lat},{lon},{point['elevation']},{hour},{mm}")
     dest.write_text("\n".join(rows) + "\n")
 
@@ -57,17 +64,25 @@ def main():
         tiles = sorted((DATA / "dem").glob("*.tif"))
         warp(work / "basin_dem.bin", tiles, event["basin"], "average")
         warp(work / "scene_dem.bin", tiles, event["scene"], "bilinear")
-        for prop in ("sand", "clay"):
+        for prop in ("sand", "clay") if "soil" in event else ():
             for depth in ("0-5cm", "5-15cm", "15-30cm"):
                 tif = DATA / "soil" / event["soil"] / f"{prop}_{depth}.tif"
                 if tif.exists():
                     warp(work / f"basin_{prop}_{depth}.bin", [tif], event["basin"], "near")
         for tif in sorted((DATA / "sat" / event["sat"]).glob("*.tif")):
             item, band = tif.name.removesuffix(".tif").rsplit(".", 1)
-            sensor, date = item.split("_")[0], item.split("_")[3]
+            fields = item.split("_")
+            # Landsat: LC08_L2SP_path_date; Sentinel-1: S1A_IW_GRDH_1SDV_datetime.
+            sensor = fields[0]
+            date = fields[4][:8] if sensor.startswith("S1") else fields[3]
             method = "near" if band == "qa_pixel" else "bilinear"
-            warp(work / f"sat_{date}_{sensor}_{band}.bin", [tif], event["scene"], method, "UInt16")
+            # Radar backscatter is a small positive float; Landsat is scaled integers.
+            dtype = "Float32" if sensor.startswith("S1") else "UInt16"
+            warp(work / f"sat_{date}_{sensor}_{band}.bin", [tif], event["scene"], method, dtype)
         rain_table(event["rain"], work / "rain.csv")
+        if "freezing" in event:
+            rain_table(event["freezing"], work / "freezing.csv",
+                       "freezing_level_height", "freezing_level_m")
         print("prepared", work)
 
 
