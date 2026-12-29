@@ -1,7 +1,7 @@
 import { gunzipped, unpackFrames, WHOLE } from "./frames.ts";
 import { combine } from "./range.ts";
 import { decodeTerrain, parseScene, type Scene } from "./scene.ts";
-import { arrivals, classify } from "./water.ts";
+import { arrivals, classify, InvalidDepth } from "./water.ts";
 
 export interface Load {
   id: string;
@@ -13,7 +13,7 @@ export type Message =
   | { type: "scene"; scene: Scene; terrain: Float32Array; observed: Uint8Array | null; frames: number }
   /** `classes` counts the scenarios with water; `arrivals` is by scenario, then by place. */
   | { type: "frame"; t: number; classes: Uint8Array; arrivals: (number | null)[][] }
-  | { type: "error"; message: string };
+  | { type: "error"; message: string; noDepth: boolean };
 
 const post = (m: Message, transfer: Transferable[] = []) => postMessage(m, { transfer });
 
@@ -70,6 +70,6 @@ addEventListener("message", async (e: MessageEvent<Load>) => {
       post({ type: "frame", t, classes, arrivals: seen.map((s) => [...s]) }, [classes.buffer]);
     }
   } catch (error) {
-    post({ type: "error", message: String(error) });
+    post({ type: "error", message: String(error), noDepth: error instanceof InvalidDepth });
   }
 });

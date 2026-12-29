@@ -8,7 +8,7 @@
     "predev": "npm run wasm && node scripts/events.ts && node scripts/towns.ts",
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",
-    "test": "node --test test/*.test.ts",
+    "test": "node --test test/*.test.ts test/audit/*.test.ts",
     "prebuild": "npm run wasm && node scripts/events.ts && node scripts/towns.ts",
     "pretest": "npm run wasm",
     "build": "tsc --noEmit && vite build",

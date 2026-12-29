@@ -15,6 +15,8 @@ export function setupDam(language: () => Lang): () => void {
   let run: DamRun | undefined;
   let frame = 0;
   let lifted = false;
+  // The calculation gave a depth that is not one: nothing of it is drawn.
+  let noDepth = false;
   let animation = 0;
   // Once, when the channel first comes into sight, the gate lifts by itself.
   let seen = false;
@@ -34,11 +36,11 @@ export function setupDam(language: () => Lang): () => void {
     setText($("dam-behind-value"), `${n(hl, 1)} m`);
     setText($("dam-ahead-value"), hr ? `${n(hr, 2)} m` : s.dryBed);
     setText($("dam-lift"), lifted ? s.again : s.lift);
-    setText($("dam-error"), run && frame ? s.differs.replace("{}", `${n(100 * run.errors[frame]!, 1)} %`) : "");
+    setText($("dam-error"), noDepth ? s.noDepth : run && frame ? s.differs.replace("{}", `${n(100 * run.errors[frame]!, 1)} %`) : "");
     behind.setAttribute("aria-valuetext", $("dam-behind-value").textContent!);
     ahead.setAttribute("aria-valuetext", $("dam-ahead-value").textContent!);
     time.setAttribute("aria-valuetext", `${n(t, 1)} s`);
-    canvas.setAttribute("aria-label", s.damImage);
+    canvas.setAttribute("aria-label", noDepth ? s.noDepth : s.damImage);
     draw(t, n);
   }
 
@@ -52,6 +54,26 @@ export function setupDam(language: () => Lang): () => void {
     const g = canvas.getContext("2d")!;
     const style = getComputedStyle(canvas);
     const colour = (name: string) => style.getPropertyValue(name);
+    // Crossed out and named, so that it cannot pass for a dry channel.
+    if (noDepth) {
+      g.strokeStyle = colour("--ink");
+      g.lineWidth = ratio;
+      g.beginPath();
+      for (let x = -height; x < width; x += 12 * ratio) {
+        g.moveTo(x, height);
+        g.lineTo(x + height, 0);
+      }
+      g.stroke();
+      g.font = `600 ${18 * ratio}px ${colour("--sans")}`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      const label = strings[language()].noDepthShort;
+      const w = g.measureText(label).width + 16 * ratio;
+      g.clearRect((width - w) / 2, height / 2 - 16 * ratio, w, 32 * ratio);
+      g.fillStyle = colour("--ink");
+      g.fillText(label, width / 2, height / 2);
+      return;
+    }
     const { hl, hr } = chosen();
     const floor = height - 34 * ratio;
     const x = (metres: number) => (metres / LENGTH_M) * width;
@@ -150,6 +172,7 @@ export function setupDam(language: () => Lang): () => void {
   function refill(): void {
     halt();
     run = undefined;
+    noDepth = false;
     frame = 0;
     lifted = false;
     time.value = "0";
@@ -160,7 +183,14 @@ export function setupDam(language: () => Lang): () => void {
   const failed = () => {
     $("dam-error").textContent = strings[language()].damFailed;
   };
-  worker.onmessage = ({ data }: MessageEvent<DamRun | null>) => {
+  worker.onmessage = ({ data }: MessageEvent<DamRun | "noDepth" | null>) => {
+    if (data === "noDepth") {
+      halt();
+      run = undefined;
+      noDepth = true;
+      $<HTMLButtonElement>("dam-lift").disabled = true;
+      return render();
+    }
     if (!data) return failed();
     // A slower answer to an earlier choice must not replace the current one.
     if (data.hl !== Number(behind.value) || data.hr !== Number(ahead.value)) return;

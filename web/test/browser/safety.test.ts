@@ -308,3 +308,36 @@ test("no town is told there is no watercourse where the official map has one wit
     assert.doesNotMatch(sheet, /No encontramos uno|no encontró|No hallamos un cauce|We found none|found no watercourse/, name);
   }
 });
+
+test("an unusable depth in the channel reads as no data, in both languages", async () => {
+  const site = await serve(DIST);
+  const page = await launch();
+  try {
+    // The channel's worker answers as it does when the solver gives a depth that is none.
+    await page.send("Page.enable");
+    await page.send("Page.addScriptToEvaluateOnNewDocument", {
+      source: `localStorage.setItem("cauce-lang", "es");
+        const Real = Worker;
+        window.Worker = class extends Real {
+          constructor(url, options) {
+            super(url, options);
+            if (String(url).includes("dam-worker")) {
+              this.postMessage = () => setTimeout(() => this.onmessage({ data: "noDepth" }), 50);
+            }
+          }
+        };`,
+    });
+    await page.send("Page.navigate", { url: site.url });
+    const said = () => page.evaluate<string>("document.getElementById('dam-error')?.textContent ?? ''").catch(() => "");
+    for (let i = 0; i < 150 && !(await said()); i++) await sleep(100);
+    for (const text of ["Sin dato. El cálculo dio un valor que no sirve. No significa que esté seco.", "No data. The calculation gave an unusable value. It does not mean dry."]) {
+      assert.equal(await said(), text);
+      assert.equal(await page.evaluate("document.getElementById('dam').getAttribute('aria-label')"), text);
+      assert.equal(await page.evaluate("document.getElementById('dam-lift').disabled"), true);
+      await page.evaluate("document.getElementById('lang').click()");
+    }
+  } finally {
+    await page.close();
+    await site.close();
+  }
+});
