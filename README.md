@@ -64,9 +64,9 @@ SERNAGEOMIN documents, next to what SENAPRED says to do. No address or location
 is asked for. "Print" gives a black-and-white sheet for that town, for a
 neighbours' board or a school: map and documents on the front; on the back, SENAPRED's advice
 and the national emergency numbers, each with its official source (`data/emergency.csv`). The numbers and the date they
-were checked also head the page and every sheet. Ten towns are compared with the
-official river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)); the rest say
-"not checked". It is not a hazard map, and a town that is not
+were checked also head the page and every sheet. Every listed place is compared with the
+official river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)); the page so far
+shows that for ten towns and says "not checked" for the rest. It is not a hazard map, and a town that is not
 listed is not thereby safe.
 
 ## Safety texts
