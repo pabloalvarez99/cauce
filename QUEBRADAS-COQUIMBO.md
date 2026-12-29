@@ -152,7 +152,7 @@ Ordenado por personas a 500 m o menos.
 | HUACHALALUME (COQUIMBO) | encontramos 0 de 1 | mapa oficial y calculado | 172 | 172 | 172 | Aún no buscamos |
 | PISCO ELQUI, localidad LA JARILLA (PAIHUANO) | encontramos 1 de 1 | mapa oficial y calculado | 147 | 147 | 147 | Aún no buscamos |
 
-## Un poco más lejos, según el mapa oficial o el cálculo
+## También cerca, según el mapa oficial o el cálculo
 
 Cauce entre 200 y 500 m; puede haber obras o errores del mapa.
 
