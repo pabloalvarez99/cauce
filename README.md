@@ -28,7 +28,8 @@ How long the water took in past floods: [WARNING_TIME.md](WARNING_TIME.md).
 ## What works
 
 **A recent error in the water solver:** it could create water on a slope. ENGINE 3
-fixes it. No event water has been recomputed and checked yet, so none is published
+fixes it. For the Chañaral water computed before the fix it could not be checked
+whether it held water in excess. No event water has been recomputed and checked yet, so none is published
 and we make no claim about the accuracy of the solver.
 
 - `crates/shallow`: finite volume shallow water solver. Blocks far from any water
@@ -62,7 +63,8 @@ Measure it with `scripts/compare_frames.py exact.raw film.raw 150000`.
 The page lists the towns of Atacama from `data/towns`. Picking one first says
 how many watercourses of the official river network the computed lines find and
 miss, then draws that network (Biblioteca del Congreso Nacional de Chile,
-referential) as a solid line and our computed line as a hollow one, over the
+referential: a watercourse may be missing or shifted) as a solid line and our
+computed line as a thinner dotted one, over the
 relief. It also shows which of the three groups of `QUEBRADAS.md` the town is in,
 in the same words, and its SERNAGEOMIN documents, next to what SENAPRED says to
 do. No address or location is asked for. "Print" gives a black-and-white sheet

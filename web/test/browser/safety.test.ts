@@ -7,6 +7,7 @@ import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
 import { DIST, halfUnseen, withWater } from "./fixture.ts";
 import { SAFETY } from "./safety-texts.ts";
 import { TIMES } from "../times.ts";
+import { dots } from "../../src/town-map.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -226,7 +227,7 @@ test("where the satellite could not judge, the map does not look like clean grou
   assert.ok(judged! < 0.2, `ink in ${judged} of the judged half`);
 });
 
-test("the official watercourse is a solid line and ours a hollow one", async (t) => {
+test("the official watercourse is a solid line and ours a thinner dotted one", async (t) => {
   const site = await serve(DIST);
   t.after(() => site.close());
   await open(site.url, "phone");
@@ -236,23 +237,24 @@ test("the official watercourse is a solid line and ours a hollow one", async (t)
   const [official, lines, blocks] = ["official.u8", "lines.u8", "blocks.u8"].map(file) as [Buffer, Buffer, Buffer];
   const near = (grid: Buffer, x: number, y: number, r: number) =>
     [...Array((2 * r + 1) ** 2).keys()].some((k) => grid[(y + Math.floor(k / (2 * r + 1)) - r) * nx + x + (k % (2 * r + 1)) - r] === 1);
-  let solid: [number, number] | undefined;
-  let hollow: [number, number] | undefined;
-  for (let y = 3; y < ny - 6; y++) {
-    for (let x = 3; x < nx - 6; x++) {
-      const i = y * nx + x;
-      if (official[i] && !near(lines, x, y, 2) && !near(blocks, x, y, 1)) solid ??= [x, y];
-      const straight = lines[i] && lines[i + 1] && [0, 1].every((d) => !lines[i + d - nx] && !lines[i + d + nx]);
-      if (straight && !near(official, x, y, 2) && !near(blocks, x, y, 1)) hollow ??= [x, y];
-    }
-  }
-  assert.ok(solid && hollow, "the map has a stretch of each kind alone");
   const s = Math.max(4, Math.round(1200 / Math.max(nx, ny)));
   const thick = Math.max(10, s * 0.9);
+  const clear = (x: number, y: number) => x > 2 && y > 2 && x < nx - 6 && y < ny - 6 && !near(official, x, y, 2) && !near(blocks, x, y, 1);
+  let solid: [number, number] | undefined;
+  for (let y = 3; y < ny - 6; y++) {
+    for (let x = 3; x < nx - 6; x++) {
+      if (official[y * nx + x] && !near(lines, x, y, 2) && !near(blocks, x, y, 1)) solid ??= [x, y];
+    }
+  }
+  const dot = dots(lines, nx, (thick * 1.1) / s).find(([x, y]) => clear(x, y));
+  assert.ok(solid && dot, "the map has a stretch of each kind alone");
   const alpha = (px: number, py: number) => browser.evaluate<number>(`document.getElementById("town-map").getContext("2d").getImageData(${Math.round(px)}, ${Math.round(py)}, 1, 1).data[3]`);
   const drawn = `document.getElementById("town-figure").checkVisibility()`;
   for (let i = 0; i < 50 && !(await browser.evaluate(drawn)); i++) await sleep(100);
   assert.ok((await alpha((solid[0] + 0.5) * s, (solid[1] + 0.5) * s)) > 200, "official: ink in the middle");
-  assert.ok((await alpha((hollow[0] + 1) * s, (hollow[1] + 0.5) * s)) < 100, "ours: nothing in the middle");
-  assert.ok((await alpha((hollow[0] + 1) * s, (hollow[1] + 0.5) * s + thick * 0.375)) > 200, "ours: a rail beside it");
+  const [cx, cy] = [(dot[0] + 0.5) * s, (dot[1] + 0.5) * s];
+  assert.ok((await alpha(cx, cy)) > 200, "ours: a dot");
+  // Thinner than the official line: round the dot, at that line's half width, there is paper.
+  const around = await Promise.all([[0, 1], [0, -1], [1, 0], [-1, 0]].map(([dx, dy]) => alpha(cx + dx! * thick * 0.45, cy + dy! * thick * 0.45)));
+  assert.ok(around.filter((a) => a < 200).length >= 2, `ours: thin and dotted, ${around}`);
 });
