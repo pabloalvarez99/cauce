@@ -52,6 +52,8 @@ function render(): void {
   $("detail").hidden = !scene.limits_detail;
   $("limits-detail").textContent = scene.limits_detail ? pick(scene.limits_detail) : "";
   const last = Number(timeInput.max);
+  // No water computed: no hour to read off it, only the date of the event.
+  $("hour").hidden = last < 0;
   $("partial").hidden = last + 1 >= WHOLE;
   $("partial").textContent =
     last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
