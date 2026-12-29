@@ -13,4 +13,6 @@ if [ -f web/package.json ]; then
   npm run lint
   npm test
   npm run build
+  # The built page in a real browser: keyboard, large text, a slow phone, no signal.
+  CHROMIUM="${CHROMIUM:-$(command -v chromium || command -v google-chrome)}" node --test --test-concurrency=1 test/browser/*.test.ts
 fi

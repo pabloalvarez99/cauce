@@ -38,3 +38,10 @@ async function pipe(bytes: Uint8Array, through: CompressionStream | Decompressio
 
 /** Frames in a whole event, counting the first one. An unfinished run stores fewer. */
 export const WHOLE = 145;
+
+/** Undoes gzip, unless the server already did it on the way. */
+export async function gunzipped(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes;
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}

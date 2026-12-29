@@ -2,6 +2,7 @@
 import { CELLS, FRAMES, LENGTH_M, type DamRun } from "./dam.ts";
 import { exact, type DamBreak } from "./exact.ts";
 import { strings, type Lang } from "./i18n.ts";
+import { setText } from "./text.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -29,11 +30,13 @@ export function setupDam(language: () => Lang): () => void {
       v.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
     const { hl, hr } = chosen();
     const t = run ? (run.duration * frame) / (FRAMES - 1) : 0;
-    $("dam-clock").textContent = `${n(t, 1)} s`;
-    $("dam-behind-value").textContent = `${n(hl, 1)} m`;
-    $("dam-ahead-value").textContent = hr ? `${n(hr, 2)} m` : s.dryBed;
-    $("dam-lift").textContent = lifted ? s.again : s.lift;
-    $("dam-error").textContent = run && frame ? s.differs.replace("{}", `${n(100 * run.errors[frame]!, 1)} %`) : "";
+    setText($("dam-clock"), `${n(t, 1)} s`);
+    setText($("dam-behind-value"), `${n(hl, 1)} m`);
+    setText($("dam-ahead-value"), hr ? `${n(hr, 2)} m` : s.dryBed);
+    setText($("dam-lift"), lifted ? s.again : s.lift);
+    setText($("dam-error"), run && frame ? s.differs.replace("{}", `${n(100 * run.errors[frame]!, 1)} %`) : "");
+    behind.setAttribute("aria-valuetext", $("dam-behind-value").textContent!);
+    ahead.setAttribute("aria-valuetext", $("dam-ahead-value").textContent!);
     time.setAttribute("aria-valuetext", `${n(t, 1)} s`);
     canvas.setAttribute("aria-label", s.damImage);
     draw(t, n);

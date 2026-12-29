@@ -16,22 +16,26 @@
     <p class="warning">
       <span data-t="past">Solo eventos pasados. Esto no es un aviso de peligro.</span>
       <a href="https://senapred.cl/" data-t="official">En una emergencia sigue a SENAPRED</a>
+      <a href="#ravine" data-t="toRavine">Qué hacer si vives junto a una quebrada</a>
     </p>
+    <p class="failed" data-t="licanten"></p>
     <main>
       <p id="status" role="status"></p>
       <noscript>Esta página necesita JavaScript. En una emergencia sigue a SENAPRED: https://senapred.cl</noscript>
       <article id="event" class="sheet" hidden>
         <div class="when">
           <h1 id="title"></h1>
+          <p id="estimated" class="reading"></p>
           <p class="clock"><span id="hour" class="big"></span> <span id="day" class="under"></span></p>
         </div>
         <p id="partial" class="reading" hidden></p>
         <figure>
           <canvas id="chart" role="img"></canvas>
+          <p class="note" data-t="credit"></p>
           <figcaption>
-            <span class="key k1" data-t="shallow"></span>
-            <span class="key k2" data-t="deep"></span>
-            <span class="key k3" data-t="veryDeep"></span>
+            <span class="key k1" data-t="inOne"></span>
+            <span class="key k2" data-t="inTwo"></span>
+            <span class="key k3" data-t="inThree"></span>
           </figcaption>
           <p class="nodata" data-t="noData" hidden></p>
           <label id="seen" hidden><input id="observed" type="checkbox" checked /> <span data-t="observed"></span></label>
@@ -45,9 +49,11 @@
           <h2 data-t="wakes"></h2>
           <ul id="places"></ul>
           <p class="note" data-t="unreached"></p>
-          <label class="amount" id="rain-control"><span data-t="rain"></span> <output id="factor"></output>
-            <input id="rain" type="range" min="0.25" max="2" value="1" step="0.25" /></label>
-          <p id="changed" hidden data-t="changed"></p>
+        </section>
+        <section id="compare" hidden>
+          <h2 data-t="compare"></h2>
+          <p class="note" data-t="compareHow"></p>
+          <ul id="scores"></ul>
         </section>
         <section>
           <h2 data-t="limits"></h2>
@@ -60,9 +66,38 @@
             <summary data-t="sources"></summary>
             <p data-t="method"></p>
             <ul id="sources"></ul>
+            <p class="note" data-t="dem"></p>
           </details>
         </section>
       </article>
+      <section id="ravine" aria-labelledby="ravine-title" tabindex="-1">
+        <h2 id="ravine-title" data-t="toRavine"></h2>
+        <p class="note" data-t="ravineFrom"></p>
+        <p class="stay">
+          <span data-t="stayWeather"></span>
+            <a href="https://www.meteochile.gob.cl">www.meteochile.gob.cl</a>
+            <span data-t="stayAlerts"></span>
+            <a href="https://www.senapred.cl">www.senapred.cl</a>
+          </p>
+        <h3 data-t="signsTitle"></h3>
+        <ul>
+          <li data-t="sign1"></li>
+          <li data-t="sign2"></li>
+          <li data-t="sign3"></li>
+          <li data-t="sign4"></li>
+          <li data-t="sign5"></li>
+        </ul>
+        <h3 data-t="doTitle"></h3>
+        <ul>
+          <li data-t="do1"></li>
+          <li data-t="do2"></li>
+          <li data-t="do3"></li>
+          <li data-t="do4"></li>
+          <li data-t="do5"></li>
+          <li data-t="do6"></li>
+        </ul>
+        <p><a id="ravine-source" href="https://senapred.cl/aluviones/" data-t="ravineSource"></a></p>
+      </section>
       <article class="sheet">
         <div class="when">
           <h2 data-t="damTitle"></h2>
@@ -79,10 +114,10 @@
         </div>
         <section>
           <p id="dam-error" class="reading"></p>
-          <label class="amount"><span data-t="behind"></span> <output id="dam-behind-value"></output>
-            <input id="dam-behind" type="range" min="1" max="4" value="2" step="0.5" /></label>
-          <label class="amount"><span data-t="ahead"></span> <output id="dam-ahead-value"></output>
-            <input id="dam-ahead" type="range" min="0" max="0.75" value="0" step="0.25" /></label>
+          <label class="amount" for="dam-behind"><span id="dam-behind-name" data-t="behind"></span> <output id="dam-behind-value"></output>
+            <input id="dam-behind" aria-labelledby="dam-behind-name" type="range" min="1" max="4" value="2" step="0.5" /></label>
+          <label class="amount" for="dam-ahead"><span id="dam-ahead-name" data-t="ahead"></span> <output id="dam-ahead-value"></output>
+            <input id="dam-ahead" aria-labelledby="dam-ahead-name" type="range" min="0" max="0.75" value="0" step="0.25" /></label>
           <details>
             <summary data-t="damWhy"></summary>
             <p data-t="damMethod"></p>

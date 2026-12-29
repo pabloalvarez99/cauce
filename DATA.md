@@ -43,13 +43,16 @@ Attributions in full:
   2024, cartografía censal, Región de Atacama; adapted. CC BY-SA 4.0.
 - **Wilcox et al. / CIGIDEN:** a number cited from each; their works are not copied.
 
-Test fixtures are synthetic. No raw download is committed.
+Test fixtures are synthetic except the 48-point elevation profile in
+`crates/shallow/tests/hillside.rs`, taken from the DEM (attribution above and in
+that file). No raw download is committed.
 
 ## Sources
 
 | Data | Source | Licence | In the repository |
 |---|---|---|---|
 | Elevation, 30 m | Copernicus DEM GLO-30, [AWS open data](https://registry.opendata.aws/copernicus-dem/) | Copernicus DEM licence: free use and redistribution with attribution (below) | Derived scene grid |
+| Elevation profile, 48 points | Copernicus DEM GLO-30, south of Chañaral | Copernicus DEM licence (below) | `crates/shallow/tests/hillside.rs` |
 | Census blocks and rural areas, 2024 | [INE](https://censo2024.ine.gob.cl/), cartografía censal, GeoPackage of region 3 ([terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)) | CC BY-SA 4.0 | Totals by place |
 | Soil, 250 m | [SoilGrids 2.0](https://soilgrids.org), ISRIC | CC BY 4.0 | No |
 | Hourly precipitation | ERA5 (ECMWF, Copernicus C3S) via [Open-Meteo](https://open-meteo.com/en/license) | CC BY 4.0; the free API is for non-commercial use | Derived series |

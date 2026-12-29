@@ -2,13 +2,14 @@ import { setupDam } from "./dam-view.ts";
 import { WHOLE } from "./frames.ts";
 import { strings, type Lang } from "./i18n.ts";
 import { Chart } from "./paint.ts";
+import { SCENARIOS, spread, type Comparison } from "./range.ts";
 import type { Scene, Text } from "./scene.ts";
+import { setText } from "./text.ts";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const timeInput = $<HTMLInputElement>("time");
-const rainInput = $<HTMLInputElement>("rain");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
 
@@ -21,18 +22,30 @@ let frames: Extract<Message, { type: "frame" }>[] = [];
 let shown = 0;
 let timer: number | undefined;
 
-const rainFactor = () => factors[Number(rainInput.value)] ?? 1;
+/** Replaces a list only when what it says has changed, so focus stays where it was. */
+function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLLIElement): void {
+  const list = $(id);
+  const key = JSON.stringify(rows);
+  if (list.dataset.key === key) return;
+  list.dataset.key = key;
+  list.replaceChildren(...rows.map(item));
+}
 
 function render(): void {
   const s = strings[lang];
   document.documentElement.lang = lang === "es" ? "es-CL" : "en";
   for (const el of document.querySelectorAll<HTMLElement>("[data-t]")) {
-    el.textContent = s[el.dataset.t as keyof typeof s];
+    setText(el, s[el.dataset.t as keyof typeof s]);
   }
-  $("lang").textContent = s.other;
-  const progress = status === "loading" && frames.length ? ` ${Math.floor((100 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
-  $("status").textContent = status ? s[status] + progress : "";
-  $("play").textContent = timer === undefined ? s.play : s.pause;
+  setText($("lang"), s.other);
+  $("lang").lang = lang === "es" ? "en" : "es";
+  const progress = status === "loading" && frames.length ? ` ${25 * Math.floor((4 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
+  setText($("status"), status ? s[status] + progress : "");
+  $<HTMLAnchorElement>("ravine-source").href =
+    lang === "es"
+      ? "https://senapred.cl/aluviones/"
+      : "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/8861/04_get_ready_with_senapred_mudslides_eng.pdf";
+  setText($("play"), timer === undefined ? s.play : s.pause);
   if (!scene) return;
 
   const locale = lang === "es" ? "es-CL" : "en-GB";
@@ -44,46 +57,83 @@ function render(): void {
   const long: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "long", year: "numeric" };
   const frame = frames[Math.min(shown, frames.length - 1)];
   const pick = (text: Text) => text[lang];
-  $("title").textContent = pick(scene.title);
-  $("hour").textContent = at(frame?.t ?? 0, hm);
-  $("day").textContent = at(frame?.t ?? 0, long);
+  setText($("title"), pick(scene.title));
+  setText($("hour"), at(frame?.t ?? 0, hm));
+  setText($("day"), at(frame?.t ?? 0, long));
   timeInput.setAttribute("aria-valuetext", `${$("hour").textContent}, ${$("day").textContent}`);
-  $("limits").textContent = pick(scene.limits);
+  setText($("limits"), pick(scene.limits));
   $("detail").hidden = !scene.limits_detail;
-  $("limits-detail").textContent = scene.limits_detail ? pick(scene.limits_detail) : "";
+  setText($("limits-detail"), scene.limits_detail ? pick(scene.limits_detail) : "");
   const last = Number(timeInput.max);
+  // No water computed: no hour to read off it, only the date of the event.
+  $("hour").hidden = last < 0;
   $("partial").hidden = last + 1 >= WHOLE;
-  $("partial").textContent =
-    last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
+  setText($("partial"), last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm)));
   canvas.setAttribute("aria-label", `${s.map}: ${pick(scene.title)}`);
-  const factor = rainFactor();
-  $("factor").textContent = factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`;
-  $("changed").hidden = factor === 1;
-
-  $("places").replaceChildren(
-    ...scene.places.map((place, i) => {
-      const li = document.createElement("li");
-      const when = frame?.arrivals[i];
-      const name = document.createElement("span");
-      name.textContent = place.name;
-      const value = document.createElement("b");
+  rebuild(
+    "places",
+    scene.places.map((place, i) => {
       // Frames are 20 minutes apart and the inflow timing was tuned: the hour is enough.
-      const hour = when == null ? "" : s.about.replace("{}", at(Math.round(when / 3600) * 3600, hm));
-      value.textContent = when == null ? (last + 1 < WHOLE ? s.pending : s.dry) : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
-      li.className = when == null ? "" : "wet";
-      li.append(name, value);
-      return li;
+      const hour = (t: number) => {
+        const round = Math.round(t / 3600) * 3600;
+        return `${at(round, hm)} ${at(round, { weekday: "short", day: "numeric" })}`;
+      };
+      const { n, first, last: latest } = spread(frame?.arrivals.map((scenario) => scenario[i]!) ?? []);
+      const when = n && hour(first) !== hour(latest) ? s.between.replace("{}", hour(first)).replace("{}", hour(latest)) : n ? s.about.replace("{}", hour(first)) : "";
+      const value = n
+        ? `${s.reached.replace("{}", String(n))}: ${when}`
+        : last + 1 < WHOLE
+          ? s.pending
+          : s.dry;
+      return [place.name, value, n ? "wet" : ""];
     }),
+    ([name, value, wet]) => {
+      const li = document.createElement("li");
+      li.className = wet!;
+      const label = document.createElement("span");
+      label.textContent = name!;
+      const when = document.createElement("b");
+      when.textContent = value!;
+      li.append(label, when);
+      return li;
+    },
   );
-  $("sources").replaceChildren(
-    ...scene.sources.map((source) => {
+  rebuild(
+    "sources",
+    scene.sources.map((x) => [x.name, x.url, `${x.license} · ${x.retrieved}`]),
+    ([name, url, about]) => {
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = source.url;
-      a.textContent = source.name;
-      li.append(a, ` · ${source.license} · ${source.retrieved}`);
+      a.href = url!;
+      a.textContent = name!;
+      li.append(a, ` · ${about}`);
       return li;
-    }),
+    },
+  );
+  // Only events whose inflow nobody measured are published so far.
+  $("estimated").textContent = `${s.estimated} ${last < 0 ? "" : s.scenarios}`;
+  $("compare").hidden = !scores.length;
+  const share = (x: number) => Math.round(100 * x).toLocaleString(locale);
+  const sentence = (name: string, x: Comparison["model"]) =>
+    [name, s.scored.replace("{}", share(x.hit)).replace("{}", share(x.false)).replace("{}", x.csi.toLocaleString(locale, { maximumFractionDigits: 2 }))];
+  const middle = scores[SCENARIOS.indexOf(1)];
+  rebuild(
+    "scores",
+    middle
+      ? [
+          ...scores.map((c, i) => sentence(s.computation.replace("{}", SCENARIOS[i]!.toLocaleString(locale)), c.model)),
+          sentence(s.byFitted, middle.fitted),
+          sentence(s.byArea, middle.equal),
+          ...scores.map((c, i) => [s.verdict.replace("{}", SCENARIOS[i]!.toLocaleString(locale)), c.won ? s.weWin : s.simpleWins]),
+        ]
+      : [],
+    ([name, value]) => {
+      const li = document.createElement("li");
+      const label = document.createElement("b");
+      label.textContent = `${name}: `;
+      li.append(label, value!);
+      return li;
+    },
   );
   chart?.draw(frame?.classes, $<HTMLInputElement>("observed").checked, s.sea);
 }
@@ -109,6 +159,7 @@ function play(): void {
 }
 
 let factors: number[] = [];
+let scores: Comparison[] = [];
 
 function run(id: string): void {
   const first = !scene;
@@ -145,7 +196,7 @@ function run(id: string): void {
     }
     render();
   };
-  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor(), computed: factors.length > 0 } satisfies Load);
+  worker.postMessage({ id, base: new URL(base, location.href).href, factors } satisfies Load);
   render();
 }
 
@@ -153,27 +204,17 @@ async function start(): Promise<void> {
   let id = import.meta.env.DEV ? new URLSearchParams(location.search).get("event") : null;
   if (!id) {
     const response = await fetch(`${base}events/index.json`);
-    const index = (await response.json()) as { id: string; factors: number[] }[];
+    const index = (await response.json()) as { id: string; factors: number[]; scores: Comparison[] }[];
     id = index[0]?.id ?? null;
     factors = index[0]?.factors ?? [];
+    scores = index[0]?.scores ?? [];
   }
   if (!id) {
     status = "none";
     return render();
   }
-  const event = id;
-  // The slider walks over the computed scenarios only.
-  if (import.meta.env.DEV && event === "synthetic") factors = [0.5, 1, 1.5, 2];
-  rainInput.min = "0";
-  rainInput.max = String(factors.length - 1);
-  rainInput.step = "1";
-  rainInput.value = String(Math.max(0, factors.indexOf(1)));
-  $("rain-control").hidden = factors.length < 2;
-  rainInput.addEventListener("change", () => {
-    stop();
-    run(event);
-  });
-  run(event);
+  if (import.meta.env.DEV && id === "synthetic") factors = SCENARIOS;
+  run(id);
 }
 
 const renderDam = setupDam(() => lang);

@@ -1,8 +1,7 @@
 name: pages
-# Publishes the page from main. Needs Pages set to "GitHub Actions" in the repository.
+# Publishes the page, only by hand while the repository is private. Once it is public,
+# set Pages to "GitHub Actions" and add the push trigger for main.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

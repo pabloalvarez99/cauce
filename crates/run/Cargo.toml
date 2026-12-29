@@ -1,0 +1,15 @@
+[package]
+name = "cauce-run"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+cauce-bindings = { path = "../bindings" }
+cauce-shallow = { path = "../shallow" }
+serde_json = "1"

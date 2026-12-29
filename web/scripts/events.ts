@@ -1,7 +1,9 @@
 // Copies the published events next to the page and writes their index.
-import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { publishable, type Packed } from "../src/range.ts";
+import { fingerprint } from "./inputs.ts";
 
 const from = join(import.meta.dirname, "../../data/events");
 const to = join(import.meta.dirname, "../public/events");
@@ -9,7 +11,7 @@ const to = join(import.meta.dirname, "../public/events");
 rmSync(to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
 
-// Rain factors computed ahead of time (scripts/frames.ts).
+// Rain factors computed ahead of time (scripts/pack.ts).
 const factorsOf = (id: string) =>
   readdirSync(join(from, id))
     .flatMap((f) => /^frames-(\d+)\.bin$/.exec(f)?.[1] ?? [])
@@ -22,20 +24,33 @@ const ids = existsSync(from)
       .filter((id) => existsSync(join(from, id, "scene.json")))
       .sort()
   : [];
-// Frames computed from another scene or terrain must not be shown under these words.
-for (const id of ids) {
-  const read = (name: string) => readFileSync(join(from, id, name));
-  const scene = JSON.parse(read("scene.json").toString()) as { terrain: { file: string } };
-  const now = createHash("sha256").update(read("scene.json")).update(read(scene.terrain.file)).digest("hex");
-  for (const factor of factorsOf(id)) {
-    const made = JSON.parse(read(`frames-${Math.round(factor * 100)}.json`).toString()) as { inputs_sha256: string };
-    if (made.inputs_sha256 !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
-  }
-}
+// Frames from another terrain, forcing or engine must not be shown.
+const packed = (id: string): Packed[] => {
+  const now = fingerprint(join(from, id));
+  return factorsOf(id).map((factor) => {
+    const file = join(from, id, `frames-${Math.round(factor * 100)}.json`);
+    const json = JSON.parse(readFileSync(file, "utf8")) as Packed & { made_from?: string };
+    if (json.made_from !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
+    return json;
+  });
+};
 
 const index = ids.map((id) => {
-  cpSync(join(from, id), join(to, id), { recursive: true });
-  const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as { title: unknown };
-  return { id, title: scene.title, factors: factorsOf(id) };
+  const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as {
+    title: unknown;
+    terrain: { file: string };
+    observed?: { file: string };
+  };
+  mkdirSync(join(to, id), { recursive: true });
+  const frames = factorsOf(id).map((f) => `frames-${Math.round(f * 100)}.bin`);
+  for (const file of ["scene.json", ...frames]) cpSync(join(from, id, file), join(to, id, file));
+  // Hosts send binary files as they are, so the grids travel already compressed.
+  for (const file of [scene.terrain.file, ...(scene.observed ? [scene.observed.file] : [])]) {
+    writeFileSync(join(to, id, `${file}.gz`), gzipSync(readFileSync(join(from, id, file)), { level: 9 }));
+  }
+  // CAUCE_PREVIEW=1 lets an unfinished run be looked at on this machine; CI never sets it.
+  const computed = packed(id);
+  const scores = process.env.CAUCE_PREVIEW ? [] : publishable(computed);
+  return { id, title: scene.title, factors: factorsOf(id), scores };
 });
 writeFileSync(join(to, "index.json"), JSON.stringify(index));
