@@ -7,7 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { packAsync, WHOLE } from "../src/frames.ts";
 import { parseScene } from "../src/scene.ts";
-import { fingerprint } from "./inputs.ts";
+import { fingerprint, scoreSha } from "./inputs.ts";
 
 const [id, factor, raw] = process.argv.slice(2);
 const dir = join(import.meta.dirname, "../../data/events", id!);
@@ -38,6 +38,6 @@ if (count === WHOLE && existsSync(join(dir, "height.u16"))) {
 }
 writeFileSync(
   join(dir, `${name}.json`),
-  JSON.stringify({ factor: Number(factor), frames: count, made_from: made, score }),
+  JSON.stringify({ factor: Number(factor), frames: count, made_from: made, score, scored_with: score && scoreSha(dir) }),
 );
 console.log(`${name}: ${count} frames`);

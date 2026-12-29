@@ -4,7 +4,7 @@
 // node scripts/inputs.ts <event id> > <frames.raw>.sha256
 // Run it in the checkout the computing program was built from, before computing.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { Scene } from "../src/scene.ts";
 
@@ -22,12 +22,13 @@ export function inputsSha(scene: Scene, terrain: Uint8Array): string {
     .digest("hex");
 }
 
-export function engineSha(root = ROOT): string {
+/** Hashes source folders (their .rs files) and single files, skipping what is absent. */
+function treeSha(paths: string[], root: string): string {
   const hash = createHash("sha256");
-  for (const path of ENGINE) {
+  for (const path of paths) {
     const at = join(root, path);
     if (!existsSync(at)) continue;
-    const files = path.endsWith(".ts")
+    const files = !statSync(at).isDirectory()
       ? [""]
       : (readdirSync(at, { recursive: true }) as string[]).filter((f) => f.endsWith(".rs")).sort();
     for (const file of files) {
@@ -37,6 +38,12 @@ export function engineSha(root = ROOT): string {
   }
   return hash.digest("hex");
 }
+
+export const engineSha = (root = ROOT): string => treeSha(ENGINE, root);
+
+/** What a stored score depends on besides the frames: the footprint, the height grid and the scorer. */
+export const scoreSha = (dir: string, root = ROOT): string =>
+  `${treeSha(["observed.u8", "height.u16"], dir)} ${treeSha(["crates/scene/src"], root)}`;
 
 /** "<inputs> <engine>", as stored next to every set of frames. */
 export function fingerprint(dir: string, root = ROOT): string {
