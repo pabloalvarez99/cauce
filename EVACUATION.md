@@ -30,4 +30,8 @@ From <https://senapred.cl/aluviones/>, read on 29 December 2026, in Spanish:
 Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y
 quebradas.»
 
+This project adds one sentence of its own, not SENAPRED's: «Si tienes que salir
+y no sabes si tu sector tiene un Punto de Encuentro, o cuál es, no esperes a
+averiguarlo: aléjate ya de ríos, esteros y quebradas.»
+
 A draft request for the plans, not sent: [SOLICITUD_PLANOS.md](SOLICITUD_PLANOS.md).
