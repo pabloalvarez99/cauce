@@ -187,3 +187,16 @@ the SERNAGEOMIN library (`catalogobiblioteca.sernageomin.cl`), read on
 documents is downloaded or redistributed, and their licence was not checked. The
 PDF addresses given by those records answered 404 on that date. The list comes
 from searching the catalogue and may be incomplete.
+
+## Emergency numbers
+
+`data/emergency.csv`: each number with the name its source gives, the official
+page that states it and the day it was read (2026-12-29). Nothing but the number
+and the service name is copied. They are national: the same in Atacama and in
+Maule. We found no regional emergency number of SENAPRED for either region on
+its contact page, so none is listed; follow <https://senapred.cl/> and your
+municipality.
+
+The page on chile.gob.cl (source of 134 and 137, and also listing 131, 132 and
+133) says of itself that it is more than three years old. PDI's own site refused
+our request.
