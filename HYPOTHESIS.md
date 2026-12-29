@@ -79,3 +79,6 @@ wins because most of these eight are alike. On the largest, 2006, it gives 55 %
 of what was measured, and 0.36 gives 84 %. That was not the rule written
 beforehand, so it decides nothing. Itata also needs less than Mataquito (median
 about 0.27): one coefficient for central Chile is not supported.
+
+The correction is dropped. It will not be tried on more basins and the verdict
+rule will not be changed.
