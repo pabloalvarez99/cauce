@@ -133,3 +133,29 @@ the scene, stored water summed from the final depths, plus what the program says
 left through the edges or soaked in (that last part cannot be checked from
 outside). A run refused for its water gets no score, and that is what is
 published.
+
+### Result, factor 1 (2026-12-29, ENGINE 3)
+
+The run passed: same scene inputs, 145 frames, 89,136,945 m³ in, 5,915,624 m³
+stored, 83,221,321 m³ out by the program's count, closing within 0.001 m³.
+
+| Maximum footprint | Hits | Misses | False | Hit rate | False alarm ratio | CSI |
+|---|---|---|---|---|---|---|
+| model | 2849 | 348 | 2396 | **0.891** | **0.457** | **0.509** |
+| height <= 3.0 m (fitted) | 2249 | 948 | 3387 | 0.703 | 0.601 | 0.342 |
+| height <= 2.7 m (equal area) | 2159 | 1038 | 3142 | 0.675 | 0.593 | 0.341 |
+| empty map | 0 | 3197 | 0 | 0.000 | 0.000 | 0.000 |
+| all flooded | 3197 | 0 | 51524 | 1.000 | 0.942 | 0.058 |
+
+By the rule above, the model beats both simple methods on this scenario. It also
+floods 629 cells that could not be evaluated.
+
+What this does not say: the river inflow is assumed, not measured, with its peak
+fitted through a runoff coefficient; the footprint is our own reading of satellite
+images; about 46 of every 100 cells the model floods showed no change. Factors 0.5
+and 1.5 are still computing, and the page shows nothing until the three are scored.
+
+The frames are **byte for byte those of the voided ENGINE 2 run**, so the figures
+are the same. The scene inputs match and the engine sources differ. The likely
+reading is that the fixed fault never acted on this scene, but that is an
+inference: it has not been shown.
