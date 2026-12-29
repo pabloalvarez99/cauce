@@ -15,6 +15,8 @@ function offline(): Plugin {
         .map((f) => relative(dist, join(f.parentPath, f.name)))
         .filter((f) => f !== "sw.js")
         .sort();
+      // The maps of the other regions are saved when their region is picked (public/sw.js).
+      const first = files.filter((f) => !/^towns[\\/](antofagasta|coquimbo)[\\/]/.test(f));
       const hash = createHash("sha256");
       for (const f of files) hash.update(f).update(readFileSync(join(dist, f)));
       const sw = join(dist, "sw.js");
@@ -22,7 +24,7 @@ function offline(): Plugin {
         sw,
         readFileSync(sw, "utf8")
           .replace("__VERSION__", `cauce-${hash.digest("hex").slice(0, 12)}`)
-          .replace("__FILES__", JSON.stringify(["./", ...files])),
+          .replace("__FILES__", JSON.stringify(["./", ...first])),
       );
     },
   };
