@@ -156,6 +156,8 @@ images; about 46 of every 100 cells the model floods showed no change. Factors 0
 and 1.5 are still computing, and the page shows nothing until the three are scored.
 
 The frames are **byte for byte those of the voided ENGINE 2 run**, so the figures
-are the same. The scene inputs match and the engine sources differ. The likely
-reading is that the fixed fault never acted on this scene, but that is an
-inference: it has not been shown.
+are the same. The scene inputs match and the engine sources differ. The motor
+role reported why: the new run redid no step in any of the 145 frames, ENGINE 3
+departs from ENGINE 2 only when a step is redone, and step counts and volume
+errors agree frame by frame. So the fault did not act on this scene with factor
+1; that says nothing about other scenes.
