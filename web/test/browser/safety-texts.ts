@@ -177,7 +177,7 @@ export const SAFETY: Safety[] = [
    
   },
   {
-    what: "a further town has a watercourse",
+    what: "a town of the second group has a watercourse",
     es: "Cauce entre 200 y 500 m; puede haber obras o errores del mapa.",
     en: "A watercourse between 200 and 500 m; there may be works or map errors.",
     above: "#town-docs",
@@ -280,6 +280,10 @@ export const SAFETY: Safety[] = [
   { what: "how far the count reaches (close)", es: "Contamos a 500 m o menos de las manzanas.", en: "We count within 500 m of the blocks.", above: "#town-docs", town: "close" },
   { what: "which layer the nearest line is from (near)", es: "de las manzanas.", en: "from the blocks.", above: "#town-docs", town: "near" },
   { what: "which layer the nearest line is from (close)", es: "de las manzanas.", en: "from the blocks.", above: "#town-docs", town: "close" },
+  { what: "no official evacuation plan (near)", es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED.", above: "#town-docs", town: "near" },
+  { what: "no official evacuation plan (close)", es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED.", above: "#town-docs", town: "close" },
+  { what: "the line may be shifted (near)", es: "La línea puede estar corrida; en lo que revisamos, hasta unos 280 metros.", en: "The line may be off; where we checked, by up to 280 metres.", above: "#town-docs", town: "near" },
+  { what: "the line may be shifted (close)", es: "La línea puede estar corrida; en lo que revisamos, hasta unos 280 metros.", en: "The line may be off; where we checked, by up to 280 metres.", above: "#town-docs", town: "close" },
 ];
 
 /** The sheet for the door: what must be on the paper of every town, in this order. */
@@ -289,6 +293,8 @@ export const POSTER: { what: string; es: string; en: string }[] = [
   { what: "meeting points", es: "Si debes evacuar, hazlo hacia lugares que la autoridad haya definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.", en: "If you must evacuate, do so to places designated by authorities as Meeting Points. If none are indicated, move away from river courses, streams, and ravines." },
   { what: "go up if you cannot leave", es: "Si el aluvión se está acercando y no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u otra estructura.", en: "If the mudslide is approaching and you cannot evacuate to a Meeting Point, evacuate to higher areas—such as rooftops, upper floors, or sturdy elevated structures." },
   { what: "whose advice", es: "Consejos de SENAPRED:", en: "Advice from SENAPRED:" },
+  { what: "no official evacuation plan", es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED." },
+  { what: "the line may be shifted", es: "La línea puede estar corrida; en lo que revisamos, hasta unos 280 metros.", en: "The line may be off; where we checked, by up to 280 metres." },
   { what: "ambulance", es: "131ambulancia (SAMU)", en: "131ambulance (SAMU)" },
   { what: "firefighters", es: "132Bomberos", en: "132fire brigade" },
   { what: "police", es: "133Carabineros", en: "133police (Carabineros)" },
