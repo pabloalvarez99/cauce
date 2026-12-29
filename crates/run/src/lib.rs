@@ -129,6 +129,10 @@ pub fn classify(depth: &[f64]) -> Vec<u8> {
 /// Appends to `out` one byte per cell for t = 0 and for each of the first `count`
 /// frames, calling `progress` after each, and writes `<out>.engine` to say what
 /// computed them. An interrupted run leaves whole frames.
+///
+/// A finished run also leaves what an independent water count needs:
+/// `<out>.depth`, the last depths as little-endian `f64` metres in the order of
+/// the frames, and `<out>.end`, with the time and the water that left the grid.
 pub fn write_frames(
     scene: &mut Scene,
     out: &Path,
@@ -143,9 +147,19 @@ pub fn write_frames(
         "factor": scene.run.factor,
         "film_m": scene.film,
     });
-    let mut name = out.as_os_str().to_owned();
-    name.push(".engine");
-    fs::write(name, format!("{note}\n"))?;
+    let beside = |suffix: &str| {
+        let mut name = out.as_os_str().to_owned();
+        name.push(suffix);
+        name
+    };
+    fs::write(beside(".engine"), format!("{note}\n"))?;
+    // Those of an earlier run must not pass for this one's.
+    for suffix in [".depth", ".end"] {
+        match fs::remove_file(beside(suffix)) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.into()),
+            _ => {}
+        }
+    }
     let mut file = fs::File::create(out)?;
     for i in 0..=count {
         scene
@@ -155,6 +169,14 @@ pub fn write_frames(
         file.write_all(&classes)?;
         progress(i, &scene.run, &classes);
     }
+    let depth = scene.run.solver.depth();
+    let bytes: Vec<u8> = depth.iter().flat_map(|h| h.to_le_bytes()).collect();
+    fs::write(beside(".depth"), bytes)?;
+    let end = json!({
+        "t_s": scene.run.solver.time(),
+        "outflow_m3": scene.run.solver.budget().outflow,
+    });
+    fs::write(beside(".end"), format!("{end}\n"))?;
     Ok(())
 }
 
@@ -168,5 +190,45 @@ mod tests {
             classify(&[0.0, 0.099, 0.11, 0.5, 1.49, 1.5, 9.0]),
             [0, 0, 1, 2, 2, 3, 3]
         );
+    }
+
+    #[test]
+    fn a_finished_run_can_be_counted_from_its_files() {
+        let dir = std::env::temp_dir().join(format!("cauce-run-count-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        // A slope of three 30 m cells, open at its low end.
+        let scene = json!({
+            "grid": {"nx": 3, "ny": 1, "cell_m": 30},
+            "terrain": {"file": "bed.u16", "offset_m": 0, "scale_m": 1},
+            "edges": {"north": "wall", "south": "wall", "west": "wall", "east": "open"},
+            "manning": 0.03,
+            "rain": [{"t_s": 0, "mm_h": 100}],
+            "inflows": [],
+            "duration_s": 1440,
+        });
+        fs::write(dir.join("scene.json"), scene.to_string()).unwrap();
+        let bed: Vec<u8> = [6u16, 3, 0].iter().flat_map(|z| z.to_le_bytes()).collect();
+        fs::write(dir.join("bed.u16"), bed).unwrap();
+        let out = dir.join("out.raw");
+        let mut scene = Scene::load(&dir, 1.0, None).unwrap();
+        write_frames(&mut scene, &out, FRAMES, |_, _, _| {}).unwrap();
+
+        let stored: f64 = fs::read(dir.join("out.raw.depth"))
+            .unwrap()
+            .as_chunks::<8>()
+            .0
+            .iter()
+            .map(|b| f64::from_le_bytes(*b) * 900.0)
+            .sum();
+        let end: Value =
+            serde_json::from_slice(&fs::read(dir.join("out.raw.end")).unwrap()).unwrap();
+        let outflow = end["outflow_m3"].as_f64().unwrap();
+        let rain = 0.1 * 1440.0 / 3600.0 * 3.0 * 900.0;
+        assert!(outflow > 0.1 * rain, "{outflow}");
+        assert!(
+            (stored + outflow - rain).abs() < 1e-6 * rain,
+            "{stored} {outflow}"
+        );
+        fs::remove_dir_all(dir).unwrap();
     }
 }
