@@ -5,7 +5,10 @@ it names, what it says, and the official document. `scripts/history.py` spreads
 them over the places of `data/towns` into `data/towns/history.csv`, which `ci.sh`
 checks. No names of victims and no counts per place.
 
-Of 150 listed places (name and comuna), 13 are named by a record, 41 only have
+The lists have 151 rows, one per census locality. Two localities of Paihuano,
+Pisco Elqui and La Jarilla, hold a place with the same name, Pisco Elqui, and a
+record cannot tell them apart: they share one entry here. So of 150 listed places
+(name and comuna), 13 are named by a record, 41 only have
 one about their comuna, and 96 have none. **"No record" does not mean it never
 happened.** This is a short search, not a catalogue:
 

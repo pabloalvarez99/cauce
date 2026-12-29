@@ -3,12 +3,20 @@
 // slows every one of them, workers and service worker included.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import * as native from "node:path";
+import { extname, type posix } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".wasm": "application/wasm",
 };
+
+/** The file a request asks for. A folder is asked for by the URL, whose slashes are not
+ * the ones a path ends with on Windows. */
+export function fileFor(root: string, url: string, paths: Pick<typeof posix, "join" | "normalize"> = native): string {
+  const { pathname } = new URL(url, "http://x");
+  return paths.join(root, paths.normalize(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
+}
 
 export interface Link {
   latencyMs: number;
@@ -19,8 +27,7 @@ export async function serve(root: string, link?: Link): Promise<{ url: string; s
   let sent = 0;
   let free = 0;
   const server = createServer(async (request, response) => {
-    const path = normalize(new URL(request.url!, "http://x").pathname);
-    const file = join(root, path.endsWith("/") ? `${path}index.html` : path);
+    const file = fileFor(root, request.url!);
     try {
       const type = TYPES[extname(file)] ?? "application/octet-stream";
       const compress = type !== "application/octet-stream";
