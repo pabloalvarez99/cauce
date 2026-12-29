@@ -32,6 +32,8 @@ body {
   color: var(--ink);
   font: 1.0625rem/1.45 var(--sans);
   font-variant-numeric: tabular-nums;
+  /* A word wider than the screen breaks, whatever the font: large text needs no sideways scroll. */
+  overflow-wrap: anywhere;
 }
 [hidden] { display: none !important; }
 a { color: inherit; text-underline-offset: .2em; }
