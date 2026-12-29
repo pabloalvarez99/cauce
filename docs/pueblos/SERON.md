@@ -78,7 +78,7 @@ abría (error 404). No comprobamos que nombre a Serón.
 ## Nuestro mapa
 
 Comparamos dos cauces del mapa oficial en Serón y nuestro cálculo encontró los
-dos ([QUEBRADAS.md](../../QUEBRADAS.md)). Eso no dice hasta dónde llega el agua,
+dos ([QUEBRADAS-COQUIMBO.md](../../QUEBRADAS-COQUIMBO.md)). Eso no dice hasta dónde llega el agua,
 y el mapa oficial también puede estar incompleto.
 
 ## Lo que no sabemos
