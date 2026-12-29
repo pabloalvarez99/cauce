@@ -8,6 +8,7 @@ command line tools), and `cauce-scene` writes `data/events/`. All retrieved on
 | Data | Source | Licence | In the repository |
 |---|---|---|---|
 | Elevation, 30 m | Copernicus DEM GLO-30, [AWS open data](https://registry.opendata.aws/copernicus-dem/) | Copernicus DEM licence: free use and redistribution with attribution (below) | Derived scene grid |
+| Elevation profile, 48 points | Copernicus DEM GLO-30, south of Chañaral | as above | `crates/shallow/tests/hillside.rs` |
 | Soil, 250 m | [SoilGrids 2.0](https://soilgrids.org), ISRIC | CC BY 4.0 | No |
 | Hourly precipitation | ERA5 (ECMWF, Copernicus C3S) via [Open-Meteo](https://open-meteo.com/en/license) | CC BY 4.0; the free API is for non-commercial use | Derived series |
 | 0 °C level, 2023 | Open-Meteo historical forecast | CC BY 4.0 | No |
