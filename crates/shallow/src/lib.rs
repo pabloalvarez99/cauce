@@ -6,9 +6,18 @@
 //! The hydrostatic reconstruction of Audusse et al. (2004) is not used because it loses
 //! the driving force of thin sheets on steep ground, which is how ravines wake up.
 
+mod band;
 mod flux;
 mod math;
 mod solver;
 
 pub use math::cbrt;
 pub use solver::{Budget, Edge, Edges, Error, Grid, Params, Solver};
+
+/// Revision of the numerics, written next to computed results so that old ones can be
+/// told apart. It goes up with any change that alters a bit of a result; the test
+/// `tests/engine.rs` fails until it does.
+///
+/// 2: no second-order slopes where the ground steps more than the depth, which had
+/// left thin water stuck on steep hillsides.
+pub const ENGINE: u32 = 2;

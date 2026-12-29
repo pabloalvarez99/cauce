@@ -8,3 +8,7 @@ publish.workspace = true
 
 [lints]
 workspace = true
+
+# Threads, where the platform has them.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = "1"

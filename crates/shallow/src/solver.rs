@@ -1,10 +1,10 @@
 //! The uniform-grid solver.
 
-use crate::flux::{G, LANES, Lane, Side, interface, larger, smaller};
-use crate::math::cbrt;
+use crate::band::{Activity, BLOCK, Rows, Stage, View, Work, tendency};
+use crate::flux::G;
 
 /// Ghost cells on each side; MUSCL needs two.
-const GHOST: usize = 2;
+pub(crate) const GHOST: usize = 2;
 
 /// Size and spacing of the grid. Cell `(col, row)` has index `row * nx + col`;
 /// row 0 is the north edge and column 0 the west edge.
@@ -81,6 +81,8 @@ pub enum Error {
     Grid,
     /// A field has the wrong length or a value that is not finite.
     Field,
+    /// The threads could not be started.
+    Threads,
 }
 
 impl std::fmt::Display for Error {
@@ -88,6 +90,7 @@ impl std::fmt::Display for Error {
         f.write_str(match self {
             Error::Grid => "grid needs cells and a positive spacing",
             Error::Field => "a field must have nx * ny finite values",
+            Error::Threads => "could not start the threads",
         })
     }
 }
@@ -112,41 +115,6 @@ impl State {
     }
 }
 
-/// Buffers reused between steps.
-struct Work {
-    u: Vec<f64>,
-    v: Vec<f64>,
-    w: Vec<f64>,
-    /// Limited half differences of depth, surface and both velocities.
-    sh: Vec<f64>,
-    sw: Vec<f64>,
-    su: Vec<f64>,
-    sv: Vec<f64>,
-    mass: Vec<f64>,
-    low: Vec<f64>,
-    high: Vec<f64>,
-    tang: Vec<f64>,
-}
-
-impl Work {
-    fn new(n: usize) -> Self {
-        let z = || vec![0.0; n];
-        Self {
-            u: z(),
-            v: z(),
-            w: z(),
-            sh: z(),
-            sw: z(),
-            su: z(),
-            sv: z(),
-            mass: z(),
-            low: z(),
-            high: z(),
-            tang: z(),
-        }
-    }
-}
-
 pub struct Solver {
     grid: Grid,
     params: Params,
@@ -157,7 +125,12 @@ pub struct Solver {
     now: State,
     stage: State,
     rate: State,
-    work: Work,
+    /// One scratch per band when threaded, else one for all.
+    work: Vec<Work>,
+    activity: Activity,
+    skip_dry: bool,
+    #[cfg(not(target_arch = "wasm32"))]
+    pool: Option<rayon::ThreadPool>,
     manning: Vec<f64>,
     /// Unpadded copy of the depth, kept for readers.
     depth: Vec<f64>,
@@ -192,7 +165,11 @@ impl Solver {
             now: State::zeros(n),
             stage: State::zeros(n),
             rate: State::zeros(n),
-            work: Work::new(n),
+            work: vec![Work::new(stride)],
+            activity: Activity::new(Grid { nx, ny, dx }),
+            skip_dry: true,
+            #[cfg(not(target_arch = "wasm32"))]
+            pool: None,
             manning: vec![0.0; cells],
             depth: vec![0.0; cells],
             max_depth: vec![0.0; cells],
@@ -205,6 +182,41 @@ impl Solver {
 
     pub fn set_params(&mut self, params: Params) {
         self.params = params;
+        // A raised `dry` must not leave momentum in cells that now hold still water.
+        for (h, (hu, hv)) in (self.now.h.iter()).zip(self.now.hu.iter_mut().zip(&mut self.now.hv)) {
+            if *h <= params.dry {
+                (*hu, *hv) = (0.0, 0.0);
+            }
+        }
+    }
+
+    /// Whether to leave alone the blocks far from any water above `dry`. On by
+    /// default; the results have the same bits either way.
+    pub fn set_skip_dry(&mut self, skip: bool) {
+        self.skip_dry = skip;
+    }
+
+    /// Share of the blocks computed in the last step.
+    pub fn active_share(&self) -> f64 {
+        self.activity.share()
+    }
+
+    /// Computes each step on `threads` threads; the results have the same bits for
+    /// any number.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn set_threads(&mut self, threads: usize) -> Result<(), Error> {
+        self.pool = None;
+        self.work.truncate(1);
+        if threads > 1 {
+            let pool = rayon::ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build()
+                .map_err(|_| Error::Threads)?;
+            self.pool = Some(pool);
+            let bands = self.grid.ny.div_ceil(BLOCK);
+            self.work.resize_with(bands, || Work::new(self.stride));
+        }
+        Ok(())
     }
 
     pub fn grid(&self) -> Grid {
@@ -244,6 +256,9 @@ impl Solver {
     /// Gives a wet cell a velocity (east, north), for initial conditions.
     pub fn set_velocity(&mut self, cell: usize, east: f64, north: f64) {
         let at = self.padded(cell);
+        if self.now.h[at] <= self.params.dry {
+            return;
+        }
         self.now.hu[at] = self.now.h[at] * east;
         self.now.hv[at] = -self.now.h[at] * north;
     }
@@ -296,6 +311,9 @@ impl Solver {
             self.now.h[at] = h - taken;
             self.now.hu[at] *= left;
             self.now.hv[at] *= left;
+            if h - taken <= self.params.dry {
+                (self.now.hu[at], self.now.hv[at]) = (0.0, 0.0);
+            }
             self.depth[cell] = h - taken;
             self.budget.infiltrated += taken * self.area();
         }
@@ -348,6 +366,9 @@ impl Solver {
         if max_dt.is_nan() || max_dt <= 0.0 {
             return 0.0;
         }
+        let dry = self.params.dry;
+        self.activity
+            .scan(self.grid, &self.now.h, dry, self.skip_dry);
         let dt = self.stable_step().min(max_dt);
         self.heun(dt);
         self.time += dt;
@@ -384,303 +405,162 @@ impl Solver {
         let mut fastest = 0.0_f64;
         for j in 0..self.grid.ny {
             let at = (j + GHOST) * self.stride + GHOST;
-            for k in at..at + self.grid.nx {
-                let h = self.now.h[k];
-                if h > self.params.dry {
-                    let c = (G * h).sqrt();
-                    let speed = (self.now.hu[k].abs() + self.now.hv[k].abs()) / h;
-                    fastest = fastest.max((speed + 2.0 * c) / self.grid.dx);
+            for &(c0, c1) in &self.activity.runs[j / BLOCK] {
+                for k in at + c0..at + c1 {
+                    let h = self.now.h[k];
+                    if h > self.params.dry {
+                        let c = (G * h).sqrt();
+                        let speed = (self.now.hu[k].abs() + self.now.hv[k].abs()) / h;
+                        fastest = fastest.max((speed + 2.0 * c) / self.grid.dx);
+                    }
                 }
             }
         }
         (self.params.cfl / fastest).min(self.params.max_step)
     }
 
-    /// One step of Heun's method, then friction.
+    /// One step of Heun's method with friction, over the active blocks.
     fn heun(&mut self, dt: f64) {
-        let out0 = self.tendency(false);
-        for k in 0..self.z.len() {
-            self.stage.h[k] = (self.now.h[k] + dt * self.rate.h[k]).max(0.0);
-            self.stage.hu[k] = self.now.hu[k] + dt * self.rate.hu[k];
-            self.stage.hv[k] = self.now.hv[k] + dt * self.rate.hv[k];
+        let stride = self.stride;
+        // The second stage reads cells just outside the active blocks.
+        for (from, to, (c0, c1)) in self.activity.rim(self.grid) {
+            for j in from..to {
+                let at = (j + GHOST) * stride + GHOST;
+                let cells = at + c0..at + c1;
+                self.stage.h[cells.clone()].copy_from_slice(&self.now.h[cells.clone()]);
+                self.stage.hu[cells.clone()].copy_from_slice(&self.now.hu[cells.clone()]);
+                self.stage.hv[cells.clone()].copy_from_slice(&self.now.hv[cells]);
+            }
         }
-        settle(&mut self.stage, self.params.dry);
-        friction(
-            &mut self.stage,
-            &self.manning,
-            self.grid,
-            self.params.dry,
+        let stage = Stage {
+            grid: self.grid,
+            dry: self.params.dry,
             dt,
+            manning: &self.manning,
+        };
+        let (grid, dry) = (self.grid, self.params.dry);
+        let runs = &self.activity.runs;
+        let interior = GHOST * stride..(GHOST + grid.ny) * stride;
+        let chunk = BLOCK * stride;
+        let mut outflow = vec![[0.0; 2]; runs.len()];
+        #[cfg(not(target_arch = "wasm32"))]
+        let pool = self.pool.as_ref();
+        #[cfg(target_arch = "wasm32")]
+        let pool = None;
+
+        fill_ghosts(grid, self.edges, &mut self.z, &mut self.now);
+        let now = view(&self.now, &self.z);
+        let tasks = bands(&mut self.rate, interior.clone(), chunk)
+            .zip(bands(&mut self.stage, interior.clone(), chunk))
+            .zip(&mut outflow)
+            .enumerate();
+        each(
+            pool,
+            &mut self.work,
+            tasks,
+            |work, (b, ((rate, next), out))| {
+                let Rows { h, hu, hv } = rate;
+                out[0] = tendency(grid, dry, b, &runs[b], now, work, Rows { h, hu, hv });
+                stage.predict(b, &runs[b], now, &Rows { h, hu, hv }, next);
+            },
         );
-        let out1 = self.tendency(true);
-        // Second stage from the first, then the average of start and end.
-        for k in 0..self.z.len() {
-            self.stage.h[k] = (self.stage.h[k] + dt * self.rate.h[k]).max(0.0);
-            self.stage.hu[k] += dt * self.rate.hu[k];
-            self.stage.hv[k] += dt * self.rate.hv[k];
-        }
-        settle(&mut self.stage, self.params.dry);
-        friction(
-            &mut self.stage,
-            &self.manning,
-            self.grid,
-            self.params.dry,
-            dt,
+
+        fill_ghosts(grid, self.edges, &mut self.z, &mut self.stage);
+        let from = view(&self.stage, &self.z);
+        let tasks = bands(&mut self.rate, interior.clone(), chunk)
+            .zip(&mut outflow)
+            .enumerate();
+        each(pool, &mut self.work, tasks, |work, (b, (rate, out))| {
+            out[1] = tendency(grid, dry, b, &runs[b], from, work, rate);
+        });
+        // Only now may `stage` change: every band has read its neighbours.
+        let tasks = bands(&mut self.rate, interior.clone(), chunk)
+            .zip(bands(&mut self.stage, interior.clone(), chunk))
+            .zip(bands(&mut self.now, interior, chunk))
+            .enumerate();
+        each(
+            pool,
+            &mut self.work,
+            tasks,
+            |_, (b, ((rate, from), now))| {
+                stage.correct(b, &runs[b], &rate, from, now);
+            },
         );
-        for k in 0..self.z.len() {
-            self.now.h[k] = 0.5 * (self.now.h[k] + self.stage.h[k]);
-            self.now.hu[k] = 0.5 * (self.now.hu[k] + self.stage.hu[k]);
-            self.now.hv[k] = 0.5 * (self.now.hv[k] + self.stage.hv[k]);
-        }
-        settle(&mut self.now, self.params.dry);
+
+        let (out0, out1) = outflow
+            .iter()
+            .fold((0.0, 0.0), |sum, o| (sum.0 + o[0], sum.1 + o[1]));
         self.budget.outflow += 0.5 * dt * (out0 + out1);
         self.steps += 1;
     }
 
-    /// Time derivative of the state (`stage` if `second`, else `now`) into `rate`.
-    /// Returns the volume per second leaving through the edges.
-    fn tendency(&mut self, second: bool) -> f64 {
-        let Self {
-            grid,
-            params,
-            edges,
-            stride,
-            z,
-            now,
-            stage,
-            rate,
-            work,
-            ..
-        } = self;
-        let (grid, s) = (*grid, *stride);
-        let q = if second { stage } else { now };
-        fill_ghosts(grid, *edges, z, q);
-
-        for k in 0..z.len() {
-            let h = q.h[k];
-            let inv = if h > params.dry { 1.0 / h } else { 0.0 };
-            work.u[k] = q.hu[k] * inv;
-            work.v[k] = q.hv[k] * inv;
-            work.w[k] = h + z[k];
-        }
-        rate.h.fill(0.0);
-        rate.hu.fill(0.0);
-        rate.hv.fill(0.0);
-
-        let first = GHOST * s + GHOST;
-        let mut outflow = 0.0;
-
-        // Both directions share the code; only the neighbour offset differs.
-        for (step, along_x) in [(1, true), (s, false)] {
-            // Slopes for the cells and one ghost on each side.
-            for j in 0..grid.ny + usize::from(!along_x) * 2 {
-                let row = first + j * s - usize::from(!along_x) * s - usize::from(along_x);
-                let len = grid.nx + usize::from(along_x) * 2;
-                let h = &q.h;
-                slopes(h, &work.w, h, &mut work.sh, row, len, step, params.dry);
-                slopes(
-                    h,
-                    &work.w,
-                    &work.w,
-                    &mut work.sw,
-                    row,
-                    len,
-                    step,
-                    params.dry,
-                );
-                slopes(
-                    h,
-                    &work.w,
-                    &work.u,
-                    &mut work.su,
-                    row,
-                    len,
-                    step,
-                    params.dry,
-                );
-                slopes(
-                    h,
-                    &work.w,
-                    &work.v,
-                    &mut work.sv,
-                    row,
-                    len,
-                    step,
-                    params.dry,
-                );
-            }
-            let (un, ut, sun, sut) = if along_x {
-                (&work.u, &work.v, &work.su, &work.sv)
-            } else {
-                (&work.v, &work.u, &work.sv, &work.su)
-            };
-            // Reconstructed states on the `sign` face of cells `k..k + n`, `n <= LANES`.
-            // Lanes past `n` stay dry and their results are thrown away.
-            let side = |k: usize, sign: f64, n: usize| {
-                let h = load(&q.h, k, n);
-                let sh = load(&work.sh, k, n);
-                let (w, sw) = (load(&work.w, k, n), load(&work.sw, k, n));
-                let (un, sun) = (load(un, k, n), load(sun, k, n));
-                let (ut, sut) = (load(ut, k, n), load(sut, k, n));
-                let h: Lane = std::array::from_fn(|i| larger(h[i] + sign * sh[i], 0.0));
-                Side {
-                    h,
-                    z: std::array::from_fn(|i| w[i] + sign * sw[i] - h[i]),
-                    un: std::array::from_fn(|i| un[i] + sign * sun[i]),
-                    ut: std::array::from_fn(|i| ut[i] + sign * sut[i]),
-                }
-            };
-            // Face `k` lies between cell `k` and cell `k + step`.
-            let (rows, len) = if along_x {
-                (grid.ny, grid.nx + 1)
-            } else {
-                (grid.ny + 1, grid.nx)
-            };
-            for j in 0..rows {
-                let row = first + j * s - step;
-                for k in (row..row + len).step_by(LANES) {
-                    let n = LANES.min(row + len - k);
-                    let f = interface(&side(k, 1.0, n), &side(k + step, -1.0, n), params.dry);
-                    work.mass[k..k + n].copy_from_slice(&f.mass[..n]);
-                    work.low[k..k + n].copy_from_slice(&f.low[..n]);
-                    work.high[k..k + n].copy_from_slice(&f.high[..n]);
-                    work.tang[k..k + n].copy_from_slice(&f.tangential[..n]);
-                }
-            }
-            let inv = 1.0 / grid.dx;
-            let (rn, rt) = if along_x {
-                (&mut rate.hu, &mut rate.hv)
-            } else {
-                (&mut rate.hv, &mut rate.hu)
-            };
-            for j in 0..grid.ny {
-                let row = first + j * s;
-                for k in (row..row + grid.nx).step_by(LANES) {
-                    let n = LANES.min(row + grid.nx - k);
-                    let (lo, hi) = (side(k, -1.0, n), side(k, 1.0, n));
-                    let a = k - step;
-                    for i in 0..n {
-                        let bed = 0.5 * G * (lo.h[i] + hi.h[i]) * (lo.z[i] - hi.z[i]);
-                        rate.h[k + i] -= (work.mass[k + i] - work.mass[a + i]) * inv;
-                        rn[k + i] -= (work.low[k + i] - work.high[a + i] - bed) * inv;
-                        rt[k + i] -= (work.tang[k + i] - work.tang[a + i]) * inv;
-                    }
-                }
-            }
-            if along_x {
-                for j in 0..grid.ny {
-                    let row = first + j * s;
-                    outflow += (work.mass[row + grid.nx - 1] - work.mass[row - 1]) * grid.dx;
-                }
-            } else {
-                for i in 0..grid.nx {
-                    let top = first + i;
-                    outflow += (work.mass[top + (grid.ny - 1) * s] - work.mass[top - s]) * grid.dx;
-                }
-            }
-        }
-        outflow
-    }
-
     fn record(&mut self) {
-        for k in 0..self.depth.len() {
-            let h = self.now.h[self.padded(k)];
-            self.depth[k] = h;
-            self.max_depth[k] = self.max_depth[k].max(h);
-            if self.arrival[k].is_nan() && h >= self.params.arrival_depth {
-                self.arrival[k] = self.time;
+        let nx = self.grid.nx;
+        for j in 0..self.grid.ny {
+            let h = &self.now.h[(j + GHOST) * self.stride + GHOST..][..nx];
+            let cells = j * nx..(j + 1) * nx;
+            self.depth[cells.clone()].copy_from_slice(h);
+            for (max, &h) in self.max_depth[cells.clone()].iter_mut().zip(h) {
+                *max = max.max(h);
+            }
+            for (arrival, &h) in self.arrival[cells].iter_mut().zip(h) {
+                if arrival.is_nan() && h >= self.params.arrival_depth {
+                    *arrival = self.time;
+                }
             }
         }
     }
 }
 
-#[inline(always)]
-fn load(field: &[f64], k: usize, n: usize) -> Lane {
-    let mut lane = [0.0; LANES];
-    if n == LANES {
-        lane.copy_from_slice(&field[k..k + LANES]);
-    } else {
-        lane[..n].copy_from_slice(&field[k..k + n]);
+fn view<'a>(q: &'a State, z: &'a [f64]) -> View<'a> {
+    View {
+        h: &q.h,
+        hu: &q.hu,
+        hv: &q.hv,
+        z,
     }
-    lane
 }
 
-/// Limited half differences of `field` along `step` for cells `row..row + len`.
-///
-/// They are zero unless the water is connected to both neighbours: each surface above
-/// the other's bed. Where the ground steps by more than the depth, `surface - depth`
-/// no longer describes the bed and a second-order reconstruction would build walls
-/// that hold thin sheets on the hillside. First order handles those exactly.
-#[allow(clippy::too_many_arguments)]
-fn slopes(
-    h: &[f64],
-    w: &[f64],
-    field: &[f64],
-    out: &mut [f64],
-    row: usize,
-    len: usize,
-    step: usize,
-    dry: f64,
+/// The interior rows of a state, cut into bands.
+fn bands(
+    q: &mut State,
+    interior: std::ops::Range<usize>,
+    chunk: usize,
+) -> impl Iterator<Item = Rows<'_>> {
+    q.h[interior.clone()]
+        .chunks_mut(chunk)
+        .zip(q.hu[interior.clone()].chunks_mut(chunk))
+        .zip(q.hv[interior].chunks_mut(chunk))
+        .map(|((h, hu), hv)| Rows { h, hu, hv })
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+type Pool = rayon::ThreadPool;
+#[cfg(target_arch = "wasm32")]
+type Pool = std::convert::Infallible;
+
+/// Runs `f` on every task, on the pool if there is one.
+fn each<T: Send>(
+    pool: Option<&Pool>,
+    work: &mut [Work],
+    tasks: impl Iterator<Item = T>,
+    f: impl Fn(&mut Work, T) + Sync,
 ) {
-    let out = &mut out[row..row + len];
-    let n = out.len();
-    let (ha, hk, hb) = (&h[row - step..][..n], &h[row..][..n], &h[row + step..][..n]);
-    let (wa, wk, wb) = (&w[row - step..][..n], &w[row..][..n], &w[row + step..][..n]);
-    let (a, k, b) = (
-        &field[row - step..][..n],
-        &field[row..][..n],
-        &field[row + step..][..n],
-    );
-    for i in 0..n {
-        let wet = smaller(smaller(ha[i], hk[i]), hb[i]) > dry;
-        let rise_a = wa[i] - wk[i];
-        let rise_b = wb[i] - wk[i];
-        let connected = (rise_a < ha[i]) & (-rise_a < hk[i]) & (rise_b < hb[i]) & (-rise_b < hk[i]);
-        out[i] = if wet & connected {
-            0.5 * limit(k[i] - a[i], b[i] - k[i])
-        } else {
-            0.0
-        };
+    #[cfg(not(target_arch = "wasm32"))]
+    if let Some(pool) = pool {
+        use rayon::prelude::*;
+        let tasks: Vec<_> = tasks.zip(work).collect();
+        pool.install(|| {
+            tasks
+                .into_par_iter()
+                .with_max_len(1)
+                .for_each(|(task, work)| f(work, task));
+        });
+        return;
     }
-}
-
-/// Monotonized central limiter.
-#[inline(always)]
-fn limit(a: f64, b: f64) -> f64 {
-    let m = smaller(smaller(2.0 * a.abs(), 2.0 * b.abs()), 0.5 * (a + b).abs());
-    if a * b <= 0.0 {
-        0.0
-    } else if a > 0.0 {
-        m
-    } else {
-        -m
-    }
-}
-
-/// Manning friction over `dt`, fully implicit: the new discharge `q'` solves
-/// `q' (1 + dt g n^2 |q'| / h^(7/3)) = q`. It only slows the water, and a flow where
-/// friction balances gravity stays so for any step.
-fn friction(q: &mut State, manning: &[f64], grid: Grid, dry: f64, dt: f64) {
-    for (k, &n) in manning.iter().enumerate() {
-        let at = (k / grid.nx + GHOST) * (grid.nx + 2 * GHOST) + k % grid.nx + GHOST;
-        let h = q.h[at];
-        if n > 0.0 && h > dry {
-            let (qu, qv) = (q.hu[at], q.hv[at]);
-            let drag = dt * G * n * n * (qu * qu + qv * qv).sqrt() / (h * h * cbrt(h));
-            let slow = 2.0 / (1.0 + (1.0 + 4.0 * drag).sqrt());
-            q.hu[at] = qu * slow;
-            q.hv[at] = qv * slow;
-        }
-    }
-}
-
-/// Cells too shallow to move lose their momentum but keep their water.
-fn settle(q: &mut State, dry: f64) {
-    for k in 0..q.h.len() {
-        if q.h[k] <= dry {
-            q.hu[k] = 0.0;
-            q.hv[k] = 0.0;
-        }
+    let _ = pool;
+    for task in tasks {
+        f(&mut work[0], task);
     }
 }
 
@@ -696,11 +576,13 @@ fn fill_ghosts(grid: Grid, edges: Edges, z: &mut [f64], q: &mut State) {
     let s = grid.nx + 2 * GHOST;
     // `start` is the cell on the edge and `out` the offset pointing outwards.
     let mut edge = |kind: Edge, start: usize, out: isize, normal_x: bool| {
+        let deep = if normal_x { grid.nx } else { grid.ny };
         for n in 0..GHOST {
             let ghost = start.wrapping_add_signed(out * (n as isize + 1));
             match kind {
                 Edge::Wall => {
-                    let from = start.wrapping_add_signed(-out * n as isize);
+                    // A grid one cell wide has nothing further in to mirror.
+                    let from = start.wrapping_add_signed(-out * n.min(deep - 1) as isize);
                     let flip = if normal_x { (-1.0, 1.0) } else { (1.0, -1.0) };
                     z[ghost] = z[from];
                     q.h[ghost] = q.h[from];
