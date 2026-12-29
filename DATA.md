@@ -216,11 +216,15 @@ link of an official map or report about mudflow or flood hazard, what it covers
 no map or data is copied. `covers_*` says when it rests on the catalogue title
 alone. We did not check that any document is still in force.
 
-So far: the twelve places with most mudflow records, ordered by records that
-name the place, then all records, then people. A place with no row **has not
-been searched yet**; that is not the same as finding nothing, and never that no
-document exists. The last row covers the three regions at once. The catalogue of
-SERNAGEOMIN gives a record of each document, not always the file.
+Every place in the three `data/towns/*-places.csv` lists has at least one row:
+86 of 150 distinct comuna and place names have a document and 64 say `no
+encontramos`. That means not found in what was searched (the SERNAGEOMIN
+catalogue by comuna, and web searches for regulatory plans), which was not
+exhaustive, least of all for the smaller places. It never means that no document
+exists. The twelve places with most mudflow records were searched first. One
+extra row covers the three regions at once. The catalogue of SERNAGEOMIN gives a
+record of each document, not always the file. Many documents are drafts of
+regulatory plans, and most describe one town inside a study of a whole comuna.
 
 Also not found, for those twelve: the official risk study of the Chañaral,
 El Salado, Diego de Almagro or Copiapó zoning plans.
