@@ -11,7 +11,8 @@ emergency follow [SENAPRED](https://senapred.cl/).
 on large rivers.** For the Mataquito at Licantén, June 2023, with everything set
 on another flood (Atacama 2015), it gives 1,241 m³/s. The gauge recorded at
 least 5,300 m³/s before it failed. Nothing was adjusted to close the gap; why it
-happens is being studied. Details in [DATA.md](DATA.md).
+happens: mostly a runoff coefficient taken from a desert, which does not explain
+all of it. See [LICANTEN.md](LICANTEN.md).
 
 Until that is understood, no danger level is computed from rain.
 

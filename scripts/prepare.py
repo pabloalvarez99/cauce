@@ -5,11 +5,13 @@ Writes little-endian binary rasters and CSV into $CAUCE_DATA/work/<event>/.
 Needs the GDAL command line tools; Python standard library only.
 """
 
+import io
 import json
+import zipfile
 import subprocess
 from pathlib import Path
 
-from fetch import BASINS, DATA, RAIN, grid_points
+from fetch import BASINS, DATA, RAIN, grid_points, PAST_FLOODS
 
 # EPSG:32719. west, south, east, north, cell size (m)
 EVENTS = {
@@ -58,6 +60,18 @@ def rain_table(name, dest, variable="precipitation", column="precip_mm"):
     dest.write_text("\n".join(rows) + "\n")
 
 
+def discharge_table(work):
+    """Daily discharge at the Licanten gauge (CAMELS-CL)."""
+    with zipfile.ZipFile(DATA / "flow" / "2_CAMELScl_streamflow_m3s.zip") as z:
+        lines = io.TextIOWrapper(z.open(z.namelist()[0]))
+        column = [h.strip('"') for h in next(lines).rstrip("\n").split("\t")].index("7123001")
+        rows = ["date,m3_s"]
+        for line in lines:
+            cells = [c.strip('"').strip() for c in line.rstrip("\n").split("\t")]
+            if cells[0] >= "2000" and cells[column] not in ("", "NA"):
+                rows.append(f"{cells[0]},{cells[column]}")
+    (work / "discharge.csv").write_text("\n".join(rows) + "\n")
+
 def main():
     for name, event in EVENTS.items():
         work = DATA / "work" / name
@@ -83,6 +97,16 @@ def main():
         if "freezing" in event:
             rain_table(event["freezing"], work / "freezing.csv",
                        "freezing_level_height", "freezing_level_m")
+        if name == "licanten-2023":
+            # Only for `cauce-scene causes`: past floods and the weeks before.
+            for day in PAST_FLOODS:
+                rain_table(f"past-{day}", work / f"past_{day}.csv")
+            before = "mataquito-2023-before"
+            rain_table(before, work / "before.csv")
+            for depth in ("0_to_7", "7_to_28", "28_to_100"):
+                rain_table(before, work / f"soil_{depth}cm.csv",
+                           f"soil_moisture_{depth}cm", "m3_m3")
+            discharge_table(work)
         print("prepared", work)
 
 

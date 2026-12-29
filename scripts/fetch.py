@@ -12,6 +12,7 @@ import os
 import subprocess
 import sys
 import time
+from datetime import date, timedelta
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -114,6 +115,23 @@ RAIN = {
                                    "historical-forecast-api.open-meteo.com/v1/forecast",
                                    "precipitation,freezing_level_height", ""),
 }
+
+
+# The largest floods at the Licantén gauge (CAMELS-CL, 2000-2017) more than 15
+# days apart: day of the highest daily mean discharge, and that discharge, m3/s.
+PAST_FLOODS = {
+    "2000-07-01": 3331, "2002-08-25": 2672, "2002-08-07": 2435, "2006-07-12": 2053,
+    "2001-08-30": 1999, "2005-06-30": 1895, "2008-06-05": 1869, "2001-07-19": 1565,
+}
+for day in PAST_FLOODS:
+    peak = date.fromisoformat(day)
+    RAIN[f"past-{day}"] = ("mataquito", str(peak - timedelta(6)), str(peak + timedelta(1)),
+                           "archive-api.open-meteo.com/v1/archive", "precipitation", "&models=era5")
+# The seven weeks before the 2023 storm: rain and soil water.
+RAIN["mataquito-2023-before"] = (
+    "mataquito", "2023-05-01", "2023-06-19", "archive-api.open-meteo.com/v1/archive",
+    "precipitation,soil_moisture_0_to_7cm,soil_moisture_7_to_28cm,soil_moisture_28_to_100cm",
+    "&models=era5")
 
 
 def rain():

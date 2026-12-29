@@ -5,20 +5,20 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::Path;
 
-use cauce_basin::{Grid, closed_basins, drain, utm_south_to_lonlat};
+use cauce_basin::{Drainage, Grid, closed_basins, drain, utm_south_to_lonlat};
 use cauce_rain::liquid_fraction;
 
 use super::{
-    CHANNEL_SPEED, CLOSED_CELLS, CLOSED_DEPTH_M, DT, Frame, HILLSLOPE_SPEED, inflow_cells,
-    route_rain, scene_entry, steep_cells, travel_times, write_height, write_terrain,
+    CLOSED_CELLS, CLOSED_DEPTH_M, DT, Frame, SPEEDS, inflow_cells, route_rain, scene_entry,
+    steep_cells, travel_times, write_height, write_terrain,
 };
 use crate::io::{self, Result};
 use crate::observed;
 
 /// The runoff coefficient fitted on Atacama 2015, used as it is.
-const ATACAMA_COEFFICIENT: f64 = 0.161;
+pub const ATACAMA_COEFFICIENT: f64 = 0.161;
 
-const BASIN: Frame = Frame {
+pub const BASIN: Frame = Frame {
     nx: 2223,
     ny: 1556,
     cell: 90.0,
@@ -46,9 +46,18 @@ const TOWN: (f64, f64) = (226_155.0, 6_124_397.0);
 /// The river gauge is looked for this close to the town, m.
 const GAUGE_RADIUS_M: f64 = 1500.0;
 /// 20 to 27 June 2023, from 00:00 UTC.
-const HOURS: usize = 192;
+pub const HOURS: usize = 192;
 
-pub fn build(work: &Path, out: &Path) -> Result<()> {
+/// The terrain that drains to the gauge at the town.
+pub struct Catchment {
+    pub dem: Grid<f64>,
+    pub flow: Drainage,
+    pub upstream: Vec<f64>,
+    pub gauge: usize,
+    pub closed: usize,
+}
+
+pub fn catchment(work: &Path) -> Result<Catchment> {
     let n = BASIN.nx * BASIN.ny;
     let dem = Grid::new(
         BASIN.nx,
@@ -63,8 +72,6 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     }
     let flow = drain(&dem, &outlet);
     let upstream = flow.accumulate(&vec![1.0; n]);
-    let km2 = BASIN.cell * BASIN.cell / 1e6;
-
     let gauge = (0..n)
         .filter(|&k| {
             let (e, north) = BASIN.centre(k);
@@ -72,10 +79,27 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         })
         .max_by(|&a, &b| upstream[a].total_cmp(&upstream[b]))
         .ok_or("town outside the basin grid")?;
+    Ok(Catchment {
+        dem,
+        closed: sinks.len(),
+        flow,
+        upstream,
+        gauge,
+    })
+}
 
+pub fn build(work: &Path, out: &Path) -> Result<()> {
+    let Catchment {
+        dem,
+        flow,
+        upstream,
+        gauge,
+        closed,
+    } = catchment(work)?;
+    let km2 = BASIN.cell * BASIN.cell / 1e6;
     let rain = io::rain(&work.join("rain.csv"))?;
     let freezing = io::rain(&work.join("freezing.csv"))?;
-    let travel = travel_times(&BASIN, &flow, &upstream, gauge);
+    let travel = travel_times(&BASIN, &flow, &upstream, gauge, SPEEDS);
     let routed = route_rain(&BASIN, &dem, &travel, &rain, HOURS, |near, hour| {
         freezing.at(near, hour)
     });
@@ -83,10 +107,13 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     let peak = q.iter().copied().fold(0.0, f64::max);
     let at = q.iter().position(|&v| v == peak).ok_or("no peak")?;
     let area = upstream[gauge] * km2;
-    println!("speeds {HILLSLOPE_SPEED} and {CHANNEL_SPEED} m/s, coefficient {ATACAMA_COEFFICIENT}");
+    println!(
+        "speeds {} and {} m/s, coefficient {ATACAMA_COEFFICIENT}",
+        SPEEDS.0, SPEEDS.1
+    );
     println!(
         "area above Licanten {area:.0} km2 ({} closed basins); rain {:.0} mm, liquid {:.0} mm",
-        sinks.len(),
+        closed,
         routed.fallen / (area * 1e6) * 1e3,
         routed.liquid / (area * 1e6) * 1e3
     );
@@ -98,7 +125,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
 
     // The same calculation where the river enters the scene.
     let entry = scene_entry(&BASIN, &SCENE, &upstream)?;
-    let travel = travel_times(&BASIN, &flow, &upstream, entry);
+    let travel = travel_times(&BASIN, &flow, &upstream, entry, SPEEDS);
     let inflow = route_rain(&BASIN, &dem, &travel, &rain, HOURS, |near, hour| {
         freezing.at(near, hour)
     })

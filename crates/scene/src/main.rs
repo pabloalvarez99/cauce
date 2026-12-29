@@ -1,6 +1,7 @@
 //! `cauce-scene <prepared dir> <out dir>`: the scene of a past flood. The name
 //! of the prepared directory picks the event.
 
+mod causes;
 mod io;
 mod licanten;
 mod observed;
@@ -71,6 +72,8 @@ const PUBLISHED_PEAK: f64 = 1000.0;
 /// Ground steeper than this (15 degrees) is left out of the satellite layer.
 const STEEP_SLOPE: f64 = 0.268;
 /// Routing interval, s, counted from 2015-03-23 00:00 UTC.
+/// Hillslope and channel speed, m/s, as fitted on Atacama 2015.
+const SPEEDS: (f64, f64) = (HILLSLOPE_SPEED, CHANNEL_SPEED);
 const DT: f64 = 600.0;
 const HOURS: usize = 144;
 /// Length of the animated window, hours.
@@ -129,12 +132,13 @@ fn travel_times(
     flow: &cauce_basin::Drainage,
     upstream: &[f64],
     entry: usize,
+    (hillslope, channel): (f64, f64),
 ) -> Vec<Option<f64>> {
     flow.distance_to(entry, |k| {
         let speed = if upstream[k] * frame.cell * frame.cell >= CHANNEL_AREA_M2 {
-            CHANNEL_SPEED
+            channel
         } else {
-            HILLSLOPE_SPEED
+            hillslope
         };
         frame.cell / speed
     })
@@ -147,6 +151,12 @@ fn main() -> Result<()> {
             return Err("usage: cauce-scene score <event dir> <frames.raw>".into());
         };
         return score::run(&event, &frames);
+    }
+    if args.peek().is_some_and(|a| a.as_os_str() == "causes") {
+        let Some(work) = args.nth(1) else {
+            return Err("usage: cauce-scene causes <prepared licanten dir>".into());
+        };
+        return causes::run(&work);
     }
     let (Some(work), Some(out)) = (args.next(), args.next()) else {
         return Err("usage: cauce-scene <prepared dir> <out dir>".into());
@@ -185,7 +195,7 @@ fn build(work: &Path, out: &Path) -> Result<()> {
 
     // Route the rain that falls on the catchment to the entry point.
     let rain = io::rain(&work.join("rain.csv"))?;
-    let travel = travel_times(&BASIN, &flow, &upstream, entry);
+    let travel = travel_times(&BASIN, &flow, &upstream, entry, SPEEDS);
     let routed = route_rain(&BASIN, &dem, &travel, &rain, HOURS, |_, _| FREEZING_LEVEL_M);
     let (gross, fallen, liquid_volume) = (routed.gross, routed.fallen, routed.liquid);
     let gross_q = gross.discharge();
