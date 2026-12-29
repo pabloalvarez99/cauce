@@ -45,6 +45,14 @@ the first 4 h of the Chañaral scene, at the price of up to 5.6 % of the visible
 cells changing class. It is off by default and not used for anything published.
 Measure it with `scripts/compare_frames.py exact.raw film.raw 150000`.
 
+## Safety texts
+
+Every text that protects the reader is listed in
+`web/test/browser/safety-texts.ts`. A browser test fails if one is missing in
+Spanish or English, cannot be seen on a phone or a desktop, or starts lower than
+what it warns about; another fails if ground the satellite could not judge looks
+like ground without mud.
+
 ## Keyboard, large text, slow phone
 
 `web/test/browser/` runs the built page in headless Chromium: Tab reaches every
