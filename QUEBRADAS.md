@@ -69,7 +69,7 @@ Ordenado por personas a 500 m o menos.
 | PAIPOTE (COPIAPÓ) | el mapa oficial no dibuja ninguno a 500 m o menos | calculado, puede fallar | 209 | 328 | 328 | [Plano 2015 (312713)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)<br>[Informe 2015 (312693)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)<br>[Informe 2017 (313650)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
 | BARQUITO (CHAÑARAL) | encontramos 1 de 1 | mapa oficial y calculado | 283 | 308 | 308 | No hallamos plano ni informe |
 
-## Un poco más lejos, según el mapa oficial o el cálculo
+## También cerca, según el mapa oficial o el cálculo
 
 Cauce entre 200 y 500 m; puede haber obras o errores del mapa.
 

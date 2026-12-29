@@ -270,7 +270,7 @@ def page(region):
             "",
             *table(near, studies, counts, twice),
             "",
-            "## Un poco más lejos, según el mapa oficial o el cálculo",
+            "## También cerca, según el mapa oficial o el cálculo",
             "",
             "Cauce entre 200 y 500 m; puede haber obras o errores del mapa.",
             "",
