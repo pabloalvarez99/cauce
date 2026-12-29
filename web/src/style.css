@@ -139,13 +139,15 @@ input[type="checkbox"] { accent-color: var(--ink); }
   body { font-size: 11pt; line-height: 1.35; padding: 0; max-width: none; }
   /* A town picked: the paper is its sheet for the door and nothing else, read at a metre. */
   body.town > :not(#poster) { display: none !important; }
-  body.town #poster { display: block; }
+  /* One page tall: the words take what they need and the map what is left. */
+  body.town #poster { display: flex; flex-direction: column; min-height: 99vh; }
+  #poster > * { flex: none; }
   #poster h1 { font-size: 30pt; line-height: 1.05; margin: 0; }
   #poster h2 { font-size: 22pt; line-height: 1.1; margin: 3mm 0 1mm; border-top: 2pt solid #000; padding-top: 2mm; }
   #poster p { margin: 1mm 0; }
   #poster .big-line { font-size: 18pt; line-height: 1.2; font-weight: 600; }
-  #poster figure { margin: 1mm 0; text-align: center; }
-  #poster canvas { max-width: 100%; max-height: 80mm; }
+  #poster figure:not([hidden]) { margin: 1mm 0; text-align: center; display: flex; flex-direction: column; flex: 1 1 0; min-height: 45mm; }
+  #poster canvas { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
   #poster figcaption { font-size: 12pt; }
   #poster ul { display: flex; justify-content: space-between; gap: 4mm; list-style: none; margin: 2mm 0 0; padding: 2mm 0 0; border-top: 2pt solid #000; }
   #poster li { text-align: center; font-size: 14pt; flex: 1; }
