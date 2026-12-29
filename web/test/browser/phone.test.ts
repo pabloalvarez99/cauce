@@ -34,9 +34,15 @@ test("the first visit is light enough and the page then opens with no signal", a
   t.diagnostic(`words ${words.toFixed(1)} s, map ${map.toFixed(1)} s, saved for offline ${saved.toFixed(1)} s, ${kb.toFixed(0)} kB`);
 
   site.close();
+  // Without the browser's own cache, only what the service worker saved is left.
+  await browser.send("Network.enable");
+  await browser.send("Network.setCacheDisabled", { cacheDisabled: true });
   await browser.send("Page.reload", { ignoreCache: false });
   await sleep(500);
   await until("!!document.getElementById('title')?.textContent && !document.getElementById('dam-lift').disabled");
+  // A town never looked at while there was signal still has its map.
+  await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
+  await until("!document.getElementById('town-figure').hidden");
 
   assert.ok(words <= 5, `words took ${words} s`);
   assert.ok(map <= 20, `map took ${map} s`);
