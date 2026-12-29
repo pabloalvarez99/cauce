@@ -221,6 +221,11 @@ function render(): void {
     return li;
   });
   setText($("poster-checked"), fill(s.sos, { date }));
+  rebuild("town-numbers", ["131", "132", "133"].map((number) => [`${number} ${s[`s${number}` as keyof typeof s]}`, number]), ([text, number]) => {
+    const li = document.createElement("li");
+    li.append(Object.assign(document.createElement("a"), { textContent: text!, href: `tel:${number}` }));
+    return li;
+  });
   rebuild(
     "numbers",
     numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),

@@ -187,10 +187,13 @@ test("a town says first how many official watercourses the map misses", async (t
   await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
   const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Tramos que dibujamos y no están en ese mapa: 1. Lo nuestro es calculado, no comprobado en terreno. Contamos a 500 m o menos de las manzanas. Nuestro cálculo no ve todos los cauces.";
-  // Right under the town's name and its plan, and not in small print. The sheet for the
-  // door draws the official watercourses themselves (its own test).
+  // After how near the watercourse is and what to do, and not in small print. The sheet
+  // for the door draws the official watercourses themselves (its own test).
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
-  assert.deepEqual(await browser.evaluate(where), [said, "town-plan", true, false]);
+  assert.deepEqual(await browser.evaluate(where), [said, "print-first", true, false]);
+  // Distance, then what to do and whom to call.
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-nearest, #town-do, #town-channel')].map((e) => e.id)"), ["town-nearest", "town-do", "town-channel"]);
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-do a[href^=\"tel:\"]')].filter((a) => a.checkVisibility()).map((a) => a.getAttribute('href'))"), ["tel:131", "tel:132", "tel:133"]);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
   assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 1 de 2 .*no están en ese mapa: 4\./);
 });

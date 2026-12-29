@@ -141,6 +141,8 @@ input[type="checkbox"] { accent-color: var(--ink); }
 @page { margin: 8mm; }
 #poster { display: none; }
 
+#town-numbers { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+#town-numbers a { display: inline-block; padding: .5rem 0; }
 @media print {
   :root { --paper: #fff; --ink: #000; --soft: #000; --line: #000; --rule: #000; }
   body { font-size: 11pt; line-height: 1.35; padding: 0; max-width: none; }
