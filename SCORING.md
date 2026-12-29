@@ -107,10 +107,13 @@ before the later images read as unchanged, and building work reads as change.
 The first finished Chañaral run (factor 1, 48 h, ENGINE 2) was scored before the
 error of the water solver was known: hit rate **0.891**, false alarm ratio
 **0.457**, CSI **0.509**, above both simple methods. ENGINE 2 can create water on
-a step of the bed, so **this score is void**: it is not a result of cauce and is
-not to be quoted as one.
+a step of the bed, and with thin sheets on rough, nearly flat ground, so **this
+score is void**: it is not a result of cauce and is not to be quoted as one.
 
 It is written here because we have seen it. The rule above does not change
 because of it: same footprint, scored cells, simple methods, fitted height and
 verdict for the run with the corrected engine, whether its figures come out
 better or worse.
+
+Whether that ENGINE 2 run held more water than it should **could not be
+checked**: its frames keep depth classes and no outflow.

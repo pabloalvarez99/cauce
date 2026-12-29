@@ -8,6 +8,7 @@ import { DIST, halfUnseen, withWater } from "./fixture.ts";
 import { SAFETY } from "./safety-texts.ts";
 import { TIMES } from "../times.ts";
 import { dots } from "../../src/town-map.ts";
+import { channelCheck } from "../../src/channel.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -90,7 +91,7 @@ test("safety texts: a town picked, on screen and on its printed sheet", async (t
     await open(site.url, screen);
     for (const lang of ["es", "en"] as const) {
       await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
-      for (const group of ["near", "close", "none"]) {
+      for (const group of ["near", "close"]) {
         await pick(group);
         // Its map is there, with ink on it.
         const inked = `(() => { const c = document.getElementById("town-map"); return c.checkVisibility() && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v > 200).length > 500; })()`;
@@ -119,7 +120,7 @@ test("a town says first how many official watercourses the map misses", async (t
   await open(site.url, "phone");
   await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
-  const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Dibujamos 0 tramos que no están en ese mapa. Lo nuestro es calculado, no comprobado en terreno. Contamos a 500 m o menos de las manzanas. Nuestro cálculo no ve todos los cauces.";
+  const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Tramos que dibujamos y no están en ese mapa: 1. Lo nuestro es calculado, no comprobado en terreno. Contamos a 500 m o menos de las manzanas. Nuestro cálculo no ve todos los cauces.";
   // Right under the town's name, on screen and on paper, and not in small print.
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
   for (const media of ["", "print"]) {
@@ -128,7 +129,7 @@ test("a town says first how many official watercourses the map misses", async (t
   }
   await browser.send("Emulation.setEmulatedMedia", { media: "" });
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
-  assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 0 de 2 .*Dibujamos \d+ tramos/);
+  assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 1 de 2 .*no están en ese mapa: 4\./);
 });
 
 test("the page answers its three questions in order, the technical part last", async (t) => {
@@ -257,4 +258,27 @@ test("the official watercourse is a solid line and ours a thinner dotted one", a
   // Thinner than the official line: round the dot, at that line's half width, there is paper.
   const around = await Promise.all([[0, 1], [0, -1], [1, 0], [-1, 0]].map(([dx, dy]) => alpha(cx + dx! * thick * 0.45, cy + dy! * thick * 0.45)));
   assert.ok(around.filter((a) => a < 200).length >= 2, `ours: thin and dotted, ${around}`);
+});
+
+test("no town is told there is no watercourse where the official map has one within 500 m", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const sheets = await browser.evaluate<[string, string, string, string][]>(`(() => {
+    const s = document.getElementById("town");
+    return [...s.options].filter((o) => o.value).map((o) => {
+      s.value = o.value;
+      s.dispatchEvent(new Event("change"));
+      return [o.text, o.value.split(":")[0], document.getElementById("town-nearest").textContent, document.getElementById("sheet").textContent];
+    });
+  })()`);
+  const csv = readFileSync(new URL("../../../data/towns/channel-all.csv", import.meta.url), "utf8");
+  const { towns } = channelCheck(csv);
+  assert.equal(sheets.length, towns.size);
+  for (const [name, group, nearest, sheet] of sheets) {
+    const [, place, comuna] = /^(.*) \((.*)\)$/.exec(name)!;
+    if (!towns.get(`${comuna}/${place}`)!.official) continue;
+    assert.ok(group !== "none" && nearest, name);
+    assert.doesNotMatch(sheet, /No encontramos uno|no encontró|No hallamos un cauce|We found none|found no watercourse/, name);
+  }
 });

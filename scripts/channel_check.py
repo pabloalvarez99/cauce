@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compare the computed lines of data/towns/maps with BCN's river network.
 
-The rule is in CHANNEL_CHECK.md. Needs `scripts/fetch.py hydro`; writes
+The rule is in CHANNEL_CHECK.md. Needs `scripts/fetch.py hydro`. Run it with `--raster` before `cauce-scene towns`,
+which measures distances to the official network. Without arguments it writes
 data/towns/channel-check.csv (Atacama) and <region>-channel-check.csv for the ten
 places of the first rule, <prefix>channel-all.csv for every place, channel-thresholds.csv
 and official.u8 in every map folder. Standard library and the GDAL command line tools.
@@ -12,6 +13,7 @@ import json
 import math
 import os
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
@@ -22,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("CAUCE_DATA", ROOT / "raw-data"))
 TOWNS = ROOT / "data" / "towns"
 AREA_M, TOLERANCES_M, SMALLEST = 500, (200, 100, 400), 3
-THRESHOLDS_KM2, DRAWN_KM2 = (10, 1, 0.3), 10
+THRESHOLDS_KM2, DRAWN_KM2 = (10, 1, 0.3), 1
 NOTE = ("Acuerdo entre dos mapas, no comprobado en terreno ni nivel de peligro / Agreement "
         "between two maps, not checked on the ground, not a hazard level. Official layer: "
         "Biblioteca del Congreso Nacional de Chile. Census INE (CC BY-SA 4.0); see CHANNEL_CHECK.md")
@@ -31,6 +33,7 @@ NOTE = ("Acuerdo entre dos mapas, no comprobado en terreno ni nivel de peligro /
 def official(region):
     """The official lines burnt on the grid of the maps, 1 byte per cell."""
     work = DATA / "work" / "hydro"
+    work.mkdir(parents=True, exist_ok=True)
     west, south, east, north, _ = TOWNS_GRIDS[region]
     raster = work / f"bcn-{region}.bin"
     utm = work / "bcn.gpkg"
@@ -110,6 +113,10 @@ def write(name, rows):
 
 
 def main():
+    if sys.argv[1:] == ["--raster"]:
+        for region in TOWNS_GRIDS:
+            official(region)
+        return
     write("channel-thresholds.csv", [row for region in TOWNS_GRIDS for row in check(region)])
 
 

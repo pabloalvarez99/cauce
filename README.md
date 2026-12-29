@@ -65,7 +65,8 @@ how many watercourses of the official river network the computed lines find and
 miss, then draws that network (Biblioteca del Congreso Nacional de Chile,
 referential: a watercourse may be missing or shifted) as a solid line and our
 computed line as a thinner dotted one, over the
-relief. It also shows which of the three groups of `QUEBRADAS.md` the town is in,
+relief. It says how far the nearest watercourse of either layer is from the
+census blocks, rounded to 100 m, and which layer it is. It also shows which of the three groups of `QUEBRADAS.md` the town is in,
 in the same words, and its SERNAGEOMIN documents, next to what SENAPRED says to
 do. No address or location is asked for. "Print" gives a black-and-white sheet
 for that town, for a

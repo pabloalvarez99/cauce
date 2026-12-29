@@ -25,10 +25,19 @@ are Atacama's. How the lines compare with the official network in every place:
   them; the table only says how large a catchment crosses each.
 - `data/towns/maps/<comuna>-<place>/`: a 90 m map of each of the 24 places:
   `terrain.u16` (little-endian, rows from north to south; metres are
-  `offset_m + value * scale_m`), `lines.u8` (1 where the cell drains 10 km² or
-  more), `blocks.u8` (1 where the point of a census block falls; not the outline
+  `offset_m + value * scale_m`), `official.u8` (1 where BCN's river network
+  crosses the cell; the base layer), `lines.u8` (1 where the cell drains 1 km² or
+  more; the computed layer, second to the official one), `blocks.u8` (1 where the point of a census block falls; not the outline
   of the block) and `meta.json`. A side is at most 200 cells; `cropped` says
   that the place was wider. The margin around the blocks is 1.5 km.
+
+In the table of places, a watercourse is near if either layer has one:
+`people_within_200_m` and `people_within_500_m` use the closer of the two,
+`nearest_line` says which one it is (`official`, `computed`, `both` at the same
+distance, empty if neither is within 500 m) and `nearest_m` how far, from the
+point of a block to the centre of a 90 m cell. Where it is empty: we found none,
+and that does not mean the place is safe. The official network is a reference
+only: a watercourse may be missing from it or be drawn off its true place.
 
 The last column of each file, `read_this`, says in Spanish and English that it
 is not a hazard level, for whoever opens the file on its own.
@@ -48,8 +57,9 @@ incomplete.
 | 100 km² | 67,638 |
 | 1,000 km² | 65,375 |
 
-The answer depends strongly on what counts as a drainage line. The tables use
-10 km². Of the 24,794 people in rural areas, 21,696 live in an area that such a
+The answer depends strongly on what counts as a drainage line. The table of
+places uses 1 km² plus the official network; the rural table uses computed lines
+of 10 km² only. Of the 24,794 people in rural areas, 21,696 live in an area that such a
 line crosses somewhere.
 
 ## How
@@ -58,7 +68,9 @@ line crosses somewhere.
    it. Closed depressions at least 30 m deep and 500 cells wide (salt flats)
    keep their water; 65 were found.
 2. D8 flow directions after filling the other depressions.
-3. Each census block is one point inside it. The catchment listed for a place is
+3. `scripts/channel_check.py --raster` draws the official network on the same
+   grids; run it before `cauce-scene towns`, and without arguments after it.
+4. Each census block is one point inside it. The catchment listed for a place is
    the largest found within 500 m of any of its blocks.
 
 ## Limits

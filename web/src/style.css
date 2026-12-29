@@ -144,7 +144,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
   body.town #towns h3 { font-size: 1.4rem; }
   body.town .note { font-size: 8pt; }
   body.town figcaption { font-size: 7.5pt; line-height: 1.25; }
-  body.town #town-map { filter: none; max-height: 60mm; }
+  body.town #town-map { filter: none; max-height: 52mm; }
   body.town #town-figure { margin: .25rem 0; }
   /* Front: the town. Back: what to do, so it is never cut in two. */
   body.town #ravine { break-before: page; border-top: 0; font-size: 12pt; }

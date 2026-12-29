@@ -69,15 +69,15 @@ def checked(prefix):
         for k in ("computed_match", "computed_extra", "official_covered", "official_missing")
     )
     places, official, seen, lost, surplus = totals(prefix)
-    small = sum(float(r["largest_catchment_km2"]) < 10 for r in read(f"{prefix}channel-missing.csv"))
+    small = sum(float(r["largest_catchment_km2"]) < 1 for r in read(f"{prefix}channel-missing.csv"))
     return [
         "### Manda el mapa oficial",
         "",
         "**Para saber por dónde hay un cauce, mire primero la red oficial** («Red hidrográfica»,",
         "Biblioteca del Congreso Nacional de Chile,",
-        "[descarga](https://www.bcn.cl/siit/mapas_vectoriales); es de carácter referencial). Lo",
-        "nuestro es un complemento: **calculado, puede fallar**. Un cauce que no está en ningún",
-        "mapa puede existir igual.",
+        "[descarga](https://www.bcn.cl/siit/mapas_vectoriales)). Es **referencial**: puede faltar",
+        "un cauce o estar corrido. Lo nuestro es un complemento: **calculado, puede fallar**.",
+        "Un cauce que no está en ningún mapa puede existir igual.",
         "",
         f"**En los {places} poblados encontramos {seen} de {official} cauces oficiales: se nos escapan",
         f"{lost}**, y {surplus} tramos calculados no están en el mapa oficial (sobran). Se cuentan los",
@@ -85,7 +85,7 @@ def checked(prefix):
         "",
         f"En los {len(rows)} poblados de más habitantes, comparados primero: de {match + extra} tramos calculados, {match} coinciden",
         f"y {extra} no están en el mapa oficial; de {covered + missing} cauces de esa red, {missing} no aparecen en el",
-        "cálculo. De los que faltan, con menos de 10 km² de cuenca en nuestro relieve (no dibujamos",
+        "cálculo. De los que faltan, con menos de 1 km² de cuenca en nuestro relieve (no dibujamos",
         f"nada tan chico): {small}; con cuenca suficiente, pero nuestra línea va por otro lado: {missing - small}.",
         "Nadie lo revisó en terreno. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).",
     ]
@@ -110,8 +110,8 @@ def named(r, twice):
 
 def table(rows, studies, counts, twice):
     out = [
-        "| Poblado (comuna) | Cauces oficiales | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |",
-        "|---|---|---:|---:|---:|---|",
+        "| Poblado (comuna) | Cauces oficiales | Cauce más cercano | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |",
+        "|---|---|---|---:|---:|---:|---|",
     ]
     for r in rows:
         documents = (
@@ -120,12 +120,21 @@ def table(rows, studies, counts, twice):
             else links([s for s in studies if s["place"] == r["place"]])
         )
         out.append(
-            f"| {named(r, twice)} | {found(counts[key(r)])} "
+            f"| {named(r, twice)} | {found(counts[key(r)])} | {LAYER[r['nearest_line']]} "
             f"| {int(r['people_within_200_m']):,} "
             f"| {int(r['people_within_500_m']):,} | {int(r['people']):,} "
             f"| {documents} |"
         )
     return out
+
+
+# Which layer holds the closest line, as scripts and the town tables say it.
+LAYER = {
+    "official": "mapa oficial",
+    "computed": "calculado, puede fallar",
+    "both": "mapa oficial y calculado",
+}
+NOT_FOUND = "No encontramos uno, y eso no significa que estés a salvo."
 
 
 def key(r):
@@ -160,6 +169,12 @@ SOURCES = [
 ]
 
 
+OFFICIAL_NEAR = {
+    True: "sí",
+    False: "no encontramos uno, y eso no significa que estés a salvo",
+}
+
+
 def official_only(region):
     """A region whose computed lines are not published: the official network only."""
     title, _, prefix = REGIONS[region]
@@ -168,20 +183,23 @@ def official_only(region):
     twice = {k for k in keys if keys.count(k) > 1}
     counts = {key(r): r for r in read(f"{prefix}channel-all.csv")}
     n, official, seen, lost, surplus = totals(prefix)
+    wide = next(r for r in read("channel-thresholds.csv")
+                if r["region"] == region and r["threshold_km2"] == "10")
     return "\n".join(
         [
             *heading(title, region),
             "**Aquí no publicamos nuestras líneas: fallan demasiado.** Frente a la red oficial,",
-            f"en {n} poblados el cálculo encontraba {seen} de {official} cauces (se le escapaban {lost}) y {surplus} de sus",
-            "tramos no estaban en ella. Para saber por dónde hay un cauce, mire la",
+            f"en {n} poblados, con 10 km² de cuenca encontraban {wide['official_found']} de {official} cauces; con 1 km²,",
+            f"{seen} de {official}, pero con {surplus} tramos que no están en ese mapa. Para saber por dónde hay un cauce, mire la",
             "[red hidrográfica de la Biblioteca del Congreso Nacional](https://www.bcn.cl/siit/mapas_vectoriales)",
-            "(de carácter referencial). Un cauce que no está en ningún mapa puede existir igual.",
+            "(referencial: puede faltar un cauce o estar corrido). Un cauce que no está en ningún",
+            "mapa puede existir igual.",
             "No es un mapa de riesgo. En una emergencia manda [SENAPRED](https://senapred.cl/).",
             "",
-            "| Poblado (comuna) | Nuestro cálculo frente al mapa oficial | Habitantes |",
-            "|---|---|---:|",
+            "| Poblado (comuna) | Cauce del mapa oficial a 500 m o menos | Nuestro cálculo frente a ese mapa | Habitantes |",
+            "|---|---|---|---:|",
             *[
-                f"| {named(r, twice)} | {found(counts[key(r)])} | {int(r['people']):,} |"
+                f"| {named(r, twice)} | {OFFICIAL_NEAR[bool(r['nearest_line'])]} | {found(counts[key(r)])} | {int(r['people']):,} |"
                 for r in sorted(places, key=lambda r: (-int(r["people"]), r["place"]))
             ],
             "",
@@ -234,36 +252,39 @@ def page(region):
             "Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa",
             "lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Solo",
             "usa la forma del terreno. «Quebrada» es aquí una línea de drenaje calculada, con",
-            "10 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal",
-            "ubicada por más de una cuadra. En una emergencia manda",
+            "1 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal",
+            "ubicada por más de una cuadra. Las distancias se miden al cauce más cercano, sea del",
+            "mapa oficial o calculado; la tabla dice cuál es. En una emergencia manda",
             "[SENAPRED](https://senapred.cl/) y tu municipalidad.",
             "",
-            f"*English: places of the {title} region where a drainage line computed from the",
-            "terrain reaches the town. Not a hazard or risk map: no rain, no probability, no",
+            f"*English: places of the {title} region where a watercourse, official or computed",
+            "from the terrain, reaches the town. Not a hazard or risk map: no rain, no probability, no",
             "levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md).*",
             "",
-            "## Por aquí pasaría un cauce, según la forma del terreno",
+            "## Por aquí pasaría un cauce, según el mapa oficial o el cálculo",
             "",
-            "Calculado a 200 m o menos; puede haber obras o errores del mapa.",
+            "Cauce a 200 m o menos; puede haber obras o errores del mapa.",
+            "Vale el cauce más cercano: el del mapa oficial o el calculado.",
             "En «Cauces oficiales»: cuántos del mapa oficial encuentra nuestro cálculo.",
             "Ordenado por personas a 500 m o menos.",
             "",
             *table(near, studies, counts, twice),
             "",
-            "## Un poco más lejos, según la forma del terreno",
+            "## Un poco más lejos, según el mapa oficial o el cálculo",
             "",
-            "Calculado entre 200 y 500 m; puede haber obras o errores del mapa.",
+            "Cauce entre 200 y 500 m; puede haber obras o errores del mapa.",
             "",
             *table(close, studies, counts, twice),
             "",
             "## Sin resultado con este método",
             "",
-            "No apareció una línea de 10 km² o más a 500 m. **No significa que sean seguros**:",
-            "las quebradas chicas no se ven con este método.",
-            "",
-            "| Poblado (comuna) | Cauces oficiales |",
-            "|---|---|",
-            *[f"| {named(r, twice)} | {found(counts[key(r)])} |" for r in none],
+            *([f"**{NOT_FOUND}** Ni el mapa oficial ni el cálculo muestran un cauce a 500 m o menos.",
+               "No significa que sean seguros: hay quebradas chicas que no se ven en ninguno.",
+               "",
+               "| Poblado (comuna) | Cauces oficiales |",
+               "|---|---|",
+               *[f"| {named(r, twice)} | {found(counts[key(r)])} |" for r in none]]
+              if none else ["Hoy ningún poblado de esta lista queda en este grupo."]),
             "",
             *(ABOUT_LINKS if studies is not None else
               ["## Documentos de SERNAGEOMIN", "",
