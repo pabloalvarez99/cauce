@@ -136,7 +136,8 @@ fn nearest(
 /// Which layer holds the closest line of a place, and how far it is, m.
 fn closest(official: Option<f64>, computed: Option<f64>) -> (&'static str, Option<f64>) {
     match (official, computed) {
-        (Some(o), Some(c)) if o == c => ("both", Some(o)),
+        // The page says «under 100 m» there: it cannot tell the two apart.
+        (Some(o), Some(c)) if o == c || o.max(c) < 100.0 => ("both", Some(o.min(c))),
         (Some(o), Some(c)) if o < c => ("official", Some(o)),
         (_, Some(c)) => ("computed", Some(c)),
         (Some(o), None) => ("official", Some(o)),
@@ -528,6 +529,8 @@ mod tests {
         assert_eq!(closest(Some(90.0), Some(180.0)), ("official", Some(90.0)));
         assert_eq!(closest(Some(180.0), Some(90.0)), ("computed", Some(90.0)));
         assert_eq!(closest(Some(90.0), Some(90.0)), ("both", Some(90.0)));
+        assert_eq!(closest(Some(99.0), Some(10.0)), ("both", Some(10.0)));
+        assert_eq!(closest(Some(100.0), Some(10.0)), ("computed", Some(10.0)));
         assert_eq!(closest(Some(90.0), None), ("official", Some(90.0)));
         assert_eq!(closest(None, None), ("", None));
     }
