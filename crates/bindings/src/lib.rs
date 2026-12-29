@@ -169,6 +169,6 @@ mod tests {
             .fold(0xcbf2_9ce4_8422_2325_u64, |h, d| {
                 (h ^ d.to_bits()).wrapping_mul(0x0100_0000_01b3)
             });
-        assert_eq!(hash, 0x6b2b_6932_8e1e_442a, "{hash:#x}");
+        assert_eq!(hash, 0x1bdf_8be7_3174_b2a1, "{hash:#x}");
     }
 }

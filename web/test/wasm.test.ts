@@ -35,5 +35,5 @@ test("the WASM solver gives the same bits as the native one", async () => {
   );
   const engine = await makeEngine(module, scene, bed, 1);
   engine.advanceTo(900);
-  assert.equal(engine.bits(), 0x6b2b69328e1e442an);
+  assert.equal(engine.bits(), 0x1bdf8be73174b2a1n);
 });

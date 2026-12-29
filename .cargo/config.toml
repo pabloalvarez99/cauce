@@ -1,0 +1,3 @@
+# SIMD128: needed for the vectorised solver kernel; supported by every current browser.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]
