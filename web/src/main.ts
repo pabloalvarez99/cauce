@@ -39,13 +39,17 @@ async function mapTown(place: string, comuna: string): Promise<void> {
   if (figure.dataset.slug === map?.slug) return;
   figure.dataset.slug = map?.slug ?? "";
   figure.hidden = true;
+  $("poster-figure").hidden = true;
   if (!map) return;
   const response = await fetch(`${base}towns/${map.slug}.bin.gz`);
   if (!response.ok) throw new Error(`${map.slug}: ${response.status}`);
   const bytes = await gunzipped(new Uint8Array(await response.arrayBuffer()));
   // Another town may have been picked while this one was on its way.
   if (figure.dataset.slug !== map.slug) return;
-  drawTown(canvas, map.meta, decodeTown(bytes, map.meta));
+  const grids = decodeTown(bytes, map.meta);
+  drawTown(canvas, map.meta, grids);
+  drawTown($<HTMLCanvasElement>("poster-map"), map.meta, grids);
+  $("poster-figure").hidden = false;
   $("town-cropped").hidden = !map.meta.cropped;
   figure.hidden = false;
 }
@@ -111,6 +115,8 @@ function renderTown(): void {
   const { nearest } = town;
   const distance = nearest && (nearest.metres < 100 ? s.nearestUnder : fill(s.nearestAbout, { metres: Math.round(nearest.metres / 100) * 100 }));
   setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : "");
+  setText($("poster-name"), `${town.place} (${town.comuna})`);
+  setText($("poster-nearest"), $("town-nearest").textContent!);
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
   mapTown(town.place, town.comuna).catch((e) => {
     console.error(e);
@@ -147,6 +153,13 @@ function render(): void {
     el.textContent = text!;
     return el;
   });
+  // On the door only ambulance, firefighters and police.
+  rebuild("poster-numbers", numbers.filter((n) => ["131", "132", "133"].includes(n.number)).map(({ number }) => [number, s[`s${number}` as keyof typeof s] as string]), ([number, name]) => {
+    const li = document.createElement("li");
+    li.append(Object.assign(document.createElement("b"), { textContent: number }), name!);
+    return li;
+  });
+  setText($("poster-checked"), fill(s.sos, { date }));
   rebuild(
     "numbers",
     numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),
