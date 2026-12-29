@@ -120,9 +120,10 @@ fn town_tables_match_known_places() {
             .collect();
         let people = |r: &[&str], i: usize| r[i].parse::<u32>().unwrap();
         assert_eq!(rows.iter().map(|r| people(r, 4)).sum::<u32>(), total);
-        assert!(rows.iter().all(|r| {
-            people(r, 5) <= people(r, 6) && people(r, 6) <= people(r, 4)
-        }));
+        assert!(
+            rows.iter()
+                .all(|r| { people(r, 5) <= people(r, 6) && people(r, 6) <= people(r, 4) })
+        );
         for name in on_rivers {
             let row = rows.iter().find(|r| r[2] == *name).unwrap();
             assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
@@ -182,7 +183,10 @@ fn town_maps_agree_with_the_table() {
     };
     let (mut maps, mut drawn) = (0, 0);
     let dirs = ["maps", "maps-antofagasta", "maps-coquimbo"];
-    for dir in dirs.iter().flat_map(|d| fs::read_dir(towns.join(d)).unwrap()) {
+    for dir in dirs
+        .iter()
+        .flat_map(|d| fs::read_dir(towns.join(d)).unwrap())
+    {
         let dir = dir.unwrap().path();
         let meta = fs::read_to_string(dir.join("meta.json")).unwrap();
         let nx: usize = text(&meta, "nx").parse().unwrap();

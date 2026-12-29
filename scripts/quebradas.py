@@ -163,8 +163,8 @@ def page(region):
             "",
             emergency(),
             "",
-            f"**La lista solo trae ciudades, pueblos y aldeas de {title}: si tu lugar no aparece,"
-            " no significa que estés a salvo.**",
+            f"**La lista solo trae ciudades, pueblos y aldeas de {title}, no las zonas rurales:"
+            " si tu lugar no aparece, no significa que estés a salvo.**",
             "",
             "Otras regiones: " + " · ".join(
                 f"[{t}]({f})" for k, (t, f, _) in REGIONS.items() if k != region

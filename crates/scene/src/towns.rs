@@ -289,7 +289,11 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
     let mut folders = std::collections::BTreeSet::new();
     for ([comuna, locality, name, _], cells) in &blocks {
         // Two villages of a comuna may share a name: then the locality tells them apart.
-        let shared = blocks.keys().filter(|k| &k[0] == comuna && &k[2] == name).count() > 1;
+        let shared = blocks
+            .keys()
+            .filter(|k| &k[0] == comuna && &k[2] == name)
+            .count()
+            > 1;
         let folder = if shared {
             slug(&format!("{comuna} {name} {locality}"))
         } else {

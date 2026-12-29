@@ -4,7 +4,7 @@
 
 Emergencias: **131** ambulancia (SAMU) · **132** Bomberos · **133** Carabineros · **130** incendios forestales (CONAF) · **134** PDI · **137** rescate marítimo (consultados el 29-12-2026).
 
-**La lista solo trae ciudades, pueblos y aldeas de Coquimbo: si tu lugar no aparece, no significa que estés a salvo.**
+**La lista solo trae ciudades, pueblos y aldeas de Coquimbo, no las zonas rurales: si tu lugar no aparece, no significa que estés a salvo.**
 
 Otras regiones: [Atacama](QUEBRADAS.md) · [Antofagasta](QUEBRADAS-ANTOFAGASTA.md).
 
