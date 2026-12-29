@@ -217,7 +217,7 @@ no map or data is copied. `covers_*` says when it rests on the catalogue title
 alone. We did not check that any document is still in force.
 
 Every place in the three `data/towns/*-places.csv` lists has at least one row:
-102 of 150 distinct comuna and place names have a document and 49 say `no
+101 of 150 distinct comuna and place names have a document and 49 say `no
 encontramos`. Each of those rows says what was looked at for that town and on
 what day: the documents held for its comuna, where there are any, searched for
 its name, and the SERNAGEOMIN library catalogue, also by name (only the titles
