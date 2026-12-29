@@ -6,13 +6,13 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::Path;
 
-use cauce_basin::{Grid, closed_basins, drain};
+use cauce_basin::{Drainage, Grid, closed_basins, drain};
 
 use crate::io::{self, Result};
 use crate::{CLOSED_CELLS, CLOSED_DEPTH_M, Frame};
 
 /// The grid of `scripts/prepare.py` (`TOWNS_GRID`).
-const REGION: Frame = Frame {
+pub const REGION: Frame = Frame {
     nx: 3890,
     ny: 5556,
     cell: 90.0,
@@ -90,7 +90,8 @@ fn field(name: &str) -> String {
     }
 }
 
-pub fn build(work: &Path, out: &Path) -> Result<()> {
+/// The region's elevation, its drainage and how many closed basins it has.
+pub fn drainage(work: &Path) -> Result<(Grid<f64>, Drainage, usize)> {
     let n = REGION.nx * REGION.ny;
     let dem = Grid::new(REGION.nx, REGION.ny, io::f32s(&work.join("dem.bin"), n)?);
     let mut outlet: Vec<bool> = dem.data.iter().map(|&z| z <= 0.0).collect();
@@ -100,6 +101,12 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         outlet[k] = true;
     }
     let flow = drain(&dem, &outlet);
+    Ok((dem, flow, sinks.len()))
+}
+
+pub fn build(work: &Path, out: &Path) -> Result<()> {
+    let n = REGION.nx * REGION.ny;
+    let (dem, flow, sinks) = drainage(work)?;
     let cell_km2 = REGION.cell * REGION.cell / 1e6;
     let km2 = flow.accumulate(&vec![cell_km2; n]);
     // Catchments that reach the edge of the grid may be larger than computed.
@@ -222,7 +229,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     fs::write(out.join("atacama-rural.csv"), csv)?;
     println!(
         "{} closed basins; {} places, {} rural areas",
-        sinks.len(),
+        sinks,
         places.len(),
         areas.len()
     );

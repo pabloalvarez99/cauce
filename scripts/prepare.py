@@ -47,6 +47,13 @@ def warp(dest, sources, grid, resample, dtype="Float32"):
     )
 
 
+# Events with a footprint and no computation yet (SCORING.md): scene window only.
+FOOTPRINTS = {
+    "atacama-2015-copiapo": {"scene": (363_210, 6_965_970, 378_210, 6_974_970, 30),
+                             "sat": "copiapo-2015"},
+}
+
+
 def rain_table(name, dest, variable="precipitation", column="precip_mm", basin=None):
     points = []
     for part in sorted((DATA / "rain" / name).glob("*.json")):
@@ -146,6 +153,19 @@ def towns():
     print("prepared", work)
 
 
+def images(work, event):
+    for tif in sorted((DATA / "sat" / event["sat"]).glob("*.tif")):
+        item, band = tif.name.removesuffix(".tif").rsplit(".", 1)
+        fields = item.split("_")
+        # Landsat: LC08_L2SP_path_date; Sentinel-1: S1A_IW_GRDH_1SDV_datetime.
+        sensor = fields[0]
+        date = fields[4][:8] if sensor.startswith("S1") else fields[3]
+        method = "near" if band == "qa_pixel" else "bilinear"
+        # Radar backscatter is a small positive float; Landsat is scaled integers.
+        dtype = "Float32" if sensor.startswith("S1") else "UInt16"
+        warp(work / f"sat_{date}_{sensor}_{band}.bin", [tif], event["scene"], method, dtype)
+
+
 def main():
     for name, event in EVENTS.items():
         work = DATA / "work" / name
@@ -157,16 +177,7 @@ def main():
                 tif = DATA / "soil" / event["soil"] / f"{prop}_{depth}.tif"
                 if tif.exists():
                     warp(work / f"basin_{prop}_{depth}.bin", [tif], event["basin"], "near")
-        for tif in sorted((DATA / "sat" / event["sat"]).glob("*.tif")):
-            item, band = tif.name.removesuffix(".tif").rsplit(".", 1)
-            fields = item.split("_")
-            # Landsat: LC08_L2SP_path_date; Sentinel-1: S1A_IW_GRDH_1SDV_datetime.
-            sensor = fields[0]
-            date = fields[4][:8] if sensor.startswith("S1") else fields[3]
-            method = "near" if band == "qa_pixel" else "bilinear"
-            # Radar backscatter is a small positive float; Landsat is scaled integers.
-            dtype = "Float32" if sensor.startswith("S1") else "UInt16"
-            warp(work / f"sat_{date}_{sensor}_{band}.bin", [tif], event["scene"], method, dtype)
+        images(work, event)
         rain_table(event["rain"], work / "rain.csv")
         if "freezing" in event:
             rain_table(event["freezing"], work / "freezing.csv",
@@ -182,6 +193,11 @@ def main():
                            f"soil_moisture_{depth}cm", "m3_m3")
             discharge_table(work)
         print("prepared", work)
+    for name, event in FOOTPRINTS.items():
+        work = DATA / "work" / name
+        warp(work / "scene_dem.bin", sorted((DATA / "dem").glob("*.tif")), event["scene"],
+             "bilinear")
+        images(work, event)
     towns()
     itata()
 

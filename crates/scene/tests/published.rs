@@ -133,3 +133,17 @@ fn every_town_row_says_it_is_not_a_hazard_level() {
         );
     }
 }
+
+/// The counts of the Copiapó footprint are the ones DATA.md states.
+#[test]
+fn copiapo_footprint_is_the_documented_one() {
+    let dir =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/events/atacama-2015-copiapo");
+    let seen = fs::read(dir.join("observed.u8")).unwrap();
+    let count = |v: u8| seen.iter().filter(|&&m| m == v).count();
+    assert_eq!((count(1), count(0), count(255)), (5_173, 69_108, 75_719));
+    assert_eq!(
+        fs::read(dir.join("height.u16")).unwrap().len(),
+        2 * seen.len()
+    );
+}

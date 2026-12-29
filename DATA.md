@@ -19,6 +19,8 @@ not cover them.
 | `atacama-2015-chanaral/scene.json` | ERA5 rain via Open-Meteo, routed on the DEM; cited flood peak; radiosonde value | CC BY 4.0 (rain), DEM licence, cited figures | DEM, ERA5 / Open-Meteo, Wilcox et al. |
 | `atacama-2015-chanaral/height.u16`, `licanten-2023/height.u16` | height above the river, from the DEM | Copernicus DEM licence | DEM |
 | `licanten-2023/terrain.u16`, `bed.f32` | Copernicus DEM GLO-30, resampled | Copernicus DEM licence | DEM |
+| `atacama-2015-copiapo/observed.u8` | Landsat 7 and 8 change detection; slopes from the DEM | Landsat: public domain; DEM licence | USGS (courtesy), DEM |
+| `atacama-2015-copiapo/terrain.u16`, `bed.f32`, `height.u16` | Copernicus DEM GLO-30, resampled; height above the river | Copernicus DEM licence | DEM |
 | `licanten-2023/observed.u8` | Sentinel-1 RTC new water; slopes from the DEM | CC BY 4.0; DEM licence | Sentinel, DEM |
 | `licanten-2023/scene.json`, `scene-gauged.json` | ERA5 rain and forecast freezing level via Open-Meteo, routed on the DEM; cited discharge; one OpenStreetMap coordinate | CC BY 4.0, DEM licence, ODbL 1.0 (the hospital location), cited figure | DEM, ERA5 / Open-Meteo, CIGIDEN, OpenStreetMap |
 
@@ -82,6 +84,16 @@ Much of the mask lies on the flat beach at the river mouth, where the images of
 3 May and 24 September show mud and lagoons that were not there on 20 February.
 Only those two Landsat 7 images see it (the April ones are cloudy there), and
 both have scan gaps.
+
+**Copiapó 2015 (`atacama-2015-copiapo/observed.u8`).** The same rule and dates
+as above, on path 001 row 079, fixed in [SCORING.md](SCORING.md) before the
+mask was made. No computation exists for this place. Of 150,000 cells, 5,173 are
+marked, 69,108 are not and 75,719 are not evaluated: 71,271 of those are slopes
+over 15 degrees and the rest gaps and clouds, including the stripes of Landsat 7.
+Seen by eye, the marks follow the valley and Paipote, but in the city they are
+scattered specks and some patches may be farm fields changing with the season.
+It is weaker evidence than one would want, and it has not been checked against
+any official map of the flood.
 
 ## What the 2015 inflow is, and is not
 
