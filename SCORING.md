@@ -117,3 +117,19 @@ better or worse.
 
 Whether that ENGINE 2 run held more water than it should **could not be
 checked**: its frames keep depth classes and no outflow.
+
+## The run with the corrected engine
+
+Written while that run was still computing, before any of its frames was looked
+at or scored by this role. The rule above is unchanged, and `cauce-scene score`
+is the same program that gave the void figures. The run scored is the scenario of
+factor 1. It is run with
+
+    scripts/score_run.py data/events/atacama-2015-chanaral <frames.raw>
+
+which first refuses a run that is incomplete or older than ENGINE 3, or whose
+water does not close within 0.01 % of what came in: rain and river counted from
+the scene, stored water summed from the final depths, plus what the program says
+left through the edges or soaked in (that last part cannot be checked from
+outside). A run refused for its water gets no score, and that is what is
+published.
