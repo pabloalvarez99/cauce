@@ -217,14 +217,16 @@ no map or data is copied. `covers_*` says when it rests on the catalogue title
 alone. We did not check that any document is still in force.
 
 Every place in the three `data/towns/*-places.csv` lists has at least one row:
-97 of 150 distinct comuna and place names have a document and 53 say `no
-encontramos`. That means not found in what was searched (the SERNAGEOMIN
-catalogue by comuna, and web searches for regulatory plans), which was not
-exhaustive, least of all for the smaller places. It never means that no document
-exists. The twelve places with most mudflow records were searched first. One
+98 of 150 distinct comuna and place names have a document and 52 say `no
+encontramos`. Each of those rows says what was looked at for that town and on
+what day: the documents held for its comuna, where there are any, searched for
+its name, and the SERNAGEOMIN library catalogue, also by name (only the titles
+on the first results page were read). That is not exhaustive, least of all for
+the smaller places. It never means that no document exists. The twelve places with most mudflow records were searched first. One
 extra row covers the three regions at once. The catalogue of SERNAGEOMIN gives a
 record of each document, not always the file. Many documents are drafts of
-regulatory plans, and most describe one town inside a study of a whole comuna.
+regulatory plans, and most describe one town inside a study of a whole comuna. The files that SERNAGEOMIN
+records link to did not open (error 404): those rows say so and whom to ask.
 
 Also not found, for those twelve: the official risk study of the Chañaral,
 El Salado, Diego de Almagro or Copiapó zoning plans.
