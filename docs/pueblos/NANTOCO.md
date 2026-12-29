@@ -9,8 +9,8 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
-**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
-ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
+es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en mayo de 2017 fuertes lluvias en la cordillera hicieron
@@ -54,6 +54,11 @@ Fuentes y otros cuentan que «una quebrada secundaria, tuvo escorrentía
 superficial abundante, la cual produjo el rebalse y rotura de piscinas de
 riego», y la consideraban «un eventual peligro debido a su longitud de aprox.
 5 km» (pág. 794). No le da nombre ni precisa dónde está.
+
+Y sigue: «La escorrentía tuvo lugar durante el día martes, un día antes que el
+evento de mayor inundación en el sector» (pág. 794). Es nuestra lectura: si ves
+correr una quebrada chica, puede venir algo mayor. No esperes, y no cuentes con
+tener un día de aviso.
 
 ### Quebrada Carrizalillo
 

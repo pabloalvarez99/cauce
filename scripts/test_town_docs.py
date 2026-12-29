@@ -9,8 +9,8 @@ INDEX = FOLDER / "README.md"
 TOWNS = sorted(set(FOLDER.glob("*.md")) - {INDEX})
 SENAPRED_END = "aléjate del curso de ríos, esteros y quebradas.»"
 UNKNOWN_POINT = (
-    "Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: "
-    "aléjate ya de ríos, esteros y quebradas."
+    "Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál es, "
+    "no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas."
 )
 
 
