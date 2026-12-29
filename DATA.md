@@ -30,6 +30,7 @@ not cover them.
 | `channel-check.csv`, `channel-missing.csv` | Town maps and BCN's river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
 | `*channel-all.csv`, `channel-thresholds.csv` | Every place against BCN's network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
 | `antofagasta-*`, `coquimbo-*`, `maps-antofagasta/`, `maps-coquimbo/` | The same as the Atacama files, for those regions; Antofagasta without computed lines or distances | CC BY-SA 4.0 | INE, DEM, BCN |
+| `../checks/position.csv`, `position-readings.csv` | 20 lines of BCN's network against Sentinel-2 ([POSITION_CHECK.md](POSITION_CHECK.md)); the images are not in the repository | Free use citing the source; Copernicus Sentinel data terms | Biblioteca del Congreso Nacional de Chile; contains modified Copernicus Sentinel data 2026 |
 | `maps*/<place>/official.u8` (every place; the base of the maps) | BCN's «Red hidrográfica» drawn on the grid of the map | Free use citing the source | Biblioteca del Congreso Nacional de Chile |
 | `maps/<place>/terrain.u16`, `lines.u8`, `blocks.u8`, `meta.json` | DEM at 90 m; cells that drain 1 km² or more; cells that hold the point of a census block | CC BY-SA 4.0 | INE, DEM |
 
@@ -62,6 +63,7 @@ that file). No raw download is committed.
 | Elevation profile, 48 points | Copernicus DEM GLO-30, south of Chañaral | Copernicus DEM licence (below) | `crates/shallow/tests/hillside.rs` |
 | River network | [BCN, mapas vectoriales](https://www.bcn.cl/siit/mapas_vectoriales), «Red hidrográfica», read on 2026-12-29 | Free use citing the Biblioteca del Congreso Nacional de Chile; referential only | Comparison of the computed lines; redrawn as `official.u8` |
 | Census blocks and rural areas, 2024 | [INE](https://censo2024.ine.gob.cl/), cartografía censal, GeoPackage of regions 2, 3 and 4 ([terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)) | CC BY-SA 4.0 | Totals by place |
+| Position check, 10 m | Sentinel-2 L2A through [Earth Search](https://earth-search.aws.element84.com/v1) (Element 84), scenes listed in `data/checks/position.csv` | Free and open Copernicus Sentinel data; credit «contains modified Copernicus Sentinel data 2026» | Readings only |
 | Soil, 250 m | [SoilGrids 2.0](https://soilgrids.org), ISRIC | CC BY 4.0 | No |
 | Hourly precipitation | ERA5 (ECMWF, Copernicus C3S) via [Open-Meteo](https://open-meteo.com/en/license) | CC BY 4.0; the free API is for non-commercial use | Derived series |
 | 0 °C level, 2023 | Open-Meteo historical forecast | CC BY 4.0 | No |

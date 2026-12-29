@@ -39,3 +39,23 @@ channel bed crosses the transect, and how sure they are: `claro`, `dudoso` or
 
     scripts/position_check.py chips
     scripts/position_check.py report
+
+## Result (29 December 2026)
+
+**This does not show that the network is where it says, nor that it is not.**
+Read `data/checks/position.csv`; readings were committed before the comparison.
+
+| Reading | Lines | Median distance | Within 30 m | Within 100 m | Largest |
+| --- | --- | --- | --- | --- | --- |
+| `claro` | 5 | 36 m | 2 | 5 | 90 m |
+| `dudoso` | 11 | 34 m | 5 | 8 | 278 m |
+| all seen | 16 | 35 m | 7 | 13 | 278 m |
+| nothing seen | 4 | | | | |
+
+A control added **after** seeing this: pairing the same readings with the hidden
+shifts of other chips, as a reader who saw nothing would, gives a median of 55 m,
+and 35 m or less in about 6 % of pairings. So the agreement is only a little
+better than chance. The five `claro` readings all fall within 100 m; five lines
+are too few to say more. Most readings were doubtful: at 10 m, a dry gully among
+roads, fields and houses is hard to tell apart. A check that can settle this
+needs a finer image with a licence that allows it, or a visit.

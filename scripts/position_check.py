@@ -209,6 +209,23 @@ def report():
               f"within 30 m {sum(v <= 30 for v in values)}, within 100 m "
               f"{sum(v <= 100 for v in values)}, largest {values[-1]} m")
     print(f"not seen: {SAMPLE - len(everything)}")
+    control(hidden["points"])
+
+
+def control(points):
+    """Added after the result was seen: the same readings paired with the hidden
+    shifts of other chips, which is what a reader who saw nothing would get."""
+    with READINGS.open() as f:
+        read = [r for r in csv.DictReader(f) if r["seen"] != "no"]
+    offsets = [float(r["offset_m"]) for r in read]
+    shifts = [points[int(r["n"]) - 1]["shift"] for r in read]
+    observed = statistics.median(abs(a + b) for a, b in zip(offsets, shifts))
+    rng, medians = random.Random(1), []
+    for _ in range(100_000):
+        rng.shuffle(shifts)
+        medians.append(statistics.median(abs(a + b) for a, b in zip(offsets, shifts)))
+    print(f"control: median {statistics.median(medians):.0f} m by chance, as low as "
+          f"{observed:.0f} m in {100 * sum(m <= observed for m in medians) / len(medians):.0f} % of pairings")
 
 
 if __name__ == "__main__":
