@@ -95,6 +95,40 @@ let frames: Extract<Message, { type: "frame" }>[] = [];
 let shown = 0;
 let timer: number | undefined;
 
+// The town picked stays on this phone, to have it at hand the next time. Storage can be refused.
+const TOWN = "cauce-town";
+function keepTown(value: string | null): void {
+  let kept = false;
+  try {
+    if (value) localStorage.setItem(TOWN, value);
+    else localStorage.removeItem(TOWN);
+    kept = !!value;
+  } catch {
+    // Not remembered; the page works the same.
+  }
+  $("town-kept").hidden = !kept;
+}
+
+/** Picks again the town kept, by name: it may have moved to another group of the list since. */
+function recallTown(): void {
+  let kept: string | null = null;
+  try {
+    kept = localStorage.getItem(TOWN);
+  } catch {
+    return;
+  }
+  const [region, name] = kept?.split("/") ?? [];
+  if (!region || !Object.hasOwn(REGIONS, region)) return;
+  regionInput.value = region;
+  renderTown();
+  const option = [...townInput.options].find((o) => o.value.slice(o.value.indexOf(":") + 1) === name);
+  if (!option) return;
+  townInput.value = option.value;
+  $("town-kept").hidden = false;
+  keepMaps(region);
+  renderTown();
+}
+
 /** Replaces a list only when what it says has changed, so focus stays where it was. */
 function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLElement): void {
   const list = $(id);
@@ -429,7 +463,17 @@ async function start(): Promise<void> {
 }
 
 const renderDam = setupDam(() => lang);
-townInput.addEventListener("change", renderTown);
+townInput.addEventListener("change", () => {
+  const value = townInput.value;
+  keepTown(value && `${regionInput.value}/${value.slice(value.indexOf(":") + 1)}`);
+  renderTown();
+});
+$("forget").addEventListener("click", () => {
+  keepTown(null);
+  townInput.value = "";
+  renderTown();
+  townInput.focus();
+});
 regionInput.addEventListener("change", () => {
   keepMaps(regionInput.value);
   renderTown();
@@ -464,6 +508,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
 // With storage blocked the browser refuses the worker: the page works, only not offline.
 if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
 render();
+recallTown();
 start().catch((error) => {
   console.error(error);
   status = "failed";
