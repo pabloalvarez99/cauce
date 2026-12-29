@@ -9,6 +9,11 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: en mayo de 2017 fuertes lluvias en la cordillera hicieron
+crecer rápido el río Copiapó, que se desbordó en varios puntos entre Los Loros y
+la ciudad de Copiapó (informe IR-20-83 de SERNAGEOMIN, pág. 41).
+
 ## Planos de evacuación
 
 No abrimos un plano de evacuación vigente de Nantoco. **Pídelo en la
@@ -65,9 +70,6 @@ Todo lo de este apartado es de Fuentes y otros.
   «que podría volver a tapar el cauce en una nueva crecida» (pág. 794).
 - En la iglesia y en el trébol de las rutas C-35 y C-411 la inundación fue mayor
   porque están más bajos que el camino (pág. 794).
-- Las casas de un sector del norte no se inundaron porque están «en un leve alto
-  topográfico» (pág. 794). Eso cuenta lo que pasó esa vez; **no significa que
-  estén a salvo.**
 - Según entrevistas, el agua del río subió e inundó algunas casas desde las 4:00
   del 25 de marzo, y hubo una segunda inundación entre las 8:00 y las 11:00 (pág.
   795). No des por terminada una crecida porque bajó una vez.
@@ -108,9 +110,8 @@ Puedes pedirlos a biblioteca@sernageomin.cl.
 ## Nuestro mapa
 
 Comparamos un solo cauce del mapa oficial en Nantoco y nuestro cálculo lo
-encontró ([QUEBRADAS.md](../../QUEBRADAS.md)). La tabla de ese documento cuenta 0
-personas a 200 m o menos del cauce, pero 334 a 500 m o menos. **Ese cero no significa que Nantoco esté a
-salvo:** en 2015 se inundó, como se cuenta arriba.
+encontró ([QUEBRADAS.md](../../QUEBRADAS.md)). Eso no dice que
+encontremos todos los cauces.
 
 ## Lo que no sabemos
 

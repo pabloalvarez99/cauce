@@ -8,6 +8,11 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: en marzo de 2015 los grandes caudales habrían sido causados
+principalmente por lluvias en la precordillera (Naranjo y Olea-Encina, pág.
+799).
+
 ## Planos de evacuación
 
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Taltal,
@@ -112,7 +117,10 @@ un estudio de riesgos del plan regulador (Sereño y Rivas, 2012), que no abrimos
 
 ## Nuestro mapa
 
-No publicamos cauces calculados por nosotros en la región de Antofagasta.
+No publicamos cauces calculados por nosotros en la región de Antofagasta. Mira el
+mapa oficial («Red hidrográfica», Biblioteca del Congreso Nacional,
+[descarga](https://www.bcn.cl/siit/mapas_vectoriales)): es referencial y puede
+faltar un cauce o estar corrido.
 
 ## Lo que no sabemos
 

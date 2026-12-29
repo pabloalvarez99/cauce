@@ -9,6 +9,12 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: en enero de 2017 bajaron flujos hasta Paipote con muy poca
+lluvia medida en los valles (informe IR-20-83 de SERNAGEOMIN, pág. 39), y el
+informe advierte que algunos flujos no tienen registro de lluvia porque llovió
+lejos de la estación (pág. 52).
+
 ## Planos de evacuación
 
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Paipote,

@@ -9,6 +9,10 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: puede llover en la cordillera o en la precordillera y bajar el
+agua hasta donde estás. Cada documento dice en qué se apoya.
+
 | Pueblo (comuna) | Qué hay |
 | --- | --- |
 | [Copiapó](COPIAPO.md) | El río, la quebrada Paipote y las que rodean la ciudad; llegadas de madrugada |
@@ -21,7 +25,7 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 | [Nantoco (Tierra Amarilla)](NANTOCO.md) | Las quebradas Nantoco y Carrizalillo, y marzo de 2015 |
 | [El Salado (Chañaral)](EL-SALADO.md) | La quebrada El Salado, marzo de 2015 y lo que se recomendó |
 | [Taltal](TALTAL.md) | La quebrada Taltal, marzo de 2015 y las piscinas aluvionales que no bastaron |
-| [El Tránsito (Alto del Carmen)](EL-TRANSITO.md) | Muy poco: la quebrada Las Pircas y julio de 2026 en la comuna |
+| [El Tránsito (Alto del Carmen)](EL-TRANSITO.md) | Encontramos muy poco: la quebrada Las Pircas y julio de 2026 en la comuna |
 | [Paipote (Copiapó)](PAIPOTE.md) | La quebrada Paipote, sus afluentes y lo que pasó desde 1796 |
 
 ## Lo que no sabemos

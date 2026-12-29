@@ -9,6 +9,11 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: las cuencas que han generado estos flujos nacen mucho más
+arriba que el pueblo, y su estación de lluvia no sirve para anticiparlos
+(informe IR-20-83 de SERNAGEOMIN, pág. 58).
+
 ## Planos de evacuación
 
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Los Loros,

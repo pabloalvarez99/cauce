@@ -9,6 +9,10 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: sobre marzo de 2015, los flujos más destructivos de la cuenca
+se generaron en la precordillera (Contreras y otros, 2015, pág. 785).
+
 ## Planos de evacuación
 
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Diego de Almagro,
@@ -100,12 +104,6 @@ se ve que un trabajo de 2015 cuenta tres quebradas en la confluencia.
 - **Había construcciones que la restricción no podía sacar.** La misma
   evaluación advertía que en sectores consolidados «no es posible aplicar la
   restricción de no construir debido a que ya está edificado».
-- Para el río, decía que se consideró «un período de retorno de 200 años y un
-  caudal de 90 lts/s», y que «se determinó el ancho del área de protección en 27
-  metros» (apartado de riesgos naturales). **Los 27 metros son el ancho total,
-  con el río adentro:** 15 m de cauce y 6 m a cada lado. **No es una distancia
-  segura.** Además, 90 litros por segundo es un caudal muy pequeño para una
-  crecida; no sabemos si la cifra es un error.
 - La resolución de 2026 transcribe una observación ciudadana que decía que ese
   plan, hecho antes de 2015, «No actualiza Zona de Riesgo», y que un
   anteproyecto de 2017 traía una lámina, sin aprobar, que «identifica áreas

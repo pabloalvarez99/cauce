@@ -8,6 +8,11 @@ Lo que SENAPRED pide hacer, en <https://senapred.cl/aluviones/>: «Si debes
 evacuar, hazlo hacia lugares que la autoridad haya definido como Puntos de
 Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.»
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: las quebradas bajan a la ciudad desde los cerros, donde puede
+llover aunque abajo no llueva. No encontramos, en los documentos que abrimos,
+una frase oficial que lo diga así.
+
 ## Planos de evacuación
 
 - **No pudimos abrir un plano oficial vigente de evacuación por aluvión**, así

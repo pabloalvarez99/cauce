@@ -9,6 +9,10 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: en marzo de 2015 llovió 24,3 mm en Chañaral y 92,5 mm en la
+precordillera (Garrido y otros, 2015, pág. 781).
+
 ## Planos de evacuación
 
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Chañaral,
@@ -46,10 +50,8 @@ protegida.**
 - **La quebrada Conchuelas** (el plan de 1990 la escribe «Conchuela»). Contreras y
   otros describen un abanico activo, que viene de ella, cubriendo en parte el
   núcleo antiguo de la ciudad (pág. 786).
-- Los mismos autores ubican la población Aeropuerto en una especie de isla de
-  terreno antiguo al norte de la quebrada El Salado, dentro del abanico actual
-  de esa misma quebrada, El Salado (pág. 786). No leas
-  eso como que ahí estés a salvo, ni tampoco sus alrededores.
+- Los mismos autores ubican la población Aeropuerto dentro del abanico actual de la
+  quebrada El Salado (pág. 786).
 
 El plan regulador de 1990 fijaba franjas de protección en las quebradas
 Conchuela y El Salado, donde no permitía edificar. Es anterior al aluvión de 2015

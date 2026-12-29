@@ -47,6 +47,13 @@ class TownDocs(unittest.TestCase):
                 self.assertIn("aléjate del curso de ríos, esteros y quebradas", said)
                 self.assertIn("https://senapred.cl/aluviones/", said)
 
+    def test_every_town_warns_about_dry_weather_floods_before_the_evacuation_maps(self):
+        for page in TOWNS:
+            with self.subTest(page=page.name):
+                before, maps, _ = flat(page).partition(" ## Planos de evacuación ")
+                self.assertTrue(maps)
+                self.assertIn("Puede bajar un aluvión aunque aquí no llueva.", before)
+
     def test_every_page_says_what_we_do_not_know(self):
         for page in [INDEX, *TOWNS]:
             with self.subTest(page=page.name):

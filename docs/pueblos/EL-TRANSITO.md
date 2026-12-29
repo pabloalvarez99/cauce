@@ -9,6 +9,11 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: en marzo de 2015, la primera crecida de la quebrada Las Pircas
+se atribuyó a lluvias a 1.900 m de altura, según una estación 110 km al sur
+(Naranjo y Olea-Encina, pág. 797).
+
 ## Planos de evacuación
 
 No abrimos un plano de evacuación vigente de El Tránsito. **Pídelo en la

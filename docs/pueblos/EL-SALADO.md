@@ -9,6 +9,10 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: en marzo de 2015 llovió 44 mm en El Salado y hasta 92,5 mm en
+la precordillera (Garrido y otros, 2015, pág. 781).
+
 ## Planos de evacuación
 
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de El Salado,
@@ -44,9 +48,8 @@ protegida.** Solo encontramos nombrada, para el pueblo, la quebrada El Salado
 (río Salado).
 
 - Sobre la parte más antigua del pueblo, al norte de la quebrada, Contreras y
-  otros la veían menos expuesta a aluviones que la nueva, pero «vulnerable al
-  colapso de los depósitos de origen minero generados por la planta de ENAMI»
-  (pág. 786). Menos expuesta no significa a salvo.
+  otros la describen como «vulnerable al colapso de los depósitos de origen minero
+  generados por la planta de ENAMI» (pág. 786).
 - En la misma página: «La expansión urbana ha ocupado depósitos aluviales
   actuales (Qa), dentro y al sur de la quebrada principal, en una posición
   altamente vulnerable».

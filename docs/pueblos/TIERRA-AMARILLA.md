@@ -9,6 +9,11 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: en mayo de 2017 fuertes lluvias en la cordillera hicieron
+crecer rápido el río Copiapó, que se desbordó en varios puntos entre Los Loros y
+la ciudad de Copiapó (informe IR-20-83 de SERNAGEOMIN, pág. 41).
+
 ## Planos de evacuación
 
 SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Tierra Amarilla,
@@ -65,6 +70,31 @@ biblioteca@sernageomin.cl:
 Tampoco encontramos el estudio de riesgo del plan regulador comunal de Tierra
 Amarilla.
 
+## El pueblo se ha inundado
+
+En marzo de 2015 el agua entró a las casas: según Sánchez y otros (2015, pág.
+820), quedó «inundando casas llegando el nivel del agua a alturas entre 10 a 75
+cm excepto en zonas altas» en el área urbana. Y en otros años hubo daños:
+
+- 1906: «la mitad del poblado de Tierra Amarilla fue destruido» por una crecida
+  (Fernández y Espinoza, pág. 14, citando a Bowman, 1924).
+- 1927: según un relato citado en el informe, tras desbordarse el agua de las
+  quebradas, «Las aguas arrasaron» varios poblados, entre ellos Nantoco y Tierra
+  Amarilla (pág. 15).
+- 1934: Tierra Amarilla y Punta de Cobre «se inundaron totalmente» (pág. 16).
+- 1997: el río se desbordó, la población cercana tuvo que evacuar y las
+  quebradas «se vinieron abajo» (pág. 30).
+- Mayo de 2017: el río se desbordó en 5 puntos y se represó en el puente
+  Ojancos; el agua siguió por las calles Algarrobo, Carrera Pinto y
+  Ferrocarriles, con más de 1 m en algunos sectores (Fernández y Espinoza,
+  pág. 41).
+
+Las calles de esa lista son las de 2017. **No son las únicas que se pueden
+inundar.**
+
+Esta no es la lista de todos los eventos. Para más, ver
+[data/history.csv](../../data/history.csv) y los propios informes.
+
 ## Qué quebradas nombran
 
 **Esta lista no es completa, y no nombrar una quebrada no significa que esté
@@ -72,21 +102,10 @@ protegida.** Los números de página son los impresos en cada documento.
 
 ### La quebrada sobre cuyo cono está Tierra Amarilla (sin nombre en el informe)
 
-Fuentes y otros, 2015, pág. 794: «El sector donde se encuentra la mayor
-población de Tierra Amarilla no sufrió daños por el evento, ya que se encuentra
-aprox. 3 m sobre el nivel de la inundación. Sin embargo, Tierra Amarilla se
-ubica en un cono aluvial de una quebrada que tiene más de 10 km de largo y una
-superficie de la subcuenca de ca 54 km2. Por esta quebrada no hubo flujo de
-detritos, pero la piscina de control aluvional se llenó.»
-
-**Ojo con «no sufrió daños»: no todos los trabajos dicen lo mismo.** Sobre el
-mismo evento, Sánchez y otros, 2015, pág. 820, cuentan «inundando casas llegando
-el nivel del agua a alturas entre 10 a 75 cm excepto en zonas altas» en el área
-urbana de Tierra Amarilla. No sabemos cuál describe mejor cada calle. No des por
-seguro que tu sector quedó seco en 2015.
-
-**Lo de «3 m sobre el nivel de la inundación» vale solo para marzo de 2015.**
-En otros años el daño fue mucho mayor (ver «El río también»).
+Fuentes y otros, 2015, pág. 794: «[…] Tierra Amarilla se ubica en un cono aluvial de
+una quebrada que tiene más de 10 km de largo y una superficie de la subcuenca de
+ca 54 km2. Por esta quebrada no hubo flujo de detritos, pero la piscina de control
+aluvional se llenó.»
 
 El mismo párrafo advertía que en esa quebrada estaba entonces el vertedero de la
 localidad, con material suelto que podía sumarse a un flujo. Que en 2015 no haya
@@ -126,31 +145,6 @@ página no dice a qué distancia están de Tierra Amarilla.
 De los dos cauces del mapa oficial que comparamos en Tierra Amarilla, nuestro
 cálculo encontró uno y se le escapó el otro
 ([QUEBRADAS.md](../../QUEBRADAS.md)).
-
-## El río también
-
-Los documentos que abrimos cuentan también daños por el río Copiapó:
-
-- 1906: «la mitad del poblado de Tierra Amarilla fue destruido» por una crecida
-  (Fernández y Espinoza, pág. 14, citando a Bowman, 1924).
-- 1927: según un relato citado en el informe, tras desbordarse el agua de las
-  quebradas, «Las aguas arrasaron» varios poblados, entre ellos Nantoco y Tierra
-  Amarilla (pág. 15).
-- 1934: Tierra Amarilla y Punta de Cobre «se inundaron totalmente» (pág. 16).
-- 1997: el río se desbordó, la población cercana tuvo que evacuar y las
-  quebradas «se vinieron abajo» (pág. 30).
-- Marzo de 2015: «inundación en la zona urbana», con agua de 10 a 75 cm
-  «excepto en zonas altas» (Sánchez y otros, pág. 820).
-- Mayo de 2017: el río se desbordó en 5 puntos y se represó en el puente
-  Ojancos; el agua siguió por las calles Algarrobo, Carrera Pinto y
-  Ferrocarriles, con más de 1 m en algunos sectores (Fernández y Espinoza,
-  pág. 41).
-
-Las calles de esa lista son las de 2017. **No son las únicas que se pueden
-inundar.**
-
-Esta no es la lista de todos los eventos. Para más, ver
-[data/history.csv](../../data/history.csv) y los propios informes.
 
 ## Lo que no sabemos
 

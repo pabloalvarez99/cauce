@@ -9,6 +9,11 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
+nuestra lectura: el río y las quebradas reciben agua de lugares más altos. No
+encontramos, en los documentos que abrimos, una frase sobre esto para Chañaral
+Alto.
+
 ## Planos de evacuación
 
 No abrimos un plano de evacuación de Chañaral Alto. **Pídelo en la
@@ -76,9 +81,7 @@ El estudio llama al río de ambas maneras: «Río Cogotí (río Huatulame)» (p�
 - El mismo estudio dice que el río «ofrece actualmente un
   riesgo de inundación a las zonas bajas de la localidad» (pág. 108).
 - En julio de 2022, SERNAGEOMIN vio en el río, por la ruta D-515, «marcas
-  atribuibles a una crecida de agua de profundidad métrica, el cual no se
-  desbordó» (pág. 56). Es un punto y un evento: **no significa que el río no se
-  desborde.**
+  atribuibles a una crecida de agua de profundidad métrica […]» (pág. 56).
 - Sobre los cerros, el estudio dice: «La situación de exposición es severa dado el alto
   número de edificaciones en laderas de pendientes moderadas y altas» (pág. 108).
   Nombra caídas de rocas y deslizamientos, sobre todo en la villa 89, al sur.
