@@ -477,10 +477,37 @@ impl Solver {
                 let row = first + j * s - usize::from(!along_x) * s - usize::from(along_x);
                 let len = grid.nx + usize::from(along_x) * 2;
                 let h = &q.h;
-                slopes(h, h, &mut work.sh, row, len, step, params.dry);
-                slopes(h, &work.w, &mut work.sw, row, len, step, params.dry);
-                slopes(h, &work.u, &mut work.su, row, len, step, params.dry);
-                slopes(h, &work.v, &mut work.sv, row, len, step, params.dry);
+                slopes(h, &work.w, h, &mut work.sh, row, len, step, params.dry);
+                slopes(
+                    h,
+                    &work.w,
+                    &work.w,
+                    &mut work.sw,
+                    row,
+                    len,
+                    step,
+                    params.dry,
+                );
+                slopes(
+                    h,
+                    &work.w,
+                    &work.u,
+                    &mut work.su,
+                    row,
+                    len,
+                    step,
+                    params.dry,
+                );
+                slopes(
+                    h,
+                    &work.w,
+                    &work.v,
+                    &mut work.sv,
+                    row,
+                    len,
+                    step,
+                    params.dry,
+                );
             }
             let (un, ut, sun, sut) = if along_x {
                 (&work.u, &work.v, &work.su, &work.sv)
@@ -578,10 +605,16 @@ fn load(field: &[f64], k: usize, n: usize) -> Lane {
     lane
 }
 
-/// Limited half differences of `field` along `step` for cells `row..row + len`, zero
-/// beside dry cells.
+/// Limited half differences of `field` along `step` for cells `row..row + len`.
+///
+/// They are zero unless the water is connected to both neighbours: each surface above
+/// the other's bed. Where the ground steps by more than the depth, `surface - depth`
+/// no longer describes the bed and a second-order reconstruction would build walls
+/// that hold thin sheets on the hillside. First order handles those exactly.
+#[allow(clippy::too_many_arguments)]
 fn slopes(
     h: &[f64],
+    w: &[f64],
     field: &[f64],
     out: &mut [f64],
     row: usize,
@@ -592,6 +625,7 @@ fn slopes(
     let out = &mut out[row..row + len];
     let n = out.len();
     let (ha, hk, hb) = (&h[row - step..][..n], &h[row..][..n], &h[row + step..][..n]);
+    let (wa, wk, wb) = (&w[row - step..][..n], &w[row..][..n], &w[row + step..][..n]);
     let (a, k, b) = (
         &field[row - step..][..n],
         &field[row..][..n],
@@ -599,7 +633,10 @@ fn slopes(
     );
     for i in 0..n {
         let wet = smaller(smaller(ha[i], hk[i]), hb[i]) > dry;
-        out[i] = if wet {
+        let rise_a = wa[i] - wk[i];
+        let rise_b = wb[i] - wk[i];
+        let connected = (rise_a < ha[i]) & (-rise_a < hk[i]) & (rise_b < hb[i]) & (-rise_b < hk[i]);
+        out[i] = if wet & connected {
             0.5 * limit(k[i] - a[i], b[i] - k[i])
         } else {
             0.0

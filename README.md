@@ -13,8 +13,7 @@ emergency follow [SENAPRED](https://senapred.cl/).
   100 m channel and compare with Ritter (dry bed) or Stoker (wet bed). The
   test `web/test/dam.test.ts` requires a mean depth difference under 1.5 %.
 - A viewer for reconstructed events. Atacama, March 2015 (Chañaral) shows the
-  relief and the satellite mud footprint; its water is computed only for the
-  first hours.
+  relief and the satellite mud footprint; its water is being recomputed.
 
 ## Run
 

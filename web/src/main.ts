@@ -53,7 +53,8 @@ function render(): void {
   $("limits-detail").textContent = scene.limits_detail ? pick(scene.limits_detail) : "";
   const last = Number(timeInput.max);
   $("partial").hidden = last + 1 >= WHOLE;
-  $("partial").textContent = s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
+  $("partial").textContent =
+    last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
   canvas.setAttribute("aria-label", `${s.map}: ${pick(scene.title)}`);
   const factor = rainFactor();
   $("factor").textContent = factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`;
@@ -123,6 +124,9 @@ function run(id: string): void {
     } else if (data.type === "scene") {
       scene = data.scene;
       timeInput.max = String(data.frames - 1);
+      // Nothing to play yet: the chart stands on its own.
+      for (const el of document.querySelectorAll<HTMLElement>("#event .controls, #event figcaption")) el.hidden = !data.frames;
+      if (!data.frames) status = null;
       $("event").hidden = false;
       chart = new Chart(canvas, data.scene, data.terrain, data.observed);
       $("seen").hidden = !data.observed;
@@ -141,7 +145,7 @@ function run(id: string): void {
     }
     render();
   };
-  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor()} satisfies Load);
+  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor(), computed: factors.length > 0 } satisfies Load);
   render();
 }
 
@@ -159,7 +163,7 @@ async function start(): Promise<void> {
   }
   const event = id;
   // The slider walks over the computed scenarios only.
-  if (!factors.length) factors = [0.5, 1, 1.5, 2]; // the development scene
+  if (import.meta.env.DEV && event === "synthetic") factors = [0.5, 1, 1.5, 2];
   rainInput.min = "0";
   rainInput.max = String(factors.length - 1);
   rainInput.step = "1";
