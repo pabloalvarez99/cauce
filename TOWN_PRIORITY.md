@@ -36,6 +36,15 @@ weights.
 The number of records of a place does not count: it says more about what was
 published and searched than about the place.
 
+## Order of work
+
+Decided on 2026-12-29, **after seeing the list below**. The rule above still
+says which ten; it does not say in what order they are worked. That is by
+`people_within_200_m`, more first: Antofagasta, Tierra Amarilla, Diego de
+Almagro, Chañaral Alto, Los Loros, El Salado, El Tránsito, Paipote, Taltal,
+Nantoco. Nantoco stays in the list. Antofagasta's count uses the official
+network only.
+
 ## The first ten
 
 Printed by `scripts/town-priority`. "Official plan: not found" is about regulatory

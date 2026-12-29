@@ -15,6 +15,11 @@ class Priority(unittest.TestCase):
         said = (HERE.parent / "TOWN_PRIORITY.md").read_text(encoding="utf-8")
         self.assertTrue(said.endswith("\n\n" + tp.table()), "run scripts/town-priority again")
 
+    def test_the_order_of_work_is_the_ten_by_people_near_a_watercourse(self):
+        said = " ".join((HERE.parent / "TOWN_PRIORITY.md").read_text(encoding="utf-8").split()).casefold()
+        ten = sorted(tp.order()[:10], key=lambda found: -found[-1])
+        self.assertIn("more first: " + ", ".join(found[0][1] for found in ten).casefold() + ".", said)
+
 
 if __name__ == "__main__":
     unittest.main()
