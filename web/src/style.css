@@ -70,6 +70,10 @@ section h2 { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
 .under { color: var(--soft); }
 #event[hidden] + .sheet { margin-top: 1.5rem; }
 #event:not([hidden]) + .sheet { margin-top: 3rem; border-top: 1px solid var(--ink); }
+#towns { max-width: 40rem; margin-top: 2.5rem; border-top: 1px solid var(--ink); }
+#towns h2 { font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
+#towns h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
+.names { margin: .4rem 0 0; }
 #ravine { max-width: 40rem; margin-top: 2.5rem; border-top: 1px solid var(--ink); }
 #ravine h2 { font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
 #ravine h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }

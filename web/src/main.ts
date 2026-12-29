@@ -2,9 +2,11 @@ import { setupDam } from "./dam-view.ts";
 import { WHOLE } from "./frames.ts";
 import { strings, type Lang } from "./i18n.ts";
 import { Chart } from "./paint.ts";
-import { SCENARIOS, spread, type Comparison } from "./range.ts";
+import { onlyFitted, SCENARIOS, spread, type Comparison } from "./range.ts";
 import type { Scene, Text } from "./scene.ts";
 import { setText } from "./text.ts";
+import { groupTowns } from "./towns.ts";
+import townsCsv from "../../data/towns/atacama-places.csv?raw";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
 
@@ -12,6 +14,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const timeInput = $<HTMLInputElement>("time");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
+const towns = groupTowns(townsCsv);
 
 // The chosen language stays on this phone and goes nowhere. Storage can be refused.
 const remembered = (): string | null => {
@@ -46,6 +49,7 @@ function render(): void {
     setText(el, s[el.dataset.t as keyof typeof s]);
   }
   setText($("lang"), s.other);
+  for (const group of ["near", "close", "none"] as const) setText($(`towns-${group}`), towns[group].join(" · "));
   $("lang").lang = lang === "es" ? "en" : "es";
   const progress = status === "loading" && frames.length ? ` ${25 * Math.floor((4 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
   setText($("status"), status ? s[status] + progress : "");
@@ -125,7 +129,8 @@ function render(): void {
   $("compare").hidden = !scores.length;
   // The result of that comparison goes before the map, the figures after it.
   $("verdict").hidden = !scores.length;
-  setText($("verdict"), s.simpleBeats.replace("{}", String(scores.filter((c) => !c.won).length)));
+  const fitted = onlyFitted(scores);
+  setText($("verdict"), s.simpleBeats.replace("{}", String(scores.filter((c) => !c.won).length)) + (fitted ? ` ${s.onlyFitted.replace("{}", String(fitted))}` : ""));
   const share = (x: number) => Math.round(100 * x).toLocaleString(locale);
   const sentence = (name: string, x: Comparison["model"]) =>
     [name, s.scored.replace("{}", share(x.hit)).replace("{}", share(x.false)).replace("{}", x.csi.toLocaleString(locale, { maximumFractionDigits: 2 }))];

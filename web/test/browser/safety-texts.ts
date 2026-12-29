@@ -145,4 +145,34 @@ export const SAFETY: Safety[] = [
       en: "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/8861/04_get_ready_with_senapred_mudslides_eng.pdf",
     },
   },
+  {
+    what: "the town list is not a risk map",
+    es: "Esta lista no es un mapa de riesgo",
+    en: "This list is not a risk map",
+    above: "#towns-near",
+  },
+  {
+    what: "a near town is a computed line",
+    es: "Calculado a 200 m o menos; puede haber obras o errores del mapa.",
+    en: "Computed at 200 m or less; there may be works or map errors.",
+    above: "#towns-near",
+  },
+  {
+    what: "a further town is a computed line",
+    es: "Calculado entre 200 y 500 m; puede haber obras o errores del mapa.",
+    en: "Computed between 200 and 500 m; there may be works or map errors.",
+    above: "#towns-close",
+  },
+  {
+    what: "no result is not safe",
+    es: "No significa que sean seguros",
+    en: "That does not mean they are safe",
+    above: "#towns-none",
+  },
+  {
+    what: "whose population figures",
+    es: "INE, Censo de Población y Vivienda 2024, CC BY-SA 4.0",
+    en: "INE, Population and Housing Census 2024, CC BY-SA 4.0",
+    above: "#dam",
+  },
 ];
