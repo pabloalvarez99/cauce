@@ -33,7 +33,7 @@ pregunta de qué fecha es y para qué amenaza. Ver
 ## Qué quebradas y sectores nombran
 
 **Esta lista no es completa, y no nombrar una quebrada o un sector no significa
-que esté protegido.** Los trabajos en terreno del estudio son de 2016 y 2017:
+que esté protegido.** Los trabajos en terreno del estudio son de 2016 a 2018:
 lo que dice de cada lugar puede haber cambiado.
 
 Flujos de barro y piedras:
@@ -66,9 +66,10 @@ Inundación:
 
 ## Lo que ha pasado
 
-- 1997: el estudio recoge un recuerdo de agua bajando por la quebrada Valparaíso
-  que arrasó una casa (pág. 39).
-- Marzo de 2015: el río creció y hubo alarma. El estudio no detectó, en la
+- 1997 o 1998: el estudio recoge un recuerdo de agua bajando por la quebrada
+  Valparaíso que arrasó una casa (pág. 39).
+- Marzo de 2015: el río creció y hubo alarma. **El 25 cayeron cuatro vehículos al
+  río Huasco en la ciudad**, según señaló el alcalde (pág. 39). El estudio no detectó, en la
   prensa que revisó, casas inundadas por el río, y atribuye al embalse haber
   evitado una crecida mayor (pág. 40). La quebrada del Jilguero sí arrastró
   material (págs. 40 y 52). **Que esa vez no pasara más no dice qué pasará la
