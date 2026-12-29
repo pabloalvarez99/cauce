@@ -109,6 +109,46 @@ pub fn drain(elevation: &Grid<f64>, outlet: &[bool]) -> Drainage {
     }
 }
 
+/// Lowest cell of every depression deeper than `min_depth` and larger than
+/// `min_cells`: closed basins, such as salt flats, that keep their water. Pass
+/// them to [`drain`] as outlets so they do not spill into the next catchment.
+pub fn closed_basins(
+    elevation: &Grid<f64>,
+    drainage: &Drainage,
+    min_depth: f64,
+    min_cells: usize,
+) -> Vec<usize> {
+    let depth = |k: usize| drainage.filled.data[k] - elevation.data[k];
+    let mut seen = vec![false; elevation.data.len()];
+    let mut sinks = Vec::new();
+    let mut stack = Vec::new();
+    for start in 0..elevation.data.len() {
+        if seen[start] || depth(start) <= 0.0 {
+            continue;
+        }
+        seen[start] = true;
+        stack.push(start);
+        let (mut cells, mut deepest, mut bottom) = (0, 0.0f64, start);
+        while let Some(k) = stack.pop() {
+            cells += 1;
+            deepest = deepest.max(depth(k));
+            if elevation.data[k] < elevation.data[bottom] {
+                bottom = k;
+            }
+            for (m, _) in elevation.neighbours(k) {
+                if !seen[m] && depth(m) > 0.0 {
+                    seen[m] = true;
+                    stack.push(m);
+                }
+            }
+        }
+        if deepest >= min_depth && cells >= min_cells {
+            sinks.push(bottom);
+        }
+    }
+    sinks
+}
+
 impl Drainage {
     /// Sum of `weight` over each cell and everything upstream of it.
     pub fn accumulate(&self, weight: &[f64]) -> Vec<f64> {
@@ -198,6 +238,26 @@ mod tests {
             .map(|k| a[k])
             .sum();
         assert_eq!(leaving, 2400.0);
+    }
+
+    #[test]
+    fn a_deep_depression_keeps_its_water() {
+        #[rustfmt::skip]
+        let g = Grid::new(5, 5, vec![
+            90.0, 90.0, 90.0, 90.0, 90.0,
+            90.0, 50.0, 50.0, 50.0, 90.0,
+            90.0, 50.0, 10.0, 50.0, 90.0,
+            90.0, 50.0, 50.0, 50.0, 90.0,
+            90.0, 90.0, 70.0, 90.0, 90.0,
+        ]);
+        let first = drain(&g, &[false; 25]);
+        let sinks = closed_basins(&g, &first, 30.0, 4);
+        assert_eq!(sinks, vec![12]);
+        let mut outlet = vec![false; 25];
+        outlet[12] = true;
+        let second = drain(&g, &outlet);
+        assert_eq!(second.accumulate(&[1.0; 25])[22], 1.0);
+        assert!(closed_basins(&g, &first, 100.0, 4).is_empty());
     }
 
     #[test]

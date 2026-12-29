@@ -97,6 +97,9 @@ def soil():
 
 
 def grid_points(w, s, e, n, step=0.25):
+    """The 0.25 degree points covering a box, south to north, west to east."""
+    w, s = step * (w // step), step * (s // step)
+    e, n = -step * (-e // step), -step * (-n // step)
     lats = [s + step * i for i in range(int((n - s) / step) + 1)]
     lons = [w + step * i for i in range(int((e - w) / step) + 1)]
     return [(round(a, 2), round(o, 2)) for a in lats for o in lons]
