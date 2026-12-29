@@ -217,6 +217,25 @@ test("the chosen language is remembered on this device", async (t) => {
   assert.equal(await lang(), other);
 });
 
+test("the town picked is remembered on this device, until forgotten", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const shown = () => browser.evaluate<[boolean, boolean, string]>(
+    `[document.getElementById("sheet").checkVisibility(), document.getElementById("town-kept").checkVisibility(), document.getElementById("town").value]`);
+  assert.deepEqual(await shown(), [false, false, ""]);
+  await browser.evaluate(`(() => { const r = document.getElementById("region"); r.value = "coquimbo"; r.dispatchEvent(new Event("change")); const s = document.getElementById("town"); s.selectedIndex = 1; s.dispatchEvent(new Event("change")); })()`);
+  const picked = await shown();
+  await open(site.url, "phone");
+  assert.deepEqual(await shown(), picked);
+  assert.equal(await browser.evaluate("document.getElementById('region').value"), "coquimbo");
+  await browser.evaluate("document.getElementById('forget').click()");
+  assert.deepEqual(await shown(), [false, false, ""]);
+  assert.equal(await browser.evaluate("localStorage.getItem('cauce-town')"), null);
+  await open(site.url, "phone");
+  assert.deepEqual(await shown(), [false, false, ""]);
+});
+
 test("with the browser's storage blocked the page works the same", async (t) => {
   const blocked = await launch({ blockStorage: true });
   const page = await withWater();
