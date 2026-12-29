@@ -235,7 +235,7 @@ fn past_arrival_times_stay_out_of_the_town_documents() {
     let story = read("WARNING_TIME.md");
     assert_eq!(
         story
-            .matches("Así fue esa vez; otra vez puede ser mucho menos")
+            .matches("Así fue esa vez. La próxima puede haber mucho menos tiempo")
             .count(),
         2
     );

@@ -105,6 +105,32 @@ test("safety texts: a town picked, on screen and on its printed sheet", async (t
   }
 });
 
+test("a town says first how many official watercourses the map misses", async (t) => {
+  const site = await serve(DIST);
+  t.after(async () => {
+    await browser.send("Emulation.setEmulatedMedia", { media: "" });
+    site.close();
+  });
+  await open(site.url, "phone");
+  await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
+  await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
+  const said = "Cauces del mapa oficial aquí: 3. Encontramos: 2. Se nos escaparon: 1. Este mapa no muestra todos los cauces.";
+  // Right under the town's name, on screen and on paper, and not in small print.
+  const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
+  for (const media of ["", "print"]) {
+    await browser.send("Emulation.setEmulatedMedia", { media });
+    assert.deepEqual(await browser.evaluate(where), [said, "town-name", true, false], media || "screen");
+  }
+});
+
+test("the page answers its three questions in order, the technical part last", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "desktop");
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('.warning a[href^=\"#\"]')].map((a) => a.getAttribute('href'))"), ["#towns", "#ravine", "#before"]);
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#towns, #ravine, #before, #event, #dam')].map((e) => e.id)"), ["towns", "ravine", "before", "event", "dam"]);
+});
+
 test("the chosen language is remembered on this device", async (t) => {
   const site = await serve(DIST);
   t.after(() => site.close());
@@ -151,7 +177,7 @@ test("the comparison shows each scenario's figures and who won", async (t) => {
   await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
   const rows = await browser.evaluate<string[]>(`[...document.querySelectorAll("#scores li")].map((li) => li.textContent)`);
   const figures = (hit: number, wrong: number, csi: string) =>
-    `marca ${hit} % del barro visto; ${wrong} % de lo que marca no tenía barro; puntaje ${csi}`;
+    `marca ${hit} % del barro visto. No tenía barro el ${wrong} % de lo marcado. Puntaje ${csi}`;
   assert.deepEqual(rows, [
     `Cálculo con caudal × 0,5: ${figures(10, 90, "0,05")}`,
     `Cálculo con caudal × 1: ${figures(40, 70, "0,2")}`,
@@ -162,7 +188,7 @@ test("the comparison shows each scenario's figures and who won", async (t) => {
     "Con caudal × 1: gana el método simple: mirar solo la altura",
     "Con caudal × 1,5: el cálculo le gana a mirar solo la altura",
   ]);
-  assert.match(await browser.evaluate<string>(`document.getElementById("verdict").textContent`), /en 2 de 3 escenarios/);
+  assert.match(await browser.evaluate<string>(`document.getElementById("verdict").textContent`), /en 2 de 3 casos/);
 });
 
 test("where the satellite could not judge, the map does not look like clean ground", async (t) => {
