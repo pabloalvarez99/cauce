@@ -23,6 +23,8 @@ today, 1.25 with the correction and 1.09 without rain
 compute discharges from rain to warn or forecast, and no danger level comes from
 rain. The inflow of the past events shown here is an estimate, not a measurement.
 
+How long the water took in past floods: [WARNING_TIME.md](WARNING_TIME.md).
+
 ## What works
 
 - `crates/shallow`: well-balanced finite volume shallow water solver, tested
