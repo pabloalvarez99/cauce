@@ -1,6 +1,7 @@
 // Copies the published events next to the page and writes their index.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fingerprint } from "./inputs.ts";
 
 const from = join(import.meta.dirname, "../../data/events");
 const to = join(import.meta.dirname, "../public/events");
@@ -15,12 +16,22 @@ const factorsOf = (id: string) =>
     .map((percent) => Number(percent) / 100)
     .sort((a, b) => a - b);
 
-// An event without frames would keep a phone computing for hours: it is not published.
+// An event without frames still shows its terrain and footprint; the page never computes it.
 const ids = existsSync(from)
   ? readdirSync(from)
-      .filter((id) => existsSync(join(from, id, "scene.json")) && factorsOf(id).length)
+      .filter((id) => existsSync(join(from, id, "scene.json")))
       .sort()
   : [];
+// Frames from another terrain, forcing or engine must not be shown.
+for (const id of ids) {
+  const read = (name: string) => readFileSync(join(from, id, name));
+  const now = fingerprint(join(from, id));
+  for (const factor of factorsOf(id)) {
+    const made = JSON.parse(read(`frames-${Math.round(factor * 100)}.json`).toString()) as { made_from?: string };
+    if (made.made_from !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
+  }
+}
+
 const index = ids.map((id) => {
   cpSync(join(from, id), join(to, id), { recursive: true });
   const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as { title: unknown };

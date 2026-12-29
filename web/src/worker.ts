@@ -1,4 +1,4 @@
-import { unpackFrames } from "./frames.ts";
+import { unpackFrames, WHOLE } from "./frames.ts";
 import { decodeTerrain, parseScene, type Scene } from "./scene.ts";
 import { arrivals, classify } from "./water.ts";
 
@@ -6,6 +6,8 @@ export interface Load {
   id: string;
   base: string;
   rainFactor: number;
+  /** False while no frames are published for this event. */
+  computed: boolean;
 }
 export type Message =
   | { type: "scene"; scene: Scene; terrain: Float32Array; observed: Uint8Array | null; frames: number }
@@ -17,7 +19,7 @@ const post = (m: Message, transfer: Transferable[] = []) => postMessage(m, { tra
 type Source = (i: number) => Uint8Array;
 
 /** Real events play frames computed ahead of time (scripts/frames.ts). */
-async function open({ id, base, rainFactor }: Load) {
+async function open({ id, base, rainFactor, computed }: Load) {
   if (import.meta.env.DEV && id === "synthetic") {
     const { scene, terrain, engine } = (await import("./dev-engine.ts")).synthetic(rainFactor);
     const frame: Source = (i) => {
@@ -35,7 +37,10 @@ async function open({ id, base, rainFactor }: Load) {
   const scene = parseScene(await (await get("scene.json")).json());
   const terrain = decodeTerrain((await bytes(scene.terrain.file)).buffer, scene);
   const observed = scene.observed ? await bytes(scene.observed.file) : null;
-  const frames = await unpackFrames(await bytes(`frames-${Math.round(rainFactor * 100)}.bin`), terrain.length);
+  const file = `frames-${Math.round(rainFactor * 100)}.bin`;
+  const frames = computed ? await unpackFrames(await bytes(file), terrain.length) : [];
+  if (observed && observed.length !== terrain.length) throw new Error("observed: length");
+  if (frames.length > WHOLE || (computed && !frames.length)) throw new Error("frames: count");
   const frame: Source = (i) => frames[i]!;
   return { scene, terrain, observed, count: frames.length, frame };
 }
@@ -46,7 +51,7 @@ addEventListener("message", async (e: MessageEvent<Load>) => {
     post({ type: "scene", scene, terrain, observed, frames: count });
     const seen: (number | null)[] = scene.places.map(() => null);
     for (let i = 0; i < count; i++) {
-      const t = (scene.duration_s * i) / (count - 1);
+      const t = (scene.duration_s * i) / (WHOLE - 1);
       const classes = frame(i).slice();
       // The sea is not a flood.
       terrain.forEach((z, k) => {

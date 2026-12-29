@@ -37,6 +37,11 @@ of the clear later images. About 1 % false marks are expected by construction.
 It shows where the surface changed, mostly mud, not depth or maximum extent.
 Slopes over 15 degrees are not evaluated.
 
+Much of the mask lies on the flat beach at the river mouth, where the images of
+3 May and 24 September show mud and lagoons that were not there on 20 February.
+Only those two Landsat 7 images see it (the April ones are cloudy there), and
+both have scan gaps.
+
 ## What the 2015 inflow is, and is not
 
 The river entering the Chañaral scene is **assumed**, not measured; the basin
@@ -46,6 +51,13 @@ hillslopes and 3 m/s in channels. Two numbers were fitted to published facts:
 a runoff coefficient of 0.16, so the peak is 1000 m3/s, and the speeds, so it
 falls on 25 March. Neither peak nor timing can be used as validation. The
 footprint can.
+
+**What was used instead of an infiltration model:** one runoff coefficient,
+0.16, uniform in space and time, fitted to the peak. **Uncertainty: unknown.**
+No error margin can be computed: there is no measured discharge to compare with,
+and we read the 1000 m3/s figure (and a second one of 997 m3/s) only in search
+summaries, not in the full texts. The inflow scales one to one with whatever the
+true peak was, and any error in ERA5 rain is absorbed by the coefficient.
 
 The freezing level (4300 m) comes from the Antofagasta soundings of 24 and
 27 March; there is none for the 25th and 26th, the days that mattered.

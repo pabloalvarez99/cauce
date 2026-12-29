@@ -82,7 +82,23 @@ export class Chart {
       }
     }
     g.stroke();
+    this.drawUnseen(width, ratio, style.getPropertyValue("--soft"));
     this.drawHatch(width, height, ratio, style.getPropertyValue("--ink"));
+  }
+
+  /** A light stipple over the cells the satellite could not judge (255). */
+  private drawUnseen(width: number, ratio: number, ink: string): void {
+    if (!this.observed) return;
+    const { nx, ny } = this.scene.grid;
+    const s = width / nx;
+    const gap = 5 * ratio;
+    const g = this.relief.getContext("2d")!;
+    g.fillStyle = ink;
+    for (let y = gap / 2; y < ny * s; y += gap) {
+      for (let x = gap / 2; x < width; x += gap) {
+        if (this.observed[Math.floor(y / s) * nx + Math.floor(x / s)] === 255) g.fillRect(x, y, ratio, ratio);
+      }
+    }
   }
 
   /** Diagonal ink lines over the observed cells, kept in their own layer. */

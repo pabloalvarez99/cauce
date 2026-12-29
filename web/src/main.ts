@@ -1,4 +1,5 @@
 import { setupDam } from "./dam-view.ts";
+import { WHOLE } from "./frames.ts";
 import { strings, type Lang } from "./i18n.ts";
 import { Chart } from "./paint.ts";
 import type { Scene, Text } from "./scene.ts";
@@ -48,6 +49,14 @@ function render(): void {
   $("day").textContent = at(frame?.t ?? 0, long);
   timeInput.setAttribute("aria-valuetext", `${$("hour").textContent}, ${$("day").textContent}`);
   $("limits").textContent = pick(scene.limits);
+  $("detail").hidden = !scene.limits_detail;
+  $("limits-detail").textContent = scene.limits_detail ? pick(scene.limits_detail) : "";
+  const last = Number(timeInput.max);
+  // No water computed: no hour to read off it, only the date of the event.
+  $("hour").hidden = last < 0;
+  $("partial").hidden = last + 1 >= WHOLE;
+  $("partial").textContent =
+    last < 0 ? s.redoing : s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
   canvas.setAttribute("aria-label", `${s.map}: ${pick(scene.title)}`);
   const factor = rainFactor();
   $("factor").textContent = factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`;
@@ -60,7 +69,9 @@ function render(): void {
       const name = document.createElement("span");
       name.textContent = place.name;
       const value = document.createElement("b");
-      value.textContent = when == null ? s.dry : `${at(when, hm)} · ${at(when, { weekday: "short", day: "numeric" })}`;
+      // Frames are 20 minutes apart and the inflow timing was tuned: the hour is enough.
+      const hour = when == null ? "" : s.about.replace("{}", at(Math.round(when / 3600) * 3600, hm));
+      value.textContent = when == null ? (last + 1 < WHOLE ? s.pending : s.dry) : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
       li.className = when == null ? "" : "wet";
       li.append(name, value);
       return li;
@@ -115,9 +126,13 @@ function run(id: string): void {
     } else if (data.type === "scene") {
       scene = data.scene;
       timeInput.max = String(data.frames - 1);
+      // Nothing to play yet: the chart stands on its own.
+      for (const el of document.querySelectorAll<HTMLElement>("#event .controls, #event figcaption")) el.hidden = !data.frames;
+      if (!data.frames) status = null;
       $("event").hidden = false;
       chart = new Chart(canvas, data.scene, data.terrain, data.observed);
       $("seen").hidden = !data.observed;
+      document.querySelector<HTMLElement>(".nodata")!.hidden = !data.observed?.includes(255);
     } else {
       frames.push(data);
       const done = frames.length === Number(timeInput.max) + 1;
@@ -132,7 +147,7 @@ function run(id: string): void {
     }
     render();
   };
-  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor()} satisfies Load);
+  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor(), computed: factors.length > 0 } satisfies Load);
   render();
 }
 
@@ -150,7 +165,7 @@ async function start(): Promise<void> {
   }
   const event = id;
   // The slider walks over the computed scenarios only.
-  if (!factors.length) factors = [0.5, 1, 1.5, 2]; // the development scene
+  if (import.meta.env.DEV && event === "synthetic") factors = [0.5, 1, 1.5, 2];
   rainInput.min = "0";
   rainInput.max = String(factors.length - 1);
   rainInput.step = "1";

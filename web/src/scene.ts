@@ -23,6 +23,8 @@ export interface Scene {
   observed?: { file: string; source: number };
   sources: { name: string; url: string; license: string; retrieved: string }[];
   limits: Text;
+  /** The same, for whoever wants the detail. */
+  limits_detail?: Text;
 }
 
 function check(ok: unknown, what: string): asserts ok {

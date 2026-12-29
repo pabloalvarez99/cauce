@@ -25,6 +25,7 @@
           <h1 id="title"></h1>
           <p class="clock"><span id="hour" class="big"></span> <span id="day" class="under"></span></p>
         </div>
+        <p id="partial" class="reading" hidden></p>
         <figure>
           <canvas id="chart" role="img"></canvas>
           <figcaption>
@@ -32,6 +33,7 @@
             <span class="key k2" data-t="deep"></span>
             <span class="key k3" data-t="veryDeep"></span>
           </figcaption>
+          <p class="nodata" data-t="noData" hidden></p>
           <label id="seen" hidden><input id="observed" type="checkbox" checked /> <span data-t="observed"></span></label>
         </figure>
         <div class="controls">
@@ -42,6 +44,7 @@
         <section>
           <h2 data-t="wakes"></h2>
           <ul id="places"></ul>
+          <p class="note" data-t="unreached"></p>
           <label class="amount" id="rain-control"><span data-t="rain"></span> <output id="factor"></output>
             <input id="rain" type="range" min="0.25" max="2" value="1" step="0.25" /></label>
           <p id="changed" hidden data-t="changed"></p>
@@ -49,6 +52,10 @@
         <section>
           <h2 data-t="limits"></h2>
           <p id="limits"></p>
+          <details id="detail" hidden>
+            <summary data-t="detail"></summary>
+            <p id="limits-detail"></p>
+          </details>
           <details>
             <summary data-t="sources"></summary>
             <p data-t="method"></p>
@@ -67,7 +74,7 @@
         </figure>
         <div class="controls">
           <button id="dam-lift" type="button" disabled></button>
-          <label class="grow"><span class="sr" data-t="time"></span>
+          <label class="grow"><span class="sr" data-t="seconds"></span>
             <input id="dam-time" type="range" min="0" value="0" step="1" /></label>
         </div>
         <section>

@@ -1,8 +1,7 @@
 name: pages
-# Publishes the page from main. Needs Pages set to "GitHub Actions" in the repository.
+# Publishes the page, only by hand while the repository is private. Once it is public,
+# set Pages to "GitHub Actions" and add the push trigger for main.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,9 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
-      - run: npm ci --no-audit --no-fund && npm run build
-        working-directory: web
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      # Every check must pass; it also leaves the page built in web/dist.
+      - run: ./ci.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

@@ -5,9 +5,9 @@
   --soft: #44626b;
   --line: #4f7f8c;
   --rule: #b9d0d6;
-  --water-1: #7cc0e0;
-  --water-2: #2288c4;
-  --water-3: #0a4c8f;
+  --water-1: #3f93bd;
+  --water-2: #1a6fa8;
+  --water-3: #093a70;
   --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light dark;
 }
@@ -76,6 +76,7 @@ figcaption { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; color:
 .k2::before { background: var(--water-2); }
 .k3::before { background: var(--water-3); }
 .dashed::before { height: 0; width: 1.4em; border-top: 2px dashed var(--ink); vertical-align: .3em; }
+.nodata, .note { font-size: .9rem; color: var(--soft); margin: .5rem 0 0; }
 #seen { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; font-size: .9rem; }
 .controls { display: flex; gap: .75rem; align-items: center; margin-top: .7rem; }
 .controls button { min-width: 7.5rem; }

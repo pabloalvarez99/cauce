@@ -15,6 +15,9 @@ export function setupDam(language: () => Lang): () => void {
   let frame = 0;
   let lifted = false;
   let animation = 0;
+  // Once, when the channel first comes into sight, the gate lifts by itself.
+  let seen = false;
+  let introduced = false;
   time.max = String(FRAMES - 1);
 
   const chosen = (): DamBreak => ({ hl: Number(behind.value), hr: Number(ahead.value) });
@@ -117,7 +120,7 @@ export function setupDam(language: () => Lang): () => void {
     halt();
     lifted = true;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame = Math.round(0.6 * (FRAMES - 1));
+      frame = Math.round(0.5 * (FRAMES - 1));
       time.value = String(frame);
       return render();
     }
@@ -132,6 +135,15 @@ export function setupDam(language: () => Lang): () => void {
     animation = requestAnimationFrame(tick);
   }
 
+  function introduce(): void {
+    if (introduced || !seen || !run) return;
+    introduced = true;
+    // Long enough to see the closed gate first.
+    setTimeout(() => {
+      if (!lifted) lift();
+    }, 700);
+  }
+
   function refill(): void {
     halt();
     run = undefined;
@@ -142,13 +154,19 @@ export function setupDam(language: () => Lang): () => void {
     render();
   }
 
-  worker.onmessage = ({ data }: MessageEvent<DamRun>) => {
+  const failed = () => {
+    $("dam-error").textContent = strings[language()].damFailed;
+  };
+  worker.onmessage = ({ data }: MessageEvent<DamRun | null>) => {
+    if (!data) return failed();
     // A slower answer to an earlier choice must not replace the current one.
     if (data.hl !== Number(behind.value) || data.hr !== Number(ahead.value)) return;
     run = data;
     $<HTMLButtonElement>("dam-lift").disabled = false;
     render();
+    introduce();
   };
+  worker.onerror = failed;
   $("dam-lift").addEventListener("click", lift);
   behind.addEventListener("input", refill);
   ahead.addEventListener("input", refill);
@@ -158,6 +176,16 @@ export function setupDam(language: () => Lang): () => void {
     lifted = frame > 0;
     render();
   });
+  const watcher = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting) return;
+      seen = true;
+      watcher.disconnect();
+      introduce();
+    },
+    { threshold: 0.6 },
+  );
+  watcher.observe(canvas);
   addEventListener("resize", render);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
   refill();
