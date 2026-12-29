@@ -1,0 +1,70 @@
+# Quebrada El Jilguero (Vallenar): qué dicen los documentos sobre aluviones
+
+Revisado el 29 de diciembre de 2026. Salvo el apartado «Nuestro mapa», aquí no
+hay ningún cálculo nuestro. **Si tu casa, tu camino o tu quebrada no aparece
+aquí, no significa que estés a salvo.** En una emergencia manda lo que digan
+SENAPRED y la municipalidad.
+
+SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
+definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
+esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
+
+**La quebrada del Jilguero ha traído aluvión.** En 2015 arrastró mucho material.
+
+## Planos de evacuación
+
+No encontramos un plano de evacuación de este sector. Eso no quiere decir que no
+exista: **pídelo en la Municipalidad de Vallenar o a SENAPRED**, y pregunta de
+qué fecha es y para qué amenaza. Ver [EVACUATION.md](../../EVACUATION.md).
+
+## Documentos que abrimos
+
+- Municipalidad de Vallenar (consultora Sur Plan, 2018),
+  [estudio de riesgos para actualizar el Plan Regulador Comunal](http://transparencia.vallenar.cl/dmdocuments/Plan%20Regulador/2019/A-MEMORIA/20191003-ACTUALIZACION%20PRC-A06-ESTUDIO%20RIESGOS.pdf).
+  Documento de un plan en trámite. Estudia la ciudad y su entorno, incluida la
+  quebrada: **no comprobamos que su zona de estudio cubra todo el poblado.** Las
+  páginas son las impresas.
+- MINVU, SEREMI de Atacama (2019),
+  [informe ambiental del Plan Regulador Intercomunal del Huasco](https://eae.mma.gob.cl/storage/documents/02_IAC_PRI_Huasco.pdf.pdf).
+  También de un plan en trámite; no comprobamos si ya rige.
+
+## Qué dicen de la quebrada y del sector
+
+**Esta lista no es completa, y no nombrar una quebrada o un sector no significa
+que esté protegido.**
+
+- La ficha de la quebrada del Jilguero la describe de cerca de 3,5 km de largo y
+  marca **aluviones**, rodados, inundación por desborde y erosión (estudio de
+  Vallenar, pág. 73).
+- Dice que las lluvias intensas pueden desencadenar flujos en las laderas de las
+  quebradas del Jilguero, Santa Fe, Valparaíso y Maitencillo (pág. 54).
+- Para el sector «Vallenar-El Jilguero», el informe del Huasco (pág. 124) da:
+  peligro **medio** de aluvión por el río Huasco y por quebradas secundarias, y
+  peligro **alto** de deslizamientos de suelo en los bordes de las terrazas.
+- El mismo informe dice que la localidad de Jilguero está sobre una terraza del
+  río, expuesta a erosión, deslizamientos y caída de bloques de suelo y bolones,
+  principalmente en el borde (pág. 123). **Ojo si vives cerca del borde.**
+
+## Marzo de 2015
+
+- La quebrada del Jilguero arrastró mucho material, principalmente limo y gravas
+  pequeñas (estudio de Vallenar, pág. 40).
+- Un vecino de la parte baja contó al equipo del estudio que la quebrada «había
+  arrastrado mucho barro, piedras e incluso hasta un vehículo» (pág. 51).
+
+Esta no es la lista de todos los eventos. Ver también
+[data/history.csv](../../data/history.csv).
+
+## Nuestro mapa
+
+Comparamos dos cauces del mapa oficial cerca del poblado y nuestro cálculo
+encontró uno: **el otro se nos escapa** ([QUEBRADAS.md](../../QUEBRADAS.md)).
+Mira primero el mapa oficial, que también puede estar incompleto.
+
+## Lo que no sabemos
+
+- Si hay un plano de evacuación que rija para este sector.
+- Hasta dónde llegó el material de 2015 respecto de cada casa.
+- Qué áreas de riesgo marca hoy el plan regulador vigente.
+- Qué pasó en la quebrada antes de 2015 o después: no encontramos un relato
+  propio de este lugar, lo que no significa que no haya pasado nada.
