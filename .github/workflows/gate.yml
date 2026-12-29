@@ -64,10 +64,14 @@ jobs:
       - run: cat reports/*/gate-report.txt > reports/all.txt && ./scripts/gate.py check
         env:
           GATE_REPORT: reports/all.txt
-      # The gate's own code is one and the same everywhere; abrigo holds the original.
+      # The gate's own code is a copy of abrigo's at the commit written in scripts/gate-source;
+      # taking a newer one is a change to that line. No answer from the network is red, not a skip.
       - run: |
-          set -o pipefail
+          sha=$(cat scripts/gate-source)
+          [[ $sha =~ ^[0-9a-f]{40}$ ]] || { echo "::error::scripts/gate-source must hold one full commit SHA of abrigo"; exit 1; }
           for file in scripts/gate.py scripts/test_gate.py web/scripts/gate.mjs; do
             [ "$file" = web/scripts/gate.mjs ] && [ ! -f "$file" ] && continue
-            curl -fsSL --retry 3 "https://raw.githubusercontent.com/pabloalvarez99/abrigo/main/$file" | cmp - "$file"
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/original" "https://raw.githubusercontent.com/pabloalvarez99/abrigo/$sha/$file" ||
+              { echo "::error::could not fetch $file of abrigo $sha, so it cannot be compared"; exit 1; }
+            cmp "$RUNNER_TEMP/original" "$file" || { echo "::error::$file differs from abrigo $sha"; exit 1; }
           done
