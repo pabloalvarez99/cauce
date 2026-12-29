@@ -27,9 +27,9 @@ How long the water took in past floods: [WARNING_TIME.md](WARNING_TIME.md).
 
 ## What works
 
-**Known error in the water solver:** on a slope it can create water. A case that
-reproduces it is recorded and the fix is not reviewed yet. Until it is closed we
-make no claim about the accuracy of the solver and publish no event water.
+**A recent error in the water solver:** it could create water on a slope. ENGINE 3
+fixes it. No event water has been recomputed and checked yet, so none is published
+and we make no claim about the accuracy of the solver.
 
 - `crates/shallow`: finite volume shallow water solver. Blocks far from any water
   are skipped and bands of blocks run on several threads; a test requires the

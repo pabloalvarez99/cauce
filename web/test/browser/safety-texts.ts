@@ -113,9 +113,9 @@ export const SAFETY: Safety[] = [
     above: "#dam",
   },
   {
-    what: "the solver has a known error",
-    es: "El motor de agua tiene un error en las pendientes. Puede crear agua.",
-    en: "The water solver has an error on slopes. It can create water.",
+    what: "the solver's recent error",
+    es: "El motor de agua creaba agua en pendientes. Se corrigió hace poco.",
+    en: "The water solver used to create water on slopes. It was fixed recently.",
     above: "#dam",
   },
   {

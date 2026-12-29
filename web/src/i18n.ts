@@ -59,7 +59,7 @@ const es = {
   differs: "Se aparta {} de la solución exacta.",
   damImage: "Corte del canal: el agua calculada y la solución exacta",
   damWhy: "Cómo se comprueba",
-  engineBug: "El motor de agua tiene un error en las pendientes. Puede crear agua. Este canal es plano. Aún no confíes en su exactitud.",
+  engineBug: "El motor de agua creaba agua en pendientes. Se corrigió hace poco. Este canal es plano. Aún no confíes en su exactitud.",
   damEnough: "Acertar aquí no basta para confiar en un valle real: allí pesan el relieve, el roce y la lluvia.",
   damMethod:
     "En un canal plano y sin roce, este problema tiene solución exacta: Ritter (1892) si río abajo está seco y Stoker (1957) si hay agua. La página corre el mismo motor de los mapas con 200 celdas y mide la diferencia media de altura en todo el canal, incluida el agua que aún no se mueve; donde se mueve, la diferencia es mayor. La altura está exagerada en el dibujo.",
@@ -192,7 +192,7 @@ const en: typeof es = {
   differs: "{} away from the exact solution.",
   damImage: "Side view of the channel: computed water and exact solution",
   damWhy: "How it is checked",
-  engineBug: "The water solver has an error on slopes. It can create water. This channel is flat. Do not trust its accuracy yet.",
+  engineBug: "The water solver used to create water on slopes. It was fixed recently. This channel is flat. Do not trust its accuracy yet.",
   damEnough: "Being right here is not enough to trust a real valley, where terrain, friction and rain matter.",
   damMethod:
     "On a flat channel without friction this problem has an exact solution: Ritter (1892) when the bed downstream is dry, Stoker (1957) when it holds water. The page runs the same solver as the maps with 200 cells and measures the mean difference in depth over the whole channel, including water that has not moved yet; where it moves the difference is larger. Heights are exaggerated in the drawing.",
