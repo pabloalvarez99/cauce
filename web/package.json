@@ -4,11 +4,13 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "predev": "node scripts/events.ts",
+    "wasm": "node scripts/wasm.ts",
+    "predev": "npm run wasm && node scripts/events.ts",
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "prebuild": "node scripts/events.ts",
+    "prebuild": "npm run wasm && node scripts/events.ts",
+    "pretest": "npm run wasm",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1"
   },

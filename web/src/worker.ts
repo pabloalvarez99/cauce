@@ -1,5 +1,7 @@
-import type { Engine, MakeEngine } from "./engine.ts";
+import wasmUrl from "./cauce.wasm?url";
+import type { Engine } from "./engine.ts";
 import { decodeTerrain, parseScene, type Scene } from "./scene.ts";
+import { makeEngine } from "./wasm-engine.ts";
 import { arrivals, classify } from "./water.ts";
 
 export interface Load {
@@ -15,9 +17,6 @@ export type Message =
 const FRAMES = 144;
 const post = (m: Message, transfer: Transferable[] = []) => postMessage(m, { transfer });
 
-// Set when the solver bindings land; until then only the development scene can run.
-const makeEngine: MakeEngine | null = null;
-
 async function open({ id, base, rainFactor }: Load): Promise<{ scene: Scene; terrain: Float32Array; engine: Engine }> {
   if (import.meta.env.DEV && id === "synthetic") {
     return (await import("./dev-engine.ts")).synthetic(rainFactor);
@@ -29,9 +28,8 @@ async function open({ id, base, rainFactor }: Load): Promise<{ scene: Scene; ter
   };
   const scene = parseScene(await (await get("scene.json")).json());
   const terrain = decodeTerrain(await (await get(scene.terrain.file)).arrayBuffer(), scene);
-  if (!makeEngine) throw new Error("no solver");
-  const make: MakeEngine = makeEngine;
-  return { scene, terrain, engine: await make(scene, terrain, rainFactor) };
+  const module = await (await fetch(wasmUrl)).arrayBuffer();
+  return { scene, terrain, engine: await makeEngine(module, scene, terrain, rainFactor) };
 }
 
 addEventListener("message", async (e: MessageEvent<Load>) => {

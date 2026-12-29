@@ -9,6 +9,9 @@ version = "0.1.0"
 [[package]]
 name = "cauce-bindings"
 version = "0.1.0"
+dependencies = [
+ "cauce-shallow",
+]
 
 [[package]]
 name = "cauce-ensemble"
