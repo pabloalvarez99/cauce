@@ -1,7 +1,7 @@
 // Copies the published events next to the page and writes their index.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { eventSha } from "./inputs.ts";
+import { fingerprint } from "./inputs.ts";
 
 const from = join(import.meta.dirname, "../../data/events");
 const to = join(import.meta.dirname, "../public/events");
@@ -22,13 +22,13 @@ const ids = existsSync(from)
       .filter((id) => existsSync(join(from, id, "scene.json")))
       .sort()
   : [];
-// Frames computed from another scene or terrain must not be shown under these words.
+// Frames from another terrain, forcing or engine must not be shown.
 for (const id of ids) {
   const read = (name: string) => readFileSync(join(from, id, name));
-  const now = eventSha(join(from, id));
+  const now = fingerprint(join(from, id));
   for (const factor of factorsOf(id)) {
-    const made = JSON.parse(read(`frames-${Math.round(factor * 100)}.json`).toString()) as { inputs_sha256: string };
-    if (made.inputs_sha256 !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
+    const made = JSON.parse(read(`frames-${Math.round(factor * 100)}.json`).toString()) as { made_from?: string };
+    if (made.made_from !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
   }
 }
 

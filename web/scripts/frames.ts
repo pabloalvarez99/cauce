@@ -8,7 +8,7 @@ import { packAsync } from "../src/frames.ts";
 import { decodeTerrain, parseScene } from "../src/scene.ts";
 import { classify } from "../src/water.ts";
 import { makeEngine } from "../src/wasm-engine.ts";
-import { inputsSha } from "./inputs.ts";
+import { fingerprint } from "./inputs.ts";
 
 const FRAMES = 144;
 const [id, factorArg = "1", work = join(import.meta.dirname, "../../target/frames")] = process.argv.slice(2);
@@ -25,8 +25,8 @@ mkdirSync(work, { recursive: true });
 const name = `frames-${Math.round(factor * 100)}`;
 const raw = join(work, `${id}-${name}.raw`);
 writeFileSync(raw, "");
-const inputs = inputsSha(scene, terrainBytes);
-writeFileSync(`${raw}.sha256`, inputs);
+const made = fingerprint(dir);
+writeFileSync(`${raw}.sha256`, made);
 const frames: Uint8Array[] = [];
 const start = Date.now();
 for (let i = 0; i <= FRAMES; i++) {
@@ -45,6 +45,6 @@ writeFileSync(
   JSON.stringify({
     factor,
     frames: frames.length,
-    inputs_sha256: inputs,
+    made_from: made,
   }),
 );
