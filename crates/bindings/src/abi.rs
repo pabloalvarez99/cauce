@@ -106,3 +106,43 @@ pub unsafe extern "C" fn cauce_advance(run: *mut Run, t: f64) -> *const f64 {
     }
     run.solver.depth().as_ptr()
 }
+
+// Run natively by the gate, and under Miri every night by `scripts/miri.sh`. The buffers and the
+// run are leaked on purpose (the page drops the worker to free them), so Miri ignores leaks.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A buffer filled as the page fills it.
+    fn buffer(values: &[f64]) -> *mut f64 {
+        let ptr = cauce_buffer(values.len());
+        // SAFETY: a fresh buffer of exactly that many doubles.
+        unsafe { std::ptr::copy_nonoverlapping(values.as_ptr(), ptr, values.len()) };
+        ptr
+    }
+
+    #[test]
+    fn a_scene_crosses_the_border_and_its_water_comes_back() {
+        let (nx, ny) = (4usize, 3usize);
+        let (bed, depth) = (buffer(&[0.0; 12]), buffer(&[0.5; 12]));
+        // SAFETY: the buffers have `nx * ny` doubles and `run` is the one just made.
+        unsafe {
+            let run = cauce_new(nx, ny, 10.0, bed, 0, 0.03, 1.0);
+            assert!(!run.is_null());
+            assert!(cauce_fill(run, depth));
+            cauce_rain(run, 0.0, 36.0);
+            cauce_inflow(run, 5);
+            cauce_inflow_point(run, 0.0, 2.0);
+            let out = std::slice::from_raw_parts(cauce_advance(run, 2.0), nx * ny);
+            assert!(out.iter().all(|d| d.is_finite() && *d >= 0.5), "{out:?}");
+        }
+    }
+
+    #[test]
+    fn a_grid_the_solver_rejects_is_a_null_run() {
+        let bed = buffer(&[]);
+        // SAFETY: a buffer of `0 * 0` doubles.
+        let run = unsafe { cauce_new(0, 0, 10.0, bed, 0, 0.03, 1.0) };
+        assert!(run.is_null());
+    }
+}
