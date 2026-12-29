@@ -123,6 +123,9 @@ function render(): void {
   $("estimated").hidden = last < 0;
   setText($("estimated"), `${s.estimated} ${s.scenarios}`);
   $("compare").hidden = !scores.length;
+  // The result of that comparison goes before the map, the figures after it.
+  $("verdict").hidden = !scores.length;
+  setText($("verdict"), s.simpleBeats.replace("{}", String(scores.filter((c) => !c.won).length)));
   const share = (x: number) => Math.round(100 * x).toLocaleString(locale);
   const sentence = (name: string, x: Comparison["model"]) =>
     [name, s.scored.replace("{}", share(x.hit)).replace("{}", share(x.false)).replace("{}", x.csi.toLocaleString(locale, { maximumFractionDigits: 2 }))];
@@ -254,7 +257,8 @@ const repaint = () => {
 addEventListener("resize", repaint);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) void navigator.serviceWorker.register(`${base}sw.js`);
+// With storage blocked the browser refuses the worker: the page works, only not offline.
+if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
 render();
 start().catch((error) => {
   console.error(error);

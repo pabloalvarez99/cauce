@@ -15,22 +15,23 @@ after(() => browser.close());
 
 const SCREENS = { phone: { width: 390, height: 844, mobile: true }, desktop: { width: 1280, height: 800, mobile: false } };
 
-async function open(url: string, screen: keyof typeof SCREENS): Promise<void> {
-  await browser.send("Emulation.setDeviceMetricsOverride", { ...SCREENS[screen], deviceScaleFactor: 1 });
-  await browser.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
-  await browser.send("Page.navigate", { url });
+async function open(url: string, screen: keyof typeof SCREENS, on = browser): Promise<void> {
+  await on.send("Emulation.setDeviceMetricsOverride", { ...SCREENS[screen], deviceScaleFactor: 1 });
+  await on.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await on.send("Page.navigate", { url });
   for (let i = 0; i < 150; i++) {
     await sleep(100);
     const ready = "!!document.getElementById('title')?.textContent && !document.getElementById('dam-lift').disabled && !document.getElementById('status').textContent";
-    if (await browser.evaluate(ready).catch(() => false)) return;
+    if (await on.evaluate(ready).catch(() => false)) return;
   }
   throw new Error("the page did not finish loading");
 }
 
 /** What is wrong with each text as the page stands. */
-const inspect = (lang: "es" | "en", water: boolean) => {
-  const wanted = SAFETY.filter((s) => !s.when || (s.when === "water") === water).map((s) => ({ what: s.what, text: s[lang], above: s.above, href: s.href?.[lang] }));
-  return browser.evaluate<string[]>(`(() => {
+const SHOWN = { dry: ["dry"], water: ["water"], partial: ["water", "partial"] };
+const inspect = (lang: "es" | "en", state: keyof typeof SHOWN, on = browser) => {
+  const wanted = SAFETY.filter((s) => !s.when || SHOWN[state].includes(s.when)).map((s) => ({ what: s.what, text: s[lang], above: s.above, href: s.href?.[lang] }));
+  return on.evaluate<string[]>(`(() => {
     const flat = (e) => e.textContent.replace(/\\s+/g, " ").trim();
     const seen = (e) => {
       const r = e.getBoundingClientRect();
@@ -52,9 +53,9 @@ const inspect = (lang: "es" | "en", water: boolean) => {
   })()`);
 };
 
-for (const water of [false, true]) {
-  test(`safety texts, ${water ? "with" : "without"} computed water`, async (t) => {
-    const page = water ? await withWater() : undefined;
+for (const state of ["dry", "water", "partial"] as const) {
+  test(`safety texts: ${state}`, async (t) => {
+    const page = state === "dry" ? undefined : await withWater(state === "partial" ? 100 : undefined);
     const site = await serve(page?.root ?? DIST);
     t.after(() => {
       site.close();
@@ -64,7 +65,7 @@ for (const water of [false, true]) {
       await open(site.url, screen);
       for (const lang of ["es", "en"] as const) {
         await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
-        assert.deepEqual(await inspect(lang, water), [], `${screen}, ${lang}`);
+        assert.deepEqual(await inspect(lang, state), [], `${screen}, ${lang}`);
       }
     }
   });
@@ -79,6 +80,55 @@ test("the chosen language is remembered on this device", async (t) => {
   await browser.evaluate("document.getElementById('lang').click()");
   await open(site.url, "phone");
   assert.equal(await lang(), other);
+});
+
+test("with the browser's storage blocked the page works the same", async (t) => {
+  const blocked = await launch({ blockStorage: true });
+  const page = await withWater();
+  const site = await serve(page.root);
+  t.after(async () => {
+    await blocked.close();
+    site.close();
+    page.remove();
+  });
+  const errors: string[] = [];
+  blocked.on((method, params) => {
+    if (method === "Runtime.exceptionThrown") errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
+  });
+  await open(site.url, "phone", blocked);
+  // The block is real, or this test proves nothing.
+  assert.equal(await blocked.evaluate("(() => { try { localStorage.length; return 'open'; } catch (e) { return e.name; } })()"), "SecurityError");
+  for (const lang of ["es", "en"] as const) {
+    await blocked.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+    assert.deepEqual(await inspect(lang, "water", blocked), [], lang);
+  }
+  await sleep(500);
+  assert.deepEqual(errors, []);
+});
+
+test("the comparison shows each scenario's figures and who won", async (t) => {
+  const page = await withWater();
+  const site = await serve(page.root);
+  t.after(() => {
+    site.close();
+    page.remove();
+  });
+  await open(site.url, "phone");
+  await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
+  const rows = await browser.evaluate<string[]>(`[...document.querySelectorAll("#scores li")].map((li) => li.textContent)`);
+  const figures = (hit: number, wrong: number, csi: string) =>
+    `marca ${hit} % del barro visto; ${wrong} % de lo que marca no tenía barro; puntaje ${csi}`;
+  assert.deepEqual(rows, [
+    `Cálculo con caudal × 0,5: ${figures(10, 90, "0,05")}`,
+    `Cálculo con caudal × 1: ${figures(40, 70, "0,2")}`,
+    `Cálculo con caudal × 1,5: ${figures(80, 20, "0,66")}`,
+    `Solo altura, ajustada mirando esta misma huella: ${figures(61, 51, "0,41")}`,
+    `Solo altura, marcando tanta superficie como el cálculo × 1: ${figures(52, 62, "0,31")}`,
+    "Con caudal × 0,5: gana el método simple: mirar solo la altura",
+    "Con caudal × 1: gana el método simple: mirar solo la altura",
+    "Con caudal × 1,5: el cálculo le gana a mirar solo la altura",
+  ]);
+  assert.match(await browser.evaluate<string>(`document.getElementById("verdict").textContent`), /en 2 de 3 escenarios/);
 });
 
 test("where the satellite could not judge, the map does not look like clean ground", async (t) => {

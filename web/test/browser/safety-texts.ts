@@ -1,7 +1,8 @@
 // Every text on the page that protects people, in one place. Written out here on
 // purpose, not imported from the page: deleting or rewording one there must fail.
 // `above` is what the text warns about; the text may not start lower than it.
-// `when` says which page shows it: without computed water, with it, or both.
+// `when` says which page shows it: without computed water, with it (finished or not),
+// with an unfinished run, or all of them.
 
 export interface Safety {
   what: string;
@@ -9,7 +10,7 @@ export interface Safety {
   en: string;
   above: string;
   href?: { es: string; en: string };
-  when?: "dry" | "water";
+  when?: "dry" | "water" | "partial";
 }
 
 const both = (url: string) => ({ es: url, en: url });
@@ -60,6 +61,34 @@ export const SAFETY: Safety[] = [
     en: "Estimated inflow, not measured",
     above: "#chart",
     when: "water",
+  },
+  {
+    what: "the water is a range of three estimates",
+    es: "Calculado tres veces: con la mitad, con esa estimación y con una vez y media.",
+    en: "Computed three times: with half of it, with that estimate and with one and a half times.",
+    above: "#chart",
+    when: "water",
+  },
+  {
+    what: "a simpler method does better",
+    es: "mirar solo la altura le gana al cálculo en 2 de 3 escenarios",
+    en: "looking at height alone beats the computation in 2 of 3 scenarios",
+    above: "#chart",
+    when: "water",
+  },
+  {
+    what: "the comparison with the satellite",
+    es: "gana el método simple: mirar solo la altura",
+    en: "the simple method wins: looking at height alone",
+    above: "#dam",
+    when: "water",
+  },
+  {
+    what: "unfinished run",
+    es: "Cálculo sin terminar",
+    en: "Unfinished calculation",
+    above: "#chart",
+    when: "partial",
   },
   {
     what: "no data is not no mud",

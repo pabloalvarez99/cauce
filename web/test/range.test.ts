@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { combine, parseScore, publishable, spread } from "../src/range.ts";
 
@@ -38,4 +42,19 @@ test("an estimated event is published with all three scenarios, finished and sco
   assert.throws(() => publishable(all.slice(1)), /scenarios/);
   assert.throws(() => publishable(all.map((p) => ({ ...p, frames: 100 }))), /unfinished/);
   assert.throws(() => publishable(all.map(({ score, ...p }) => p)), /footprint/);
+});
+
+test("what the real scorer prints can be read", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "cauce-score-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  // A run that never floods anything, on the published Chañaral grids.
+  const raw = join(dir, "dry.raw");
+  writeFileSync(raw, new Uint8Array(500 * 300 * 145));
+  const root = join(import.meta.dirname, "../..");
+  const event = join(root, "data/events/atacama-2015-chanaral");
+  const out = execFileSync("cargo", ["run", "--release", "--locked", "-q", "-p", "cauce-scene", "--", "score", event, raw], { cwd: root });
+  const got = parseScore(out.toString());
+  assert.deepEqual(got.model, { hit: 0, false: 0, csi: 0 });
+  assert.ok(got.fitted.hit > 0 && got.fitted.csi > 0, "the fitted height method finds some of the mud");
+  assert.equal(got.won, false);
 });

@@ -23,6 +23,9 @@ const ids = existsSync(from)
   ? readdirSync(from)
       .filter((id) => existsSync(join(from, id, "scene.json")))
       .sort()
+      // The page shows one event and has no way to choose: ship only that one, so a
+      // phone does not download the others (Licantén waits for that choice).
+      .slice(0, 1)
   : [];
 // Frames from another terrain, forcing or engine must not be shown.
 const packed = (id: string): Packed[] => {
