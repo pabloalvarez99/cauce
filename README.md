@@ -85,6 +85,10 @@ official network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)), map against map and not
 on the ground. It is not a hazard map, and a town that is not
 listed is not thereby safe.
 
+What the reports say about each of ten towns, in Spanish:
+[docs/pueblos](docs/pueblos/README.md). A town that is not there is not thereby
+safe.
+
 **La línea puede estar corrida; en lo que revisamos, hasta unos 280 metros.**
 The line can be off. We compared 20 official lines with Sentinel-2 images and
 could not confirm their position: in the 16 where something was visible the median
