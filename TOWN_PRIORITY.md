@@ -35,3 +35,23 @@ weights.
 
 The number of records of a place does not count: it says more about what was
 published and searched than about the place.
+
+## The first ten
+
+Printed by `scripts/town-priority`. "Official plan: not found" is about regulatory
+and communal plans only: places 1 to 8 have SERNAGEOMIN maps or reports listed in
+`data/official-maps.csv`, several of them with files that did not open. The record
+links of SERNAGEOMIN are catalogue records. People: INE, Censo 2024.
+
+| # | Place (comuna) | Record | Newest such record | Official plan | People within 200 m |
+|---|---|---|---|---|---|
+| 1 | TIERRA AMARILLA (TIERRA AMARILLA) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 7510 |
+| 2 | DIEGO DE ALMAGRO (DIEGO DE ALMAGRO) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) | not found | 5595 |
+| 3 | LOS LOROS (TIERRA AMARILLA) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652) | not found | 922 |
+| 4 | EL SALADO (CHAÑARAL) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) | not found | 531 |
+| 5 | EL TRÁNSITO (ALTO DEL CARMEN) | names the place | [2020-01-27](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=318263) | not found | 390 |
+| 6 | PAIPOTE (COPIAPÓ) | names the place | [2017-01-23](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650) | not found | 209 |
+| 7 | TALTAL (TALTAL) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 106 |
+| 8 | NANTOCO (TIERRA AMARILLA) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 0 |
+| 9 | ANTOFAGASTA (ANTOFAGASTA) | names the place | [1991-06-18](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=261133) | [found](https://municipalidaddeantofagasta.cl/phocadownload/planregulador/MemoriaExplicativaParte1.pdf) | 15514 |
+| 10 | CHAÑARAL ALTO (MONTE PATRIA) | names the place | [2026-07-21](https://www.mop.gob.cl/biministro-louis-de-grange-no-dejaremos-de-trabajar-hasta-recuperar-la-conectividad-en-las-regiones-de-atacama-y-coquimbo/) | [found](https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_T%C3%A9cnicos_RiesgosyProtecciones_PRC_MONTE_PATRIA.pdf.pdf) | 1805 |
