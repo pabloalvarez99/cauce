@@ -46,6 +46,8 @@ que esté protegido.**
   Vallenar, pág. 73).
 - Dice que las lluvias intensas pueden desencadenar flujos en las laderas de las
   quebradas del Jilguero, Santa Fe, Valparaíso y Maitencillo (pág. 54).
+  La quebrada Maitencillo es una de
+  Vallenar: no es el pueblo de Maitencillo, en Freirina.
 - Para el sector «Vallenar-El Jilguero», el informe del Huasco (pág. 124) da:
   peligro **medio** de aluvión por el río Huasco y por quebradas secundarias, y
   peligro **alto** de deslizamientos de suelo en los bordes de las terrazas.

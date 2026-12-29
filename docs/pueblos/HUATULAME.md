@@ -79,9 +79,10 @@ Esta no es la lista de todos los eventos. Ver también
 
 ## Nuestro mapa
 
-Comparamos un cauce del mapa oficial en Huatulame y nuestro cálculo lo encontró
+Comparamos un cauce del mapa oficial de cauces en Huatulame y nuestro cálculo lo encontró
 ([QUEBRADAS-COQUIMBO.md](../../QUEBRADAS-COQUIMBO.md)). El estudio habla de
-varias quebradas: **no des por hecho que las demás estén en el mapa.**
+varias quebradas: **no des por hecho que las demás estén en el mapa.** El mapa oficial de cauces
+no sirve para elegir por dónde salir.
 
 ## Lo que no sabemos
 

@@ -51,6 +51,8 @@ Flujos de barro y piedras:
   pasa por zonas pobladas, en el sector de avenida Costanera (pág. 53).
 - En otra parte nombra entre las que pueden traer flujos con lluvias intensas
   las quebradas **del Jilguero, Santa Fe, Valparaíso y Maitencillo** (pág. 54).
+  La quebrada Maitencillo es una de
+  Vallenar: no es el pueblo de Maitencillo, en Freirina.
   Ver [EL-JILGUERO.md](EL-JILGUERO.md).
 - Vio ocupaciones precarias recientes en las salidas de las quebradas
   **Valparaíso** y **Membrillo** (pág. 44), y viviendas en la parte baja de la
@@ -66,7 +68,8 @@ Inundación:
 - El estudio dice que las principales inundaciones han venido del río Huasco y
   de las quebradas del Jilguero, Valparaíso y Membrillo (pág. 48).
 - Marca una amplia zona inundable en el sector oriente, desde avenida Matta
-  hasta la Ruta 5, con problemas de drenaje. En el centro dice que hacía falta
+  hasta la Ruta 5, con problemas de drenaje. **Quedar fuera de esa zona no dice
+  que no te puedas inundar.** En el centro dice que hacía falta
   comprobar hasta dónde llega el agua (pág. 48).
 - No evaluó qué pasa si el embalse Santa Juana está colmatado y hay lluvias
   intensas (págs. 45 y 53).
@@ -84,9 +87,10 @@ Esta no es la lista de todos los eventos. Ver también
 
 ## Nuestro mapa
 
-Comparamos un cauce del mapa oficial en Vallenar y nuestro cálculo lo encontró
+Comparamos un cauce del mapa oficial de cauces en Vallenar y nuestro cálculo lo encontró
 ([QUEBRADAS.md](../../QUEBRADAS.md)). El estudio nombra varias quebradas: **no
-des por hecho que las demás estén en el mapa.**
+des por hecho que las demás estén en el mapa.** El mapa oficial de cauces no
+sirve para elegir por dónde salir.
 
 ## Lo que no sabemos
 

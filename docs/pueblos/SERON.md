@@ -31,7 +31,9 @@ de qué fecha es y para qué amenaza. Ver [EVACUATION.md](../../EVACUATION.md).
   [informe ambiental del Plan Regulador Comunal](https://eae.mma.gob.cl/storage/documents/02_IA-Completo_PRC_Rio_Hurtado.pdf.pdf).
   Documento de un plan en trámite hacia 2019; no comprobamos si ya rige. Las
   páginas son las impresas. Tiene mapas de Serón de remoción en masa y de
-  inundación (pág. 43): **pide verlos en la municipalidad.**
+  inundación (pág. 43): **pide verlos en la municipalidad**, pero no
+  los uses como plano de evacuación: son de un plan en trámite y no dicen por
+  dónde salir.
 - SERNAGEOMIN (2022),
   [remociones en masa y activación de quebradas de julio de 2022 en la región de Coquimbo](https://repositorio.sernageomin.cl/items/0edebcf1-d985-4eb4-a99a-1f72b3b85521).
 

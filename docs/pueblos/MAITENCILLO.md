@@ -43,6 +43,9 @@ que esté protegido.**
 - El mismo informe dice que la comuna de Freirina está cruzada por numerosas
   quebradas que se activaron en 1997 (pág. 123). No dice cuáles.
 
+El estudio de riesgos de Vallenar nombra una «quebrada Maitencillo»: está en
+Vallenar y no es este pueblo.
+
 ## Julio de 2026
 
 Una
