@@ -1,5 +1,8 @@
 # How long the water took
 
+Emergency numbers: **131** ambulance, **132** firefighters, **133** police
+(read on 2026-12-29; [data/emergency.csv](data/emergency.csv)).
+
 **This is not a forecast.** It is how long it took in two past floods. The next
 one can be much faster, above all in a small ravine. If it is raining hard
 upstream or an authority says to leave, leave; do not count hours. In an
@@ -9,13 +12,15 @@ emergency follow [SENAPRED](https://senapred.cl/).
 empezó a llover fuerte en la cordillera. En 2023, unos dos días después de que
 empezó a llover fuerte, Bomberos avisó que Licantén se iba a inundar; ya con
 agua en las calles, en menos de una hora casi toda la comuna quedó bajo el agua,
-según La Tercera. No es un pronóstico: la próxima vez puede ser mucho más
-rápido.*
+según La Tercera. No es un pronóstico.*
 
 "Heavy rain" here means the first hour in which the ERA5 reanalysis averages
 1 mm or more over the area upstream (`scripts/rain_onset.py`). Local time.
 
 ## Chañaral, March 2015
+
+*Así fue esa vez; otra vez puede ser mucho menos.* That is how it went that
+time; another time it can be far less.
 
 Heavy rain upstream from about **09:00 on 24 March**; half of the rain had fallen
 by 07:00 on the 25th.
@@ -27,6 +32,9 @@ by 07:00 on the 25th.
 | Chañaral | large flow under the bridge by 09:30; a first surge photographed about 11:45; the flood after noon, 25 March | about 24 to 28 | [1], [2] |
 
 ## Licantén, June 2023
+
+*Así fue esa vez; otra vez puede ser mucho menos.* That is how it went that
+time; another time it can be far less.
 
 Heavy rain upstream from about **03:00 on 22 June**; its strongest hour was
 17:00 that day.
