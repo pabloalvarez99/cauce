@@ -47,7 +47,9 @@ test("Tab reaches every visible control, each with a name and a visible focus", 
     const at = await browser.evaluate<{ id: string; ring: boolean }>(`(() => {
       const e = document.activeElement;
       const s = getComputedStyle(e);
-      return { id: e.id || e.getAttribute('href') || e.textContent.trim(), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 };
+      // Two links may point at the same page: tell them apart by their place in the document.
+      const nth = [...document.querySelectorAll('a[href],button,input,summary')].indexOf(e);
+      return { id: nth + ' ' + (e.id || e.getAttribute('href') || e.textContent.trim()), ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 };
     })()`);
     assert.ok(at.ring, `no visible focus on ${at.id}`);
     seen.add(at.id);

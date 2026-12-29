@@ -5,8 +5,14 @@ import { Chart } from "./paint.ts";
 import { onlyFitted, SCENARIOS, spread, type Comparison } from "./range.ts";
 import type { Scene, Text } from "./scene.ts";
 import { setText } from "./text.ts";
-import { groupTowns } from "./towns.ts";
+import { GROUPS, groupTowns } from "./towns.ts";
+import { decodeTown, drawTown, type TownMeta } from "./town-map.ts";
+import { gunzipped } from "./frames.ts";
 import townsCsv from "../../data/towns/atacama-places.csv?raw";
+import numbersCsv from "../../data/emergency.csv?raw";
+import checkCsv from "../../data/towns/channel-check.csv?raw";
+import { channelCheck, fill } from "./channel.ts";
+import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
 
@@ -14,7 +20,35 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const timeInput = $<HTMLInputElement>("time");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
-const towns = groupTowns(townsCsv);
+const towns = groupTowns(townsCsv, studiesCsv);
+// Names come from i18n in both languages (test/towns.test.ts holds them to the file).
+const numbers = numbersCsv.trim().split(/\r?\n/).slice(1).map((row) => {
+  const cells = row.split(",");
+  return { number: cells[0]!, source: cells.at(-2)!, consulted: cells.at(-1)! };
+});
+const check = channelCheck(checkCsv);
+const townInput = $<HTMLSelectElement>("town");
+const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps/*/meta.json", { eager: true, import: "default" }))
+  .map(([path, meta]) => ({ slug: path.split("/").at(-2)!, meta }));
+
+/** Draws the map of the town picked; without it the sheet still says everything else. */
+async function mapTown(place: string, comuna: string): Promise<void> {
+  const canvas = $<HTMLCanvasElement>("town-map");
+  const map = maps.find((m) => m.meta.place === place && m.meta.comuna === comuna);
+  const figure = $("town-figure");
+  if (figure.dataset.slug === map?.slug) return;
+  figure.dataset.slug = map?.slug ?? "";
+  figure.hidden = true;
+  if (!map) return;
+  const response = await fetch(`${base}towns/${map.slug}.bin.gz`);
+  if (!response.ok) throw new Error(`${map.slug}: ${response.status}`);
+  const bytes = await gunzipped(new Uint8Array(await response.arrayBuffer()));
+  // Another town may have been picked while this one was on its way.
+  if (figure.dataset.slug !== map.slug) return;
+  drawTown(canvas, map.meta, decodeTown(bytes, map.meta));
+  $("town-cropped").hidden = !map.meta.cropped;
+  figure.hidden = false;
+}
 
 // The chosen language stays on this phone and goes nowhere. Storage can be refused.
 const remembered = (): string | null => {
@@ -34,12 +68,61 @@ let shown = 0;
 let timer: number | undefined;
 
 /** Replaces a list only when what it says has changed, so focus stays where it was. */
-function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLLIElement): void {
+function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLElement): void {
   const list = $(id);
   const key = JSON.stringify(rows);
   if (list.dataset.key === key) return;
   list.dataset.key = key;
   list.replaceChildren(...rows.map(item));
+}
+
+/** The picker, and the sheet of the town picked. No address, no location: a list. */
+function renderTown(): void {
+  const s = strings[lang];
+  const heading = { near: s.townsNear, close: s.townsClose, none: s.townsNone };
+  const how = { near: s.townsNearHow, close: s.townsCloseHow, none: s.townsNoneHow };
+  if (townInput.dataset.lang !== lang) {
+    const picked = townInput.value;
+    townInput.replaceChildren(
+      new Option(s.townsChoose, ""),
+      ...GROUPS.map((group) => {
+        const list = document.createElement("optgroup");
+        list.label = heading[group];
+        list.append(...towns[group].map((t) => new Option(`${t.place} (${t.comuna})`, `${group}:${t.place}`)));
+        return list;
+      }),
+    );
+    townInput.value = picked;
+    townInput.dataset.lang = lang;
+  }
+  const group = GROUPS.find((g) => townInput.value.startsWith(`${g}:`));
+  const town = group && towns[group].find((t) => `${group}:${t.place}` === townInput.value);
+  $("sheet").hidden = !town;
+  document.body.classList.toggle("town", !!town);
+  if (!group || !town) return;
+  setText($("town-name"), `${town.place} (${town.comuna})`);
+  setText($("town-group"), heading[group]);
+  setText($("town-how"), how[group]);
+  const counts = check.towns.get(`${town.comuna}/${town.place}`);
+  setText($("town-channel"), counts ? fill(s.channelTown, counts) + (counts.missing ? ` ${s.channelMissing}` : "") : s.channelNot);
+  $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
+  mapTown(town.place, town.comuna).catch((e) => {
+    console.error(e);
+    delete $("town-figure").dataset.slug;
+  });
+  $("town-old").hidden = !town.studies.some((d) => d.kind === "map");
+  const rows = town.studies.map((d) => [`${d.kind === "map" ? s.townsMap : s.townsReport} ${d.year} (${d.record})`, d.url]);
+  rebuild("town-docs", rows.length ? rows : [[s.townsNoDocs]], ([text, url]) => {
+    const li = document.createElement("li");
+    if (!url) li.textContent = text!;
+    else {
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = text!;
+      li.append(a);
+    }
+    return li;
+  });
 }
 
 function render(): void {
@@ -49,7 +132,32 @@ function render(): void {
     setText(el, s[el.dataset.t as keyof typeof s]);
   }
   setText($("lang"), s.other);
-  for (const group of ["near", "close", "none"] as const) setText($(`towns-${group}`), towns[group].join(" · "));
+  setText($("channel-all"), fill(s.channelAll, { places: check.places, ...check.total }));
+  const day = numbers[0]!.consulted;
+  const date = lang === "es" ? day.split("-").reverse().join("-") : day;
+  rebuild("sos", [[fill(s.sos, { date })], ...numbers.map(({ number }) => [`${number} ${s[`s${number}` as keyof typeof s]}`, number])], ([text, number]) => {
+    const el = document.createElement(number ? "a" : "span");
+    if (number) (el as HTMLAnchorElement).href = `tel:${number}`;
+    el.textContent = text!;
+    return el;
+  });
+  rebuild(
+    "numbers",
+    numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),
+    ([number, name, source, label]) => {
+      const li = document.createElement("li");
+      const call = document.createElement("a");
+      call.href = `tel:${number}`;
+      call.textContent = `${number} · ${name}`;
+      const from = document.createElement("a");
+      from.href = source!;
+      from.className = "source";
+      from.textContent = label!;
+      li.append(call, " ", from);
+      return li;
+    },
+  );
+  renderTown();
   $("lang").lang = lang === "es" ? "en" : "es";
   const progress = status === "loading" && frames.length ? ` ${25 * Math.floor((4 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
   setText($("status"), status ? s[status] + progress : "");
@@ -236,6 +344,8 @@ async function start(): Promise<void> {
 }
 
 const renderDam = setupDam(() => lang);
+townInput.addEventListener("change", renderTown);
+$("print").addEventListener("click", () => print());
 $("lang").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";
   try {

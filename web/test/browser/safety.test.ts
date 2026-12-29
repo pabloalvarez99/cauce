@@ -5,6 +5,7 @@ import { after, before, test } from "node:test";
 import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
 import { DIST, halfUnseen, withWater } from "./fixture.ts";
 import { SAFETY } from "./safety-texts.ts";
+import { TIMES } from "../times.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -29,8 +30,8 @@ async function open(url: string, screen: keyof typeof SCREENS, on = browser): Pr
 
 /** What is wrong with each text as the page stands. */
 const SHOWN = { dry: ["dry"], water: ["water"], partial: ["water", "partial"] };
-const inspect = (lang: "es" | "en", state: keyof typeof SHOWN, on = browser) => {
-  const wanted = SAFETY.filter((s) => !s.when || SHOWN[state].includes(s.when)).map((s) => ({ what: s.what, text: s[lang], above: s.above, href: s.href?.[lang] }));
+const inspect = (lang: "es" | "en", state: keyof typeof SHOWN, on = browser, town?: string, printed = false) => {
+  const wanted = SAFETY.filter((s) => (!s.when || SHOWN[state].includes(s.when)) && (!s.town || s.town === town) && (!printed || s.print)).map((s) => ({ what: s.what, text: s[lang], above: printed ? s.print! : s.above, href: s.href?.[lang] }));
   return on.evaluate<string[]>(`(() => {
     const flat = (e) => e.textContent.replace(/\\s+/g, " ").trim();
     const seen = (e) => {
@@ -70,6 +71,39 @@ for (const state of ["dry", "water", "partial"] as const) {
     }
   });
 }
+
+const pick = (group: string) =>
+  browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = [...s.options].find((o) => o.value.startsWith("${group}:")).value; s.dispatchEvent(new Event("change")); })()`);
+
+test("safety texts: a town picked, on screen and on its printed sheet", async (t) => {
+  const site = await serve(DIST);
+  t.after(async () => {
+    await browser.send("Emulation.setEmulatedMedia", { media: "" });
+    site.close();
+  });
+  for (const screen of ["phone", "desktop"] as const) {
+    await open(site.url, screen);
+    for (const lang of ["es", "en"] as const) {
+      await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+      for (const group of ["near", "close", "none"]) {
+        await pick(group);
+        // Its map is there, with ink on it.
+        const inked = `(() => { const c = document.getElementById("town-map"); return c.checkVisibility() && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v > 200).length > 500; })()`;
+        for (let i = 0; i < 50 && !(await browser.evaluate(inked)); i++) await sleep(100);
+        assert.equal(await browser.evaluate(inked), true, `map of a ${group} town`);
+        assert.deepEqual(await inspect(lang, "dry", browser, group).then((all) => all.filter((x) => !x.startsWith("estimated") && !x.startsWith("no water"))), [], `${screen}, ${lang}, ${group}`);
+        await browser.send("Emulation.setEmulatedMedia", { media: "print" });
+        assert.deepEqual(await inspect(lang, "water", browser, group, true).then((all) => all.filter((x) => SAFETY.every((s) => !s.when || !x.startsWith(s.what + ":")))), [], `printed, ${lang}, ${group}`);
+        // The sheet is the town and what to do, not the rest of the page.
+        assert.equal(await browser.evaluate("['event','dam','town','print','lang'].some((id) => document.getElementById(id).checkVisibility())"), false);
+        await browser.send("Emulation.setEmulatedMedia", { media: "" });
+        // Outside an event's own story, hidden or not, no travel time of a past flood.
+        const outside = await browser.evaluate<string>("(() => { const b = document.body.cloneNode(true); b.querySelector('#event').remove(); return b.textContent; })()");
+        assert.doesNotMatch(outside, TIMES, `${lang}, ${group}`);
+      }
+    }
+  }
+});
 
 test("the chosen language is remembered on this device", async (t) => {
   const site = await serve(DIST);

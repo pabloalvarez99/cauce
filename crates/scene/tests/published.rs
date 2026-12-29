@@ -147,3 +147,117 @@ fn copiapo_footprint_is_the_documented_one() {
         2 * seen.len()
     );
 }
+
+/// Each town map has the size it says, and its blocks sit where the table says
+/// they sit: with a drainage line close by, or without one.
+#[test]
+fn town_maps_agree_with_the_table() {
+    let towns = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
+    let table = fs::read_to_string(towns.join("atacama-places.csv")).unwrap();
+    let text = |meta: &str, key: &str| {
+        let rest = meta.split(&format!("\"{key}\": ")).nth(1).unwrap();
+        rest.split(['\n', ','])
+            .next()
+            .unwrap()
+            .trim_matches('"')
+            .to_owned()
+    };
+    let mut maps = 0;
+    for dir in fs::read_dir(towns.join("maps")).unwrap() {
+        let dir = dir.unwrap().path();
+        let meta = fs::read_to_string(dir.join("meta.json")).unwrap();
+        let nx: usize = text(&meta, "nx").parse().unwrap();
+        let ny: usize = text(&meta, "ny").parse().unwrap();
+        let read = |name: &str| fs::read(dir.join(name)).unwrap();
+        let (lines, blocks) = (read("lines.u8"), read("blocks.u8"));
+        assert!(nx <= 200 && ny <= 200, "{dir:?}");
+        assert_eq!(
+            (read("terrain.u16").len(), lines.len(), blocks.len()),
+            (2 * nx * ny, nx * ny, nx * ny),
+            "{dir:?}"
+        );
+        // Distance in cells from the closest block to the closest line cell.
+        let cells = |v: &[u8]| -> Vec<(f64, f64)> {
+            (0..v.len())
+                .filter(|&k| v[k] == 1)
+                .map(|k| ((k % nx) as f64, (k / nx) as f64))
+                .collect()
+        };
+        let line = cells(&lines);
+        let closest = cells(&blocks)
+            .iter()
+            .flat_map(|b| line.iter().map(move |l| (b.0 - l.0).hypot(b.1 - l.1)))
+            .fold(f64::MAX, f64::min);
+        let row: Vec<_> = table
+            .lines()
+            .map(|l| l.split(',').collect::<Vec<_>>())
+            .find(|r| r[0] == text(&meta, "comuna") && r[2] == text(&meta, "place"))
+            .unwrap();
+        // 500 m is 5.6 cells; a block point is up to 0.7 cells from its cell centre.
+        if row[6] == "0" {
+            assert!(closest > 4.8, "{dir:?}: {closest}");
+        } else {
+            assert!(closest < 6.3, "{dir:?}: {closest}");
+        }
+        maps += 1;
+    }
+    assert_eq!(maps, table.lines().count() - 1);
+}
+
+/// A phone number without its official source and date is not published.
+#[test]
+fn every_emergency_number_has_an_official_source_and_a_date() {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/emergency.csv");
+    let csv = fs::read_to_string(path).unwrap();
+    let mut lines = csv.lines();
+    assert_eq!(lines.next(), Some("number,name,source_url,consulted"));
+    let mut numbers = Vec::new();
+    for line in lines {
+        let row: Vec<_> = line.split(',').collect();
+        assert_eq!(row.len(), 4, "{line}");
+        let host = row[2].strip_prefix("https://").unwrap();
+        let host = host.split('/').next().unwrap();
+        assert!(
+            host.ends_with(".cl") && !row[1].is_empty() && row[3].len() == 10,
+            "{line}"
+        );
+        numbers.push(row[0]);
+    }
+    assert!(["131", "132", "133"].iter().all(|n| numbers.contains(n)));
+}
+
+/// Hours from past floods may be read only inside the story of each flood: next
+/// to a list of towns they would suggest there is always a day to leave.
+#[test]
+fn past_arrival_times_stay_out_of_the_town_documents() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let read = |name: &str| fs::read_to_string(root.join(name)).unwrap();
+    let story = read("WARNING_TIME.md");
+    assert_eq!(
+        story
+            .matches("Así fue esa vez; otra vez puede ser mucho menos")
+            .count(),
+        2
+    );
+    for name in [
+        "README.md",
+        "QUEBRADAS.md",
+        "TOWNS.md",
+        "data/towns/atacama-places.csv",
+    ] {
+        let text = read(name);
+        for hours in [
+            "24 to 28",
+            "24 a 28",
+            "about 50",
+            "about 52",
+            "unas 52",
+            "Hours after",
+        ] {
+            assert!(!text.contains(hours), "{name}: {hours}");
+        }
+    }
+    for number in ["**131**", "**132**", "**133**", "consultados el 29-12-2026"] {
+        assert!(read("QUEBRADAS.md").contains(number), "{number}");
+    }
+}

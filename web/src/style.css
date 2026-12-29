@@ -70,15 +70,25 @@ section h2 { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
 .under { color: var(--soft); }
 #event[hidden] + .sheet { margin-top: 1.5rem; }
 #event:not([hidden]) + .sheet { margin-top: 3rem; border-top: 1px solid var(--ink); }
-#towns { max-width: 40rem; margin-top: 2.5rem; border-top: 1px solid var(--ink); }
+#towns { max-width: 40rem; min-width: 0; margin-top: 2.5rem; border-top: 1px solid var(--ink); }
 #towns h2 { font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
 #towns h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
-.names { margin: .4rem 0 0; }
+.pick { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
+select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--ink); border-radius: 0; min-height: 2.75rem; width: 100%; }
+.absent { font-weight: 600; }
+#towns h4 { font-size: .95rem; margin: 1rem 0 .3rem; }
+#town-docs { margin: 0; padding-left: 1.1rem; }
+#print { margin-top: 1rem; }
+#town-map { width: auto; max-width: 100%; max-height: 70vh; }
+@media (prefers-color-scheme: dark) { #town-map { filter: invert(.9); } }
 #ravine { max-width: 40rem; margin-top: 2.5rem; border-top: 1px solid var(--ink); }
 #ravine h2 { font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
 #ravine h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
 #ravine ul { margin: 0; padding-left: 1.1rem; }
 #ravine li { margin-bottom: .35rem; }
+#numbers a[href^="tel"] { font-weight: 700; }
+#numbers .source { font-size: .85rem; color: var(--soft); }
+#sos { display: flex; flex-wrap: wrap; gap: .1rem .9rem; font-size: .85rem; margin: .5rem 0; }
 .stay { font-weight: 600; overflow-wrap: anywhere; }
 .warning a { display: inline-block; margin-right: 1rem; }
 figure { margin: 0; }
@@ -106,6 +116,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 #scores, #sources { padding-left: 1.1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (min-width: 52rem) {
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; align-items: start; }
   .sheet { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto auto 1fr; column-gap: 2rem; }
   .sheet > * { grid-column: 2; }
   .sheet > .caveats { grid-column: 1 / -1; max-width: 46rem; }
@@ -114,4 +125,32 @@ input[type="checkbox"] { accent-color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; transition: none !important; }
+}
+/* The sheet of one town, for a neighbours' board or a school: black on white, that
+   town on the front, what to do and whom to follow on the back. */
+@page { margin: 10mm 12mm; }
+@media print {
+  :root { --paper: #fff; --ink: #000; --soft: #000; --line: #000; --rule: #000; }
+  body { font-size: 11pt; line-height: 1.35; padding: 0; max-width: none; }
+  body.town main > :not(.pair), body.town .failed, body.town #lang, body.town .warning a[href^="#"],
+  body.town .pick, body.town #print { display: none !important; }
+  body.town header { padding: 0 0 .3rem; box-shadow: none; }
+  body.town .warning { margin: .3rem 0; }
+  body.town .pair { display: block; }
+  body.town #towns, body.town #ravine { max-width: none; margin-top: .5rem; }
+  body.town p, body.town ul { margin-block: .25rem; }
+  body.town h2, body.town #ravine h3, body.town #towns h3, body.town h4 { margin: .5rem 0 .15rem; break-after: avoid; }
+  body.town #towns h3 { font-size: 1.4rem; }
+  body.town .note { font-size: 8pt; }
+  body.town #town-map { filter: none; max-height: 68mm; }
+  body.town #town-figure { margin: .25rem 0; }
+  /* Front: the town. Back: what to do, so it is never cut in two. */
+  body.town #ravine { break-before: page; border-top: 0; font-size: 12pt; }
+  body.town li { margin: 0; break-inside: avoid; }
+  body.town #town-docs a::after { font-size: 7.5pt; }
+  /* The list is not on paper, nor what is said about it; the town's own count is. */
+  body.town #channel-all, body.town [data-t="townsOrder"] { display: none; }
+  body.town #sos { font-size: 9.5pt; margin: .25rem 0; }
+  body.town #numbers .source::after { content: " " attr(href); font-size: 7pt; overflow-wrap: anywhere; }
+  body.town #towns a[href^="http"]::after, body.town #ravine > p:last-child a::after { content: " " attr(href); overflow-wrap: anywhere; }
 }

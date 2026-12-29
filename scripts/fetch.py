@@ -266,7 +266,13 @@ def sat():
                 )
 
 
-STEPS = {"dem": dem, "census": census, "soil": soil, "rain": rain, "sonde": sonde, "flow": flow, "sat": sat}
+def hydro():
+    """BCN's river network, to compare the computed lines with (CHANNEL_CHECK.md)."""
+    get("https://www.bcn.cl/obtienearchivo?id=repositorio/10221/10402/2/Red_Hidrografica.zip",
+        DATA / "hydro" / "bcn" / "Red_Hidrografica.zip")
+
+
+STEPS = {"hydro": hydro, "dem": dem, "census": census, "soil": soil, "rain": rain, "sonde": sonde, "flow": flow, "sat": sat}
 
 if __name__ == "__main__":
     for step in sys.argv[1:] or STEPS:

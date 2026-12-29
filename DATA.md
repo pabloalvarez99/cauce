@@ -27,6 +27,8 @@ not cover them.
 | File under `data/towns/` | Made from | Licence | Attribution |
 |---|---|---|---|
 | `atacama-places.csv`, `atacama-rural.csv` | Census 2024 populations and outlines; catchment areas from the DEM ([TOWNS.md](TOWNS.md)) | CC BY-SA 4.0 | INE, DEM |
+| `channel-check.csv` | Town maps and BCN's river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
+| `maps/<place>/terrain.u16`, `lines.u8`, `blocks.u8`, `meta.json` | DEM at 90 m; cells that drain 10 km² or more; cells that hold the point of a census block | CC BY-SA 4.0 | INE, DEM |
 
 Attributions in full:
 
@@ -55,6 +57,7 @@ that file). No raw download is committed.
 |---|---|---|---|
 | Elevation, 30 m | Copernicus DEM GLO-30, [AWS open data](https://registry.opendata.aws/copernicus-dem/) | Copernicus DEM licence: free use and redistribution with attribution (below) | Derived scene grid |
 | Elevation profile, 48 points | Copernicus DEM GLO-30, south of Chañaral | Copernicus DEM licence (below) | `crates/shallow/tests/hillside.rs` |
+| River network | [BCN, mapas vectoriales](https://www.bcn.cl/siit/mapas_vectoriales), «Red hidrográfica», read on 2026-12-29 | Free use citing the Biblioteca del Congreso Nacional de Chile; referential only | Comparison of the computed lines; not redistributed |
 | Census blocks and rural areas, 2024 | [INE](https://censo2024.ine.gob.cl/), cartografía censal, GeoPackage of region 3 ([terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)) | CC BY-SA 4.0 | Totals by place |
 | Soil, 250 m | [SoilGrids 2.0](https://soilgrids.org), ISRIC | CC BY 4.0 | No |
 | Hourly precipitation | ERA5 (ECMWF, Copernicus C3S) via [Open-Meteo](https://open-meteo.com/en/license) | CC BY 4.0; the free API is for non-commercial use | Derived series |
@@ -186,3 +189,16 @@ the SERNAGEOMIN library (`catalogobiblioteca.sernageomin.cl`), read on
 documents is downloaded or redistributed, and their licence was not checked. The
 PDF addresses given by those records answered 404 on that date. The list comes
 from searching the catalogue and may be incomplete.
+
+## Emergency numbers
+
+`data/emergency.csv`: each number with the name its source gives, the official
+page that states it and the day it was read (2026-12-29). Nothing but the number
+and the service name is copied. They are national: the same in Atacama and in
+Maule. We found no regional emergency number of SENAPRED for either region on
+its contact page, so none is listed; follow <https://senapred.cl/> and your
+municipality.
+
+The page on chile.gob.cl (source of 134 and 137, and also listing 131, 132 and
+133) says of itself that it is more than three years old. PDI's own site refused
+our request.

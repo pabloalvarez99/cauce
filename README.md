@@ -1,6 +1,7 @@
 # cauce
 
-Which ravines and rivers wake up with the coming rain.
+Which ravines and rivers pass near a town, and how past floods compare with a
+computation.
 
 Early development. **Past events only; this is not a hazard warning.** In an
 emergency follow [SENAPRED](https://senapred.cl/).
@@ -21,6 +22,8 @@ today, 1.25 with the correction and 1.09 without rain
 ([HYPOTHESIS.md](HYPOTHESIS.md)). The correction is dropped. So cauce does not
 compute discharges from rain to warn or forecast, and no danger level comes from
 rain. The inflow of the past events shown here is an estimate, not a measurement.
+
+How long the water took in past floods: [WARNING_TIME.md](WARNING_TIME.md).
 
 ## What works
 
@@ -51,6 +54,20 @@ the whole grid that means all of them. `--film-mm 1` holds water shallower than
 the first 4 h of the Chañaral scene, at the price of up to 5.6 % of the visible
 cells changing class. It is off by default and not used for anything published.
 Measure it with `scripts/compare_frames.py exact.raw film.raw 150000`.
+
+## Is there a watercourse near my town?
+
+The page lists the towns of Atacama from `data/towns`. Picking one draws the
+computed drainage line over the relief and shows which of
+the three groups of `QUEBRADAS.md` it is in, in the same words, and its
+SERNAGEOMIN documents, next to what SENAPRED says to do. No address or location
+is asked for. "Print" gives a black-and-white sheet for that town, for a
+neighbours' board or a school: map and documents on the front; on the back, SENAPRED's advice
+and the national emergency numbers, each with its official source (`data/emergency.csv`). The numbers and the date they
+were checked also head the page and every sheet. Ten towns are compared with the
+official river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)); the rest say
+"not checked". It is not a hazard map, and a town that is not
+listed is not thereby safe.
 
 ## Safety texts
 

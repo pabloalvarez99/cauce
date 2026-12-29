@@ -9,6 +9,9 @@ by.
 flood depth, no probability. A place with 0 is not thereby safe. In an
 emergency, follow [SENAPRED](https://senapred.cl/) and your municipality.
 
+How the lines compare with an official map in ten places: see
+[CHANNEL_CHECK.md](CHANNEL_CHECK.md). The other places are not checked.
+
 ## Tables
 
 - [`data/towns/atacama-places.csv`](data/towns/atacama-places.csv): the 24
@@ -16,6 +19,12 @@ emergency, follow [SENAPRED](https://senapred.cl/) and your municipality.
 - [`data/towns/atacama-rural.csv`](data/towns/atacama-rural.csv): the 368
   populated rural census areas. These are too large to say where people live in
   them; the table only says how large a catchment crosses each.
+- `data/towns/maps/<comuna>-<place>/`: a 90 m map of each of the 24 places:
+  `terrain.u16` (little-endian, rows from north to south; metres are
+  `offset_m + value * scale_m`), `lines.u8` (1 where the cell drains 10 km² or
+  more), `blocks.u8` (1 where the point of a census block falls; not the outline
+  of the block) and `meta.json`. A side is at most 200 cells; `cropped` says
+  that the place was wider. The margin around the blocks is 1.5 km.
 
 The last column of each file, `read_this`, says in Spanish and English that it
 is not a hazard level, for whoever opens the file on its own.
@@ -68,7 +77,7 @@ line crosses somewhere.
 
 ## Sources and licence
 
-The two tables are adapted from the INE, *Censo de Población y Vivienda 2024*,
+The two tables and the maps are adapted from the INE, *Censo de Población y Vivienda 2024*,
 cartografía censal, Región de Atacama
 ([INE terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)),
 and are shared under
