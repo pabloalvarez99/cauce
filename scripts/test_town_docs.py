@@ -1,0 +1,57 @@
+"""The documents on each town keep their safety texts, and their links lead somewhere."""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FOLDER = ROOT / "docs" / "pueblos"
+INDEX = FOLDER / "README.md"
+TOWNS = sorted(set(FOLDER.glob("*.md")) - {INDEX})
+
+
+def flat(path):
+    """The text on one line, without bold marks, so that wrapping changes nothing."""
+    return " ".join(path.read_text(encoding="utf-8").replace("**", "").split())
+
+
+def internal_links(path):
+    text = path.read_text(encoding="utf-8")
+    for target in re.findall(r"\]\(\s*<?([^)>\s]+)", text):
+        if not re.match(r"[a-z]+:|#", target):
+            yield target, (path.parent / target.split("#")[0]).resolve()
+
+
+class TownDocs(unittest.TestCase):
+    def test_the_index_lists_every_town_and_the_readme_links_the_index(self):
+        self.assertTrue(TOWNS)
+        listed = {found for _, found in internal_links(INDEX)}
+        self.assertEqual({town.resolve() for town in TOWNS}, listed)
+        self.assertIn(INDEX.resolve(), [found for _, found in internal_links(ROOT / "README.md")])
+
+    def test_every_internal_link_leads_to_a_file_of_the_repository(self):
+        for page in [INDEX, *TOWNS]:
+            for target, found in internal_links(page):
+                with self.subTest(page=page.name, link=target):
+                    self.assertTrue(found.is_file() and found.is_relative_to(ROOT))
+
+    def test_every_page_says_that_not_listed_is_not_safe(self):
+        for page in [INDEX, *TOWNS]:
+            with self.subTest(page=page.name):
+                said = flat(page).partition(" ## ")[0].partition("SENAPRED aconseja")[0]
+                self.assertRegex(said, r"no aparece aquí, no significa que estés a salvo")
+
+    def test_every_page_gives_the_advice_of_senapred(self):
+        for page in [INDEX, *TOWNS]:
+            with self.subTest(page=page.name):
+                said = flat(page)
+                self.assertIn("aléjate del curso de ríos, esteros y quebradas", said)
+                self.assertIn("https://senapred.cl/aluviones/", said)
+
+    def test_every_page_says_what_we_do_not_know(self):
+        for page in [INDEX, *TOWNS]:
+            with self.subTest(page=page.name):
+                self.assertIn("\n## Lo que no sabemos\n", page.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
