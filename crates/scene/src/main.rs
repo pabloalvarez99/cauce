@@ -73,6 +73,70 @@ const HOURS: usize = 144;
 /// Length of the animated window, hours.
 const WINDOW_H: usize = 48;
 
+struct Routed {
+    /// What would arrive if all the rain ran off.
+    gross: Hydrograph,
+    /// Precipitation and its liquid part over the catchment, m3.
+    fallen: f64,
+    liquid: f64,
+}
+
+/// Sends the rain on every cell that drains to the outlet of `travel` along its
+/// flow path. `freezing_level` gives the 0 °C height for rain points and hour.
+fn route_rain(
+    frame: &Frame,
+    dem: &Grid<f64>,
+    travel: &[Option<f64>],
+    rain: &io::RainTable,
+    hours: usize,
+    freezing_level: impl Fn(&[(usize, f64); 4], usize) -> f64,
+) -> Routed {
+    let mut gross = Hydrograph::new(DT, hours * (3600.0 / DT) as usize);
+    let (mut fallen, mut liquid_volume) = (0.0, 0.0);
+    let area = frame.cell * frame.cell;
+    for (k, t) in travel.iter().enumerate() {
+        let Some(t) = *t else { continue };
+        let (e, north) = frame.centre(k);
+        let (lon, lat) = utm_south_to_lonlat(e, north, 19);
+        let near = rain.lattice.weights(lon, lat);
+        for hour in 0..hours.min(rain.mm[0].len()) {
+            let mm = rain.at(&near, hour);
+            if mm <= 0.0 {
+                continue;
+            }
+            fallen += mm * 1e-3 * area;
+            let liquid = liquid_fraction(dem.data[k], freezing_level(&near, hour));
+            let volume = mm * 1e-3 * area * liquid;
+            liquid_volume += volume;
+            for part in 0..6 {
+                gross.add(hour as f64 * 3600.0 + f64::from(part) * DT, t, volume / 6.0);
+            }
+        }
+    }
+    Routed {
+        gross,
+        fallen,
+        liquid: liquid_volume,
+    }
+}
+
+/// Seconds from every cell down to `entry`, `None` for cells that never get there.
+fn travel_times(
+    frame: &Frame,
+    flow: &cauce_basin::Drainage,
+    upstream: &[f64],
+    entry: usize,
+) -> Vec<Option<f64>> {
+    flow.distance_to(entry, |k| {
+        let speed = if upstream[k] * frame.cell * frame.cell >= CHANNEL_AREA_M2 {
+            CHANNEL_SPEED
+        } else {
+            HILLSLOPE_SPEED
+        };
+        frame.cell / speed
+    })
+}
+
 fn main() -> Result<()> {
     let mut args = std::env::args_os().skip(1).map(PathBuf::from);
     let (Some(work), Some(out)) = (args.next(), args.next()) else {
@@ -114,37 +178,9 @@ fn build(work: &Path, out: &Path) -> Result<()> {
 
     // Route the rain that falls on the catchment to the entry point.
     let rain = io::rain(&work.join("rain.csv"))?;
-    let travel = flow.distance_to(entry, |k| {
-        let speed = if upstream[k] * BASIN.cell * BASIN.cell >= CHANNEL_AREA_M2 {
-            CHANNEL_SPEED
-        } else {
-            HILLSLOPE_SPEED
-        };
-        BASIN.cell / speed
-    });
-    let steps = HOURS * (3600.0 / DT) as usize;
-    let mut gross = Hydrograph::new(DT, steps);
-    let (mut fallen, mut liquid_volume) = (0.0, 0.0);
-    let area = BASIN.cell * BASIN.cell;
-    for (k, t) in travel.iter().enumerate() {
-        let Some(t) = *t else { continue };
-        let (e, north) = BASIN.centre(k);
-        let (lon, lat) = utm_south_to_lonlat(e, north, 19);
-        let near = rain.lattice.weights(lon, lat);
-        let liquid = liquid_fraction(dem.data[k], FREEZING_LEVEL_M);
-        for hour in 0..HOURS.min(rain.mm[0].len()) {
-            let mm = rain.at(&near, hour);
-            if mm <= 0.0 {
-                continue;
-            }
-            fallen += mm * 1e-3 * area;
-            let volume = mm * 1e-3 * area * liquid;
-            liquid_volume += volume;
-            for part in 0..6 {
-                gross.add(hour as f64 * 3600.0 + f64::from(part) * DT, t, volume / 6.0);
-            }
-        }
-    }
+    let travel = travel_times(&BASIN, &flow, &upstream, entry);
+    let routed = route_rain(&BASIN, &dem, &travel, &rain, HOURS, |_, _| FREEZING_LEVEL_M);
+    let (gross, fallen, liquid_volume) = (routed.gross, routed.fallen, routed.liquid);
     let gross_q = gross.discharge();
     let gross_peak = gross_q.iter().copied().fold(0.0, f64::max);
     if gross_peak <= 0.0 {
