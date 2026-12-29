@@ -47,7 +47,8 @@ protegida.**
   otros describen un abanico activo, que viene de ella, cubriendo en parte el
   núcleo antiguo de la ciudad (pág. 786).
 - Los mismos autores ubican la población Aeropuerto en una especie de isla de
-  terreno antiguo, dentro del abanico actual de la quebrada (pág. 786). No leas
+  terreno antiguo al norte de la quebrada El Salado, dentro del abanico actual
+  de esa misma quebrada, El Salado (pág. 786). No leas
   eso como que ahí estés a salvo, ni tampoco sus alrededores.
 
 El plan regulador de 1990 fijaba franjas de protección en las quebradas
