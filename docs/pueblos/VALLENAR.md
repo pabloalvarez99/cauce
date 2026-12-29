@@ -17,6 +17,10 @@ llegan aguas abajo de él.
 sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
 las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
 
+Si ya no puedes salir, SENAPRED dice: «Si el aluvión se está acercando y no
+puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
+casas, techos, edificios u otra estructura.»
+
 Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.»
 ([senapred.cl/aluviones](https://senapred.cl/aluviones/))

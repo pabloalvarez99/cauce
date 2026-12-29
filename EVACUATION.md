@@ -34,6 +34,12 @@ In English (our translation): "If you must evacuate, do so to places designated
 by authorities as Meeting Points. If none are indicated, move away from river
 courses, streams, and ravines."
 
+For someone who can no longer leave, it says: «Si el aluvión se está acercando y
+no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
+casas, techos, edificios u otra estructura.» In English (our translation): "If
+the mudslide is approaching and you cannot evacuate to a Meeting Point, evacuate
+to higher areas—such as rooftops, upper floors, or sturdy elevated structures."
+
 For drivers, the same page says: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.» In English (our
 translation): "If you are driving and reach an area affected by the mudflow, do

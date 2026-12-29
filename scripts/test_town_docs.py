@@ -19,6 +19,11 @@ UNKNOWN_POINT_EN = (
     "streets where water or mud is coming down. Do not cross them, on foot or by car."
 )
 
+CANNOT_LEAVE = (
+    "Si el aluvión se está acercando y no puedes evacuar hacia un Punto de Encuentro, "
+    "evacua hacia zonas superiores de casas, techos, edificios u otra estructura."
+)
+
 
 def flat(path):
     """The text on one line, without bold marks, so that wrapping changes nothing."""
@@ -68,6 +73,11 @@ class TownDocs(unittest.TestCase):
 
     def test_the_index_says_what_to_do_without_a_known_meeting_point(self):
         self.assertIn(UNKNOWN_POINT, flat(INDEX).partition(SENAPRED_END)[2])
+
+    def test_every_page_says_what_to_do_when_it_is_too_late_to_leave(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md", ROOT / "web" / "src" / "i18n.ts"]:
+            with self.subTest(page=page.name):
+                self.assertIn(CANNOT_LEAVE, flat(page))
 
     def test_the_evacuation_page_gives_the_sentence_in_both_languages(self):
         said = flat(ROOT / "EVACUATION.md")

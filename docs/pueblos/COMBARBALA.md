@@ -21,6 +21,10 @@ En Combarbalá, según un plan de 2014, el agua y el barro bajaban por **avenida
 Oriente** en toda su extensión, y la zona de inundación que ese plan dibujó no
 incluía esas calles.
 
+Si ya no puedes salir, SENAPRED dice: «Si el aluvión se está acercando y no
+puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
+casas, techos, edificios u otra estructura.»
+
 Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.»
 ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
