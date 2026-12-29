@@ -1,369 +1,369 @@
-comuna,locality,place,category,people,census_area_km2,largest_catchment_km2,catchment_cut_by_grid
-CALDERA,PUERTO VIEJO,PUERTO VIEJO,Caserío,112,61.7,18547,no
-CALDERA,PUERTO VIEJO,INDETERMINADA,Indeterminada,16,102.1,18440,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,437,99.6,18341,no
-COPIAPÓ,MARGARITA,INDETERMINADA,Indeterminada,274,7.0,18013,no
-COPIAPÓ,SAN PEDRO,INDETERMINADA,Indeterminada,29,9.9,17993,no
-COPIAPÓ,SAN PEDRO,SAN PEDRO,Parcela-Hijuela,332,99.4,17989,no
-COPIAPÓ,SAN PEDRO,INDETERMINADA,Indeterminada,388,7.0,17978,no
-COPIAPÓ,DOS HERMANAS,DOS HERMANAS,Parcela-Hijuela,223,1.6,17974,no
-COPIAPÓ,SAN PEDRO,SERRANÍA POBLETE,Comunidad Indígena,104,40.3,17974,no
-COPIAPÓ,SAN JUAN,SAN JUAN,Parcela-Hijuela,234,2.7,17923,no
-COPIAPÓ,PIEDRA COLGADA,INDETERMINADA,Indeterminada,162,7.3,17907,no
-COPIAPÓ,PIEDRA COLGADA,PIEDRA COLGADA,Parcela-Hijuela,574,64.8,17481,no
-COPIAPÓ,TOLEDO,INDETERMINADA,Indeterminada,33,9.0,17479,no
-COPIAPÓ,TOLEDO,TOLEDO,Caserío,250,0.6,17233,no
-COPIAPÓ,TOLEDO,TOLEDO ORIENTE,Caserío,48,1.2,17232,no
-COPIAPÓ,CARPA DEL CUATRO,CARPA DEL CUATRO,Parcela-Hijuela,18,5.5,17231,no
-COPIAPÓ,BODEGA,INDETERMINADA,Indeterminada,56,7.0,17186,no
-COPIAPÓ,BODEGA,BODEGA DOS,Parcela-Hijuela,16,9.4,17105,no
-COPIAPÓ,VIÑITA AZUL,INDETERMINADA,Indeterminada,21,9.1,17014,no
-COPIAPÓ,VIÑITA AZUL,INDETERMINADA,Indeterminada,78,3.9,17010,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,15,168.7,16976,no
-COPIAPÓ,TIERRA AMARILLA,LA FLORIDA,Parcela-Hijuela,28,5.3,16958,no
-CHAÑARAL,CHAÑARAL,INDETERMINADA,Indeterminada,20,1681.9,11119,no
-CHAÑARAL,INDETERMINADA,INDETERMINADA,Indeterminada,8,804.8,10767,no
-TIERRA AMARILLA,CASA BLANCA,FLORIDA,Parcela-Hijuela,149,25.3,10276,no
-TIERRA AMARILLA,BUITRÓN,INDETERMINADA,Indeterminada,24,24.4,10269,no
-TIERRA AMARILLA,TIERRA AMARILLA,INDETERMINADA,Indeterminada,37,13.4,10199,no
-TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,62,183.8,10195,no
-TIERRA AMARILLA,NANTOCO,INDETERMINADA,Indeterminada,96,29.4,10157,no
-TIERRA AMARILLA,NANTOCO,INDETERMINADA,Indeterminada,14,4.4,10032,no
-TIERRA AMARILLA,CERRILLOS,INDETERMINADA,Indeterminada,17,15.8,10030,no
-HUASCO,INDETERMINADA,INDETERMINADA,Indeterminada,73,28.4,9441,no
-HUASCO,HUASCO BAJO,BELLAVISTA,Parcela-Hijuela,158,7.1,9403,no
-HUASCO,HUASCO BAJO,LA CACHINA,Parcela-Hijuela,45,1.1,9401,no
-HUASCO,HUASCO BAJO,RÍO HUASCO,Caserío,33,0.5,9400,no
-HUASCO,HUASCO BAJO,LA ARENA,Parcela-Hijuela,33,1.9,9397,no
-HUASCO,EL PINO,EL PINO,Parcela-Hijuela,145,12.6,9397,no
-HUASCO,EL PINO,LA CAMELIA,Parcela-Hijuela,56,7.8,9289,no
-HUASCO,EL PINO,INDETERMINADA,Indeterminada,21,8.0,9277,no
-FREIRINA,LOS LOROS,PUNTA DEL VIENTO,Caserío,82,6.1,9277,no
-FREIRINA,LAS TABLAS,LAS TABLAS,Parcela-Hijuela,70,4.5,9276,no
-FREIRINA,LOS LOROS,QUEBRADA DE LA TENCA,Caserío,21,4.6,9272,no
-FREIRINA,LAS TABLAS,QUEBRADA EL NEGRO,Caserío,12,0.2,9259,no
-FREIRINA,LOS LOROS,LOS LOROS,Parcela-Hijuela,52,5.7,9214,no
-FREIRINA,LAS TABLAS,INDETERMINADA,Indeterminada,31,2.9,9213,no
-FREIRINA,FREIRINA,INDETERMINADA,Indeterminada,16,0.8,9212,no
-DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,14,844.3,9208,no
-FREIRINA,VICUÑA MACKENNA,INDETERMINADA,Indeterminada,103,2.1,9188,no
-FREIRINA,SAN JUAN,SAN JUAN BAJO,Parcela-Hijuela,8,1.4,9033,no
-FREIRINA,VICUÑA MACKENNA,INDETERMINADA,Indeterminada,19,8.4,9031,no
-FREIRINA,NICOLASA,NICOLASA,Parcela-Hijuela,31,5.9,9029,no
-FREIRINA,NICOLASA,LA PÓLVORA BAJO,Caserío,36,1.5,9028,no
-FREIRINA,NICOLASA,ESTACIÓN NICOLASA,Caserío,66,0.4,9018,no
-FREIRINA,NICOLASA,SANTA TERESA,Caserío,155,0.9,9013,no
-FREIRINA,NICOLASA,HACIENDA ATACAMA,Caserío,135,3.5,8939,no
-FREIRINA,NICOLASA,INDETERMINADA,Indeterminada,14,28.0,8939,no
-FREIRINA,TATARA,TATARA,Caserío,250,15.1,8934,no
-TIERRA AMARILLA,CERRILLOS,ALIANZA,Fundo-Estancia-Hacienda,22,8.3,8901,no
-TIERRA AMARILLA,JOTABECHE,TOTORALILLO,Parcela-Hijuela,54,6.4,8895,no
-TIERRA AMARILLA,JOTABECHE,TROPICANA,Fundo-Estancia-Hacienda,15,0.7,8894,no
-TIERRA AMARILLA,JOTABECHE,INDETERMINADA,Indeterminada,15,27.8,8882,no
-FREIRINA,TATARA,TATARA BAJO,Parcela-Hijuela,14,10.8,8856,no
-TIERRA AMARILLA,PABELLÓN,LOS MAITENES,Fundo-Estancia-Hacienda,8,18.5,8818,no
-TIERRA AMARILLA,PABELLÓN,INDETERMINADA,Indeterminada,70,78.3,8803,no
-FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,17,118.6,8763,no
-FREIRINA,MAITENCILLO,MAITENCILLO VIEJO,Caserío,79,0.6,8762,no
-TIERRA AMARILLA,PABELLÓN,VIÑA MARÍA,Fundo-Estancia-Hacienda,12,10.8,8532,no
-TIERRA AMARILLA,ELISA DE BORDOS,EL YESO,Fundo-Estancia-Hacienda,16,12.8,8481,no
-TIERRA AMARILLA,HORNITOS,INDETERMINADA,Indeterminada,13,14.0,8466,no
-TIERRA AMARILLA,HORNITOS,INDETERMINADA,Indeterminada,17,18.6,8452,no
-TIERRA AMARILLA,HORNITOS,HORNITOS,Caserío,92,5.0,8424,no
-TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,9,37.5,8377,no
-TIERRA AMARILLA,LA PUERTA,LA PUERTA,Fundo-Estancia-Hacienda,8,37.5,8349,no
-TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,13,93.9,8331,no
-VALLENAR,LONGOMILLA,LONGOMILLA,Parcela-Hijuela,43,2.7,8178,no
-VALLENAR,LAS VENTANAS,INDETERMINADA,Indeterminada,30,29.7,8178,no
-VALLENAR,LAS VENTANAS,INDETERMINADA,Indeterminada,64,50.9,8178,no
-VALLENAR,SANTA TERESA,SANTA TERESA,Parcela-Hijuela,60,3.1,8089,no
-VALLENAR,LLANOS DE FERREIRA,SANTA MATILDE,Parcela-Hijuela,10,0.5,8088,no
-VALLENAR,LLANOS DE FERREIRA,LLANOS DE FERREIRA,Parcela-Hijuela,91,1.5,8080,no
-VALLENAR,LLANOS DE FERREIRA,PERALES VIEJOS,Parcela-Hijuela,105,1.9,8067,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,88,1.8,7874,no
-VALLENAR,CHAMONATE,CHAMONATE,Parcela-Hijuela,17,0.2,7874,no
-VALLENAR,VALLENAR,CHAMONATE,Parcela de Agrado,49,0.7,7873,no
-VALLENAR,CUATRO PALOMA,QUEBRADA CUEVITAS,Parcela-Hijuela,9,0.3,7833,no
-VALLENAR,CUATRO PALOMA,EL MORRO SUR,Parcela-Hijuela,76,0.9,7832,no
-TIERRA AMARILLA,LOS LOROS,SANTA ROSA Y PALO BLANCO,Fundo-Estancia-Hacienda,16,32.1,7829,no
-TIERRA AMARILLA,SAN ANTONIO,SAN ANTONIO,Caserío,94,59.6,7807,no
-TIERRA AMARILLA,VIÑA DEL CERRO,VIÑA DEL CERRO,Fundo-Estancia-Hacienda,67,44.3,7761,no
-TIERRA AMARILLA,AMOLANA,INDETERMINADA,Indeterminada,10,196.3,7746,no
-TIERRA AMARILLA,AMOLANA,AMOLANA,Parcela-Hijuela,35,43.6,7560,no
-VALLENAR,EL MORRO,EL MORRO,Parcela-Hijuela,32,1.6,7522,no
-VALLENAR,IMPERIAL,IMPERIAL BAJO,Parcela-Hijuela,186,6.8,7519,no
-VALLENAR,LAS POROTAS,LAS POROTAS,Caserío,88,1.0,7502,no
-TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,33,372.6,7501,no
-TIERRA AMARILLA,EMBALSE LAUTARO,INDETERMINADA,Indeterminada,77,128.1,7501,no
-VALLENAR,LAS POROTAS,LAS POROTAS,Parcela-Hijuela,62,15.5,7496,no
-VALLENAR,CHAÑAR BLANCO,CHAÑAR BLANCO,Caserío,226,14.6,7495,no
-VALLENAR,LA POSADA,LA POSADA,Caserío,172,1.1,7487,no
-VALLENAR,LA VERBENA,LA VERBENA,Parcela-Hijuela,56,3.5,7483,no
-VALLENAR,LA VERBENA,QUEBRADA LA CACHINA,Parcela-Hijuela,12,9.4,7460,no
-VALLENAR,CAMARONES,INDETERMINADA,Indeterminada,51,3.8,7459,no
-VALLENAR,SANTA JUANA,SANTA JUANA,Parcela-Hijuela,13,11.0,7067,no
-VALLENAR,QUEBRADA SAN ANTONIO,SAN ANTONIO ORIENTE,Parcela-Hijuela,7,158.9,7048,no
-ALTO DEL CARMEN,LA HIGUERA,INDETERMINADA,Indeterminada,11,71.6,7030,no
-ALTO DEL CARMEN,EL SOLAR,EL SOLAR,Parcela-Hijuela,7,28.5,6944,no
-ALTO DEL CARMEN,EL SOMBRÍO,EL SOMBRÍO,Caserío,55,64.3,6925,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,23,47.4,6884,no
-ALTO DEL CARMEN,ALTO DEL CARMEN,EL TORO,Parcela-Hijuela,8,1.8,6830,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,55,65.3,6828,no
-CHAÑARAL,PAN DE AZÚCAR,INDETERMINADA,Indeterminada,19,21.2,5733,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,22,3714.8,5592,no
-COPIAPÓ,COMUNIDAD AGRÍCOLA HISTÓRICA TOTORAL,CALETA TOTORAL,Asentamiento Pesquero,25,2.8,5558,no
-COPIAPÓ,COMUNIDAD AGRÍCOLA HISTÓRICA TOTORAL,TOTORAL,Caserío,48,153.9,5483,no
-COPIAPÓ,COMUNIDAD AGRÍCOLA HISTÓRICA TOTORAL,PERALES,Parcela-Hijuela,23,78.4,5325,no
-DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,255,3040.1,5133,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,18,394.2,4992,no
-DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,17,8774.2,4179,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PUNTA NEGRA,Parcela-Hijuela,28,64.0,4079,no
-TIERRA AMARILLA,CUESTECILLA,PASTOS LARGOS,Parcela-Hijuela,13,1267.2,4001,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PUNTA NEGRA,Caserío,40,10.8,3947,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,32,30.9,3934,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA PLACETA,Parcela-Hijuela,17,4.9,3887,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS MARQUESAS,Parcela-Hijuela,31,4.0,3883,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS MARQUESAS,Caserío,155,5.1,3882,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,25,18.5,3881,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHIGUINTO,Parcela-Hijuela,74,84.9,3859,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS PIRCAS,Caserío,107,1.1,3849,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,30,0.3,3845,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PERALES NORTE,Parcela-Hijuela,40,5.3,3845,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PERALES SUR,Parcela-Hijuela,42,21.8,3836,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHANCHOQUÍN CHICO,Parcela-Hijuela,99,2.1,3750,no
-TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,10,4170.9,3620,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHANCHOQUÍN GRANDE,Parcela-Hijuela,125,4.2,3191,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA FRAGUA,Parcela-Hijuela,76,30.4,3179,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA PUNTILLA,Parcela-Hijuela,29,16.7,3174,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA ARENA BAJA,Caserío,174,19.5,3089,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,10,36.8,3088,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA ARENA ALTA,Caserío,49,1.0,3073,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,30,941.1,2790,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,86,22.0,2782,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA PAMPA,Parcela-Hijuela,88,15.2,2756,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,EL PARRAL,Parcela-Hijuela,28,4.5,2734,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LOS TAMBOS,Parcela-Hijuela,61,8.5,2643,no
-ALTO DEL CARMEN,ALTO DEL CARMEN,LA FALDA,Parcela-Hijuela,29,1.5,2626,no
-ALTO DEL CARMEN,ALTO DEL CARMEN,PUNTA BLANCA,Parcela-Hijuela,11,0.9,2624,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,12,97.3,2623,no
-ALTO DEL CARMEN,ALTO DEL CARMEN,PORTEZUELO,Parcela-Hijuela,13,1.9,2618,no
-ALTO DEL CARMEN,LA VEGA,LA VEGA,Parcela-Hijuela,61,4.8,2617,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,47,18.9,2611,no
-ALTO DEL CARMEN,EL PEDREGAL,LA PUNTILLA,Parcela-Hijuela,25,1.9,2588,no
-ALTO DEL CARMEN,RETAMO,RETAMO,Parcela-Hijuela,16,3.8,2587,no
-ALTO DEL CARMEN,RETAMO,RETAMO,Caserío,142,6.1,2579,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,20,29.0,2578,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,QUEBRADA DE COLPE,Fundo-Estancia-Hacienda,15,0.6,2555,no
-ALTO DEL CARMEN,CRUCECITA,CRUCECITA BAJA,Parcela-Hijuela,56,34.6,2540,no
-ALTO DEL CARMEN,CRUCECITA,INDETERMINADA,Indeterminada,19,13.0,2512,no
-ALTO DEL CARMEN,LA MAJADA,LA MAJADA,Parcela-Hijuela,28,6.8,2496,no
-ALTO DEL CARMEN,LA MAJADA,LA MAJADA,Parcela-Hijuela,28,10.3,2490,no
-ALTO DEL CARMEN,LOS CANALES,LOS CANALES,Parcela-Hijuela,61,4.0,2480,no
-ALTO DEL CARMEN,LOS CANALES,LOS CANALES,Caserío,54,0.1,2444,no
-ALTO DEL CARMEN,SAN FÉLIX,INDETERMINADA,Indeterminada,13,13.3,2441,no
-ALTO DEL CARMEN,SAN FÉLIX,SAN FÉLIX,Caserío,214,0.2,2440,no
-ALTO DEL CARMEN,EL CHURCAL,EL CHURCAL,Parcela-Hijuela,30,2.5,2439,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,31,25.5,2422,no
-ALTO DEL CARMEN,LA HIGUERITA,LA HIGUERITA,Caserío,33,5.6,2417,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,18,17.3,2398,no
-ALTO DEL CARMEN,PIEDRAS JUNTAS,PIEDRAS JUNTAS,Parcela-Hijuela,43,82.3,2395,no
-ALTO DEL CARMEN,LA CUESTA,LA CUESTA,Parcela-Hijuela,20,23.5,2332,no
-ALTO DEL CARMEN,LAS BREAS,LA CUESTA,Parcela-Hijuela,11,24.0,2297,no
-ALTO DEL CARMEN,LAS BREAS,PASTALITO,Parcela-Hijuela,20,27.4,2255,no
-FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,219,9.9,2232,no
-FREIRINA,CARRIZALILLO,INDETERMINADA,Indeterminada,7,285.1,2229,no
-ALTO DEL CARMEN,LAS BREAS,LAS BREAS,Parcela-Hijuela,81,35.1,2214,no
-ALTO DEL CARMEN,EL VERRACO,EL VERRACO,Parcela-Hijuela,12,70.0,2193,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,19,1342.4,2139,no
-ALTO DEL CARMEN,EL CORRAL,EL CORRAL,Parcela-Hijuela,69,70.0,2124,no
-CHAÑARAL,FLAMENCO,FLAMENCO,Caserío,208,171.5,2109,no
-ALTO DEL CARMEN,EL CORRAL,EL CORRAL,Caserío,53,2.7,2053,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,17,228.9,2038,no
-TIERRA AMARILLA,RÍO MANFLAS,MANFLAS,Fundo-Estancia-Hacienda,20,391.4,2005,no
-ALTO DEL CARMEN,LA PLATA,LA PLATA BAJA,Parcela-Hijuela,14,74.8,2002,no
-FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,14,1189.8,1996,no
-TIERRA AMARILLA,CUESTECILLA,OJO DE AGUA,Parcela-Hijuela,15,663.1,1870,no
-HUASCO,CARRIZAL,CARRIZAL BAJO,Caserío,217,94.6,1810,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CONAY,Parcela-Hijuela,109,32.6,1784,no
-HUASCO,INDETERMINADA,INDETERMINADA,Indeterminada,13,24.2,1746,no
-HUASCO,LOS POZOS,LOS POZOS,Asentamiento Pesquero,41,38.5,1745,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,MALAGUÍN,Parcela-Hijuela,30,27.9,1727,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,29,450.2,1708,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,JUNTA DE VALERIANO,Caserío,100,6.6,1608,no
-HUASCO,CANTO DE AGUA,CANTO DE AGUA,Caserío,295,496.7,1518,no
-CHAÑARAL,INDETERMINADA,INDETERMINADA,Indeterminada,229,840.0,1478,no
-TIERRA AMARILLA,CUESTECILLA,INDETERMINADA,Indeterminada,15,1303.1,1450,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,19,291.8,1449,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,11,550.8,1286,no
-TIERRA AMARILLA,TIERRA AMARILLA,TIERRA AMARILLA,Caserío,31,75.9,1108,no
-CALDERA,INDETERMINADA,INDETERMINADA,Indeterminada,10,1255.3,1076,no
-CALDERA,BARRANQUILLA,INDETERMINADA,Indeterminada,161,20.0,996,no
-TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,5,108.8,927,no
-CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,17,78.2,829,no
-TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,13,600.7,829,no
-COPIAPÓ,QUEBRADA PAIPOTE,INDETERMINADA,Indeterminada,14,476.5,809,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS ÁNIMAS,Parcela-Hijuela,24,2.9,769,no
-DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,6,472.8,767,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHOLLAY,Parcela-Hijuela,92,57.6,760,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,11,769.1,758,no
-CALDERA,TOTORALILLO,PUNTA FRÖDDEN,Asentamiento Pesquero,6,98.9,698,no
-HUASCO,LLANOS DEL LAGARTO,LLANOS DEL LAGARTO,Caserío,41,71.7,646,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,6,703.6,607,no
-CHAÑARAL,CHAÑARAL,INDETERMINADA,Indeterminada,27,86.2,586,no
-FREIRINA,MAITENCILLO,LA PUNTILLA,Caserío,80,2.2,582,no
-VALLENAR,LONGOMILLA,INDETERMINADA,Indeterminada,54,6.8,581,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,20,479.2,581,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,28,190.5,558,no
-VALLENAR,EL COLMO,EL COLMO,Parcela-Hijuela,75,17.4,545,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHOLLAY,Caserío,77,0.4,541,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,11,1521.1,537,no
-CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,111,127.2,448,no
-DIEGO DE ALMAGRO,EL PINGO,EL PINGO,Asentamiento Minero,7,533.7,447,no
-HUASCO,LOS TOYOS,LOS TOYOS,Parcela-Hijuela,15,53.2,434,no
-CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,7,19.5,425,no
-COPIAPÓ,CHAMONATE,CHAMONATE,Parcela-Hijuela,255,36.3,362,no
-FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,32,74.5,350,no
-FREIRINA,CARRIZALILLO,CARRIZALILLO,Caserío,185,8.5,345,no
-FREIRINA,CARRIZALILLO,CARRIZALILLO SUR,Caserío,22,0.9,345,no
-CALDERA,CALDERA,DIAGUITA,Comunidad Indígena,40,0.8,322,no
-CALDERA,CALDERA,AGATA,Caserío,31,3.2,310,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,37,126.8,309,no
-VALLENAR,IMPERIAL,IMPERIAL ALTO,Parcela-Hijuela,106,10.1,309,no
-VALLENAR,CACHIYUYO,CACHIYUYO,Caserío,136,8.4,309,no
-VALLENAR,EL JILGUERO,QUEBRADA EL JILGUERO,Caserío,26,8.6,309,no
-VALLENAR,EL JILGUERO,EL JILGUERO,Parcela-Hijuela,22,1.3,308,no
-FREIRINA,CAPOTE,INDETERMINADA,Indeterminada,15,272.9,289,no
-CALDERA,CALDERA,INDETERMINADA,Indeterminada,12,14.0,277,no
-CALDERA,INDETERMINADA,INDETERMINADA,Indeterminada,28,209.0,277,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,54,391.0,273,no
-COPIAPÓ,CHAMONATE,CHAMONATE,Parcela-Hijuela,68,5.7,260,no
-ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,18,269.6,255,no
-COPIAPÓ,CHAMONATE,INDETERMINADA,Indeterminada,6,224.1,245,no
-COPIAPÓ,TOLEDO,MONTE QUE CANTA,Comunidad Indígena,195,6.9,232,no
-VALLENAR,LA COMPAÑÍA,ALTO EL ALGARROBO,Caserío,123,23.5,231,no
-CALDERA,BAHÍA INGLESA,CALETA LOS PATOS,Caserío,46,98.2,222,no
-DIEGO DE ALMAGRO,INCA DE ORO,INCA DE ORO,Caserío,292,116.9,217,no
-FREIRINA,LOS BRONCES,INDETERMINADA,Indeterminada,56,33.4,200,no
-TIERRA AMARILLA,MANTO DEL INDIO,BUENA ESPERANZA,Parcela-Hijuela,12,206.2,186,no
-VALLENAR,INCAHUASI,INCAHUASI,Parcela-Hijuela,21,117.9,176,no
-HUASCO,PLAYA LAS HUALTATAS,PLAYA LAS HUALTATAS,Asentamiento Pesquero,9,67.1,169,no
-VALLENAR,QUEBRADA VALPARAÍSO,QUEBRADA VALPARAÍSO,Parcela-Hijuela,83,2.7,167,no
-COPIAPÓ,CASERÓN,LLANO LAS LIEBRES,Parcela-Hijuela,36,72.8,165,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,33,10.8,163,no
-VALLENAR,CACHIYUYO,CACHIYUYO,Parcela-Hijuela,29,139.3,152,no
-FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,22,162.4,140,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,132,108.7,131,no
-FREIRINA,QUEBRADITA,INDETERMINADA,Indeterminada,23,48.2,111,no
-ALTO DEL CARMEN,ALTO DEL CARMEN,EL TORO,Caserío,9,0.2,96,no
-COPIAPÓ,TOTORAL,CALETA PAJONALES,Asentamiento Pesquero,35,71.6,93,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,71,57.5,91,no
-VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,19,102.7,90,no
-CALDERA,BAHÍA INGLESA,BAHÍA INGLESA,Caserío,215,3.5,88,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,QUEBRADA LA PLATA,Parcela-Hijuela,7,17.9,86,no
-VALLENAR,LLANOS DE MARAÑÓN,INDETERMINADA,Indeterminada,10,19.9,86,no
-FREIRINA,VICUÑA MACKENNA,AGUA SALADA,Caserío,33,0.6,85,no
-COPIAPÓ,MARGARITA,INDETERMINADA,Indeterminada,204,67.6,83,no
-FREIRINA,QUEBRADITA,INDETERMINADA,Indeterminada,12,56.7,82,no
-VALLENAR,INCAHUASI,INCAHUASI,Caserío,164,13.0,80,no
-VALLENAR,EL CHURQUE,INDETERMINADA,Indeterminada,12,108.8,78,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,COLPE,Parcela-Hijuela,32,50.2,78,no
-VALLENAR,CENTINELA,CENTINELA,Fundo-Estancia-Hacienda,64,1.2,72,no
-VALLENAR,BUENA ESPERANZA,BUENA ESPERANZA,Parcela-Hijuela,283,6.0,70,no
-HUASCO,PIEDRA DE LA MONJA,PIEDRA DE LA MONJA,Asentamiento Pesquero,10,49.7,70,no
-COPIAPÓ,BODEGA,BODEGA NORTE,Parcela-Hijuela,150,133.5,65,no
-VALLENAR,LA COMPAÑÍA,LA COMPAÑÍA,Parcela-Hijuela,1273,20.9,64,no
-CHAÑARAL,EL CALEUCHE,INDETERMINADA,Indeterminada,37,59.7,61,no
-VALLENAR,ESTACIÓN ROMERO,ESTACIÓN ROMERO,Veranada-Majada-Aguada,16,16.8,60,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,EL TRÁNSITO,Parcela-Hijuela,31,36.3,59,no
-FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,14,51.7,57,no
-FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,78,51.8,52,no
-VALLENAR,CUATRO PALOMA,CUATRO PALOMA SUR,Parcela-Hijuela,578,7.9,50,no
-FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,23,32.9,49,no
-FREIRINA,QUEBRADITA,INDETERMINADA,Indeterminada,10,45.6,46,no
-VALLENAR,CUESTA PAJONALES,INDETERMINADA,Indeterminada,13,80.2,45,no
-COPIAPÓ,SAN PEDRO,LOS PERALES,Parcela-Hijuela,60,87.2,45,no
-COPIAPÓ,CARDONES,CARDONES,Caserío,14,6.2,44,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,7,14.1,43,no
-VALLENAR,LA TOTORA,QUEBRADA MEMBRILLO,Caserío,94,11.2,41,no
-CHAÑARAL,TORRES DEL INCA,TORRES DEL INCA,Caserío,11,23.3,41,no
-FREIRINA,SAN JUAN,SAN JUAN ALTO,Caserío,44,3.6,41,no
-VALLENAR,POZO SECO,INDETERMINADA,Indeterminada,10,5.5,36,no
-HUASCO,INDETERMINADA,INDETERMINADA,Indeterminada,6,24.6,36,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,15,12.2,32,no
-VALLENAR,PUNTA DE MARAÑÓN,PUNTA DE MARAÑÓN,Caserío,74,15.2,32,no
-HUASCO,PUNTA ALCALDE,INDETERMINADA,Indeterminada,16,119.6,31,no
-CALDERA,TOTORALILLO,CALETA OBISPITO,Asentamiento Pesquero,53,25.8,29,no
-VALLENAR,POZO SECO,POZO SECO,Caserío,14,1.7,29,no
-FREIRINA,NICOLASA,LA PÓLVORA ALTO,Parcela-Hijuela,34,18.4,25,no
-FREIRINA,SAN JUAN,INDETERMINADA,Indeterminada,5,23.2,25,no
-CALDERA,TOTORALILLO,PLAYA LAS LISAS,Caserío,7,40.5,25,no
-COPIAPÓ,TOTORAL,CALETA EL CHASCO,Caserío,9,58.1,22,no
-CHAÑARAL,TORRES DEL INCA,PUNTA SALINAS,Caserío,32,38.4,21,no
-VALLENAR,QUEBRADA VALPARAÍSO,QUEBRADA VALPARAÍSO,Caserío,49,1.9,19,no
-VALLENAR,QUEBRADA VALPARAÍSO,INDETERMINADA,Indeterminada,38,3.3,17,no
-VALLENAR,CAVANCHA,INDETERMINADA,Indeterminada,289,3.2,15,no
-VALLENAR,CUATRO PALOMA,CUATRO PALOMA SUR,Parcela-Hijuela,784,20.7,14,no
-VALLENAR,ESTACIÓN ROMERO,ESTACIÓN ROMERO,Caserío,168,4.1,14,no
-COPIAPÓ,CHAMONATE,CHAMONATE ORIENTE,Parcela de Agrado,230,3.5,14,no
-FREIRINA,LOS BRONCES,INDETERMINADA,Indeterminada,10,10.9,13,no
-CHAÑARAL,CONCHILLAS,CONCHILLAS,Caserío,34,14.8,13,no
-COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,13,19.6,13,no
-FREIRINA,LOS BRONCES,EL MOJADO,Asentamiento Pesquero,7,10.9,12,no
-CALDERA,BARRANQUILLA,INDETERMINADA,Indeterminada,60,24.2,11,no
-VALLENAR,CAVANCHA,RENACER,Caserío,27,5.4,10,no
-VALLENAR,ESTACIÓN ROMERO,ESTACIÓN ROMERO SUR,Caserío,7,1.9,10,no
-HUASCO,PIEDRAS NEGRAS,PIEDRAS NEGRAS,Asentamiento Pesquero,12,8.6,9,no
-CALDERA,CALDERA,INDETERMINADA,Indeterminada,11,1.8,9,no
-COPIAPÓ,TOTORAL,INDETERMINADA,Indeterminada,12,32.7,7,no
-HUASCO,LOS TOYOS,LOS TOYOS,Caserío,104,5.1,7,no
-COPIAPÓ,QUEBRADA PAIPOTE,YUPANKY DIAGUITA,Comunidad Indígena,44,14.9,7,no
-VALLENAR,LLANOS DE MARAÑÓN,El FERROCARRIL,Caserío,19,11.6,7,no
-FREIRINA,LAS TABLAS,QUEBRADA EL DIABLO,Parcela-Hijuela,12,12.3,7,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PERALES SUR,Caserío,23,3.8,7,no
-COPIAPÓ,PIEDRA COLGADA,LOS ÁNGELES,Parcela-Hijuela,164,28.2,6,no
-CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,8,7.9,6,no
-CALDERA,BAHÍA INGLESA,LORETO,Caserío,179,8.2,5,no
-COPIAPÓ,TOTORAL,INDETERMINADA,Indeterminada,18,21.2,5,no
-HUASCO,CALETA ANGOSTA,CALETA ANGOSTA,Asentamiento Pesquero,57,7.8,5,no
-CALDERA,CALDERA,INDETERMINADA,Indeterminada,26,5.0,4,no
-FREIRINA,LOS BRONCES,INDETERMINADA,Indeterminada,6,13.9,4,no
-FREIRINA,CHAÑARAL DE ACEITUNO,CALETA LOS BURROS,Asentamiento Pesquero,7,6.4,4,no
-HUASCO,LOBO SECO,LOBO SECO,Asentamiento Pesquero,6,6.7,4,no
-VALLENAR,LLANOS DE FERREIRA,PERALES VIEJOS,Parcela de Agrado,18,0.5,4,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LOS TAMBOS,Caserío,80,2.1,4,no
-CALDERA,BAHÍA INGLESA,CALDERILLA,Caserío,169,1.5,3,no
-TIERRA AMARILLA,HORNITOS,HORNITOS,Fundo-Estancia-Hacienda,8,3.3,3,no
-HUASCO,CALETA ANGOSTA,AGUA PATIÑO,Asentamiento Pesquero,18,5.6,3,no
-VALLENAR,LLANOS DE FERREIRA,SAN ANTONIO,Parcela-Hijuela,149,1.3,3,no
-HUASCO,TRES PLAYITAS,TRES PLAYITAS,Caserío,27,10.9,3,no
-CALDERA,BAHÍA INGLESA,GARRA DE LEON,Caserío,8,2.0,3,no
-ALTO DEL CARMEN,CERRO ALEGRE,CERRO ALEGRE,Caserío,55,5.7,3,no
-HUASCO,CALETA PUNTA LOBOS,INDETERMINADA,Indeterminada,30,5.0,3,no
-VALLENAR,CAMARONES,CAMARONES,Caserío,38,6.5,2,no
-ALTO DEL CARMEN,LA VEGA,LA VEGA,Caserío,43,2.0,2,no
-FREIRINA,LAS TABLAS,LAS TABLAS,Caserío,106,3.8,2,no
-CHAÑARAL,PORTOFINO,LAS PISCINAS,Caserío,21,4.0,2,no
-CALDERA,TOTORALILLO,PUNTA LAS LISAS,Asentamiento Pesquero,14,1.2,2,no
-VALLENAR,LA COMPAÑÍA,LA COMPAÑÍA,Caserío,228,0.2,2,no
-CHAÑARAL,EL CALEUCHE,CAMPO ESCUELA,Caserío,16,0.9,1,no
-VALLENAR,CUATRO PALOMA,CUATRO PALOMA,Parcela-Hijuela,195,2.2,1,no
-COPIAPÓ,CHAMONATE,CHAMONATE,Parcela de Agrado,78,1.0,1,no
-CHAÑARAL,LOS MÉDANOS,LOS MÉDANOS,Caserío,15,14.2,1,no
-CALDERA,TOTORALILLO,PUNTA SALINAS,Caserío,6,4.5,1,no
-COPIAPÓ,QUEBRADA PAIPOTE,VILLA EL MIRADOR,Caserío,110,0.8,1,no
-VALLENAR,EL JILGUERO,EL JILGUERO,Caserío,42,1.0,1,no
-CHAÑARAL,EL CALEUCHE,HIPPIE,Caserío,144,4.2,1,no
-FREIRINA,TATARA,TATARA 2,Caserío,147,1.7,1,no
-VALLENAR,LONGOMILLA,EL TELÉGRAFO,Parcela-Hijuela,19,0.5,1,no
-CALDERA,BAHÍA INGLESA,PUNTA ESTER,Caserío,13,0.4,1,no
-HUASCO,PLAYA BLANCA,PLAYA BLANCA,Asentamiento Pesquero,9,3.2,1,no
-CHAÑARAL,LOS MÉDANOS,LAS POCITAS,Caserío,15,1.4,1,no
-COPIAPÓ,SAN JUAN,VILLORRIO PIEDRA COLGADA,Caserío,196,0.2,1,no
-CALDERA,TOTORALILLO,PUNTA OBISPITO,Asentamiento Pesquero,25,1.1,0,no
-HUASCO,HUASCO BAJO,LO MARTINEZ,Caserío,32,4.4,0,no
-VALLENAR,VALLENAR,INDETERMINADA,Indeterminada,145,0.9,0,no
-FREIRINA,NICOLASA,LA PÓLVORA,Caserío,38,0.4,0,no
-CALDERA,BAHÍA INGLESA,INDETERMINADA,Indeterminada,8,0.9,0,no
-VALLENAR,CAVANCHA,CAVANCHA,Parcela de Agrado,21,0.0,0,no
-ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CONAY,Caserío,9,0.3,0,no
-VALLENAR,LLANOS DE FERREIRA,PERALES VIEJOS,Caserío,95,0.0,0,no
+comuna,locality,place,category,people,census_area_km2,largest_catchment_km2,catchment_cut_by_grid,read_this
+CALDERA,PUERTO VIEJO,PUERTO VIEJO,Caserío,112,61.7,18547,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,PUERTO VIEJO,INDETERMINADA,Indeterminada,16,102.1,18440,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,437,99.6,18341,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,MARGARITA,INDETERMINADA,Indeterminada,274,7.0,18013,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,SAN PEDRO,INDETERMINADA,Indeterminada,29,9.9,17993,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,SAN PEDRO,SAN PEDRO,Parcela-Hijuela,332,99.4,17989,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,SAN PEDRO,INDETERMINADA,Indeterminada,388,7.0,17978,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,DOS HERMANAS,DOS HERMANAS,Parcela-Hijuela,223,1.6,17974,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,SAN PEDRO,SERRANÍA POBLETE,Comunidad Indígena,104,40.3,17974,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,SAN JUAN,SAN JUAN,Parcela-Hijuela,234,2.7,17923,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,PIEDRA COLGADA,INDETERMINADA,Indeterminada,162,7.3,17907,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,PIEDRA COLGADA,PIEDRA COLGADA,Parcela-Hijuela,574,64.8,17481,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOLEDO,INDETERMINADA,Indeterminada,33,9.0,17479,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOLEDO,TOLEDO,Caserío,250,0.6,17233,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOLEDO,TOLEDO ORIENTE,Caserío,48,1.2,17232,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CARPA DEL CUATRO,CARPA DEL CUATRO,Parcela-Hijuela,18,5.5,17231,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,BODEGA,INDETERMINADA,Indeterminada,56,7.0,17186,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,BODEGA,BODEGA DOS,Parcela-Hijuela,16,9.4,17105,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,VIÑITA AZUL,INDETERMINADA,Indeterminada,21,9.1,17014,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,VIÑITA AZUL,INDETERMINADA,Indeterminada,78,3.9,17010,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,15,168.7,16976,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TIERRA AMARILLA,LA FLORIDA,Parcela-Hijuela,28,5.3,16958,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,CHAÑARAL,INDETERMINADA,Indeterminada,20,1681.9,11119,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,INDETERMINADA,INDETERMINADA,Indeterminada,8,804.8,10767,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,CASA BLANCA,FLORIDA,Parcela-Hijuela,149,25.3,10276,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,BUITRÓN,INDETERMINADA,Indeterminada,24,24.4,10269,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,TIERRA AMARILLA,INDETERMINADA,Indeterminada,37,13.4,10199,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,62,183.8,10195,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,NANTOCO,INDETERMINADA,Indeterminada,96,29.4,10157,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,NANTOCO,INDETERMINADA,Indeterminada,14,4.4,10032,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,CERRILLOS,INDETERMINADA,Indeterminada,17,15.8,10030,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,INDETERMINADA,INDETERMINADA,Indeterminada,73,28.4,9441,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,HUASCO BAJO,BELLAVISTA,Parcela-Hijuela,158,7.1,9403,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,HUASCO BAJO,LA CACHINA,Parcela-Hijuela,45,1.1,9401,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,HUASCO BAJO,RÍO HUASCO,Caserío,33,0.5,9400,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,HUASCO BAJO,LA ARENA,Parcela-Hijuela,33,1.9,9397,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,EL PINO,EL PINO,Parcela-Hijuela,145,12.6,9397,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,EL PINO,LA CAMELIA,Parcela-Hijuela,56,7.8,9289,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,EL PINO,INDETERMINADA,Indeterminada,21,8.0,9277,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LOS LOROS,PUNTA DEL VIENTO,Caserío,82,6.1,9277,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LAS TABLAS,LAS TABLAS,Parcela-Hijuela,70,4.5,9276,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LOS LOROS,QUEBRADA DE LA TENCA,Caserío,21,4.6,9272,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LAS TABLAS,QUEBRADA EL NEGRO,Caserío,12,0.2,9259,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LOS LOROS,LOS LOROS,Parcela-Hijuela,52,5.7,9214,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LAS TABLAS,INDETERMINADA,Indeterminada,31,2.9,9213,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,FREIRINA,INDETERMINADA,Indeterminada,16,0.8,9212,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,14,844.3,9208,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,VICUÑA MACKENNA,INDETERMINADA,Indeterminada,103,2.1,9188,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,SAN JUAN,SAN JUAN BAJO,Parcela-Hijuela,8,1.4,9033,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,VICUÑA MACKENNA,INDETERMINADA,Indeterminada,19,8.4,9031,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,NICOLASA,Parcela-Hijuela,31,5.9,9029,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,LA PÓLVORA BAJO,Caserío,36,1.5,9028,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,ESTACIÓN NICOLASA,Caserío,66,0.4,9018,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,SANTA TERESA,Caserío,155,0.9,9013,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,HACIENDA ATACAMA,Caserío,135,3.5,8939,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,INDETERMINADA,Indeterminada,14,28.0,8939,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,TATARA,TATARA,Caserío,250,15.1,8934,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,CERRILLOS,ALIANZA,Fundo-Estancia-Hacienda,22,8.3,8901,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,JOTABECHE,TOTORALILLO,Parcela-Hijuela,54,6.4,8895,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,JOTABECHE,TROPICANA,Fundo-Estancia-Hacienda,15,0.7,8894,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,JOTABECHE,INDETERMINADA,Indeterminada,15,27.8,8882,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,TATARA,TATARA BAJO,Parcela-Hijuela,14,10.8,8856,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,PABELLÓN,LOS MAITENES,Fundo-Estancia-Hacienda,8,18.5,8818,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,PABELLÓN,INDETERMINADA,Indeterminada,70,78.3,8803,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,17,118.6,8763,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,MAITENCILLO,MAITENCILLO VIEJO,Caserío,79,0.6,8762,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,PABELLÓN,VIÑA MARÍA,Fundo-Estancia-Hacienda,12,10.8,8532,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,ELISA DE BORDOS,EL YESO,Fundo-Estancia-Hacienda,16,12.8,8481,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,HORNITOS,INDETERMINADA,Indeterminada,13,14.0,8466,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,HORNITOS,INDETERMINADA,Indeterminada,17,18.6,8452,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,HORNITOS,HORNITOS,Caserío,92,5.0,8424,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,9,37.5,8377,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,LA PUERTA,LA PUERTA,Fundo-Estancia-Hacienda,8,37.5,8349,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,13,93.9,8331,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LONGOMILLA,LONGOMILLA,Parcela-Hijuela,43,2.7,8178,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LAS VENTANAS,INDETERMINADA,Indeterminada,30,29.7,8178,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LAS VENTANAS,INDETERMINADA,Indeterminada,64,50.9,8178,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,SANTA TERESA,SANTA TERESA,Parcela-Hijuela,60,3.1,8089,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE FERREIRA,SANTA MATILDE,Parcela-Hijuela,10,0.5,8088,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE FERREIRA,LLANOS DE FERREIRA,Parcela-Hijuela,91,1.5,8080,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE FERREIRA,PERALES VIEJOS,Parcela-Hijuela,105,1.9,8067,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,88,1.8,7874,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CHAMONATE,CHAMONATE,Parcela-Hijuela,17,0.2,7874,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,VALLENAR,CHAMONATE,Parcela de Agrado,49,0.7,7873,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CUATRO PALOMA,QUEBRADA CUEVITAS,Parcela-Hijuela,9,0.3,7833,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CUATRO PALOMA,EL MORRO SUR,Parcela-Hijuela,76,0.9,7832,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,LOS LOROS,SANTA ROSA Y PALO BLANCO,Fundo-Estancia-Hacienda,16,32.1,7829,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,SAN ANTONIO,SAN ANTONIO,Caserío,94,59.6,7807,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,VIÑA DEL CERRO,VIÑA DEL CERRO,Fundo-Estancia-Hacienda,67,44.3,7761,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,AMOLANA,INDETERMINADA,Indeterminada,10,196.3,7746,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,AMOLANA,AMOLANA,Parcela-Hijuela,35,43.6,7560,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,EL MORRO,EL MORRO,Parcela-Hijuela,32,1.6,7522,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,IMPERIAL,IMPERIAL BAJO,Parcela-Hijuela,186,6.8,7519,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LAS POROTAS,LAS POROTAS,Caserío,88,1.0,7502,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,33,372.6,7501,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,EMBALSE LAUTARO,INDETERMINADA,Indeterminada,77,128.1,7501,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LAS POROTAS,LAS POROTAS,Parcela-Hijuela,62,15.5,7496,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CHAÑAR BLANCO,CHAÑAR BLANCO,Caserío,226,14.6,7495,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LA POSADA,LA POSADA,Caserío,172,1.1,7487,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LA VERBENA,LA VERBENA,Parcela-Hijuela,56,3.5,7483,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LA VERBENA,QUEBRADA LA CACHINA,Parcela-Hijuela,12,9.4,7460,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CAMARONES,INDETERMINADA,Indeterminada,51,3.8,7459,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,SANTA JUANA,SANTA JUANA,Parcela-Hijuela,13,11.0,7067,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,QUEBRADA SAN ANTONIO,SAN ANTONIO ORIENTE,Parcela-Hijuela,7,158.9,7048,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA HIGUERA,INDETERMINADA,Indeterminada,11,71.6,7030,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,EL SOLAR,EL SOLAR,Parcela-Hijuela,7,28.5,6944,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,EL SOMBRÍO,EL SOMBRÍO,Caserío,55,64.3,6925,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,23,47.4,6884,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,ALTO DEL CARMEN,EL TORO,Parcela-Hijuela,8,1.8,6830,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,55,65.3,6828,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,PAN DE AZÚCAR,INDETERMINADA,Indeterminada,19,21.2,5733,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,22,3714.8,5592,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,COMUNIDAD AGRÍCOLA HISTÓRICA TOTORAL,CALETA TOTORAL,Asentamiento Pesquero,25,2.8,5558,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,COMUNIDAD AGRÍCOLA HISTÓRICA TOTORAL,TOTORAL,Caserío,48,153.9,5483,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,COMUNIDAD AGRÍCOLA HISTÓRICA TOTORAL,PERALES,Parcela-Hijuela,23,78.4,5325,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,255,3040.1,5133,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,18,394.2,4992,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,17,8774.2,4179,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PUNTA NEGRA,Parcela-Hijuela,28,64.0,4079,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,CUESTECILLA,PASTOS LARGOS,Parcela-Hijuela,13,1267.2,4001,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PUNTA NEGRA,Caserío,40,10.8,3947,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,32,30.9,3934,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA PLACETA,Parcela-Hijuela,17,4.9,3887,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS MARQUESAS,Parcela-Hijuela,31,4.0,3883,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS MARQUESAS,Caserío,155,5.1,3882,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,25,18.5,3881,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHIGUINTO,Parcela-Hijuela,74,84.9,3859,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS PIRCAS,Caserío,107,1.1,3849,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,30,0.3,3845,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PERALES NORTE,Parcela-Hijuela,40,5.3,3845,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PERALES SUR,Parcela-Hijuela,42,21.8,3836,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHANCHOQUÍN CHICO,Parcela-Hijuela,99,2.1,3750,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,10,4170.9,3620,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHANCHOQUÍN GRANDE,Parcela-Hijuela,125,4.2,3191,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA FRAGUA,Parcela-Hijuela,76,30.4,3179,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA PUNTILLA,Parcela-Hijuela,29,16.7,3174,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA ARENA BAJA,Caserío,174,19.5,3089,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,10,36.8,3088,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA ARENA ALTA,Caserío,49,1.0,3073,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,30,941.1,2790,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,INDETERMINADA,Indeterminada,86,22.0,2782,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LA PAMPA,Parcela-Hijuela,88,15.2,2756,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,EL PARRAL,Parcela-Hijuela,28,4.5,2734,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LOS TAMBOS,Parcela-Hijuela,61,8.5,2643,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,ALTO DEL CARMEN,LA FALDA,Parcela-Hijuela,29,1.5,2626,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,ALTO DEL CARMEN,PUNTA BLANCA,Parcela-Hijuela,11,0.9,2624,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,12,97.3,2623,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,ALTO DEL CARMEN,PORTEZUELO,Parcela-Hijuela,13,1.9,2618,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA VEGA,LA VEGA,Parcela-Hijuela,61,4.8,2617,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,47,18.9,2611,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,EL PEDREGAL,LA PUNTILLA,Parcela-Hijuela,25,1.9,2588,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,RETAMO,RETAMO,Parcela-Hijuela,16,3.8,2587,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,RETAMO,RETAMO,Caserío,142,6.1,2579,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,20,29.0,2578,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,QUEBRADA DE COLPE,Fundo-Estancia-Hacienda,15,0.6,2555,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,CRUCECITA,CRUCECITA BAJA,Parcela-Hijuela,56,34.6,2540,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,CRUCECITA,INDETERMINADA,Indeterminada,19,13.0,2512,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA MAJADA,LA MAJADA,Parcela-Hijuela,28,6.8,2496,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA MAJADA,LA MAJADA,Parcela-Hijuela,28,10.3,2490,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LOS CANALES,LOS CANALES,Parcela-Hijuela,61,4.0,2480,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LOS CANALES,LOS CANALES,Caserío,54,0.1,2444,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,SAN FÉLIX,INDETERMINADA,Indeterminada,13,13.3,2441,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,SAN FÉLIX,SAN FÉLIX,Caserío,214,0.2,2440,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,EL CHURCAL,EL CHURCAL,Parcela-Hijuela,30,2.5,2439,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,31,25.5,2422,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA HIGUERITA,LA HIGUERITA,Caserío,33,5.6,2417,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,18,17.3,2398,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,PIEDRAS JUNTAS,PIEDRAS JUNTAS,Parcela-Hijuela,43,82.3,2395,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA CUESTA,LA CUESTA,Parcela-Hijuela,20,23.5,2332,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LAS BREAS,LA CUESTA,Parcela-Hijuela,11,24.0,2297,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LAS BREAS,PASTALITO,Parcela-Hijuela,20,27.4,2255,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,219,9.9,2232,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CARRIZALILLO,INDETERMINADA,Indeterminada,7,285.1,2229,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LAS BREAS,LAS BREAS,Parcela-Hijuela,81,35.1,2214,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,EL VERRACO,EL VERRACO,Parcela-Hijuela,12,70.0,2193,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,19,1342.4,2139,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,EL CORRAL,EL CORRAL,Parcela-Hijuela,69,70.0,2124,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,FLAMENCO,FLAMENCO,Caserío,208,171.5,2109,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,EL CORRAL,EL CORRAL,Caserío,53,2.7,2053,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,17,228.9,2038,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,RÍO MANFLAS,MANFLAS,Fundo-Estancia-Hacienda,20,391.4,2005,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA PLATA,LA PLATA BAJA,Parcela-Hijuela,14,74.8,2002,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,14,1189.8,1996,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,CUESTECILLA,OJO DE AGUA,Parcela-Hijuela,15,663.1,1870,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,CARRIZAL,CARRIZAL BAJO,Caserío,217,94.6,1810,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CONAY,Parcela-Hijuela,109,32.6,1784,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,INDETERMINADA,INDETERMINADA,Indeterminada,13,24.2,1746,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,LOS POZOS,LOS POZOS,Asentamiento Pesquero,41,38.5,1745,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,MALAGUÍN,Parcela-Hijuela,30,27.9,1727,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,29,450.2,1708,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,JUNTA DE VALERIANO,Caserío,100,6.6,1608,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,CANTO DE AGUA,CANTO DE AGUA,Caserío,295,496.7,1518,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,INDETERMINADA,INDETERMINADA,Indeterminada,229,840.0,1478,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,CUESTECILLA,INDETERMINADA,Indeterminada,15,1303.1,1450,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,19,291.8,1449,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,11,550.8,1286,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,TIERRA AMARILLA,TIERRA AMARILLA,Caserío,31,75.9,1108,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,INDETERMINADA,INDETERMINADA,Indeterminada,10,1255.3,1076,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BARRANQUILLA,INDETERMINADA,Indeterminada,161,20.0,996,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,5,108.8,927,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,17,78.2,829,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,INDETERMINADA,INDETERMINADA,Indeterminada,13,600.7,829,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,QUEBRADA PAIPOTE,INDETERMINADA,Indeterminada,14,476.5,809,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LAS ÁNIMAS,Parcela-Hijuela,24,2.9,769,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+DIEGO DE ALMAGRO,INDETERMINADA,INDETERMINADA,Indeterminada,6,472.8,767,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHOLLAY,Parcela-Hijuela,92,57.6,760,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,11,769.1,758,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,PUNTA FRÖDDEN,Asentamiento Pesquero,6,98.9,698,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,LLANOS DEL LAGARTO,LLANOS DEL LAGARTO,Caserío,41,71.7,646,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,6,703.6,607,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,CHAÑARAL,INDETERMINADA,Indeterminada,27,86.2,586,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,MAITENCILLO,LA PUNTILLA,Caserío,80,2.2,582,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LONGOMILLA,INDETERMINADA,Indeterminada,54,6.8,581,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,20,479.2,581,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,28,190.5,558,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,EL COLMO,EL COLMO,Parcela-Hijuela,75,17.4,545,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CHOLLAY,Caserío,77,0.4,541,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,11,1521.1,537,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,111,127.2,448,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+DIEGO DE ALMAGRO,EL PINGO,EL PINGO,Asentamiento Minero,7,533.7,447,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,LOS TOYOS,LOS TOYOS,Parcela-Hijuela,15,53.2,434,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,7,19.5,425,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CHAMONATE,CHAMONATE,Parcela-Hijuela,255,36.3,362,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,32,74.5,350,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CARRIZALILLO,CARRIZALILLO,Caserío,185,8.5,345,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CARRIZALILLO,CARRIZALILLO SUR,Caserío,22,0.9,345,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,CALDERA,DIAGUITA,Comunidad Indígena,40,0.8,322,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,CALDERA,AGATA,Caserío,31,3.2,310,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,37,126.8,309,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,IMPERIAL,IMPERIAL ALTO,Parcela-Hijuela,106,10.1,309,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CACHIYUYO,CACHIYUYO,Caserío,136,8.4,309,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,EL JILGUERO,QUEBRADA EL JILGUERO,Caserío,26,8.6,309,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,EL JILGUERO,EL JILGUERO,Parcela-Hijuela,22,1.3,308,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CAPOTE,INDETERMINADA,Indeterminada,15,272.9,289,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,CALDERA,INDETERMINADA,Indeterminada,12,14.0,277,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,INDETERMINADA,INDETERMINADA,Indeterminada,28,209.0,277,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,54,391.0,273,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CHAMONATE,CHAMONATE,Parcela-Hijuela,68,5.7,260,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,INDETERMINADA,INDETERMINADA,Indeterminada,18,269.6,255,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CHAMONATE,INDETERMINADA,Indeterminada,6,224.1,245,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOLEDO,MONTE QUE CANTA,Comunidad Indígena,195,6.9,232,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LA COMPAÑÍA,ALTO EL ALGARROBO,Caserío,123,23.5,231,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BAHÍA INGLESA,CALETA LOS PATOS,Caserío,46,98.2,222,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+DIEGO DE ALMAGRO,INCA DE ORO,INCA DE ORO,Caserío,292,116.9,217,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LOS BRONCES,INDETERMINADA,Indeterminada,56,33.4,200,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,MANTO DEL INDIO,BUENA ESPERANZA,Parcela-Hijuela,12,206.2,186,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INCAHUASI,INCAHUASI,Parcela-Hijuela,21,117.9,176,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,PLAYA LAS HUALTATAS,PLAYA LAS HUALTATAS,Asentamiento Pesquero,9,67.1,169,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,QUEBRADA VALPARAÍSO,QUEBRADA VALPARAÍSO,Parcela-Hijuela,83,2.7,167,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CASERÓN,LLANO LAS LIEBRES,Parcela-Hijuela,36,72.8,165,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,33,10.8,163,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CACHIYUYO,CACHIYUYO,Parcela-Hijuela,29,139.3,152,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,22,162.4,140,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,132,108.7,131,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,QUEBRADITA,INDETERMINADA,Indeterminada,23,48.2,111,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,ALTO DEL CARMEN,EL TORO,Caserío,9,0.2,96,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOTORAL,CALETA PAJONALES,Asentamiento Pesquero,35,71.6,93,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,71,57.5,91,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INDETERMINADA,INDETERMINADA,Indeterminada,19,102.7,90,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BAHÍA INGLESA,BAHÍA INGLESA,Caserío,215,3.5,88,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,QUEBRADA LA PLATA,Parcela-Hijuela,7,17.9,86,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE MARAÑÓN,INDETERMINADA,Indeterminada,10,19.9,86,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,VICUÑA MACKENNA,AGUA SALADA,Caserío,33,0.6,85,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,MARGARITA,INDETERMINADA,Indeterminada,204,67.6,83,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,QUEBRADITA,INDETERMINADA,Indeterminada,12,56.7,82,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,INCAHUASI,INCAHUASI,Caserío,164,13.0,80,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,EL CHURQUE,INDETERMINADA,Indeterminada,12,108.8,78,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,COLPE,Parcela-Hijuela,32,50.2,78,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CENTINELA,CENTINELA,Fundo-Estancia-Hacienda,64,1.2,72,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,BUENA ESPERANZA,BUENA ESPERANZA,Parcela-Hijuela,283,6.0,70,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,PIEDRA DE LA MONJA,PIEDRA DE LA MONJA,Asentamiento Pesquero,10,49.7,70,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,BODEGA,BODEGA NORTE,Parcela-Hijuela,150,133.5,65,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LA COMPAÑÍA,LA COMPAÑÍA,Parcela-Hijuela,1273,20.9,64,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,EL CALEUCHE,INDETERMINADA,Indeterminada,37,59.7,61,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,ESTACIÓN ROMERO,ESTACIÓN ROMERO,Veranada-Majada-Aguada,16,16.8,60,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,EL TRÁNSITO,Parcela-Hijuela,31,36.3,59,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,14,51.7,57,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,INDETERMINADA,INDETERMINADA,Indeterminada,78,51.8,52,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CUATRO PALOMA,CUATRO PALOMA SUR,Parcela-Hijuela,578,7.9,50,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CHAÑARAL DE ACEITUNO,INDETERMINADA,Indeterminada,23,32.9,49,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,QUEBRADITA,INDETERMINADA,Indeterminada,10,45.6,46,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CUESTA PAJONALES,INDETERMINADA,Indeterminada,13,80.2,45,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,SAN PEDRO,LOS PERALES,Parcela-Hijuela,60,87.2,45,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CARDONES,CARDONES,Caserío,14,6.2,44,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,7,14.1,43,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LA TOTORA,QUEBRADA MEMBRILLO,Caserío,94,11.2,41,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,TORRES DEL INCA,TORRES DEL INCA,Caserío,11,23.3,41,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,SAN JUAN,SAN JUAN ALTO,Caserío,44,3.6,41,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,POZO SECO,INDETERMINADA,Indeterminada,10,5.5,36,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,INDETERMINADA,INDETERMINADA,Indeterminada,6,24.6,36,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,15,12.2,32,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,PUNTA DE MARAÑÓN,PUNTA DE MARAÑÓN,Caserío,74,15.2,32,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,PUNTA ALCALDE,INDETERMINADA,Indeterminada,16,119.6,31,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,CALETA OBISPITO,Asentamiento Pesquero,53,25.8,29,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,POZO SECO,POZO SECO,Caserío,14,1.7,29,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,LA PÓLVORA ALTO,Parcela-Hijuela,34,18.4,25,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,SAN JUAN,INDETERMINADA,Indeterminada,5,23.2,25,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,PLAYA LAS LISAS,Caserío,7,40.5,25,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOTORAL,CALETA EL CHASCO,Caserío,9,58.1,22,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,TORRES DEL INCA,PUNTA SALINAS,Caserío,32,38.4,21,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,QUEBRADA VALPARAÍSO,QUEBRADA VALPARAÍSO,Caserío,49,1.9,19,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,QUEBRADA VALPARAÍSO,INDETERMINADA,Indeterminada,38,3.3,17,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CAVANCHA,INDETERMINADA,Indeterminada,289,3.2,15,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CUATRO PALOMA,CUATRO PALOMA SUR,Parcela-Hijuela,784,20.7,14,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,ESTACIÓN ROMERO,ESTACIÓN ROMERO,Caserío,168,4.1,14,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CHAMONATE,CHAMONATE ORIENTE,Parcela de Agrado,230,3.5,14,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LOS BRONCES,INDETERMINADA,Indeterminada,10,10.9,13,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,CONCHILLAS,CONCHILLAS,Caserío,34,14.8,13,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,INDETERMINADA,INDETERMINADA,Indeterminada,13,19.6,13,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LOS BRONCES,EL MOJADO,Asentamiento Pesquero,7,10.9,12,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BARRANQUILLA,INDETERMINADA,Indeterminada,60,24.2,11,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CAVANCHA,RENACER,Caserío,27,5.4,10,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,ESTACIÓN ROMERO,ESTACIÓN ROMERO SUR,Caserío,7,1.9,10,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,PIEDRAS NEGRAS,PIEDRAS NEGRAS,Asentamiento Pesquero,12,8.6,9,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,CALDERA,INDETERMINADA,Indeterminada,11,1.8,9,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOTORAL,INDETERMINADA,Indeterminada,12,32.7,7,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,LOS TOYOS,LOS TOYOS,Caserío,104,5.1,7,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,QUEBRADA PAIPOTE,YUPANKY DIAGUITA,Comunidad Indígena,44,14.9,7,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE MARAÑÓN,El FERROCARRIL,Caserío,19,11.6,7,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LAS TABLAS,QUEBRADA EL DIABLO,Parcela-Hijuela,12,12.3,7,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,PERALES SUR,Caserío,23,3.8,7,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,PIEDRA COLGADA,LOS ÁNGELES,Parcela-Hijuela,164,28.2,6,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,INDETERMINADA,Indeterminada,8,7.9,6,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BAHÍA INGLESA,LORETO,Caserío,179,8.2,5,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,TOTORAL,INDETERMINADA,Indeterminada,18,21.2,5,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,CALETA ANGOSTA,CALETA ANGOSTA,Asentamiento Pesquero,57,7.8,5,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,CALDERA,INDETERMINADA,Indeterminada,26,5.0,4,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LOS BRONCES,INDETERMINADA,Indeterminada,6,13.9,4,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,CHAÑARAL DE ACEITUNO,CALETA LOS BURROS,Asentamiento Pesquero,7,6.4,4,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,LOBO SECO,LOBO SECO,Asentamiento Pesquero,6,6.7,4,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE FERREIRA,PERALES VIEJOS,Parcela de Agrado,18,0.5,4,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,LOS TAMBOS,Caserío,80,2.1,4,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BAHÍA INGLESA,CALDERILLA,Caserío,169,1.5,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+TIERRA AMARILLA,HORNITOS,HORNITOS,Fundo-Estancia-Hacienda,8,3.3,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,CALETA ANGOSTA,AGUA PATIÑO,Asentamiento Pesquero,18,5.6,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE FERREIRA,SAN ANTONIO,Parcela-Hijuela,149,1.3,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,TRES PLAYITAS,TRES PLAYITAS,Caserío,27,10.9,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BAHÍA INGLESA,GARRA DE LEON,Caserío,8,2.0,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,CERRO ALEGRE,CERRO ALEGRE,Caserío,55,5.7,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,CALETA PUNTA LOBOS,INDETERMINADA,Indeterminada,30,5.0,3,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CAMARONES,CAMARONES,Caserío,38,6.5,2,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,LA VEGA,LA VEGA,Caserío,43,2.0,2,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,LAS TABLAS,LAS TABLAS,Caserío,106,3.8,2,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,PORTOFINO,LAS PISCINAS,Caserío,21,4.0,2,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,PUNTA LAS LISAS,Asentamiento Pesquero,14,1.2,2,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LA COMPAÑÍA,LA COMPAÑÍA,Caserío,228,0.2,2,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,EL CALEUCHE,CAMPO ESCUELA,Caserío,16,0.9,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CUATRO PALOMA,CUATRO PALOMA,Parcela-Hijuela,195,2.2,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,CHAMONATE,CHAMONATE,Parcela de Agrado,78,1.0,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,LOS MÉDANOS,LOS MÉDANOS,Caserío,15,14.2,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,PUNTA SALINAS,Caserío,6,4.5,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,QUEBRADA PAIPOTE,VILLA EL MIRADOR,Caserío,110,0.8,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,EL JILGUERO,EL JILGUERO,Caserío,42,1.0,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,EL CALEUCHE,HIPPIE,Caserío,144,4.2,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,TATARA,TATARA 2,Caserío,147,1.7,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LONGOMILLA,EL TELÉGRAFO,Parcela-Hijuela,19,0.5,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BAHÍA INGLESA,PUNTA ESTER,Caserío,13,0.4,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,PLAYA BLANCA,PLAYA BLANCA,Asentamiento Pesquero,9,3.2,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CHAÑARAL,LOS MÉDANOS,LAS POCITAS,Caserío,15,1.4,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+COPIAPÓ,SAN JUAN,VILLORRIO PIEDRA COLGADA,Caserío,196,0.2,1,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,TOTORALILLO,PUNTA OBISPITO,Asentamiento Pesquero,25,1.1,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+HUASCO,HUASCO BAJO,LO MARTINEZ,Caserío,32,4.4,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,VALLENAR,INDETERMINADA,Indeterminada,145,0.9,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+FREIRINA,NICOLASA,LA PÓLVORA,Caserío,38,0.4,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+CALDERA,BAHÍA INGLESA,INDETERMINADA,Indeterminada,8,0.9,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,CAVANCHA,CAVANCHA,Parcela de Agrado,21,0.0,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+ALTO DEL CARMEN,COMUNIDAD AGRÍCOLA HISTÓRICA LOS HUASCOALTINOS,CONAY,Caserío,9,0.3,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md
+VALLENAR,LLANOS DE FERREIRA,PERALES VIEJOS,Caserío,95,0.0,0,no,Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md

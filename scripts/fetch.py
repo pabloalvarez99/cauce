@@ -7,6 +7,7 @@ Files already present are never downloaded again.
     python3 scripts/fetch.py [dem census soil rain sonde flow sat ...]
 """
 
+import io
 import json
 import os
 import subprocess
@@ -16,6 +17,7 @@ from datetime import date, timedelta
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 DATA = Path(os.environ.get("CAUCE_DATA", Path(__file__).resolve().parent.parent / "raw-data"))
@@ -25,6 +27,8 @@ AGENT = {"User-Agent": "cauce-data/0.1"}
 BASINS = {
     "atacama": (-70.75, -28.6, -68.75, -25.6),
     "mataquito": (-72.25, -35.7, -70.25, -34.6),
+    # Test basin of HYPOTHESIS.md: elevation and rain only.
+    "itata": (-72.9, -37.5, -71.2, -36.5),
 }
 
 # The whole Atacama region, for the table of towns: elevation only.
@@ -96,7 +100,8 @@ def census():
 
 def soil():
     base = "/vsicurl/https://files.isric.org/soilgrids/latest/data"
-    for basin, (w, s, e, n) in BASINS.items():
+    for basin in ("atacama", "mataquito"):
+        w, s, e, n = BASINS[basin]
         for prop in ("sand", "clay", "soc", "bdod"):
             for depth in ("0-5cm", "5-15cm", "15-30cm"):
                 gdal(
@@ -144,8 +149,43 @@ RAIN["mataquito-2023-before"] = (
     "&models=era5")
 
 
+# CAMELS-CL gauge of the test basin: Itata at Balsa Nueva Aldea.
+ITATA_GAUGE = "8135002"
+
+
+def daily_discharge(gauge):
+    """{day: m3/s} from 2000 on, one CAMELS-CL gauge."""
+    with zipfile.ZipFile(DATA / "flow" / "2_CAMELScl_streamflow_m3s.zip") as z:
+        lines = io.TextIOWrapper(z.open(z.namelist()[0]))
+        column = [h.strip('"') for h in next(lines).rstrip("\n").split("\t")].index(gauge)
+        series = {}
+        for line in lines:
+            cells = [c.strip('"').strip() for c in line.rstrip("\n").split("\t")]
+            if cells[0] >= "2000" and cells[column] not in ("", "NA"):
+                series[date.fromisoformat(cells[0])] = float(cells[column])
+    return series
+
+
+def largest_floods(gauge, last="2017-12-31", count=8, apart=15):
+    """The largest daily means, at least `apart` days from each other, each as
+    (day, m3/s, m3/s six days before or None)."""
+    series = daily_discharge(gauge)
+    chosen = []
+    for day in sorted(series, key=lambda d: (-series[d], d)):
+        if day <= date.fromisoformat(last) and all(abs((day - c).days) >= apart for c in chosen):
+            chosen.append(day)
+        if len(chosen) == count:
+            break
+    return [(d, series[d], series.get(d - timedelta(6))) for d in chosen]
+
+
 def rain():
-    for name, (basin, start, end, api, hourly, extra) in RAIN.items():
+    flow()
+    windows = dict(RAIN)
+    for day, _, _ in largest_floods(ITATA_GAUGE):
+        windows[f"itata-{day}"] = ("itata", str(day - timedelta(6)), str(day + timedelta(1)),
+                                   "archive-api.open-meteo.com/v1/archive", "precipitation", "&models=era5")
+    for name, (basin, start, end, api, hourly, extra) in windows.items():
         points = grid_points(*BASINS[basin])
         for k in range(0, len(points), 40):
             chunk = points[k : k + 40]
@@ -180,6 +220,14 @@ SCENES = {
          "LC08_L2SP_001078_20150425_02_T1",
          "LE07_L2SP_001078_20150503_02_T1", "LE07_L2SP_001078_20150924_02_T1"],
         (-70.70, -26.45, -70.35, -26.20),
+        ("green", "red", "nir08", "swir16", "qa_pixel"),
+    ),
+    "copiapo-2015": (
+        "landsat-c2-l2",
+        ["LC08_L2SP_001079_20150220_02_T1", "LC08_L2SP_001079_20150409_02_T1",
+         "LC08_L2SP_001079_20150425_02_T1",
+         "LE07_L2SP_001079_20150503_02_T1", "LE07_L2SP_001079_20150924_02_T1"],
+        (-70.45, -27.46, -70.18, -27.30),
         ("green", "red", "nir08", "swir16", "qa_pixel"),
     ),
     "licanten-2023": (

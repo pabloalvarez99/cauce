@@ -9,6 +9,7 @@ cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
 cargo build --locked --workspace --lib --target wasm32-unknown-unknown
 python3 scripts/third_party.py --check
+python3 scripts/quebradas.py --check
 if [ -f web/package.json ]; then
   cd web
   npm ci --no-audit --no-fund

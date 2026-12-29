@@ -6,13 +6,13 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::Path;
 
-use cauce_basin::{Grid, closed_basins, drain};
+use cauce_basin::{Drainage, Grid, closed_basins, drain};
 
 use crate::io::{self, Result};
 use crate::{CLOSED_CELLS, CLOSED_DEPTH_M, Frame};
 
 /// The grid of `scripts/prepare.py` (`TOWNS_GRID`).
-const REGION: Frame = Frame {
+pub const REGION: Frame = Frame {
     nx: 3890,
     ny: 5556,
     cell: 90.0,
@@ -24,6 +24,11 @@ const CHANNEL_KM2: f64 = 10.0;
 /// Distances from the point of a block to the drainage line, m.
 const NEAR_M: [f64; 2] = [200.0, 500.0];
 const SENSITIVITY_KM2: [f64; 4] = [1.0, 10.0, 100.0, 1000.0];
+/// Last column of every row, so that a file opened on its own says what it is.
+/// No commas or quotes: it goes into the CSV as it is.
+const NOTE: &str = "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro \
+    y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level \
+    and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md";
 
 /// The largest catchment, km2, among the cells with their centre within
 /// `radius` of a point, and the cell that has it.
@@ -85,7 +90,8 @@ fn field(name: &str) -> String {
     }
 }
 
-pub fn build(work: &Path, out: &Path) -> Result<()> {
+/// The region's elevation, its drainage and how many closed basins it has.
+pub fn drainage(work: &Path) -> Result<(Grid<f64>, Drainage, usize)> {
     let n = REGION.nx * REGION.ny;
     let dem = Grid::new(REGION.nx, REGION.ny, io::f32s(&work.join("dem.bin"), n)?);
     let mut outlet: Vec<bool> = dem.data.iter().map(|&z| z <= 0.0).collect();
@@ -95,6 +101,12 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         outlet[k] = true;
     }
     let flow = drain(&dem, &outlet);
+    Ok((dem, flow, sinks.len()))
+}
+
+pub fn build(work: &Path, out: &Path) -> Result<()> {
+    let n = REGION.nx * REGION.ny;
+    let (dem, flow, sinks) = drainage(work)?;
     let cell_km2 = REGION.cell * REGION.cell / 1e6;
     let km2 = flow.accumulate(&vec![cell_km2; n]);
     // Catchments that reach the edge of the grid may be larger than computed.
@@ -138,7 +150,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     places.sort_by(|a, b| b.1.near[1].cmp(&a.1.near[1]).then_with(|| a.0.cmp(&b.0)));
     let mut csv = format!(
         "comuna,locality,place,category,people,people_within_{:.0}_m,people_within_{:.0}_m,\
-         largest_catchment_km2,catchment_cut_by_grid\n",
+         largest_catchment_km2,catchment_cut_by_grid,read_this\n",
         NEAR_M[0], NEAR_M[1]
     );
     for ([comuna, locality, name, category], p) in &places {
@@ -149,7 +161,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         };
         writeln!(
             csv,
-            "{},{},{},{},{},{},{},{largest},{}",
+            "{},{},{},{},{},{},{},{largest},{},{NOTE}",
             field(comuna),
             field(locality),
             field(name),
@@ -193,7 +205,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     });
     let mut csv = String::from(
         "comuna,locality,place,category,people,census_area_km2,largest_catchment_km2,\
-         catchment_cut_by_grid\n",
+         catchment_cut_by_grid,read_this\n",
     );
     for (row, found) in &areas {
         let (size, largest, cut) = match found {
@@ -206,7 +218,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         };
         writeln!(
             csv,
-            "{},{},{},{},{},{size},{largest},{cut}",
+            "{},{},{},{},{},{size},{largest},{cut},{NOTE}",
             field(&row[1]),
             field(&row[2]),
             field(&row[3]),
@@ -217,7 +229,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     fs::write(out.join("atacama-rural.csv"), csv)?;
     println!(
         "{} closed basins; {} places, {} rural areas",
-        sinks.len(),
+        sinks,
         places.len(),
         areas.len()
     );

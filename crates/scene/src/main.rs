@@ -2,6 +2,8 @@
 //! of the prepared directory picks the event.
 
 mod causes;
+mod footprint;
+mod hypothesis;
 mod io;
 mod licanten;
 mod observed;
@@ -153,11 +155,23 @@ fn main() -> Result<()> {
         };
         return score::run(&event, &frames);
     }
+    if args.peek().is_some_and(|a| a.as_os_str() == "footprint") {
+        let (Some(region), Some(work), Some(out)) = (args.nth(1), args.next(), args.next()) else {
+            return Err("usage: cauce-scene footprint <towns dir> <prepared dir> <out dir>".into());
+        };
+        return footprint::build(&region, &work, &out);
+    }
     if args.peek().is_some_and(|a| a.as_os_str() == "causes") {
         let Some(work) = args.nth(1) else {
             return Err("usage: cauce-scene causes <prepared licanten dir>".into());
         };
         return causes::run(&work);
+    }
+    if args.peek().is_some_and(|a| a.as_os_str() == "hypothesis") {
+        let Some(work) = args.nth(1) else {
+            return Err("usage: cauce-scene hypothesis <prepared itata dir>".into());
+        };
+        return hypothesis::run(&work);
     }
     if args.peek().is_some_and(|a| a.as_os_str() == "towns") {
         let (Some(work), Some(out)) = (args.nth(1), args.next()) else {
@@ -320,20 +334,23 @@ struct SceneInput<'a> {
 }
 
 /// Height of each basin cell above the channel it drains to.
-fn above_drainage(input: &SceneInput) -> Vec<f64> {
-    let channel_cells = CHANNEL_AREA_M2 / (BASIN.cell * BASIN.cell);
-    let n = input.dem.data.len();
+fn above_drainage(
+    frame: &Frame,
+    dem: &Grid<f64>,
+    flow: &cauce_basin::Drainage,
+    upstream: &[f64],
+) -> Vec<f64> {
+    let channel_cells = CHANNEL_AREA_M2 / (frame.cell * frame.cell);
+    let n = dem.data.len();
     let mut base = vec![0.0; n];
-    for &k in input.flow.order.iter().rev() {
+    for &k in flow.order.iter().rev() {
         let k = k as usize;
-        base[k] = match input.flow.down[k] {
-            Some(d) if input.upstream[k] < channel_cells => base[d as usize],
-            _ => input.dem.data[k],
+        base[k] = match flow.down[k] {
+            Some(d) if upstream[k] < channel_cells => base[d as usize],
+            _ => dem.data[k],
         };
     }
-    (0..n)
-        .map(|k| (input.dem.data[k] - base[k]).max(0.0))
-        .collect()
+    (0..n).map(|k| (dem.data[k] - base[k]).max(0.0)).collect()
 }
 
 /// Writes `terrain.u16` and `bed.f32`; returns their offset and scale, m.
@@ -451,7 +468,7 @@ fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
         input.upstream,
     )?;
 
-    let height = above_drainage(input);
+    let height = above_drainage(&BASIN, input.dem, input.flow, input.upstream);
     let scene_height: Vec<f64> = (0..cells)
         .map(|k| {
             let (e, north) = SCENE.centre(k);
