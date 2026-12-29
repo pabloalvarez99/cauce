@@ -137,7 +137,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
 }
 /* The sheet of one town, for a neighbours' board or a school: black on white, that
    town on the front, what to do and whom to follow on the back. */
-@page { margin: 10mm 12mm; }
+@page { margin: 8mm; }
 #poster { display: none; }
 
 @media print {
@@ -145,20 +145,21 @@ input[type="checkbox"] { accent-color: var(--ink); }
   body { font-size: 11pt; line-height: 1.35; padding: 0; max-width: none; }
   /* A town picked: the paper is its sheet for the door and nothing else, read at a metre. */
   body.town > :not(#poster) { display: none !important; }
-  /* One page tall: the words take what they need and the map what is left. */
+  /* One page tall: the words take what they need and the map what is left. Spacing is
+     tight so that a wider font still fits; no notice is shortened for it. */
   body.town #poster { display: flex; flex-direction: column; min-height: 99vh; }
   #poster > * { flex: none; }
   #poster h1 { font-size: 30pt; line-height: 1.05; margin: 0; }
-  #poster h2 { font-size: 19pt; line-height: 1.1; margin: 3mm 0 1mm; border-top: 2pt solid #000; padding-top: 2mm; }
-  #poster p { margin: 1mm 0; }
-  #poster .big-line { font-size: 18pt; line-height: 1.2; font-weight: 600; }
-  #poster figure:not([hidden]) { margin: 1mm 0; text-align: center; display: flex; flex-direction: column; flex: 1 1 0; min-height: 62mm; }
+  #poster h2 { font-size: 19pt; line-height: 1.05; margin: 1.5mm 0 0; border-top: 2pt solid #000; padding-top: 1mm; }
+  #poster p { margin: .5mm 0; }
+  #poster .big-line { font-size: 18pt; line-height: 1.08; font-weight: 600; }
+  #poster figure:not([hidden]) { margin: 0; text-align: center; display: flex; flex-direction: column; flex: 1 1 0; min-height: 62mm; }
   #poster canvas { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; border: 0; background: none; }
   #poster figcaption { font-size: 12pt; }
-  #poster ul { display: flex; justify-content: space-between; gap: 4mm; list-style: none; margin: 2mm 0 0; padding: 2mm 0 0; border-top: 2pt solid #000; }
+  #poster ul { display: flex; justify-content: space-between; gap: 4mm; list-style: none; margin: 1mm 0 0; padding: 1mm 0 0; border-top: 2pt solid #000; }
   #poster li { text-align: center; font-size: 14pt; flex: 1; }
   #poster li b { display: block; font-size: 42pt; line-height: 1; }
-  #poster .from { font-size: 10pt; }
-  #poster .limits { font-size: 13pt; line-height: 1.2; }
+  #poster .from { font-size: 10pt; line-height: 1.1; }
+  #poster .limits { font-size: 13pt; line-height: 1.1; }
   #poster .tiny { font-size: 6pt; line-height: 1.2; }
 }

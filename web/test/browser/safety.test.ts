@@ -1,7 +1,7 @@
 // The texts that protect people are on screen, in both languages, on a phone and on a
 // desktop, and no lower than what they warn about.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
 import { DIST, halfUnseen, withWater } from "./fixture.ts";
@@ -104,6 +104,23 @@ test("safety texts: a town picked, on screen", async (t) => {
   }
 });
 
+/** A wide font, as a @font-face named Wide: a sheet that fits with it fits with the narrower
+ * ones people have. Without one the test cannot say that, so it fails. */
+function wideFont(): string {
+  const matplotlib = (version: string) => `/usr/lib/python${version}/site-packages/matplotlib/mpl-data/fonts/ttf`;
+  const found = [
+    ["/usr/share/fonts/truetype/dejavu", "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"],
+    ["/usr/share/fonts/TTF", "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"],
+    [matplotlib("3.14"), "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"],
+    ["C:/Windows/Fonts", "verdana.ttf", "verdanab.ttf"],
+  ].find(([dir, ...files]) => files.every((f) => existsSync(`${dir}/${f}`)));
+  assert.ok(found, "no DejaVu Sans or Verdana on this machine");
+  const [dir, regular, bold] = found;
+  return [[regular, "100 500"], [bold, "600 900"]]
+    .map(([file, weight]) => `@font-face { font-family: Wide; font-weight: ${weight}; src: url(data:font/ttf;base64,${readFileSync(`${dir}/${file}`, "base64")}); }`)
+    .join("") + ":root { --sans: Wide !important; }";
+}
+
 test("the sheet for the door: every town fits one side and says what protects", async (t) => {
   const site = await serve(DIST);
   t.after(async () => {
@@ -111,6 +128,17 @@ test("the sheet for the door: every town fits one side and says what protects", 
     site.close();
   });
   await open(site.url, "desktop");
+  await browser.evaluate(`(async () => {
+    document.head.append(Object.assign(document.createElement("style"), { textContent: ${JSON.stringify(wideFont())} }));
+    await Promise.all([document.fonts.load("18pt Wide"), document.fonts.load("bold 18pt Wide")]);
+  })()`);
+  assert.equal(await browser.evaluate("[...document.fonts].filter((f) => f.family === 'Wide' && f.status === 'loaded').length"), 2);
+  // Paper in inches. Oficio is as wide as carta and taller, so it is checked by it too, but it
+  // is what many printers hold here.
+  const papers = [["carta", 8.5, 11], ["oficio", 8.5, 12.99], ["A4", 8.27, 11.69]] as const;
+  // The margins of style.css, in inches, do not count as room to spare.
+  const margins = 16 / 25.4;
+  const spilled: string[] = [];
   const pick = (region: string) =>
     browser.evaluate<string[]>(`(() => { const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change")); return [...document.getElementById("town").options].map((o) => o.value).filter(Boolean); })()`);
   for (const lang of ["es", "en"] as const) {
@@ -139,11 +167,17 @@ test("the sheet for the door: every town fits one side and says what protects", 
       assert.deepEqual(POSTER.filter((p) => !found.text.includes(((value.startsWith("none:") && p.none) || (region === "antofagasta" && p.official) || p)[lang])).map((p) => p.what), [], `${value}, ${lang}`);
       assert.deepEqual([found.numbers, found.small, found.map], [["131", "132", "133"], [], true], `${value}, ${lang}`);
       assert.doesNotMatch(found.text, TIMES);
-      const { data } = await browser.send("Page.printToPDF", { paperWidth: 8.27, paperHeight: 11 });
-      assert.equal(Buffer.from(data, "base64").toString("latin1").match(/\/Type\s*\/Page\b/g)!.length, 1, `one side: ${value}, ${lang}`);
+      // At least 8 % of the height stays free: one side even on paper that much shorter.
+      for (const [name, paperWidth, paperHeight] of papers) {
+        const shorter = paperHeight - 0.08 * (paperHeight - margins);
+        const { data } = await browser.send("Page.printToPDF", { paperWidth, paperHeight: shorter });
+        const sides = Buffer.from(data, "base64").toString("latin1").match(/\/Type\s*\/Page\b/g)!.length;
+        if (sides !== 1) spilled.push(`${value}, ${lang}, ${name}: ${sides} sides`);
+      }
       await browser.send("Emulation.setEmulatedMedia", { media: "" });
     }
   }
+  assert.deepEqual(spilled, [], `${spilled.length} sheets do not fit`);
 });
 
 test("a town says first how many official watercourses the map misses", async (t) => {
