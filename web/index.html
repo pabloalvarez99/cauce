@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Qué quebradas y ríos despiertan con la lluvia. Eventos pasados reconstruidos." />
+    <link rel="icon" href="data:," />
+    <title>cauce</title>
+  </head>
+  <body>
+    <header>
+      <p class="brand"><b>cauce</b> <span data-t="tagline">Qué quebradas y ríos despiertan con la lluvia</span></p>
+      <button id="lang" type="button">English</button>
+    </header>
+    <p class="warning">
+      <span data-t="past">Solo eventos pasados. Esto no es un aviso de peligro.</span>
+      <a href="https://senapred.cl/" data-t="official">En una emergencia sigue a SENAPRED</a>
+    </p>
+    <main>
+      <p id="status" role="status"></p>
+      <noscript>Esta página necesita JavaScript. En una emergencia sigue a SENAPRED: https://senapred.cl</noscript>
+      <article id="event" hidden>
+        <div class="when">
+          <h1 id="title"></h1>
+          <p id="clock"><span id="hour"></span> <span id="day"></span></p>
+        </div>
+        <figure>
+          <canvas id="chart" role="img"></canvas>
+          <figcaption>
+            <span class="key k1" data-t="shallow"></span>
+            <span class="key k2" data-t="deep"></span>
+            <span class="key k3" data-t="veryDeep"></span>
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <button id="play" type="button"></button>
+          <label class="grow"><span class="sr" data-t="time"></span>
+            <input id="time" type="range" min="0" value="0" step="1" /></label>
+        </div>
+        <section>
+          <h2 data-t="wakes"></h2>
+          <ul id="places"></ul>
+          <label class="rain"><span data-t="rain"></span> <output id="factor"></output>
+            <input id="rain" type="range" min="0.25" max="2" value="1" step="0.25" /></label>
+          <p id="changed" hidden data-t="changed"></p>
+        </section>
+        <section>
+          <h2 data-t="limits"></h2>
+          <p id="limits"></p>
+          <details>
+            <summary data-t="sources"></summary>
+            <p data-t="method"></p>
+            <ul id="sources"></ul>
+          </details>
+        </section>
+      </article>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
