@@ -10,7 +10,11 @@ export class Chart {
   private terrain: Float32Array;
   private canvas: HTMLCanvasElement;
 
-  constructor(canvas: HTMLCanvasElement, scene: Scene, terrain: Float32Array) {
+  private hatch = document.createElement("canvas");
+  private observed: Uint8Array | null;
+
+  constructor(canvas: HTMLCanvasElement, scene: Scene, terrain: Float32Array, observed: Uint8Array | null) {
+    this.observed = observed;
     this.canvas = canvas;
     this.scene = scene;
     this.terrain = terrain;
@@ -52,9 +56,48 @@ export class Chart {
       }
       g.stroke();
     }
+    // The coastline, where the terrain has sea.
+    g.lineWidth = 2 * ratio;
+    g.strokeStyle = style.getPropertyValue("--ink");
+    const coast = contour(this.terrain, nx, ny, 0.05);
+    g.beginPath();
+    for (let i = 0; i < coast.length; i += 4) {
+      g.moveTo((coast[i]! + 0.5) * s, (coast[i + 1]! + 0.5) * s);
+      g.lineTo((coast[i + 2]! + 0.5) * s, (coast[i + 3]! + 0.5) * s);
+    }
+    g.stroke();
+    this.drawHatch(width, height, ratio, style.getPropertyValue("--ink"));
   }
 
-  draw(classes: Uint8Array | undefined): void {
+  /** Diagonal ink lines over the observed cells, kept in their own layer. */
+  private drawHatch(width: number, height: number, ratio: number, ink: string): void {
+    this.hatch.width = width;
+    this.hatch.height = height;
+    if (!this.observed) return;
+    const { nx, ny } = this.scene.grid;
+    const mask = document.createElement("canvas");
+    mask.width = nx;
+    mask.height = ny;
+    const image = new ImageData(nx, ny);
+    this.observed.forEach((v, i) => {
+      if (v === 1) image.data[4 * i + 3] = 255;
+    });
+    mask.getContext("2d")!.putImageData(image, 0, 0);
+    const g = this.hatch.getContext("2d")!;
+    g.strokeStyle = ink;
+    g.lineWidth = ratio;
+    g.beginPath();
+    for (let x = -height; x < width; x += 4 * ratio) {
+      g.moveTo(x, height);
+      g.lineTo(x + height, 0);
+    }
+    g.stroke();
+    g.globalCompositeOperation = "destination-in";
+    g.imageSmoothingEnabled = false;
+    g.drawImage(mask, 0, 0, width, height);
+  }
+
+  draw(classes: Uint8Array | undefined, showObserved: boolean, sea: string): void {
     const style = getComputedStyle(this.canvas);
     const rgb = [1, 2, 3].map((k) => {
       const hex = style.getPropertyValue(`--water-${k}`).trim();
@@ -72,11 +115,22 @@ export class Chart {
     g.clearRect(0, 0, width, height);
     g.drawImage(this.water, 0, 0, width, height);
     g.drawImage(this.relief, 0, 0);
+    if (showObserved) g.drawImage(this.hatch, 0, 0);
 
     const s = width / this.scene.grid.nx;
     const size = Math.max(12, Math.round(width / 30));
     g.font = `italic ${size}px ${style.getPropertyValue("--serif")}`;
     g.lineJoin = "round";
+    // Name the sea where the western edge is under it.
+    const { nx, ny } = this.scene.grid;
+    for (let row = Math.floor(ny * 0.75); row > 0; row--) {
+      if (this.terrain[row * nx + Math.floor(nx / 25)]! <= 0) {
+        g.fillStyle = style.getPropertyValue("--soft");
+        g.textAlign = "left";
+        g.fillText(sea, size / 2, row * s);
+        break;
+      }
+    }
     for (const { name, col, row } of this.scene.places) {
       const x = (col + 0.5) * s;
       const y = (row + 0.5) * s;

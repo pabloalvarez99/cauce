@@ -14,6 +14,11 @@ const ids = existsSync(from)
 const index = ids.map((id) => {
   cpSync(join(from, id), join(to, id), { recursive: true });
   const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as { title: unknown };
-  return { id, title: scene.title };
+  // Rain factors computed ahead of time (scripts/frames.ts); none means the page computes.
+  const factors = readdirSync(join(from, id))
+    .flatMap((f) => /^frames-(\d+)\.bin$/.exec(f)?.[1] ?? [])
+    .map((percent) => Number(percent) / 100)
+    .sort((a, b) => a - b);
+  return { id, title: scene.title, factors };
 });
 writeFileSync(join(to, "index.json"), JSON.stringify(index));

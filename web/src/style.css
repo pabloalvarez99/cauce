@@ -62,6 +62,7 @@ figcaption { display: flex; gap: 1rem; font-size: .9rem; color: var(--soft); mar
 .k1::before { background: var(--water-1); }
 .k2::before { background: var(--water-2); }
 .k3::before { background: var(--water-3); }
+#seen { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; font-size: .9rem; }
 .controls { display: flex; gap: .75rem; align-items: center; margin-top: .6rem; }
 .controls button { min-width: 7.5rem; }
 .grow { flex: 1; }

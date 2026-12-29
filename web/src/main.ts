@@ -19,6 +19,8 @@ let frames: Extract<Message, { type: "frame" }>[] = [];
 let shown = 0;
 let timer: number | undefined;
 
+const rainFactor = () => (factors.length ? factors[Number(rainInput.value)]! : Number(rainInput.value));
+
 function render(): void {
   const s = strings[lang];
   document.documentElement.lang = lang === "es" ? "es-CL" : "en";
@@ -46,7 +48,7 @@ function render(): void {
   timeInput.setAttribute("aria-valuetext", `${$("hour").textContent}, ${$("day").textContent}`);
   $("limits").textContent = pick(scene.limits);
   canvas.setAttribute("aria-label", `${s.map}: ${pick(scene.title)}`);
-  const factor = Number(rainInput.value);
+  const factor = rainFactor();
   $("factor").textContent = factor === 1 ? s.asHappened : `× ${factor.toLocaleString(locale)}`;
   $("changed").hidden = factor === 1;
 
@@ -73,7 +75,7 @@ function render(): void {
       return li;
     }),
   );
-  chart?.draw(frame?.classes);
+  chart?.draw(frame?.classes, $<HTMLInputElement>("observed").checked, s.sea);
 }
 
 function show(index: number): void {
@@ -96,6 +98,8 @@ function play(): void {
   }, 90);
 }
 
+let factors: number[] = [];
+
 function run(id: string): void {
   const first = !scene;
   worker?.terminate();
@@ -111,7 +115,8 @@ function run(id: string): void {
       scene = data.scene;
       timeInput.max = String(data.frames - 1);
       $("event").hidden = false;
-      chart = new Chart(canvas, data.scene, data.terrain);
+      chart = new Chart(canvas, data.scene, data.terrain, data.observed);
+      $("seen").hidden = !data.observed;
     } else {
       frames.push(data);
       const done = frames.length === Number(timeInput.max) + 1;
@@ -126,7 +131,7 @@ function run(id: string): void {
     }
     render();
   };
-  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: Number(rainInput.value) } satisfies Load);
+  worker.postMessage({ id, base: new URL(base, location.href).href, rainFactor: rainFactor(), stored: factors.length > 0 } satisfies Load);
   render();
 }
 
@@ -134,14 +139,23 @@ async function start(): Promise<void> {
   let id = import.meta.env.DEV ? new URLSearchParams(location.search).get("event") : null;
   if (!id) {
     const response = await fetch(`${base}events/index.json`);
-    const index = (await response.json()) as { id: string }[];
+    const index = (await response.json()) as { id: string; factors: number[] }[];
     id = index[0]?.id ?? null;
+    factors = index[0]?.factors ?? [];
   }
   if (!id) {
     status = "none";
     return render();
   }
   const event = id;
+  if (factors.length) {
+    // The slider walks over the computed scenarios only.
+    rainInput.min = "0";
+    rainInput.max = String(factors.length - 1);
+    rainInput.step = "1";
+    rainInput.value = String(Math.max(0, factors.indexOf(1)));
+    $("rain-control").hidden = factors.length < 2;
+  }
   rainInput.addEventListener("change", () => {
     stop();
     run(event);
@@ -161,6 +175,7 @@ timeInput.addEventListener("input", () => {
   stop();
   show(Math.min(Number(timeInput.value), Math.max(0, frames.length - 1)));
 });
+$("observed").addEventListener("change", render);
 const repaint = () => {
   chart?.resize();
   render();

@@ -25,6 +25,8 @@ const es = {
   method:
     "Aguas someras en dos dimensiones sobre el relieve, calculadas en tu teléfono. No se envía ningún dato.",
   map: "Mapa del relieve y del agua",
+  observed: "Rayado: donde el satélite vio el suelo cambiado (barro) después",
+  sea: "mar",
   other: "English",
 };
 
@@ -51,6 +53,8 @@ const en: typeof es = {
   method:
     "Two-dimensional shallow water flow over the terrain, computed on your phone. Nothing is sent anywhere.",
   map: "Map of terrain and water",
+  observed: "Hatched: where the satellite saw the ground changed (mud) afterwards",
+  sea: "sea",
   other: "Español",
 };
 
