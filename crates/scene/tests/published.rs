@@ -225,3 +225,39 @@ fn every_emergency_number_has_an_official_source_and_a_date() {
     }
     assert!(["131", "132", "133"].iter().all(|n| numbers.contains(n)));
 }
+
+/// Hours from past floods may be read only inside the story of each flood: next
+/// to a list of towns they would suggest there is always a day to leave.
+#[test]
+fn past_arrival_times_stay_out_of_the_town_documents() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let read = |name: &str| fs::read_to_string(root.join(name)).unwrap();
+    let story = read("WARNING_TIME.md");
+    assert_eq!(
+        story
+            .matches("Así fue esa vez; otra vez puede ser mucho menos")
+            .count(),
+        2
+    );
+    for name in [
+        "README.md",
+        "QUEBRADAS.md",
+        "TOWNS.md",
+        "data/towns/atacama-places.csv",
+    ] {
+        let text = read(name);
+        for hours in [
+            "24 to 28",
+            "24 a 28",
+            "about 50",
+            "about 52",
+            "unas 52",
+            "Hours after",
+        ] {
+            assert!(!text.contains(hours), "{name}: {hours}");
+        }
+    }
+    for number in ["**131**", "**132**", "**133**", "consultados el 29-12-2026"] {
+        assert!(read("QUEBRADAS.md").contains(number), "{number}");
+    }
+}
