@@ -15,3 +15,7 @@ unsafe_code = "deny"
 [profile.release]
 lto = true
 codegen-units = 1
+
+# The solver tests run whole floods; unoptimised they take minutes.
+[profile.dev.package.cauce-shallow]
+opt-level = 2
