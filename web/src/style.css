@@ -63,6 +63,7 @@ button {
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 3px solid var(--water-2); outline-offset: 2px; }
 .warning { margin: .75rem 0; font-size: .95rem; }
+.short { margin: .5rem 0; font-weight: 600; }
 .failed { margin: .75rem 0; padding: .5rem .75rem; border: 2px solid var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .warning span { font-weight: 600; margin-right: .4rem; }
 h2, #title { font-weight: 600; font-size: 1.1rem; margin: 1.2rem 0 0; }
