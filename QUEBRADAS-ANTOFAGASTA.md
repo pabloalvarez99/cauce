@@ -8,7 +8,7 @@ Emergencias: **131** ambulancia (SAMU) · **132** Bomberos · **133** Carabinero
 
 Otras regiones: [Atacama](QUEBRADAS.md) · [Coquimbo](QUEBRADAS-COQUIMBO.md).
 
-## Cauces que esta lista no muestra
+### Cauces que esta lista no muestra
 
 **Aquí la mayoría de las líneas calculadas no está en el mapa oficial, y más de la
 mitad de sus cauces no aparece: no confíe en estas líneas.**

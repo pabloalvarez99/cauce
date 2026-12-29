@@ -60,7 +60,7 @@ def checked(prefix):
     small = sum(float(r["largest_catchment_km2"]) < 10 for r in read(f"{prefix}channel-missing.csv"))
     bad = 2 * match < match + extra and 2 * missing > covered + missing
     return [
-        "## Cauces que esta lista no muestra",
+        "### Cauces que esta lista no muestra",
         "",
         *(["**Aquí la mayoría de las líneas calculadas no está en el mapa oficial, y más de la",
            "mitad de sus cauces no aparece: no confíe en estas líneas.**", ""] if bad else []),

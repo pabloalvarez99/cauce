@@ -8,7 +8,7 @@ Emergencias: **131** ambulancia (SAMU) · **132** Bomberos · **133** Carabinero
 
 Otras regiones: [Atacama](QUEBRADAS.md) · [Antofagasta](QUEBRADAS-ANTOFAGASTA.md).
 
-## Cauces que esta lista no muestra
+### Cauces que esta lista no muestra
 
 - **En COQUIMBO faltan 3 de 4 cauces del mapa oficial.**
 - **En LA SERENA faltan 3 de 5 cauces del mapa oficial.**

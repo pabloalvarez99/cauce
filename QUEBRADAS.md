@@ -8,7 +8,7 @@ Emergencias: **131** ambulancia (SAMU) · **132** Bomberos · **133** Carabinero
 
 Otras regiones: [Antofagasta](QUEBRADAS-ANTOFAGASTA.md) · [Coquimbo](QUEBRADAS-COQUIMBO.md).
 
-## Cauces que esta lista no muestra
+### Cauces que esta lista no muestra
 
 - **En CHAÑARAL falta 1 de 3 cauces del mapa oficial.**
 - **En TIERRA AMARILLA faltan 2 de 2 cauces del mapa oficial.**
