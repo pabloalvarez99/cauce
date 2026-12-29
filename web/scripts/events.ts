@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { publishable, type Packed } from "../src/range.ts";
-import { fingerprint } from "./inputs.ts";
+import { fingerprint, scoreSha } from "./inputs.ts";
 
 const from = join(import.meta.dirname, "../../data/events");
 const to = join(import.meta.dirname, "../public/events");
@@ -29,8 +29,11 @@ const packed = (id: string): Packed[] => {
   const now = fingerprint(join(from, id));
   return factorsOf(id).map((factor) => {
     const file = join(from, id, `frames-${Math.round(factor * 100)}.json`);
-    const json = JSON.parse(readFileSync(file, "utf8")) as Packed & { made_from?: string };
+    const json = JSON.parse(readFileSync(file, "utf8")) as Packed & { made_from?: string; scored_with?: string };
     if (json.made_from !== now) throw new Error(`${id}: frames of factor ${factor} are stale; recompute them`);
+    if (json.score && json.scored_with !== scoreSha(join(from, id))) {
+      throw new Error(`${id}: the score of factor ${factor} is stale; pack the frames again`);
+    }
     return json;
   });
 };

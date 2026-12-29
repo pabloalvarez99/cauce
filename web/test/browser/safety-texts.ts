@@ -1,0 +1,119 @@
+// Every text on the page that protects people, in one place. Written out here on
+// purpose, not imported from the page: deleting or rewording one there must fail.
+// `above` is what the text warns about; the text may not start lower than it.
+// `when` says which page shows it: without computed water, with it, or both.
+
+export interface Safety {
+  what: string;
+  es: string;
+  en: string;
+  above: string;
+  href?: { es: string; en: string };
+  when?: "dry" | "water";
+}
+
+const both = (url: string) => ({ es: url, en: url });
+
+export const SAFETY: Safety[] = [
+  {
+    what: "what it does not do",
+    es: "Solo eventos pasados. Esto no es un aviso de peligro.",
+    en: "Past events only. This is not a hazard warning.",
+    above: "#event",
+  },
+  {
+    what: "who to follow",
+    es: "En una emergencia sigue a SENAPRED",
+    en: "In an emergency follow SENAPRED (Chile's disaster agency)",
+    above: "#event",
+    href: both("https://senapred.cl/"),
+  },
+  {
+    what: "not validated",
+    es: "El cálculo se quedó cuatro veces corto: para Licantén, junio de 2023, dio un máximo de 1.241 m³/s y se registraron al menos 5.300. No sirve para decidir en ríos grandes.",
+    en: "The computation fell four times short: for Licantén, June 2023, it gave a peak of 1,241 m³/s and at least 5,300 were recorded. It is no good for deciding on large rivers.",
+    above: "#event",
+  },
+  {
+    what: "the limits of this event",
+    es: "Reconstrucción, no un aviso. El agua que entra por el río es supuesta y no se sabe cuánto error tiene: ni el máximo ni la hora están comprobados. Que el mapa no muestre agua o barro en un lugar no significa que sea seguro.",
+    en: "A reconstruction, not a warning. The water coming down the river is assumed and its error is unknown: neither the peak nor the timing has been checked. A place showing no water or mud on the map is not thereby safe.",
+    above: "#chart",
+  },
+  {
+    what: "no water computed",
+    es: "Todavía no hay agua calculada que mostrar",
+    en: "There is no computed water to show yet",
+    above: "#chart",
+    when: "dry",
+  },
+  {
+    what: "estimated inflow, before there is water",
+    es: "caudal estimado, no medido",
+    en: "estimated inflow, not measured",
+    above: "#chart",
+    when: "dry",
+  },
+  {
+    what: "estimated inflow",
+    es: "caudal estimado, no medido",
+    en: "Estimated inflow, not measured",
+    above: "#chart",
+    when: "water",
+  },
+  {
+    what: "no data is not no mud",
+    es: "Punteado: el satélite no pudo evaluar ahí. No significa que no hubo barro",
+    en: "Dotted: the satellite could not evaluate there. It does not mean there was no mud",
+    above: "#chart",
+  },
+  {
+    what: "not reached is not safe",
+    es: "Que el cálculo no llegue a un lugar no significa que el agua no haya llegado.",
+    en: "If the calculation does not reach a place, that does not mean the water did not.",
+    above: "#places",
+  },
+  {
+    what: "the channel is an example",
+    es: "canal de prueba de 100 m, no es un lugar real",
+    en: "a 100 m test channel, not a real place",
+    above: "#dam",
+  },
+  {
+    what: "the channel does not prove a valley",
+    es: "Acertar aquí no basta para confiar en un valle real",
+    en: "Being right here is not enough to trust a real valley",
+    above: "#dam",
+  },
+  {
+    what: "way to the advice",
+    es: "Qué hacer si vives junto a una quebrada",
+    en: "What to do if you live next to a ravine",
+    above: "#event",
+    href: both("#ravine"),
+  },
+  {
+    what: "stay informed",
+    es: "Mantente informado sobre las condiciones de tiempo en www.meteochile.gob.cl y de alertas vigentes en www.senapred.cl",
+    en: "Stay informed about weather forecasts and active alerts.",
+    above: "#ravine ul",
+  },
+  { what: "weather office", es: "www.meteochile.gob.cl", en: "www.meteochile.gob.cl", above: "#ravine ul", href: both("https://www.meteochile.gob.cl") },
+  { what: "alerts", es: "www.senapred.cl", en: "www.senapred.cl", above: "#ravine ul", href: both("https://www.senapred.cl") },
+  {
+    what: "whose advice it is",
+    es: "Son las recomendaciones de SENAPRED",
+    en: "These are the recommendations of SENAPRED",
+    above: "#ravine ul",
+  },
+  {
+    what: "where the advice comes from",
+    es: "Ver la página de SENAPRED sobre aluviones",
+    en: "See SENAPRED's leaflet on mudslides",
+    above: "#dam",
+    href: {
+      es: "https://senapred.cl/aluviones/",
+      en: "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/8861/04_get_ready_with_senapred_mudslides_eng.pdf",
+    },
+  },
+];

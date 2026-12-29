@@ -17,7 +17,7 @@ const es = {
   play: "Reproducir",
   pause: "Pausar",
   time: "Hora",
-  redoing: "El cálculo del agua se está rehaciendo: la versión anterior tenía un error. Quedan el relieve y la huella del satélite.",
+  redoing: "Todavía no hay agua calculada que mostrar: se está rehaciendo porque la versión anterior tenía un error. Cuando esté, saldrá de un caudal estimado, no medido. Quedan el relieve y la huella del satélite.",
   partial: "Cálculo sin terminar: el agua está calculada solo hasta las {} del primer día.",
   wakes: "Cuándo llega el agua",
   dry: "el cálculo no llega aquí",
@@ -39,7 +39,6 @@ const es = {
   verdict: "Con caudal × {}",
   weWin: "el cálculo le gana a mirar solo la altura",
   simpleWins: "gana el método simple: mirar solo la altura",
-  limits: "Qué tan fiable es",
   sources: "Fuentes y cómo se calcula",
   method:
     "Flujo de aguas someras en dos dimensiones sobre el terreno, calculado de antemano con el motor de cauce; tu teléfono solo lo reproduce. No se envía nada sobre ti.",
@@ -58,8 +57,9 @@ const es = {
   differs: "Se aparta {} de la solución exacta.",
   damImage: "Corte del canal: el agua calculada y la solución exacta",
   damWhy: "Cómo se comprueba",
+  damEnough: "Acertar aquí no basta para confiar en un valle real: allí pesan el relieve, el roce y la lluvia.",
   damMethod:
-    "En un canal plano y sin roce, este problema tiene solución exacta: Ritter (1892) si río abajo está seco y Stoker (1957) si hay agua. La página corre el mismo motor de los mapas con 200 celdas y mide la diferencia media de altura en todo el canal, incluida el agua que aún no se mueve; donde se mueve, la diferencia es mayor. La altura está exagerada en el dibujo. Acertar aquí no basta para confiar en un valle real: allí pesan el relieve, el roce y la lluvia.",
+    "En un canal plano y sin roce, este problema tiene solución exacta: Ritter (1892) si río abajo está seco y Stoker (1957) si hay agua. La página corre el mismo motor de los mapas con 200 celdas y mide la diferencia media de altura en todo el canal, incluida el agua que aún no se mueve; donde se mueve, la diferencia es mayor. La altura está exagerada en el dibujo.",
   // Copied from https://senapred.cl/aluviones/ (consulted 2026-12-28). No advice of ours goes here.
   toRavine: "Qué hacer si vives junto a una quebrada",
   ravineFrom: "Son las recomendaciones de SENAPRED, copiadas de su página (consultada el 28 de diciembre de 2026). cauce no agrega ninguna.",
@@ -102,7 +102,7 @@ const en: typeof es = {
   play: "Play",
   pause: "Pause",
   time: "Time",
-  redoing: "The water is being recomputed: the previous version had an error. The terrain and the satellite footprint remain.",
+  redoing: "There is no computed water to show yet: it is being recomputed because the previous version had an error. When ready it will come from an estimated inflow, not measured. The terrain and the satellite footprint remain.",
   partial: "Unfinished calculation: water is computed only until {} on the first day.",
   wakes: "When the water arrives",
   dry: "not reached by the calculation",
@@ -124,7 +124,6 @@ const en: typeof es = {
   verdict: "Inflow × {}",
   weWin: "the computation beats looking at height alone",
   simpleWins: "the simple method wins: looking at height alone",
-  limits: "How far to trust this",
   sources: "Sources and method",
   method:
     "Two-dimensional shallow water flow over the terrain, computed beforehand with the cauce solver; your phone only plays it. Nothing about you is sent anywhere.",
@@ -143,8 +142,9 @@ const en: typeof es = {
   differs: "{} away from the exact solution.",
   damImage: "Side view of the channel: computed water and exact solution",
   damWhy: "How it is checked",
+  damEnough: "Being right here is not enough to trust a real valley, where terrain, friction and rain matter.",
   damMethod:
-    "On a flat channel without friction this problem has an exact solution: Ritter (1892) when the bed downstream is dry, Stoker (1957) when it holds water. The page runs the same solver as the maps with 200 cells and measures the mean difference in depth over the whole channel, including water that has not moved yet; where it moves the difference is larger. Heights are exaggerated in the drawing. Being right here is not enough to trust a real valley, where terrain, friction and rain matter.",
+    "On a flat channel without friction this problem has an exact solution: Ritter (1892) when the bed downstream is dry, Stoker (1957) when it holds water. The page runs the same solver as the maps with 200 cells and measures the mean difference in depth over the whole channel, including water that has not moved yet; where it moves the difference is larger. Heights are exaggerated in the drawing.",
   // From SENAPRED's English leaflet.
   toRavine: "What to do if you live next to a ravine",
   ravineFrom: "These are the recommendations of SENAPRED, Chile's disaster agency (consulted on 28 December 2026). cauce adds none.",

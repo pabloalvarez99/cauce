@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { fingerprint } from "../scripts/inputs.ts";
+import { fingerprint, scoreSha } from "../scripts/inputs.ts";
 
 test("the fingerprint follows the physics and the engine, and ignores the words", () => {
   const root = mkdtempSync(join(tmpdir(), "cauce-inputs-"));
@@ -28,5 +28,12 @@ test("the fingerprint follows the physics and the engine, and ignores the words"
   write("crates/shallow/src/solver.rs", "one");
   mkdirSync(join(root, "crates/mesh/src"), { recursive: true });
   assert.ok(changes("crates/mesh/src/lib.rs", ""));
+  // A stored score also goes stale with the footprint, the height grid or the scorer.
+  mkdirSync(join(root, "crates/scene/src"), { recursive: true });
+  for (const path of ["observed.u8", "height.u16", "crates/scene/src/score.rs"]) {
+    const scored = scoreSha(root, root);
+    write(path, "new");
+    assert.notEqual(scoreSha(root, root), scored, path);
+  }
   rmSync(root, { recursive: true });
 });

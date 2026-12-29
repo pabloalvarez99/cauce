@@ -13,7 +13,15 @@ const timeInput = $<HTMLInputElement>("time");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
 
-let lang: Lang = navigator.language.startsWith("en") ? "en" : "es";
+// The chosen language stays on this phone and goes nowhere. Storage can be refused.
+const remembered = (): string | null => {
+  try {
+    return localStorage.getItem("cauce-lang");
+  } catch {
+    return null;
+  }
+};
+let lang: Lang = (remembered() ?? navigator.language).startsWith("en") ? "en" : "es";
 let status: keyof (typeof strings)[Lang] | null = "loading";
 let worker: Worker | undefined;
 let scene: Scene | undefined;
@@ -110,8 +118,10 @@ function render(): void {
       return li;
     },
   );
-  // Only events whose inflow nobody measured are published so far.
-  $("estimated").textContent = `${s.estimated} ${last < 0 ? "" : s.scenarios}`;
+  // Only events whose inflow nobody measured are published so far. With no water on
+  // screen, the notice above says it instead: one message, not two.
+  $("estimated").hidden = last < 0;
+  setText($("estimated"), `${s.estimated} ${s.scenarios}`);
   $("compare").hidden = !scores.length;
   const share = (x: number) => Math.round(100 * x).toLocaleString(locale);
   const sentence = (name: string, x: Comparison["model"]) =>
@@ -220,6 +230,11 @@ async function start(): Promise<void> {
 const renderDam = setupDam(() => lang);
 $("lang").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";
+  try {
+    localStorage.setItem("cauce-lang", lang);
+  } catch {
+    // Not remembered; the page works the same.
+  }
   render();
   renderDam();
 });
