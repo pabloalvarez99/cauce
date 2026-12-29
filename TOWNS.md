@@ -17,6 +17,15 @@ emergency, follow [SENAPRED](https://senapred.cl/) and your municipality.
   populated rural census areas. These are too large to say where people live in
   them; the table only says how large a catchment crosses each.
 
+The last column of each file, `read_this`, says in Spanish and English that it
+is not a hazard level, for whoever opens the file on its own.
+
+[QUEBRADAS.md](QUEBRADAS.md) is the same list of places in Spanish, with links
+to the SERNAGEOMIN maps and reports listed in
+[`data/towns/studies.csv`](data/towns/studies.csv). Those rows were gathered by
+searching the SERNAGEOMIN library catalogue on 2026-12-29; the list may be
+incomplete.
+
 `cauce-scene towns` prints the totals below.
 
 | People in city, town and village blocks (270,103) within 500 m of a line draining at least | |

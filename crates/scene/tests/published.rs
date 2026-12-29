@@ -118,3 +118,32 @@ fn town_table_matches_known_places() {
         assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
     }
 }
+
+/// Each of these files may be downloaded and opened on its own.
+#[test]
+fn every_town_row_says_it_is_not_a_hazard_level() {
+    for file in ["atacama-places.csv", "atacama-rural.csv"] {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
+        let csv = fs::read_to_string(path.join(file)).unwrap();
+        let mut lines = csv.lines();
+        assert!(lines.next().unwrap().ends_with(",read_this"), "{file}");
+        assert!(
+            lines.all(|l| l.contains("no es nivel de peligro") && l.contains("not a hazard level")),
+            "{file}"
+        );
+    }
+}
+
+/// The counts of the Copiapó footprint are the ones DATA.md states.
+#[test]
+fn copiapo_footprint_is_the_documented_one() {
+    let dir =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/events/atacama-2015-copiapo");
+    let seen = fs::read(dir.join("observed.u8")).unwrap();
+    let count = |v: u8| seen.iter().filter(|&&m| m == v).count();
+    assert_eq!((count(1), count(0), count(255)), (5_173, 69_108, 75_719));
+    assert_eq!(
+        fs::read(dir.join("height.u16")).unwrap().len(),
+        2 * seen.len()
+    );
+}
