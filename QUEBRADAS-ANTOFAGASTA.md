@@ -9,28 +9,29 @@ Emergencias: **131** ambulancia (SAMU) · **132** Bomberos · **133** Carabinero
 Otras regiones: [Atacama](QUEBRADAS.md) · [Coquimbo](QUEBRADAS-COQUIMBO.md).
 
 **Aquí no publicamos nuestras líneas: fallan demasiado.** Frente a la red oficial,
-en 14 poblados el cálculo encontraba 11 de 23 cauces (se le escapaban 12) y 17 de sus
-tramos no estaban en ella. Para saber por dónde hay un cauce, mire la
+en 14 poblados, con 10 km² de cuenca encontraban 11 de 23 cauces; con 1 km²,
+19 de 23, pero con 48 tramos que no están en ese mapa. Para saber por dónde hay un cauce, mire la
 [red hidrográfica de la Biblioteca del Congreso Nacional](https://www.bcn.cl/siit/mapas_vectoriales)
-(de carácter referencial). Un cauce que no está en ningún mapa puede existir igual.
+(referencial: puede faltar un cauce o estar corrido). Un cauce que no está en ningún
+mapa puede existir igual.
 No es un mapa de riesgo. En una emergencia manda [SENAPRED](https://senapred.cl/).
 
-| Poblado (comuna) | Nuestro cálculo frente al mapa oficial | Habitantes |
-|---|---|---:|
-| ANTOFAGASTA (ANTOFAGASTA) | encontramos 4 de 5 | 387,247 |
-| CALAMA (CALAMA) | encontramos 0 de 1 | 154,389 |
-| TOCOPILLA (TOCOPILLA) | encontramos 2 de 8 | 23,765 |
-| MEJILLONES (MEJILLONES) | el mapa oficial no dibuja ninguno aquí | 13,104 |
-| TALTAL (TALTAL) | encontramos 1 de 2 | 11,120 |
-| SAN PEDRO DE ATACAMA (SAN PEDRO DE ATACAMA) | encontramos 1 de 2 | 5,248 |
-| MARÍA ELENA (MARÍA ELENA) | el mapa oficial no dibuja ninguno aquí | 4,483 |
-| VILLA PAMPA VERDE (CALAMA) | el mapa oficial no dibuja ninguno aquí | 2,493 |
-| CERRO MORENO (ANTOFAGASTA) | el mapa oficial no dibuja ninguno aquí | 1,231 |
-| BAQUEDANO (SIERRA GORDA) | encontramos 1 de 1 | 869 |
-| TOCONAO (SAN PEDRO DE ATACAMA) | encontramos 0 de 1 | 786 |
-| COLOSO (ANTOFAGASTA) | encontramos 1 de 1 | 554 |
-| SIERRA GORDA (SIERRA GORDA) | encontramos 0 de 1 | 508 |
-| QUEBRADA SECA (CALAMA) | encontramos 1 de 1 | 383 |
+| Poblado (comuna) | Cauce del mapa oficial a 500 m o menos | Nuestro cálculo frente a ese mapa | Habitantes |
+|---|---|---|---:|
+| ANTOFAGASTA (ANTOFAGASTA) | sí | encontramos 5 de 5 | 387,247 |
+| CALAMA (CALAMA) | sí | encontramos 1 de 1 | 154,389 |
+| TOCOPILLA (TOCOPILLA) | sí | encontramos 5 de 8 | 23,765 |
+| MEJILLONES (MEJILLONES) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 13,104 |
+| TALTAL (TALTAL) | sí | encontramos 1 de 2 | 11,120 |
+| SAN PEDRO DE ATACAMA (SAN PEDRO DE ATACAMA) | sí | encontramos 2 de 2 | 5,248 |
+| MARÍA ELENA (MARÍA ELENA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 4,483 |
+| VILLA PAMPA VERDE (CALAMA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 2,493 |
+| CERRO MORENO (ANTOFAGASTA) | no encontramos uno, y eso no significa que estés a salvo | el mapa oficial no dibuja ninguno aquí | 1,231 |
+| BAQUEDANO (SIERRA GORDA) | sí | encontramos 1 de 1 | 869 |
+| TOCONAO (SAN PEDRO DE ATACAMA) | sí | encontramos 1 de 1 | 786 |
+| COLOSO (ANTOFAGASTA) | sí | encontramos 1 de 1 | 554 |
+| SIERRA GORDA (SIERRA GORDA) | sí | encontramos 1 de 1 | 508 |
+| QUEBRADA SECA (CALAMA) | sí | encontramos 1 de 1 | 383 |
 
 ## Fuentes
 

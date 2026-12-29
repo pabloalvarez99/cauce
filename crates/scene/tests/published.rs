@@ -120,19 +120,21 @@ fn town_tables_match_known_places() {
             .collect();
         let people = |r: &[&str], i: usize| r[i].parse::<u32>().unwrap();
         assert_eq!(rows.iter().map(|r| people(r, 4)).sum::<u32>(), total);
-        // Antofagasta publishes no distances to computed lines.
-        if region == "antofagasta" {
-            assert!(csv.starts_with("comuna,locality,place,category,people,read_this\n"));
-            continue;
-        }
         assert!(
             rows.iter()
                 .all(|r| { people(r, 5) <= people(r, 6) && people(r, 6) <= people(r, 4) })
         );
+        // A place with no line of either layer has nobody counted near one.
+        assert!(rows.iter().all(|r| r[7].is_empty() == (people(r, 6) == 0)));
+        // Antofagasta publishes no computed lines and nothing measured from them.
+        if region == "antofagasta" {
+            assert!(!csv.contains("largest_catchment") && !csv.contains(",computed,"));
+            assert!(rows.iter().all(|r| ["", "official"].contains(&r[7])));
+        }
         for name in on_rivers {
             let row = rows.iter().find(|r| r[2] == *name).unwrap();
-            assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
-            assert_eq!(row[8], "no", "{name}: {row:?}");
+            assert!(row[9].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
+            assert_eq!(row[10], "no", "{name}: {row:?}");
         }
     }
 }
@@ -233,13 +235,15 @@ fn town_maps_agree_with_the_table() {
             (2 * nx * ny, nx * ny),
             "{dir:?}"
         );
+        // The lines of both layers; Antofagasta has only the official one.
+        let mut near = official.clone();
         if dir.parent().unwrap().ends_with("maps-antofagasta") {
             assert!(!dir.join("lines.u8").exists(), "{dir:?}");
-            maps += 1;
-            continue;
+        } else {
+            let lines = read("lines.u8");
+            assert_eq!(lines.len(), nx * ny, "{dir:?}");
+            near.iter_mut().zip(lines).for_each(|(a, b)| *a |= b);
         }
-        let lines = read("lines.u8");
-        assert_eq!(lines.len(), nx * ny, "{dir:?}");
         // Distance in cells from the closest block to the closest line cell.
         let cells = |v: &[u8]| -> Vec<(f64, f64)> {
             (0..v.len())
@@ -247,7 +251,7 @@ fn town_maps_agree_with_the_table() {
                 .map(|k| ((k % nx) as f64, (k / nx) as f64))
                 .collect()
         };
-        let line = cells(&lines);
+        let line = cells(&near);
         let closest = cells(&blocks)
             .iter()
             .flat_map(|b| line.iter().map(move |l| (b.0 - l.0).hypot(b.1 - l.1)))
@@ -328,4 +332,36 @@ fn past_arrival_times_stay_out_of_the_town_documents() {
     for number in ["**131**", "**132**", "**133**", "consultados el 29-12-2026"] {
         assert!(read("QUEBRADAS.md").contains(number), "{number}");
     }
+}
+
+/// No place may be said to have no watercourse near when the official network
+/// has one within 500 m of it.
+#[test]
+fn no_place_is_told_none_where_the_official_map_has_one() {
+    let towns = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
+    let mut checked = 0;
+    for (prefix, region) in [
+        ("", "atacama"),
+        ("antofagasta-", "antofagasta"),
+        ("coquimbo-", "coquimbo"),
+    ] {
+        let read = |name: String| fs::read_to_string(towns.join(name)).unwrap();
+        let places = read(format!("{region}-places.csv"));
+        let head: Vec<_> = places.lines().next().unwrap().split(',').collect();
+        let at = |name: &str| head.iter().position(|&h| h == name).unwrap();
+        let (within, line) = (at("people_within_500_m"), at("nearest_line"));
+        for seen in read(format!("{prefix}channel-all.csv")).lines().skip(1) {
+            let seen: Vec<_> = seen.split(',').collect();
+            let row: Vec<_> = places
+                .lines()
+                .map(|l| l.split(',').collect::<Vec<_>>())
+                .find(|r| r[..3] == seen[..3])
+                .unwrap();
+            if seen[3] != "0" {
+                assert!(row[within] != "0" && !row[line].is_empty(), "{row:?}");
+            }
+            checked += 1;
+        }
+    }
+    assert_eq!(checked, 151);
 }

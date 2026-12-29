@@ -1,5 +1,5 @@
 // The map of one town: relief in fine lines, the official river network as a solid
-// thick line, our computed drainage line as a hollow one, the census blocks as small squares. Always black on nothing: CSS inverts it
+// thick line, our computed drainage line as a thinner dotted one, the census blocks as small squares. Always black on nothing: CSS inverts it
 // on a dark screen, and paper gets it as it is.
 import { contour, interval } from "./contours.ts";
 
@@ -45,6 +45,16 @@ export function channel(lines: Uint8Array, nx: number, ny: number): number[] {
   return out;
 }
 
+/** Cells of the line, at least `gap` cells apart: where the dots go. */
+export function dots(lines: Uint8Array, nx: number, gap: number): [number, number][] {
+  const out: [number, number][] = [];
+  lines.forEach((v, i) => {
+    const [x, y] = [i % nx, Math.floor(i / nx)];
+    if (v === 1 && out.every(([a, b]) => Math.hypot(a - x, b - y) >= gap)) out.push([x, y]);
+  });
+  return out;
+}
+
 export function drawTown(canvas: HTMLCanvasElement, meta: TownMeta, grids: TownGrids): void {
   const { nx, ny } = meta;
   const s = Math.max(4, Math.round(1200 / Math.max(nx, ny)));
@@ -76,13 +86,21 @@ export function drawTown(canvas: HTMLCanvasElement, meta: TownMeta, grids: TownG
   // The coast, where the terrain reaches the sea.
   stroke(contour(grids.terrain, nx, ny, 0.05), 3);
   const thick = Math.max(10, s * 0.9);
-  // Ours is only a complement: two thin rails, drawn first so the official line covers it.
-  const computed = channel(grids.lines, nx, ny);
-  stroke(computed, thick);
-  g.globalCompositeOperation = "destination-out";
-  stroke(computed, thick * 0.5);
-  g.globalCompositeOperation = "source-over";
+  // Ours is only a complement: thinner and dotted, drawn first so the official line covers it.
+  const radius = thick * 0.28;
+  for (const [x, y] of dots(grids.lines, nx, (thick * 1.1) / s)) {
+    g.beginPath();
+    g.arc((x + 0.5) * s, (y + 0.5) * s, radius, 0, 2 * Math.PI);
+    g.fill();
+  }
   stroke(channel(grids.official, nx, ny), thick);
+  // A cell with no neighbour has no segment to draw it.
+  grids.official.forEach((v, i) => {
+    if (v !== 1) return;
+    g.beginPath();
+    g.arc(((i % nx) + 0.5) * s, (Math.floor(i / nx) + 0.5) * s, thick / 2, 0, 2 * Math.PI);
+    g.fill();
+  });
   g.lineWidth = 2;
   grids.blocks.forEach((b, i) => {
     if (b) g.strokeRect((i % nx) * s + 1, Math.floor(i / nx) * s + 1, s - 2, s - 2);

@@ -85,7 +85,8 @@ function renderTown(): void {
     const picked = townInput.value;
     townInput.replaceChildren(
       new Option(s.townsChoose, ""),
-      ...GROUPS.map((group) => {
+      // A group with nobody in it is not offered.
+      ...GROUPS.filter((group) => towns[group].length).map((group) => {
         const list = document.createElement("optgroup");
         list.label = heading[group];
         list.append(...towns[group].map((t) => new Option(`${t.place} (${t.comuna})`, `${group}:${t.place}`)));
@@ -107,6 +108,9 @@ function renderTown(): void {
   // A watercourse we do not find is the most dangerous thing on this page: it goes first.
   const said = fill(counts.official ? s.channelTown : s.channelNone, counts);
   setText($("town-channel"), counts.missing ? `${said} ${s.channelMissing}` : said);
+  const { nearest } = town;
+  const distance = nearest && (nearest.metres < 100 ? s.nearestUnder : fill(s.nearestAbout, { metres: Math.round(nearest.metres / 100) * 100 }));
+  setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : "");
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.place));
   mapTown(town.place, town.comuna).catch((e) => {
     console.error(e);

@@ -130,9 +130,10 @@ pub fn classify(depth: &[f64]) -> Vec<u8> {
 /// frames, calling `progress` after each, and writes `<out>.engine` to say what
 /// computed them. An interrupted run leaves whole frames.
 ///
-/// A finished run also leaves what an independent water count needs:
-/// `<out>.depth`, the last depths as little-endian `f64` metres in the order of
-/// the frames, and `<out>.end`, with the time and the water that left the grid.
+/// Beside the frames, so that someone else can count the water: `<out>.water.csv`
+/// has one line per frame with what had entered, left through the edges and stayed
+/// by then, in m3; a finished run also leaves `<out>.depth`, the last depths as
+/// little-endian `f64` metres in the order of the frames.
 pub fn write_frames(
     scene: &mut Scene,
     out: &Path,
@@ -153,13 +154,16 @@ pub fn write_frames(
         name
     };
     fs::write(beside(".engine"), format!("{note}\n"))?;
-    // Those of an earlier run must not pass for this one's.
-    for suffix in [".depth", ".end"] {
-        match fs::remove_file(beside(suffix)) {
-            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.into()),
-            _ => {}
-        }
+    // That of an earlier run must not pass for this one's.
+    match fs::remove_file(beside(".depth")) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.into()),
+        _ => {}
     }
+    let mut water = fs::File::create(beside(".water.csv"))?;
+    writeln!(
+        water,
+        "frame,t_s,rain_m3,inflow_m3,infiltrated_m3,outflow_m3,stored_m3"
+    )?;
     let mut file = fs::File::create(out)?;
     for i in 0..=count {
         scene
@@ -167,16 +171,22 @@ pub fn write_frames(
             .advance_to(scene.duration_s * i as f64 / FRAMES as f64)?;
         let classes = classify(scene.run.solver.depth());
         file.write_all(&classes)?;
+        let b = scene.run.solver.budget();
+        writeln!(
+            water,
+            "{i},{},{},{},{},{},{}",
+            scene.run.solver.time(),
+            b.rain,
+            b.inflow,
+            b.infiltrated,
+            b.outflow,
+            b.stored
+        )?;
         progress(i, &scene.run, &classes);
     }
     let depth = scene.run.solver.depth();
     let bytes: Vec<u8> = depth.iter().flat_map(|h| h.to_le_bytes()).collect();
     fs::write(beside(".depth"), bytes)?;
-    let end = json!({
-        "t_s": scene.run.solver.time(),
-        "outflow_m3": scene.run.solver.budget().outflow,
-    });
-    fs::write(beside(".end"), format!("{end}\n"))?;
     Ok(())
 }
 
@@ -220,14 +230,27 @@ mod tests {
             .iter()
             .map(|b| f64::from_le_bytes(*b) * 900.0)
             .sum();
-        let end: Value =
-            serde_json::from_slice(&fs::read(dir.join("out.raw.end")).unwrap()).unwrap();
-        let outflow = end["outflow_m3"].as_f64().unwrap();
-        let rain = 0.1 * 1440.0 / 3600.0 * 3.0 * 900.0;
-        assert!(outflow > 0.1 * rain, "{outflow}");
+        let water = fs::read_to_string(dir.join("out.raw.water.csv")).unwrap();
+        let lines: Vec<Vec<f64>> = water
+            .lines()
+            .skip(1)
+            .map(|l| l.split(',').map(|v| v.parse().unwrap()).collect())
+            .collect();
+        assert_eq!(lines.len(), FRAMES + 1);
+        for line in &lines {
+            let [_, t, rain, inflow, infiltrated, outflow, stored] = line[..] else {
+                panic!("{line:?}");
+            };
+            // The rain is counted here from the scene, not taken from the run.
+            let fallen = 0.1 * t / 3600.0 * 3.0 * 900.0;
+            assert!((rain - fallen).abs() <= 1e-6 * fallen, "{line:?}");
+            assert!((rain + inflow - infiltrated - outflow - stored).abs() <= 1e-6 * fallen);
+        }
+        let last = &lines[FRAMES];
+        assert!(last[5] > 0.1 * last[2], "{last:?}");
         assert!(
-            (stored + outflow - rain).abs() < 1e-6 * rain,
-            "{stored} {outflow}"
+            (stored - last[6]).abs() <= 1e-6 * last[2],
+            "{stored} {last:?}"
         );
         fs::remove_dir_all(dir).unwrap();
     }

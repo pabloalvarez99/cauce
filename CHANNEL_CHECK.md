@@ -164,7 +164,19 @@ Biblioteca del Congreso Nacional de Chile»; the material is referential only.
 
 All together, from 10 to 1 to 0.3 km²: missing 43 → 20 → 13; extra 48 → 197 → 331.
 At 0.3 km² more than half of the area of the places is within 200 m of a line, so
-much of what it «finds» could be luck. The maps still draw 10 km² only, as a
-complement to the official network; changing that was not decided.
+much of what it «finds» could be luck.
+
+**Decided on 2026-12-29, after these figures: the computed layer is drawn from
+1 km²**, dotted and thinner than the official one. The rule above made no choice.
+Missing goes from 43 to 20 and extra from 48 to 197. Antofagasta stays without
+computed lines: it was decided on its 11 of 23 at 10 km²; at 1 km² it finds 19 of
+23 with 48 stretches that are not on the official map.
+
+The distance from a town to a watercourse is now the distance to the closer of
+both layers, and the town tables say which (`nearest_line`, `nearest_m`).
+
+`channel-check.csv`, `channel-missing.csv` and `channel-all.csv` are now measured
+with 1 km². The figures higher up on this page were measured with 10 km², before
+this decision.
 
 The first rule's figures: `scripts/channel_tune.py`.

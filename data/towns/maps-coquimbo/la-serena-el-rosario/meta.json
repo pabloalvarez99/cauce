@@ -9,7 +9,7 @@
   "west_m": 296550,
   "north_m": 6683400,
   "terrain": {"file": "terrain.u16", "offset_m": 151, "scale_m": 0.1},
-  "channel_km2": 10,
+  "channel_km2": 1,
   "cropped": false,
-  "read_this": "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md"
+  "read_this": "Distancia a un cauce del mapa oficial (referencial: puede faltar o estar corrido) o calculado con el relieve (puede fallar): no es nivel de peligro y 0 no significa seguro / Distance to an official (reference only) or computed watercourse: not a hazard level and 0 does not mean safe. Biblioteca del Congreso Nacional de Chile; INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md"
 }
