@@ -69,6 +69,8 @@ const es = {
   ravineSource: "Ver la página de SENAPRED sobre aluviones",
   // Copernicus DEM licence, article 6: this notice travels with the derived terrain.
   dem: "El relieve: producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, entregado bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus por ley o por delegación no asumen ninguna responsabilidad por el uso del Copernicus WorldDEM-30.",
+  // The project's own test, failed. Wording fixed in CONTRATO.md.
+  licanten: "El cálculo se quedó cuatro veces corto: para Licantén, junio de 2023, dio un máximo de 1.241 m³/s y se registraron al menos 5.300. No sirve para decidir en ríos grandes.",
   other: "English",
 };
 
@@ -120,7 +122,7 @@ const en: typeof es = {
   damWhy: "How it is checked",
   damMethod:
     "On a flat channel without friction this problem has an exact solution: Ritter (1892) when the bed downstream is dry, Stoker (1957) when it holds water. The page runs the same solver as the maps with 200 cells and measures the mean difference in depth over the whole channel, including water that has not moved yet; where it moves the difference is larger. Heights are exaggerated in the drawing. Being right here is not enough to trust a real valley, where terrain, friction and rain matter.",
-  // Signs and first four actions from SENAPRED's English leaflet; the last one translated from its web page.
+  // From SENAPRED's English leaflet.
   toRavine: "What to do if you live next to a ravine",
   ravineFrom: "These are the recommendations of SENAPRED, Chile's disaster agency (consulted on 28 December 2026). cauce adds none.",
   signsTitle: "If you live, work, or visit areas at risk of mudslides, pay attention to the following signs",
@@ -135,9 +137,10 @@ const en: typeof es = {
   do3: "If the mudslide is approaching and you cannot evacuate to a Meeting Point, evacuate to higher areas—such as rooftops, upper floors, or sturdy elevated structures.",
   do4: "If you are driving and reach an area affected by the mudslide, do not attempt to cross the area and move away from the place to safety.",
   do5: "Move away from the area affected by the mudslide, as others could occur nearby.",
-  do6: "Return home when the authorities say it is safe to do so.",
-  ravineSource: "See SENAPRED's page on mudslides (in Spanish)",
+  do6: "Return to your home only when authorities declare it safe to do so.",
+  ravineSource: "See SENAPRED's leaflet on mudslides",
   dem: "Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+  licanten: "The computation fell four times short: for Licantén, June 2023, it gave a peak of 1,241 m³/s and at least 5,300 were recorded. It is no good for deciding on large rivers.",
   other: "Español",
 };
 

@@ -43,6 +43,10 @@ function render(): void {
   $("lang").lang = lang === "es" ? "en" : "es";
   const progress = status === "loading" && frames.length ? ` ${25 * Math.floor((4 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
   setText($("status"), status ? s[status] + progress : "");
+  $<HTMLAnchorElement>("ravine-source").href =
+    lang === "es"
+      ? "https://senapred.cl/aluviones/"
+      : "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/8861/04_get_ready_with_senapred_mudslides_eng.pdf";
   setText($("play"), timer === undefined ? s.play : s.pause);
   if (!scene) return;
 

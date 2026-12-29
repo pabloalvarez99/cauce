@@ -45,7 +45,7 @@ header {
   border-bottom: 1px solid var(--ink);
   box-shadow: 0 3px 0 -2px var(--line);
 }
-.brand { margin: 0; line-height: 1.3; min-width: 0; }
+.brand { margin: 0; line-height: 1.3; min-width: 0; flex: 1 1 10rem; }
 .brand b { display: block; font-size: 1.25rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .brand span { font-size: .9rem; color: var(--soft); }
 button {
@@ -61,6 +61,7 @@ button {
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 3px solid var(--water-2); outline-offset: 2px; }
 .warning { margin: .75rem 0; font-size: .95rem; }
+.failed { margin: .75rem 0; padding: .5rem .75rem; border: 2px solid var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .warning span { font-weight: 600; margin-right: .4rem; }
 h1, h2 { font-weight: 600; font-size: 1.1rem; margin: 1.2rem 0 0; }
 section h2 { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin: 1.6rem 0 .4rem; }
@@ -87,7 +88,7 @@ figcaption { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; color:
 #seen { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; font-size: .9rem; }
 .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .7rem; }
 .controls button { min-width: 7.5rem; }
-.grow { flex: 1; min-width: 9rem; }
+.grow { flex: 1; min-width: min(9rem, 100%); }
 input[type="range"] { width: 100%; height: 2.75rem; accent-color: var(--ink); }
 input[type="checkbox"] { accent-color: var(--ink); }
 #places { list-style: none; margin: 0 0 1rem; padding: 0; }
