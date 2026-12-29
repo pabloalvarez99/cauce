@@ -111,6 +111,10 @@ const es = {
   townsNoDocs: "No hallamos plano ni informe",
   townsOld: "Hay planos de 2015. Muestran lo afectado entonces. También las zonas propuestas entonces para evacuar. Pueden no servir hoy.",
   townsPrint: "Imprimir la hoja de este poblado",
+  posterLegend: "Línea llena: mapa oficial. Punteada: calculada, puede fallar. Cuadritos: manzanas. Norte arriba.",
+  posterWalk: "Si debes evacuar, hacia dónde ir",
+  posterFrom: "Consejos de SENAPRED:",
+  posterLimits: "No es un aviso ni una zona de peligro. Nadie lo revisó en terreno. Pueden faltar cauces. Que no salga una línea no significa estar a salvo.",
   townsPeople: "Población: datos del INE, censo 2024, adaptados. Licencia CC BY-SA 4.0. Esta lista tiene la misma licencia.",
   // Copied from https://senapred.cl/aluviones/ (consulted 2026-12-28). No advice of ours goes here.
   before: "¿Qué pasó antes?",
@@ -249,6 +253,10 @@ const en: typeof es = {
   townsNoDocs: "We found no map or report",
   townsOld: "Some maps are from 2015. They show what was hit then. Also the areas proposed then for evacuation. They may no longer apply.",
   townsPrint: "Print this town's sheet",
+  posterLegend: "Solid line: official map. Dotted: computed, may be wrong. Squares: blocks. North is up.",
+  posterWalk: "If you must leave, where to go",
+  posterFrom: "Advice from SENAPRED:",
+  posterLimits: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. No line does not mean you are safe.",
   townsPeople: "Population: INE data, census 2024, adapted. Licence CC BY-SA 4.0. This list has the same licence.",
   // From SENAPRED's English leaflet.
   before: "What happened before?",

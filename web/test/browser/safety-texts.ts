@@ -13,21 +13,19 @@ export interface Safety {
   when?: "dry" | "water" | "partial";
   /** Shown once a town of this group is picked. */
   town?: "near" | "close" | "none";
-  /** Must also be on a town's printed sheet, no lower than this. */
-  print?: string;
 }
 
 const both = (url: string) => ({ es: url, en: url });
 
 export const SAFETY: Safety[] = [
   {
-    what: "what it does not do", print: "#towns",
+    what: "what it does not do",
     es: "Solo eventos pasados. Esto no es un aviso de peligro.",
     en: "Past events only. This is not a hazard warning.",
     above: "#event",
   },
   {
-    what: "who to follow", print: "#towns",
+    what: "who to follow",
     es: "En una emergencia sigue a SENAPRED",
     en: "In an emergency follow SENAPRED (Chile's disaster agency)",
     above: "#event",
@@ -132,21 +130,21 @@ export const SAFETY: Safety[] = [
     href: both("#ravine"),
   },
   {
-    what: "stay informed", print: "#ravine ul",
+    what: "stay informed",
     es: "Mantente informado sobre las condiciones de tiempo en www.meteochile.gob.cl y de alertas vigentes en www.senapred.cl",
     en: "Stay informed about weather forecasts and active alerts.",
     above: "#ravine ul",
   },
-  { what: "weather office", print: "#ravine ul", es: "www.meteochile.gob.cl", en: "www.meteochile.gob.cl", above: "#ravine ul", href: both("https://www.meteochile.gob.cl") },
-  { what: "alerts", print: "#ravine ul", es: "www.senapred.cl", en: "www.senapred.cl", above: "#ravine ul", href: both("https://www.senapred.cl") },
+  { what: "weather office", es: "www.meteochile.gob.cl", en: "www.meteochile.gob.cl", above: "#ravine ul", href: both("https://www.meteochile.gob.cl") },
+  { what: "alerts", es: "www.senapred.cl", en: "www.senapred.cl", above: "#ravine ul", href: both("https://www.senapred.cl") },
   {
-    what: "whose advice it is", print: "#ravine ul",
+    what: "whose advice it is",
     es: "Son consejos de SENAPRED",
     en: "This is SENAPRED's advice",
     above: "#ravine ul",
   },
   {
-    what: "where the advice comes from", print: "#ravine > p:last-child a",
+    what: "where the advice comes from",
     es: "Ver la página de SENAPRED sobre aluviones",
     en: "See SENAPRED's leaflet on mudslides",
     above: "#dam",
@@ -160,7 +158,7 @@ export const SAFETY: Safety[] = [
     es: "Esta lista no es un mapa de riesgo",
     en: "This list is not a risk map",
     above: "#town",
-    print: "#town-docs",
+   
   },
   {
     what: "not on the list is not safe",
@@ -168,7 +166,7 @@ export const SAFETY: Safety[] = [
     en: "The list only has Atacama's cities, towns and villages. Rural areas are not on it. Is your place missing? That does not mean you are safe.",
     above: "#sheet",
     town: "near",
-    print: "#town-docs",
+   
   },
   {
     what: "a near town has a watercourse",
@@ -176,7 +174,7 @@ export const SAFETY: Safety[] = [
     en: "A watercourse at 200 m or less; there may be works or map errors.",
     above: "#town-docs",
     town: "near",
-    print: "#town-docs",
+   
   },
   {
     what: "a further town has a watercourse",
@@ -184,7 +182,7 @@ export const SAFETY: Safety[] = [
     en: "A watercourse between 200 and 500 m; there may be works or map errors.",
     above: "#town-docs",
     town: "close",
-    print: "#town-docs",
+   
   },
   {
     what: "old maps may not be in force",
@@ -199,7 +197,7 @@ export const SAFETY: Safety[] = [
     en: "INE data, census 2024, adapted. Licence CC BY-SA 4.0",
     above: "#dam",
     town: "near",
-    print: "#ravine",
+   
   },
   {
     what: "the line on the map is not water or danger",
@@ -207,7 +205,7 @@ export const SAFETY: Safety[] = [
     en: "The lines are not water or a danger zone.",
     above: "#town-docs",
     town: "near",
-    print: "#town-docs",
+   
   },
   {
     what: "number 131",
@@ -215,7 +213,7 @@ export const SAFETY: Safety[] = [
     en: "131 · Emergency medical service (SAMU)",
     above: "#ravine h3 ~ h3",
     href: both("tel:131"),
-    print: "#ravine h3 ~ h3",
+   
   },
   {
     what: "number 132",
@@ -223,7 +221,7 @@ export const SAFETY: Safety[] = [
     en: "132 · Fire brigade",
     above: "#ravine h3 ~ h3",
     href: both("tel:132"),
-    print: "#ravine h3 ~ h3",
+   
   },
   {
     what: "number 133",
@@ -231,7 +229,7 @@ export const SAFETY: Safety[] = [
     en: "133 · Carabineros (police) emergency line",
     above: "#ravine h3 ~ h3",
     href: both("tel:133"),
-    print: "#ravine h3 ~ h3",
+   
   },
   {
     what: "number 130",
@@ -239,7 +237,7 @@ export const SAFETY: Safety[] = [
     en: "130 · Forestry corporation (CONAF) emergency number",
     above: "#ravine h3 ~ h3",
     href: both("tel:130"),
-    print: "#ravine h3 ~ h3",
+   
   },
   {
     what: "number 134",
@@ -247,7 +245,7 @@ export const SAFETY: Safety[] = [
     en: "134 · Investigations police (PDI)",
     above: "#ravine h3 ~ h3",
     href: both("tel:134"),
-    print: "#ravine h3 ~ h3",
+   
   },
   {
     what: "number 137",
@@ -255,31 +253,46 @@ export const SAFETY: Safety[] = [
     en: "137 · Maritime search and rescue",
     above: "#ravine h3 ~ h3",
     href: both("tel:137"),
-    print: "#ravine h3 ~ h3",
+   
   },
-  { what: "header number 131", es: "131 ambulancia (SAMU)", en: "131 ambulance (SAMU)", above: "#towns", href: both("tel:131"), print: "#towns" },
-  { what: "header number 132", es: "132 Bomberos", en: "132 fire brigade", above: "#towns", href: both("tel:132"), print: "#towns" },
-  { what: "header number 133", es: "133 Carabineros", en: "133 police (Carabineros)", above: "#towns", href: both("tel:133"), print: "#towns" },
-  { what: "header number 130", es: "130 incendios forestales (CONAF)", en: "130 forest fires (CONAF)", above: "#towns", href: both("tel:130"), print: "#towns" },
-  { what: "header number 134", es: "134 PDI", en: "134 investigations police (PDI)", above: "#towns", href: both("tel:134"), print: "#towns" },
-  { what: "header number 137", es: "137 rescate marítimo", en: "137 sea rescue", above: "#towns", href: both("tel:137"), print: "#towns" },
-  { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29", above: "#towns", print: "#towns" },
+  { what: "header number 131", es: "131 ambulancia (SAMU)", en: "131 ambulance (SAMU)", above: "#towns", href: both("tel:131") },
+  { what: "header number 132", es: "132 Bomberos", en: "132 fire brigade", above: "#towns", href: both("tel:132") },
+  { what: "header number 133", es: "133 Carabineros", en: "133 police (Carabineros)", above: "#towns", href: both("tel:133") },
+  { what: "header number 130", es: "130 incendios forestales (CONAF)", en: "130 forest fires (CONAF)", above: "#towns", href: both("tel:130") },
+  { what: "header number 134", es: "134 PDI", en: "134 investigations police (PDI)", above: "#towns", href: both("tel:134") },
+  { what: "header number 137", es: "137 rescate marítimo", en: "137 sea rescue", above: "#towns", href: both("tel:137") },
+  { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29", above: "#towns" },
   { what: "order is not danger", es: "No va de más a menos peligro.", en: "It does not go from more to less danger.", above: "#town" },
   { what: "the comparison was not checked on the ground", es: "Nadie lo revisó en terreno.", en: "Nobody checked it on the ground.", above: "#town" },
-  { what: "computed, not checked on the ground (near)", es: "Lo nuestro es calculado, no comprobado en terreno.", en: "Ours is computed, not checked on the ground.", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "our line may be wrong (near)", es: "La línea punteada y más delgada es la línea calculada: calculado, puede fallar.", en: "The thinner dotted line is the computed line: computed, it may be wrong.", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "the official map is a reference (near)", es: "Ese mapa es solo referencial: un cauce puede faltar o estar corrido.", en: "That map is for reference only: a watercourse may be missing or shifted.", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "unmapped watercourses (near)", es: "Puede haber cauces que ningún mapa muestra.", en: "There may be watercourses that no map shows.", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "computed, not checked on the ground (close)", es: "Lo nuestro es calculado, no comprobado en terreno.", en: "Ours is computed, not checked on the ground.", above: "#town-docs", town: "close", print: "#town-docs" },
-  { what: "our line may be wrong (close)", es: "La línea punteada y más delgada es la línea calculada: calculado, puede fallar.", en: "The thinner dotted line is the computed line: computed, it may be wrong.", above: "#town-docs", town: "close", print: "#town-docs" },
-  { what: "the official map is a reference (close)", es: "Ese mapa es solo referencial: un cauce puede faltar o estar corrido.", en: "That map is for reference only: a watercourse may be missing or shifted.", above: "#town-docs", town: "close", print: "#town-docs" },
-  { what: "unmapped watercourses (close)", es: "Puede haber cauces que ningún mapa muestra.", en: "There may be watercourses that no map shows.", above: "#town-docs", town: "close", print: "#town-docs" },
-  { what: "how many are missing (near)", es: "Se nos escaparon:", en: "We missed:", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "drawn and not official (near)", es: "no están en ese mapa:", en: "are not on that map:", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "an empty official map is not an empty place", es: "El mapa oficial no dibuja ningún cauce a 500 m de las manzanas. Eso no significa que no haya.", en: "The official map draws no watercourse within 500 m of the blocks. That does not mean there is none.", above: "#town-docs", town: "close", print: "#town-docs" },
-  { what: "drawn and not official (close)", es: "no están en ese mapa:", en: "are not on that map:", above: "#town-docs", town: "close", print: "#town-docs" },
-  { what: "how far the count reaches (near)", es: "Contamos a 500 m o menos de las manzanas.", en: "We count within 500 m of the blocks.", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "how far the count reaches (close)", es: "Contamos a 500 m o menos de las manzanas.", en: "We count within 500 m of the blocks.", above: "#town-docs", town: "close", print: "#town-docs" },
-  { what: "which layer the nearest line is from (near)", es: "de las manzanas.", en: "from the blocks.", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "which layer the nearest line is from (close)", es: "de las manzanas.", en: "from the blocks.", above: "#town-docs", town: "close", print: "#town-docs" },
+  { what: "computed, not checked on the ground (near)", es: "Lo nuestro es calculado, no comprobado en terreno.", en: "Ours is computed, not checked on the ground.", above: "#town-docs", town: "near" },
+  { what: "our line may be wrong (near)", es: "La línea punteada y más delgada es la línea calculada: calculado, puede fallar.", en: "The thinner dotted line is the computed line: computed, it may be wrong.", above: "#town-docs", town: "near" },
+  { what: "the official map is a reference (near)", es: "Ese mapa es solo referencial: un cauce puede faltar o estar corrido.", en: "That map is for reference only: a watercourse may be missing or shifted.", above: "#town-docs", town: "near" },
+  { what: "unmapped watercourses (near)", es: "Puede haber cauces que ningún mapa muestra.", en: "There may be watercourses that no map shows.", above: "#town-docs", town: "near" },
+  { what: "computed, not checked on the ground (close)", es: "Lo nuestro es calculado, no comprobado en terreno.", en: "Ours is computed, not checked on the ground.", above: "#town-docs", town: "close" },
+  { what: "our line may be wrong (close)", es: "La línea punteada y más delgada es la línea calculada: calculado, puede fallar.", en: "The thinner dotted line is the computed line: computed, it may be wrong.", above: "#town-docs", town: "close" },
+  { what: "the official map is a reference (close)", es: "Ese mapa es solo referencial: un cauce puede faltar o estar corrido.", en: "That map is for reference only: a watercourse may be missing or shifted.", above: "#town-docs", town: "close" },
+  { what: "unmapped watercourses (close)", es: "Puede haber cauces que ningún mapa muestra.", en: "There may be watercourses that no map shows.", above: "#town-docs", town: "close" },
+  { what: "how many are missing (near)", es: "Se nos escaparon:", en: "We missed:", above: "#town-docs", town: "near" },
+  { what: "drawn and not official (near)", es: "no están en ese mapa:", en: "are not on that map:", above: "#town-docs", town: "near" },
+  { what: "an empty official map is not an empty place", es: "El mapa oficial no dibuja ningún cauce a 500 m de las manzanas. Eso no significa que no haya.", en: "The official map draws no watercourse within 500 m of the blocks. That does not mean there is none.", above: "#town-docs", town: "close" },
+  { what: "drawn and not official (close)", es: "no están en ese mapa:", en: "are not on that map:", above: "#town-docs", town: "close" },
+  { what: "how far the count reaches (near)", es: "Contamos a 500 m o menos de las manzanas.", en: "We count within 500 m of the blocks.", above: "#town-docs", town: "near" },
+  { what: "how far the count reaches (close)", es: "Contamos a 500 m o menos de las manzanas.", en: "We count within 500 m of the blocks.", above: "#town-docs", town: "close" },
+  { what: "which layer the nearest line is from (near)", es: "de las manzanas.", en: "from the blocks.", above: "#town-docs", town: "near" },
+  { what: "which layer the nearest line is from (close)", es: "de las manzanas.", en: "from the blocks.", above: "#town-docs", town: "close" },
+];
+
+/** The sheet for the door: what must be on the paper of every town, in this order. */
+export const POSTER: { what: string; es: string; en: string }[] = [
+  { what: "where the watercourse is", es: "El cauce más cercano está a", en: "The nearest watercourse is" },
+  { what: "what the lines are", es: "Punteada: calculada, puede fallar.", en: "Dotted: computed, may be wrong." },
+  { what: "meeting points", es: "Si debes evacuar, hazlo hacia lugares que la autoridad haya definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.", en: "If you must evacuate, do so to places designated by authorities as Meeting Points. If none are indicated, move away from river courses, streams, and ravines." },
+  { what: "go up if you cannot leave", es: "Si el aluvión se está acercando y no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u otra estructura.", en: "If the mudslide is approaching and you cannot evacuate to a Meeting Point, evacuate to higher areas—such as rooftops, upper floors, or sturdy elevated structures." },
+  { what: "whose advice", es: "Consejos de SENAPRED:", en: "Advice from SENAPRED:" },
+  { what: "ambulance", es: "131ambulancia (SAMU)", en: "131ambulance (SAMU)" },
+  { what: "firefighters", es: "132Bomberos", en: "132fire brigade" },
+  { what: "police", es: "133Carabineros", en: "133police (Carabineros)" },
+  { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29" },
+  { what: "not a warning, not checked, not safe", es: "No es un aviso ni una zona de peligro. Nadie lo revisó en terreno. Pueden faltar cauces. Que no salga una línea no significa estar a salvo.", en: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. No line does not mean you are safe." },
+  { what: "who to follow", es: "En una emergencia sigue a SENAPRED", en: "In an emergency follow SENAPRED" },
 ];

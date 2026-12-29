@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { launch, sleep, type Browser } from "../../scripts/chromium.ts";
 import { DIST, halfUnseen, withWater } from "./fixture.ts";
-import { SAFETY } from "./safety-texts.ts";
+import { POSTER, SAFETY } from "./safety-texts.ts";
 import { TIMES } from "../times.ts";
 import { dots } from "../../src/town-map.ts";
 import { channelCheck } from "../../src/channel.ts";
@@ -33,8 +33,8 @@ async function open(url: string, screen: keyof typeof SCREENS, on = browser): Pr
 
 /** What is wrong with each text as the page stands. */
 const SHOWN = { dry: ["dry"], water: ["water"], partial: ["water", "partial"] };
-const inspect = (lang: "es" | "en", state: keyof typeof SHOWN, on = browser, town?: string, printed = false) => {
-  const wanted = SAFETY.filter((s) => (!s.when || SHOWN[state].includes(s.when)) && (!s.town || s.town === town) && (!printed || s.print)).map((s) => ({ what: s.what, text: s[lang], above: printed ? s.print! : s.above, href: s.href?.[lang] }));
+const inspect = (lang: "es" | "en", state: keyof typeof SHOWN, on = browser, town?: string) => {
+  const wanted = SAFETY.filter((s) => (!s.when || SHOWN[state].includes(s.when)) && (!s.town || s.town === town)).map((s) => ({ what: s.what, text: s[lang], above: s.above, href: s.href?.[lang] }));
   return on.evaluate<string[]>(`(() => {
     const flat = (e) => e.textContent.replace(/\\s+/g, " ").trim();
     const seen = (e) => {
@@ -81,12 +81,9 @@ const pick = (group: string) =>
 const pickTown = (place: string) =>
   browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:${place}"; s.dispatchEvent(new Event("change")); })()`);
 
-test("safety texts: a town picked, on screen and on its printed sheet", async (t) => {
+test("safety texts: a town picked, on screen", async (t) => {
   const site = await serve(DIST);
-  t.after(async () => {
-    await browser.send("Emulation.setEmulatedMedia", { media: "" });
-    site.close();
-  });
+  t.after(() => site.close());
   for (const screen of ["phone", "desktop"] as const) {
     await open(site.url, screen);
     for (const lang of ["es", "en"] as const) {
@@ -98,15 +95,47 @@ test("safety texts: a town picked, on screen and on its printed sheet", async (t
         for (let i = 0; i < 50 && !(await browser.evaluate(inked)); i++) await sleep(100);
         assert.equal(await browser.evaluate(inked), true, `map of a ${group} town`);
         assert.deepEqual(await inspect(lang, "dry", browser, group).then((all) => all.filter((x) => !x.startsWith("estimated") && !x.startsWith("no water"))), [], `${screen}, ${lang}, ${group}`);
-        await browser.send("Emulation.setEmulatedMedia", { media: "print" });
-        assert.deepEqual(await inspect(lang, "water", browser, group, true).then((all) => all.filter((x) => SAFETY.every((s) => !s.when || !x.startsWith(s.what + ":")))), [], `printed, ${lang}, ${group}`);
-        // The sheet is the town and what to do, not the rest of the page.
-        assert.equal(await browser.evaluate("['event','dam','town','print','lang'].some((id) => document.getElementById(id).checkVisibility())"), false);
-        await browser.send("Emulation.setEmulatedMedia", { media: "" });
         // Outside an event's own story, hidden or not, no travel time of a past flood.
         const outside = await browser.evaluate<string>("(() => { const b = document.body.cloneNode(true); b.querySelector('#event').remove(); return b.textContent; })()");
         assert.doesNotMatch(outside, TIMES, `${lang}, ${group}`);
       }
+    }
+  }
+});
+
+test("the sheet for the door: every town fits one side and says what protects", async (t) => {
+  const site = await serve(DIST);
+  t.after(async () => {
+    await browser.send("Emulation.setEmulatedMedia", { media: "" });
+    site.close();
+  });
+  await open(site.url, "desktop");
+  const towns = await browser.evaluate<string[]>(`[...document.getElementById("town").options].map((o) => o.value).filter(Boolean)`);
+  assert.ok(towns.length >= 24);
+  for (const lang of ["es", "en"] as const) {
+    await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+    for (const value of towns) {
+      await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = ${JSON.stringify(value)}; s.dispatchEvent(new Event("change")); })()`);
+      for (let i = 0; i < 50 && (await browser.evaluate("document.getElementById('poster-figure').hidden")); i++) await sleep(100);
+      await browser.send("Emulation.setEmulatedMedia", { media: "print" });
+      const found = await browser.evaluate<{ text: string; numbers: string[]; small: string[]; map: boolean }>(`(() => {
+        const sheet = document.getElementById("poster");
+        const others = [...document.body.children].filter((e) => e !== sheet && e.checkVisibility());
+        const big = [...sheet.querySelectorAll("h1, h2, .big-line, li b")];
+        return {
+          text: others.length ? "" : sheet.innerText.replace(/\\s+/g, " ").replace(/(13[123]) /g, "$1"),
+          numbers: [...sheet.querySelectorAll("li b")].map((e) => e.textContent),
+          // Read from a metre: nothing that says where or what to do is under 18 pt.
+          small: big.filter((e) => !e.checkVisibility() || parseFloat(getComputedStyle(e).fontSize) < 24).map((e) => e.textContent),
+          map: document.getElementById("poster-map").checkVisibility(),
+        };
+      })()`);
+      assert.deepEqual(POSTER.filter((p) => !found.text.includes(p[lang])).map((p) => p.what), [], `${value}, ${lang}`);
+      assert.deepEqual([found.numbers, found.small, found.map], [["131", "132", "133"], [], true], `${value}, ${lang}`);
+      assert.doesNotMatch(found.text, TIMES);
+      const { data } = await browser.send("Page.printToPDF", { paperWidth: 8.27, paperHeight: 11 });
+      assert.equal(Buffer.from(data, "base64").toString("latin1").match(/\/Type\s*\/Page\b/g)!.length, 1, `one side: ${value}, ${lang}`);
+      await browser.send("Emulation.setEmulatedMedia", { media: "" });
     }
   }
 });

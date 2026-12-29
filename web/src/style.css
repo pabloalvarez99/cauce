@@ -132,29 +132,25 @@ input[type="checkbox"] { accent-color: var(--ink); }
 /* The sheet of one town, for a neighbours' board or a school: black on white, that
    town on the front, what to do and whom to follow on the back. */
 @page { margin: 10mm 12mm; }
+#poster { display: none; }
+
 @media print {
   :root { --paper: #fff; --ink: #000; --soft: #000; --line: #000; --rule: #000; }
   body { font-size: 11pt; line-height: 1.35; padding: 0; max-width: none; }
-  body.town main > :not(.pair), body.town .failed, body.town #lang, body.town .warning a[href^="#"],
-  body.town .pick, body.town #print { display: none !important; }
-  body.town header { padding: 0 0 .3rem; box-shadow: none; }
-  body.town .warning { margin: .3rem 0; }
-  body.town .pair { display: block; }
-  body.town #towns, body.town #ravine { max-width: none; margin-top: .5rem; }
-  body.town p, body.town ul { margin-block: .25rem; }
-  body.town h2, body.town #ravine h3, body.town #towns h3, body.town h4 { margin: .5rem 0 .15rem; break-after: avoid; }
-  body.town #towns h3 { font-size: 1.4rem; }
-  body.town .note { font-size: 8pt; }
-  body.town figcaption { font-size: 7.5pt; line-height: 1.25; }
-  body.town #town-map { filter: none; max-height: 52mm; }
-  body.town #town-figure { margin: .25rem 0; }
-  /* Front: the town. Back: what to do, so it is never cut in two. */
-  body.town #ravine { break-before: page; border-top: 0; font-size: 12pt; }
-  body.town li { margin: 0; break-inside: avoid; }
-  body.town #town-docs a::after { font-size: 7.5pt; }
-  /* The list is not on paper, nor what is said about it; the town's own count is. */
-  body.town #channel-all, body.town [data-t="townsOrder"] { display: none; }
-  body.town #sos { font-size: 9.5pt; margin: .25rem 0; }
-  body.town #numbers .source::after { content: " " attr(href); font-size: 7pt; overflow-wrap: anywhere; }
-  body.town #towns a[href^="http"]::after, body.town #ravine > p:last-child a::after { content: " " attr(href); overflow-wrap: anywhere; }
+  /* A town picked: the paper is its sheet for the door and nothing else, read at a metre. */
+  body.town > :not(#poster) { display: none !important; }
+  body.town #poster { display: block; }
+  #poster h1 { font-size: 30pt; line-height: 1.05; margin: 0; }
+  #poster h2 { font-size: 22pt; line-height: 1.1; margin: 3mm 0 1mm; border-top: 2pt solid #000; padding-top: 2mm; }
+  #poster p { margin: 1mm 0; }
+  #poster .big-line { font-size: 18pt; line-height: 1.2; font-weight: 600; }
+  #poster figure { margin: 1mm 0; text-align: center; }
+  #poster canvas { max-width: 100%; max-height: 80mm; }
+  #poster figcaption { font-size: 12pt; }
+  #poster ul { display: flex; justify-content: space-between; gap: 4mm; list-style: none; margin: 2mm 0 0; padding: 2mm 0 0; border-top: 2pt solid #000; }
+  #poster li { text-align: center; font-size: 14pt; flex: 1; }
+  #poster li b { display: block; font-size: 48pt; line-height: 1; }
+  #poster .from { font-size: 10pt; }
+  #poster .limits { font-size: 13pt; line-height: 1.2; }
+  #poster .tiny { font-size: 6pt; line-height: 1.2; }
 }
