@@ -80,6 +80,12 @@ official network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)), map against map and not
 on the ground. It is not a hazard map, and a town that is not
 listed is not thereby safe.
 
+**La línea puede estar corrida; en lo que revisamos, hasta unos 280 metros.**
+The line can be off. We compared 20 official lines with Sentinel-2 images and
+could not confirm their position: in the 16 where something was visible the median
+offset was about 35 m and the largest about 280 m, while lines shuffled at random
+would give about 55 m ([POSITION_CHECK.md](POSITION_CHECK.md)).
+
 ## Safety texts
 
 Every text that protects the reader is listed in

@@ -29,3 +29,5 @@ From <https://senapred.cl/aluviones/>, read on 29 December 2026, in Spanish:
 «Si debes evacuar, hazlo hacia lugares que la autoridad haya definido como
 Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y
 quebradas.»
+
+A draft request for the plans, not sent: [SOLICITUD_PLANOS.md](SOLICITUD_PLANOS.md).
