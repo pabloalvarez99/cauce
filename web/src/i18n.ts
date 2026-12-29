@@ -91,7 +91,7 @@ const es = {
   nearestBoth: "El cauce más cercano está a {distance} de las manzanas. Está en el mapa oficial y en el cálculo.",
   nearestUnder: "menos de 100 metros",
   nearestAbout: "unos {metres} metros",
-  channelNone: "El mapa oficial no dibuja ningún cauce a 500 m de las manzanas. Eso no significa que no haya. Tramos calculados que no están en ese mapa: {extra}. Lo nuestro es calculado, no comprobado en terreno.",
+  channelNone: "A 500 m o menos de las manzanas, el mapa oficial no dibuja cauces. Eso no significa que no haya. Tramos calculados que no están en ese mapa: {extra}. Lo nuestro es calculado, no comprobado en terreno.",
   channelSource: "Red hidrográfica de la Biblioteca del Congreso Nacional",
   numbers: "Números de emergencia",
   numbersFrom: "Cada número sale de una página oficial. La leímos el 29 de diciembre de 2026. La página del 134 y el 137 tiene más de tres años. Son números de todo Chile. No hallamos un número de SENAPRED para tu región.",
