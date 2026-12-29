@@ -16,10 +16,10 @@ const factorsOf = (id: string) =>
     .map((percent) => Number(percent) / 100)
     .sort((a, b) => a - b);
 
-// An event without frames would keep a phone computing for hours: it is not published.
+// An event without frames still shows its terrain and footprint; the page never computes it.
 const ids = existsSync(from)
   ? readdirSync(from)
-      .filter((id) => existsSync(join(from, id, "scene.json")) && factorsOf(id).length)
+      .filter((id) => existsSync(join(from, id, "scene.json")))
       .sort()
   : [];
 // Frames computed from another scene or terrain must not be shown under these words.
