@@ -1,7 +1,7 @@
 # Qué dicen los documentos sobre aluviones, pueblo por pueblo
 
 **Si tu pueblo, tu calle, tu sector o tu quebrada no aparece aquí, no significa
-que estés a salvo.** Son solo dieciocho lugares, y ningún documento es un mapa de
+que estés a salvo.** Son solo veintiún lugares, y ningún documento es un mapa de
 riesgo ni un plan de evacuación. En una emergencia manda lo que digan SENAPRED y
 la municipalidad.
 
@@ -36,6 +36,9 @@ agua hasta donde estás. Cada documento dice en qué se apoya.
 | [Taltal](TALTAL.md) | La quebrada Taltal, marzo de 2015 y las piscinas aluvionales que no bastaron |
 | [El Tránsito (Alto del Carmen)](EL-TRANSITO.md) | Encontramos muy poco: la quebrada Las Pircas y julio de 2026 en la comuna |
 | [Paipote (Copiapó)](PAIPOTE.md) | La quebrada Paipote, sus afluentes y lo que pasó desde 1796 |
+| [La Serena](LA-SERENA.md) | Quebradas dentro de la ciudad, el río Elqui y dos planes que no marcan lo mismo |
+| [Vicuña](VICUNA.md) | Quebradas de la comuna con flujos; de la ciudad encontramos poco |
+| [Combarbalá](COMBARBALA.md) | Avenidas de agua y lodo por calles de la ciudad, según un plan de 2014 |
 
 ## Lo que no sabemos
 
