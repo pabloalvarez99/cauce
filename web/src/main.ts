@@ -429,7 +429,7 @@ regionInput.addEventListener("change", () => {
   keepMaps(regionInput.value);
   renderTown();
 });
-$("print").addEventListener("click", () => print());
+for (const id of ["print", "print-first"]) $(id).addEventListener("click", () => print());
 $("lang").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";
   try {
