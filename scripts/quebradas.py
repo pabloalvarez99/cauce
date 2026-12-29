@@ -110,7 +110,7 @@ def named(r, twice):
 
 def table(rows, studies, counts, twice):
     out = [
-        "| Poblado (comuna) | Cauce más cercano | Cauces oficiales | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |",
+        "| Poblado (comuna) | Cauces oficiales | Cauce más cercano | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |",
         "|---|---|---|---:|---:|---:|---|",
     ]
     for r in rows:
@@ -120,7 +120,7 @@ def table(rows, studies, counts, twice):
             else links([s for s in studies if s["place"] == r["place"]])
         )
         out.append(
-            f"| {named(r, twice)} | {LAYER[r['nearest_line']]} | {found(counts[key(r)])} "
+            f"| {named(r, twice)} | {found(counts[key(r)])} | {LAYER[r['nearest_line']]} "
             f"| {int(r['people_within_200_m']):,} "
             f"| {int(r['people_within_500_m']):,} | {int(r['people']):,} "
             f"| {documents} |"
