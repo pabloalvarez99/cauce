@@ -12,78 +12,83 @@ Otras regiones: [Antofagasta](QUEBRADAS-ANTOFAGASTA.md) · [Coquimbo](QUEBRADAS-
 
 **Para saber por dónde hay un cauce, mire primero la red oficial** («Red hidrográfica»,
 Biblioteca del Congreso Nacional de Chile,
-[descarga](https://www.bcn.cl/siit/mapas_vectoriales); es de carácter referencial). Lo
-nuestro es un complemento: **calculado, puede fallar**. Un cauce que no está en ningún
-mapa puede existir igual.
+[descarga](https://www.bcn.cl/siit/mapas_vectoriales)). Es **referencial**: puede faltar
+un cauce o estar corrido. Lo nuestro es un complemento: **calculado, puede fallar**.
+Un cauce que no está en ningún mapa puede existir igual.
 
-**En los 24 poblados encontramos 22 de 29 cauces oficiales: se nos escapan
-7**, y 7 tramos calculados no están en el mapa oficial (sobran). Se cuentan los
+**En los 24 poblados encontramos 25 de 29 cauces oficiales: se nos escapan
+4**, y 24 tramos calculados no están en el mapa oficial (sobran). Se cuentan los
 cauces a 500 m o menos de las manzanas; «encontrar» es pasar a 200 m o menos.
 
-En los 10 poblados de más habitantes, comparados primero: de 23 tramos calculados, 17 coinciden
-y 6 no están en el mapa oficial; de 16 cauces de esa red, 3 no aparecen en el
-cálculo. De los que faltan, con menos de 10 km² de cuenca en nuestro relieve (no dibujamos
-nada tan chico): 1; con cuenca suficiente, pero nuestra línea va por otro lado: 2.
+En los 10 poblados de más habitantes, comparados primero: de 28 tramos calculados, 14 coinciden
+y 14 no están en el mapa oficial; de 16 cauces de esa red, 2 no aparecen en el
+cálculo. De los que faltan, con menos de 1 km² de cuenca en nuestro relieve (no dibujamos
+nada tan chico): 1; con cuenca suficiente, pero nuestra línea va por otro lado: 1.
 Nadie lo revisó en terreno. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).
 
 Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa
 lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Solo
 usa la forma del terreno. «Quebrada» es aquí una línea de drenaje calculada, con
-10 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal
-ubicada por más de una cuadra. En una emergencia manda
+1 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal
+ubicada por más de una cuadra. Las distancias se miden al cauce más cercano, sea del
+mapa oficial o calculado; la tabla dice cuál es. En una emergencia manda
 [SENAPRED](https://senapred.cl/) y tu municipalidad.
 
-*English: places of the Atacama region where a drainage line computed from the
-terrain reaches the town. Not a hazard or risk map: no rain, no probability, no
+*English: places of the Atacama region where a watercourse, official or computed
+from the terrain, reaches the town. Not a hazard or risk map: no rain, no probability, no
 levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md).*
 
 ## Por aquí pasaría un cauce, según la forma del terreno
 
 Calculado a 200 m o menos; puede haber obras o errores del mapa.
+Vale el cauce más cercano: el del mapa oficial o el calculado.
 En «Cauces oficiales»: cuántos del mapa oficial encuentra nuestro cálculo.
 Ordenado por personas a 500 m o menos.
 
-| Poblado (comuna) | Cauces oficiales | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |
-|---|---|---:|---:|---:|---|
-| COPIAPÓ (COPIAPÓ) | encontramos 2 de 2 | 29,565 | 68,266 | 160,462 | [Plano 2015 (312711)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312711)<br>[Plano 2015 (312713)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)<br>[Informe 2015 (312693)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
-| VALLENAR (VALLENAR) | encontramos 1 de 1 | 9,835 | 26,016 | 44,168 | No hallamos plano ni informe |
-| CALDERA (CALDERA) | encontramos 1 de 1 | 6,536 | 12,077 | 16,593 | No hallamos plano ni informe |
-| CHAÑARAL (CHAÑARAL) | encontramos 2 de 3 | 3,311 | 8,658 | 10,195 | [Plano 2015 (312710)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312710)<br>[Informe 2015 (312689)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312689)<br>[Informe 2017 (313657)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313657) |
-| TIERRA AMARILLA (TIERRA AMARILLA) | encontramos 0 de 2 | 3,356 | 5,105 | 9,115 | [Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
-| DIEGO DE ALMAGRO (DIEGO DE ALMAGRO) | encontramos 1 de 1 | 2,687 | 4,623 | 6,533 | [Plano 2015 (312712)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312712)<br>[Informe 2015 (312692)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312692)<br>[Informe 2017 (313654)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) |
-| FREIRINA (FREIRINA) | encontramos 1 de 1 | 392 | 1,700 | 3,061 | No hallamos plano ni informe |
-| VICUÑA MACKENNA (FREIRINA) | encontramos 4 de 4 | 227 | 1,223 | 1,467 | No hallamos plano ni informe |
-| LOS LOROS (TIERRA AMARILLA) | encontramos 1 de 2 | 323 | 998 | 998 | [Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
-| EL SALADO (CHAÑARAL) | encontramos 1 de 1 | 283 | 775 | 775 | [Plano 2015 (312716)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312716)<br>[Informe 2015 (312690)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312690)<br>[Informe 2017 (313654)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) |
-| ALTO DEL CARMEN (ALTO DEL CARMEN) | encontramos 1 de 1 | 474 | 505 | 505 | [Plano 2015 (312705)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312705)<br>[Plano 2015 (312706)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312706)<br>[Plano 2015 (312707)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312707)<br>[Informe 2015 (312694)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312694)<br>[Informe 2017 (313655)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313655) |
-| DOMEYKO (VALLENAR) | encontramos 0 de 1 | 33 | 476 | 763 | No hallamos plano ni informe |
-| EL TRÁNSITO (ALTO DEL CARMEN) | encontramos 1 de 1 | 349 | 448 | 448 | [Plano 2015 (312709)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312709)<br>[Informe 2017 (313651)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313651)<br>[Informe 2020 (318262)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=318262)<br>[Informe 2020 (318263)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=318263) |
-| HUASCO BAJO (HUASCO) | encontramos 1 de 1 | 58 | 421 | 1,247 | No hallamos plano ni informe |
-| PAIPOTE (COPIAPÓ) | el mapa oficial no dibuja ninguno aquí | 209 | 328 | 328 | [Plano 2015 (312713)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)<br>[Informe 2015 (312693)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)<br>[Informe 2017 (313650)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
-| MAITENCILLO (FREIRINA) | encontramos 2 de 2 | 42 | 277 | 507 | No hallamos plano ni informe |
-| QUEBRADA EL JILGUERO (VALLENAR) | encontramos 1 de 2 | 73 | 225 | 351 | No hallamos plano ni informe |
+| Poblado (comuna) | Cauce más cercano | Cauces oficiales | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |
+|---|---|---|---:|---:|---:|---|
+| COPIAPÓ (COPIAPÓ) | calculado, puede fallar | encontramos 2 de 2 | 92,707 | 142,363 | 160,462 | [Plano 2015 (312711)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312711)<br>[Plano 2015 (312713)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)<br>[Informe 2015 (312693)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| VALLENAR (VALLENAR) | calculado, puede fallar | encontramos 1 de 1 | 11,176 | 28,826 | 44,168 | No hallamos plano ni informe |
+| CALDERA (CALDERA) | calculado, puede fallar | encontramos 1 de 1 | 7,210 | 12,094 | 16,593 | No hallamos plano ni informe |
+| TIERRA AMARILLA (TIERRA AMARILLA) | mapa oficial | encontramos 1 de 2 | 7,510 | 9,115 | 9,115 | [Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| CHAÑARAL (CHAÑARAL) | calculado, puede fallar | encontramos 2 de 3 | 4,044 | 9,045 | 10,195 | [Plano 2015 (312710)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312710)<br>[Informe 2015 (312689)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312689)<br>[Informe 2017 (313657)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313657) |
+| DIEGO DE ALMAGRO (DIEGO DE ALMAGRO) | mapa oficial | encontramos 1 de 1 | 5,595 | 6,533 | 6,533 | [Plano 2015 (312712)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312712)<br>[Informe 2015 (312692)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312692)<br>[Informe 2017 (313654)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) |
+| HUASCO (HUASCO) | calculado, puede fallar | encontramos 1 de 1 | 922 | 4,311 | 6,389 | No hallamos plano ni informe |
+| EL SALVADOR (DIEGO DE ALMAGRO) | calculado, puede fallar | el mapa oficial no dibuja ninguno aquí | 2,684 | 4,000 | 4,050 | No hallamos plano ni informe |
+| FREIRINA (FREIRINA) | calculado, puede fallar | encontramos 1 de 1 | 1,192 | 2,709 | 3,061 | No hallamos plano ni informe |
+| VICUÑA MACKENNA (FREIRINA) | mapa oficial y calculado | encontramos 4 de 4 | 340 | 1,467 | 1,467 | No hallamos plano ni informe |
+| LOS LOROS (TIERRA AMARILLA) | mapa oficial | encontramos 2 de 2 | 922 | 998 | 998 | [Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| EL SALADO (CHAÑARAL) | calculado, puede fallar | encontramos 1 de 1 | 531 | 775 | 775 | [Plano 2015 (312716)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312716)<br>[Informe 2015 (312690)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312690)<br>[Informe 2017 (313654)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) |
+| DOMEYKO (VALLENAR) | calculado, puede fallar | encontramos 0 de 1 | 291 | 695 | 763 | No hallamos plano ni informe |
+| MAITENCILLO (FREIRINA) | mapa oficial | encontramos 2 de 2 | 169 | 507 | 507 | No hallamos plano ni informe |
+| ALTO DEL CARMEN (ALTO DEL CARMEN) | mapa oficial y calculado | encontramos 1 de 1 | 474 | 505 | 505 | [Plano 2015 (312705)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312705)<br>[Plano 2015 (312706)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312706)<br>[Plano 2015 (312707)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312707)<br>[Informe 2015 (312694)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312694)<br>[Informe 2017 (313655)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313655) |
+| HUASCO BAJO (HUASCO) | mapa oficial | encontramos 1 de 1 | 121 | 455 | 1,247 | No hallamos plano ni informe |
+| EL TRÁNSITO (ALTO DEL CARMEN) | calculado, puede fallar | encontramos 1 de 1 | 390 | 448 | 448 | [Plano 2015 (312709)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312709)<br>[Informe 2017 (313651)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313651)<br>[Informe 2020 (318262)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=318262)<br>[Informe 2020 (318263)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=318263) |
+| PULPO Y PULPITO (CALDERA) | calculado, puede fallar | el mapa oficial no dibuja ninguno aquí | 140 | 424 | 520 | No hallamos plano ni informe |
+| QUEBRADA EL JILGUERO (VALLENAR) | mapa oficial | encontramos 1 de 2 | 229 | 351 | 351 | No hallamos plano ni informe |
+| PAIPOTE (COPIAPÓ) | calculado, puede fallar | el mapa oficial no dibuja ninguno aquí | 209 | 328 | 328 | [Plano 2015 (312713)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)<br>[Informe 2015 (312693)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)<br>[Informe 2017 (313650)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| BARQUITO (CHAÑARAL) | calculado, puede fallar | encontramos 1 de 1 | 283 | 308 | 308 | No hallamos plano ni informe |
 
 ## Un poco más lejos, según la forma del terreno
 
 Calculado entre 200 y 500 m; puede haber obras o errores del mapa.
 
-| Poblado (comuna) | Cauces oficiales | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |
-|---|---|---:|---:|---:|---|
-| HUASCO (HUASCO) | encontramos 1 de 1 | 0 | 1,227 | 6,389 | No hallamos plano ni informe |
-| NANTOCO (TIERRA AMARILLA) | encontramos 1 de 1 | 0 | 258 | 334 | [Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
-| SAN PEDRO (COPIAPÓ) | el mapa oficial no dibuja ninguno aquí | 0 | 32 | 630 | [Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| Poblado (comuna) | Cauce más cercano | Cauces oficiales | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |
+|---|---|---|---:|---:|---:|---|
+| SAN PEDRO (COPIAPÓ) | calculado, puede fallar | el mapa oficial no dibuja ninguno aquí | 0 | 630 | 630 | [Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| NANTOCO (TIERRA AMARILLA) | mapa oficial y calculado | encontramos 1 de 1 | 0 | 334 | 334 | [Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| BUENA ESPERANZA (VALLENAR) | calculado, puede fallar | el mapa oficial no dibuja ninguno aquí | 0 | 107 | 356 | No hallamos plano ni informe |
 
 ## Sin resultado con este método
 
-No apareció una línea de 10 km² o más a 500 m. **No significa que sean seguros**:
-las quebradas chicas no se ven con este método.
+**No encontramos uno, y eso no significa que estés a salvo.** Ni el mapa oficial ni el cálculo muestran un cauce a 500 m o menos.
+No significa que sean seguros: hay quebradas chicas que no se ven en ninguno.
+
+
+Hoy ningún poblado de esta lista queda en este grupo.
 
 | Poblado (comuna) | Cauces oficiales |
 |---|---|
-| PULPO Y PULPITO (CALDERA) | el mapa oficial no dibuja ninguno aquí |
-| BARQUITO (CHAÑARAL) | encontramos 0 de 1 |
-| EL SALVADOR (DIEGO DE ALMAGRO) | el mapa oficial no dibuja ninguno aquí |
-| BUENA ESPERANZA (VALLENAR) | el mapa oficial no dibuja ninguno aquí |
 
 ## Sobre los enlaces
 

@@ -48,8 +48,11 @@ fn frame_of(region: &str) -> Result<&'static Frame> {
 fn publishes_lines(region: &str) -> bool {
     region != "antofagasta"
 }
-/// A drainage line counts from this catchment area up, km2.
-const CHANNEL_KM2: f64 = 10.0;
+/// The computed layer: a drainage line counts from this catchment area up, km2.
+/// It comes second to the official network (CHANNEL_CHECK.md).
+const CHANNEL_KM2: f64 = 1.0;
+/// Rural census areas are only said to be crossed by larger lines, km2.
+const RURAL_KM2: f64 = 10.0;
 /// Distances from the point of a block to the drainage line, m.
 const NEAR_M: [f64; 2] = [200.0, 500.0];
 const SENSITIVITY_KM2: [f64; 4] = [1.0, 10.0, 100.0, 1000.0];
@@ -58,13 +61,20 @@ const MARGIN: usize = 17;
 const MAX_SIDE: usize = 200;
 /// Last column of every row, so that a file opened on its own says what it is.
 /// No commas or quotes: it goes into the CSV as it is.
-const NOTE: &str = "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro \
-    y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level \
-    and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md";
-
-/// The same for a table without distances.
-const PEOPLE_NOTE: &str = "Personas por poblado: no es nivel de peligro / People per place: \
-    not a hazard level. INE Censo 2024 (CC BY-SA 4.0): see TOWNS.md";
+const NOTE: &str = "Distancia a un cauce del mapa oficial (referencial: puede faltar o estar \
+    corrido) o calculado con el relieve (puede fallar): no es nivel de peligro y 0 no significa \
+    seguro / Distance to an official (reference only) or computed watercourse: not a hazard \
+    level and 0 does not mean safe. Biblioteca del Congreso Nacional de Chile; INE Censo 2024 \
+    (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md";
+/// The same for the rural table, which only uses computed lines.
+const RURAL_NOTE: &str = "Solo cauces calculados con el relieve: no es nivel de peligro y vacio \
+    no significa seguro / Computed drainage lines only: not a hazard level and empty does not \
+    mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md";
+/// The same where only the official network is used.
+const OFFICIAL_NOTE: &str = "Distancia a un cauce del mapa oficial (referencial: puede faltar o \
+    estar corrido): no es nivel de peligro y 0 no significa seguro / Distance to an official \
+    watercourse (reference only): not a hazard level and 0 does not mean safe. Biblioteca del \
+    Congreso Nacional de Chile; INE Censo 2024 (CC BY-SA 4.0): see TOWNS.md";
 
 /// The largest catchment, km2, among the cells with their centre within
 /// `radius` of a point, and the cell that has it.
@@ -94,12 +104,58 @@ fn largest_near(
     best
 }
 
+/// Distance from a point to the closest centre of a cell that is `on`, if any is
+/// within `radius`.
+fn nearest(
+    frame: &Frame,
+    (east, north): (f64, f64),
+    radius: f64,
+    on: impl Fn(usize) -> bool,
+) -> Option<f64> {
+    let steps = (radius / frame.cell).ceil() as i64;
+    let mut best: Option<f64> = None;
+    for dj in -steps..=steps {
+        for di in -steps..=steps {
+            let at = (
+                east + di as f64 * frame.cell,
+                north + dj as f64 * frame.cell,
+            );
+            let Some(k) = frame.index(at.0, at.1) else {
+                continue;
+            };
+            let (e, n) = frame.centre(k);
+            let d = (e - east).hypot(n - north);
+            if d <= radius && on(k) && best.is_none_or(|b| d < b) {
+                best = Some(d);
+            }
+        }
+    }
+    best
+}
+
+/// Which layer holds the closest line of a place, and how far it is, m.
+fn closest(official: Option<f64>, computed: Option<f64>) -> (&'static str, Option<f64>) {
+    match (official, computed) {
+        (Some(o), Some(c)) if o == c => ("both", Some(o)),
+        (Some(o), Some(c)) if o < c => ("official", Some(o)),
+        (_, Some(c)) => ("computed", Some(c)),
+        (Some(o), None) => ("official", Some(o)),
+        (None, None) => ("", None),
+    }
+}
+
+fn shorter(a: Option<f64>, b: Option<f64>) -> Option<f64> {
+    a.into_iter().chain(b).reduce(f64::min)
+}
+
 #[derive(Default)]
 struct Place {
     people: u32,
     near: [u32; 2],
     largest_km2: f64,
     cut: bool,
+    official_m: Option<f64>,
+    computed_m: Option<f64>,
 }
 
 fn rows(path: &Path, columns: usize) -> Result<Vec<Vec<String>>> {
@@ -261,6 +317,16 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
         .map(|k| f64::from(u8::from(dem.on_edge(k) && dem.data[k] > 0.0)))
         .collect();
     let edge = flow.accumulate(&edge);
+    // The official network on the same grid: `scripts/channel_check.py --raster`.
+    let raster = work
+        .parent()
+        .ok_or("the work folder has no parent")?
+        .join(format!("hydro/bcn-{region}.bin"));
+    let official = io::read(&raster)?;
+    if official.len() != n {
+        return Err(format!("{}: {} cells, not {n}", raster.display(), official.len()).into());
+    }
+    let ours = publishes_lines(region);
 
     // How much the answer depends on what counts as a drainage line.
     let mut by_threshold = [0u32; SENSITIVITY_KM2.len()];
@@ -285,15 +351,22 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
                 *total += people;
             }
         }
+        let theirs = nearest(frame, point, NEAR_M[1], |k| official[k] > 0);
+        let computed = nearest(frame, point, NEAR_M[1], |k| km2[k] >= CHANNEL_KM2).filter(|_| ours);
+        place.official_m = shorter(place.official_m, theirs);
+        place.computed_m = shorter(place.computed_m, computed);
+        let either = shorter(theirs, computed);
         for (i, radius) in NEAR_M.iter().enumerate() {
-            let Some((area, k)) = largest_near(frame, &km2, point, *radius) else {
-                continue;
-            };
-            if area >= CHANNEL_KM2 {
+            if either.is_some_and(|d| d <= *radius) {
                 place.near[i] += people;
-                place.largest_km2 = place.largest_km2.max(area);
-                place.cut |= edge[k] > 0.0;
             }
+        }
+        if let Some((area, k)) = largest_near(frame, &km2, point, NEAR_M[1])
+            && ours
+            && area >= CHANNEL_KM2
+        {
+            place.largest_km2 = place.largest_km2.max(area);
+            place.cut |= edge[k] > 0.0;
         }
     }
     // The maps of Atacama keep the folder the page was built with.
@@ -319,36 +392,24 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
             return Err(format!("two places would share the map {folder}").into());
         }
         let names = [comuna.as_str(), locality, name];
-        let ours = publishes_lines(region);
         map(frame, &maps.join(folder), names, cells, &dem, &km2, ours)?;
     }
     let mut places: Vec<_> = places.into_iter().collect();
     places.sort_by(|a, b| b.1.near[1].cmp(&a.1.near[1]).then_with(|| a.0.cmp(&b.0)));
-    let ours = publishes_lines(region);
     let mut csv = format!(
         "comuna,locality,place,category,people,people_within_{:.0}_m,people_within_{:.0}_m,\
-         largest_catchment_km2,catchment_cut_by_grid,read_this\n",
+         nearest_line,nearest_m",
         NEAR_M[0], NEAR_M[1]
     );
-    if !ours {
-        csv = String::from("comuna,locality,place,category,people,read_this\n");
+    if ours {
+        csv.push_str(",largest_catchment_km2,catchment_cut_by_grid");
     }
+    csv.push_str(",read_this\n");
     for ([comuna, locality, name, category], p) in &places {
-        if !ours {
-            let row = [comuna, locality, name, category]
-                .map(|v| field(v))
-                .join(",");
-            writeln!(csv, "{row},{},{PEOPLE_NOTE}", p.people)?;
-            continue;
-        }
-        let largest = if p.near[1] > 0 {
-            format!("{:.0}", p.largest_km2)
-        } else {
-            String::new()
-        };
-        writeln!(
+        let (line, distance) = closest(p.official_m, p.computed_m);
+        write!(
             csv,
-            "{},{},{},{},{},{},{},{largest},{},{NOTE}",
+            "{},{},{},{},{},{},{},{line},{}",
             field(comuna),
             field(locality),
             field(name),
@@ -356,8 +417,19 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
             p.people,
             p.near[0],
             p.near[1],
-            if p.cut { "yes" } else { "no" }
+            distance.map_or(String::new(), |d| format!("{d:.0}"))
         )?;
+        if ours {
+            let largest = if p.largest_km2 > 0.0 {
+                format!("{:.0}", p.largest_km2)
+            } else {
+                String::new()
+            };
+            let cut = if p.cut { "yes" } else { "no" };
+            writeln!(csv, ",{largest},{cut},{NOTE}")?;
+        } else {
+            writeln!(csv, ",{OFFICIAL_NOTE}")?;
+        }
     }
     fs::create_dir_all(out)?;
     fs::write(out.join(format!("{region}-places.csv")), csv)?;
@@ -375,7 +447,7 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
             let a = crossed.entry(id).or_insert((0.0, 0.0, false));
             a.0 += cell_km2;
             a.1 = a.1.max(km2[k]);
-            a.2 |= km2[k] >= CHANNEL_KM2 && edge[k] > 0.0;
+            a.2 |= km2[k] >= RURAL_KM2 && edge[k] > 0.0;
         }
     }
     let (mut rural, mut rural_crossed) = (0, 0);
@@ -384,7 +456,7 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
         let found = crossed.get(&row[0].parse()?).copied();
         let people: u32 = row[5].parse()?;
         rural += people;
-        if found.is_some_and(|f| f.1 >= CHANNEL_KM2) {
+        if found.is_some_and(|f| f.1 >= RURAL_KM2) {
             rural_crossed += people;
         }
         areas.push((row, found));
@@ -410,7 +482,7 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
         };
         writeln!(
             csv,
-            "{},{},{},{},{},{size},{largest},{cut},{NOTE}",
+            "{},{},{},{},{},{size},{largest},{cut},{RURAL_NOTE}",
             field(&row[1]),
             field(&row[2]),
             field(&row[3]),
@@ -434,7 +506,7 @@ pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
     }
     println!(
         "people in rural areas: {rural}; in areas crossed by a line draining \
-         {CHANNEL_KM2:.0} km2 or more: {rural_crossed}"
+         {RURAL_KM2:.0} km2 or more: {rural_crossed}"
     );
     Ok(())
 }
@@ -449,6 +521,15 @@ mod tests {
         assert_eq!(side(&[3], 1000), (0, 21, false));
         assert_eq!(side(&[100, 500], 1000), (200, 200, true));
         assert_eq!(slug("CHAÑARAL EL SALADO"), "chanaral-el-salado");
+    }
+
+    #[test]
+    fn the_closer_layer_wins_and_is_named() {
+        assert_eq!(closest(Some(90.0), Some(180.0)), ("official", Some(90.0)));
+        assert_eq!(closest(Some(180.0), Some(90.0)), ("computed", Some(90.0)));
+        assert_eq!(closest(Some(90.0), Some(90.0)), ("both", Some(90.0)));
+        assert_eq!(closest(Some(90.0), None), ("official", Some(90.0)));
+        assert_eq!(closest(None, None), ("", None));
     }
 
     #[test]

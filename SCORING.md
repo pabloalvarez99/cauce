@@ -114,3 +114,6 @@ It is written here because we have seen it. The rule above does not change
 because of it: same footprint, scored cells, simple methods, fitted height and
 verdict for the run with the corrected engine, whether its figures come out
 better or worse.
+
+Whether that ENGINE 2 run held more water than it should **could not be
+checked**: its frames keep depth classes and no outflow.
