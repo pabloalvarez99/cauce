@@ -27,7 +27,9 @@ not cover them.
 | File under `data/towns/` | Made from | Licence | Attribution |
 |---|---|---|---|
 | `atacama-places.csv`, `atacama-rural.csv` | Census 2024 populations and outlines; catchment areas from the DEM ([TOWNS.md](TOWNS.md)) | CC BY-SA 4.0 | INE, DEM |
-| `channel-check.csv` | Town maps and BCN's river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
+| `channel-check.csv`, `channel-missing.csv` | Town maps and BCN's river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
+| `antofagasta-*`, `coquimbo-*`, `maps-antofagasta/`, `maps-coquimbo/` | The same as the Atacama files, for those regions | CC BY-SA 4.0 | INE, DEM, BCN |
+| `maps*/<place>/official.u8` (ten places per region) | BCN's «Red hidrográfica» drawn on the grid of the map | Free use citing the source | Biblioteca del Congreso Nacional de Chile |
 | `maps/<place>/terrain.u16`, `lines.u8`, `blocks.u8`, `meta.json` | DEM at 90 m; cells that drain 10 km² or more; cells that hold the point of a census block | CC BY-SA 4.0 | INE, DEM |
 
 Attributions in full:
@@ -57,8 +59,8 @@ that file). No raw download is committed.
 |---|---|---|---|
 | Elevation, 30 m | Copernicus DEM GLO-30, [AWS open data](https://registry.opendata.aws/copernicus-dem/) | Copernicus DEM licence: free use and redistribution with attribution (below) | Derived scene grid |
 | Elevation profile, 48 points | Copernicus DEM GLO-30, south of Chañaral | Copernicus DEM licence (below) | `crates/shallow/tests/hillside.rs` |
-| River network | [BCN, mapas vectoriales](https://www.bcn.cl/siit/mapas_vectoriales), «Red hidrográfica», read on 2026-12-29 | Free use citing the Biblioteca del Congreso Nacional de Chile; referential only | Comparison of the computed lines; not redistributed |
-| Census blocks and rural areas, 2024 | [INE](https://censo2024.ine.gob.cl/), cartografía censal, GeoPackage of region 3 ([terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)) | CC BY-SA 4.0 | Totals by place |
+| River network | [BCN, mapas vectoriales](https://www.bcn.cl/siit/mapas_vectoriales), «Red hidrográfica», read on 2026-12-29 | Free use citing the Biblioteca del Congreso Nacional de Chile; referential only | Comparison of the computed lines; redrawn as `official.u8` |
+| Census blocks and rural areas, 2024 | [INE](https://censo2024.ine.gob.cl/), cartografía censal, GeoPackage of regions 2, 3 and 4 ([terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)) | CC BY-SA 4.0 | Totals by place |
 | Soil, 250 m | [SoilGrids 2.0](https://soilgrids.org), ISRIC | CC BY 4.0 | No |
 | Hourly precipitation | ERA5 (ECMWF, Copernicus C3S) via [Open-Meteo](https://open-meteo.com/en/license) | CC BY 4.0; the free API is for non-commercial use | Derived series |
 | 0 °C level, 2023 | Open-Meteo historical forecast | CC BY 4.0 | No |

@@ -19,7 +19,7 @@ const COPIAPO: Frame = Frame {
 pub fn build(region: &Path, work: &Path, out: &Path) -> Result<()> {
     let cells = COPIAPO.nx * COPIAPO.ny;
     let bed = io::f32s(&work.join("scene_dem.bin"), cells)?;
-    let (dem, flow, _) = towns::drainage(region)?;
+    let (dem, flow, _) = towns::drainage(&towns::REGION, region)?;
     let upstream = flow.accumulate(&vec![1.0; dem.data.len()]);
     let above = crate::above_drainage(&towns::REGION, &dem, &flow, &upstream);
     let height: Vec<f64> = (0..cells)

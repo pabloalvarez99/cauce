@@ -55,7 +55,40 @@ At 200 m, by place:
 
 - Where the two differ most is Tierra Amarilla: 4 extra and 2 missing.
 - El Salvador has no line of either network in its area, so it tests nothing.
-- Why they differ was not examined: no case was looked at on a map or on the ground.
+- No case was checked on the ground.
 - Ten places, the largest, say little about small villages in narrow ravines.
 - We did not use the DGA's layer (the copies found carried conflicting licences) and
   did not examine the terms of the IGM's.
+
+## Antofagasta and Coquimbo, same rule
+
+| Region, tolerance 200 m | Computed: match | Computed: extra | Official: covered | Official: missing |
+|---|---:|---:|---:|---:|
+| Atacama | 17 | 6 | 13 | 3 |
+| Antofagasta | 5 | 14 | 9 | 10 |
+| Coquimbo | 14 | 8 | 18 | 8 |
+
+Antofagasta is far worse than the other two: there, do not rely on these lines.
+
+## Why watercourses are missing
+
+For each missing one, `channel-missing.csv` (one per region) gives the largest
+catchment our terrain has within 200 m of it and how far the computed line is.
+
+| Region | Missing | Under 10 km² in our terrain | With 10 km² or more |
+|---|---:|---:|---:|
+| Atacama | 3 | 1 | 2 |
+| Antofagasta | 10 | 8 | 2 |
+| Coquimbo | 8 | 6 | 2 |
+
+1. **Small catchment.** The method draws from 10 km² up, so it leaves these out by
+   construction. In Chañaral the missing one has 0.1 km² in our terrain. Whether it
+   is in truth a small ravine, or the 90 m terrain sends its water elsewhere, was
+   not checked.
+2. **Enough catchment, another course.** In Tierra Amarilla both are of this kind:
+   on the flat floor of the Copiapó valley the computed line runs along one side,
+   typically 250 to 400 m from the official one. A 90 m surface model, which holds
+   buildings and trees, cannot be expected to place a channel on flat ground.
+
+Both can happen in any place, also in those not compared. We did not lower the
+10 km² threshold to make the count better: the rule was fixed first.

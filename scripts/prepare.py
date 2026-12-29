@@ -12,8 +12,8 @@ import zipfile
 import subprocess
 from pathlib import Path
 
-from fetch import (BASINS, DATA, ITATA_GAUGE, PAST_FLOODS, RAIN, grid_points,
-                   largest_floods)
+from fetch import (BASINS, DATA, ITATA_GAUGE, PAST_FLOODS, RAIN, REGIONS, census_file,
+                   grid_points, largest_floods, tile_names)
 
 # EPSG:32719. west, south, east, north, cell size (m)
 EVENTS = {
@@ -81,8 +81,16 @@ def discharge_table(work):
                 rows.append(f"{cells[0]},{cells[column]}")
     (work / "discharge.csv").write_text("\n".join(rows) + "\n")
 
-# UTM 19S grid over the whole Atacama region, with the Andes that drain into it.
-TOWNS_GRID = (249930, 6719940, 600030, 7219980, 90)
+# UTM 19S grids over whole regions, with the Andes that drain into them.
+TOWNS_GRIDS = {
+    "atacama": (249930, 6719940, 600030, 7219980, 90),
+    "antofagasta": (317700, 7072830, 713520, 7704540, 90),
+    "coquimbo": (231930, 6417360, 429480, 6797340, 90),
+}
+
+
+def towns_work(region):
+    return DATA / "work" / ("towns" if region == "atacama" else f"towns-{region}")
 
 
 # Test basin of HYPOTHESIS.md, 90 m, UTM 19S.
@@ -117,14 +125,20 @@ def census_table(source, sql, dest):
     dest.write_text("".join("\t".join(" ".join(c.split()) for c in r) + "\n" for r in rows))
 
 
-def towns():
+def towns(region):
     """Elevation and census places for `cauce-scene towns`."""
-    work = DATA / "work" / "towns"
-    warp(work / "dem.bin", sorted((DATA / "dem").glob("*.tif")), TOWNS_GRID, "average")
+    work = towns_work(region)
+    box, code = REGIONS[region]
+    # Only the tiles of this box, so that adding a region does not change another.
+    names = set(tile_names(box))
+    if region == "atacama":
+        names.update(tile_names(BASINS["atacama"]))
+    tiles = sorted(p for p in (DATA / "dem").glob("*.tif") if p.stem in names)
+    warp(work / "dem.bin", tiles, TOWNS_GRIDS[region], "average")
     census = work / "census"
-    source = census / "Cartografia_censo2024_R03.gpkg"
+    source = census / census_file(code).replace(".zip", ".gpkg")
     if not source.exists():
-        with zipfile.ZipFile(DATA / "census" / "Cartografia_censo2024_R03.zip") as z:
+        with zipfile.ZipFile(DATA / "census" / census_file(code)) as z:
             z.extract(source.name, census)
     names = "COMUNA, COALESCE(LOCALIDAD, ''), COALESCE(ENTIDAD, ''), CATEGORIA"
     point = "ST_Transform(ST_PointOnSurface(SHAPE), 32719)"
@@ -136,7 +150,7 @@ def towns():
                  "FROM Entidades_CPV24 WHERE n_per > 0 ORDER BY OBJECTID", work / "areas.tsv")
     areas = work / "areas.bin"
     if not areas.exists():
-        w, s, e, n, cell = TOWNS_GRID
+        w, s, e, n, cell = TOWNS_GRIDS[region]
         utm = work / "areas.gpkg"
         utm.unlink(missing_ok=True)
         subprocess.run(
@@ -198,7 +212,8 @@ def main():
         warp(work / "scene_dem.bin", sorted((DATA / "dem").glob("*.tif")), event["scene"],
              "bilinear")
         images(work, event)
-    towns()
+    for region in REGIONS:
+        towns(region)
     itata()
 
 

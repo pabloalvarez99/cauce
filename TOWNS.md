@@ -9,8 +9,12 @@ by.
 flood depth, no probability. A place with 0 is not thereby safe. In an
 emergency, follow [SENAPRED](https://senapred.cl/) and your municipality.
 
-How the lines compare with an official map in ten places: see
-[CHANNEL_CHECK.md](CHANNEL_CHECK.md). The other places are not checked.
+The regions of Antofagasta and Coquimbo are computed with the same rules
+([QUEBRADAS-ANTOFAGASTA.md](QUEBRADAS-ANTOFAGASTA.md),
+[QUEBRADAS-COQUIMBO.md](QUEBRADAS-COQUIMBO.md)); the figures below are Atacama's.
+How the lines compare with an official map in ten places of each region, and what
+they leave out: [CHANNEL_CHECK.md](CHANNEL_CHECK.md). The other places are not
+checked.
 
 ## Tables
 

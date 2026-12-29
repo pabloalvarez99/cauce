@@ -19,9 +19,8 @@ según La Tercera. No es un pronóstico.*
 
 ## Chañaral, March 2015
 
-*Así fue esa vez; otra vez puede ser mucho menos.* La próxima vez puede haber
-mucho menos tiempo. That is how it went that time; next time there can be far
-less time.
+*Así fue esa vez. La próxima puede haber mucho menos tiempo.* That is how it
+went that time. Next time there can be far less time.
 
 Heavy rain upstream from about **09:00 on 24 March**; half of the rain had fallen
 by 07:00 on the 25th.
@@ -34,9 +33,8 @@ by 07:00 on the 25th.
 
 ## Licantén, June 2023
 
-*Así fue esa vez; otra vez puede ser mucho menos.* La próxima vez puede haber
-mucho menos tiempo. That is how it went that time; next time there can be far
-less time.
+*Así fue esa vez. La próxima puede haber mucho menos tiempo.* That is how it
+went that time. Next time there can be far less time.
 
 Heavy rain upstream from about **03:00 on 22 June**; its strongest hour was
 17:00 that day.

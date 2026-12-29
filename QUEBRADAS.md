@@ -4,6 +4,20 @@
 
 Emergencias: **131** ambulancia (SAMU) · **132** Bomberos · **133** Carabineros · **130** incendios forestales (CONAF) · **134** PDI · **137** rescate marítimo (consultados el 29-12-2026).
 
+**La lista solo trae ciudades, pueblos y aldeas de Atacama: si tu lugar no aparece, no significa que estés a salvo.**
+
+Otras regiones: [Antofagasta](QUEBRADAS-ANTOFAGASTA.md) · [Coquimbo](QUEBRADAS-COQUIMBO.md).
+
+## Cauces que esta lista no muestra
+
+- **En CHAÑARAL falta 1 de 3 cauces del mapa oficial.**
+- **En TIERRA AMARILLA faltan 2 de 2 cauces del mapa oficial.**
+
+Por qué: el cálculo solo dibuja cauces con 10 km² o más de cuenca, así que **las
+quebradillas no aparecen** (1 de los 3 que faltan); en los otros 2 hay cuenca suficiente,
+pero la línea calculada va por otro lado, como pasa en un fondo de valle plano. Puede
+ocurrir lo mismo en cualquier poblado.
+
 **Comparado con un mapa oficial en 10 poblados (los de más habitantes), no en
 terreno:** de 23 tramos calculados, 17 coinciden con un cauce de la red
 hidrográfica de la Biblioteca del Congreso Nacional y 6 no están en ella (sobran);
@@ -22,8 +36,6 @@ ubicada por más de una cuadra. En una emergencia manda
 terrain reaches the town. Not a hazard or risk map: no rain, no probability, no
 levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md).*
 
-⚠ = aquí el mapa oficial dibuja los cauces en otra parte: no confíe en estas líneas.
-
 ## Por aquí pasaría un cauce, según la forma del terreno
 
 Calculado a 200 m o menos; puede haber obras o errores del mapa.
@@ -34,8 +46,8 @@ Ordenado por personas a 500 m o menos.
 | COPIAPÓ (COPIAPÓ) | 29,565 | 68,266 | 160,462 | [Plano 2015 (312711)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312711)<br>[Plano 2015 (312713)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)<br>[Informe 2015 (312693)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
 | VALLENAR (VALLENAR) | 9,835 | 26,016 | 44,168 | No hallamos plano ni informe |
 | CALDERA (CALDERA) | 6,536 | 12,077 | 16,593 | No hallamos plano ni informe |
-| CHAÑARAL (CHAÑARAL) | 3,311 | 8,658 | 10,195 | [Plano 2015 (312710)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312710)<br>[Informe 2015 (312689)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312689)<br>[Informe 2017 (313657)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313657) |
-| TIERRA AMARILLA (TIERRA AMARILLA) ⚠ | 3,356 | 5,105 | 9,115 | [Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| CHAÑARAL (CHAÑARAL) | 3,311 | 8,658 | 10,195 | ⚠ falta 1 de 3 cauces oficiales<br>[Plano 2015 (312710)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312710)<br>[Informe 2015 (312689)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312689)<br>[Informe 2017 (313657)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313657) |
+| TIERRA AMARILLA (TIERRA AMARILLA) | 3,356 | 5,105 | 9,115 | ⚠ faltan 2 de 2 cauces oficiales<br>[Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
 | DIEGO DE ALMAGRO (DIEGO DE ALMAGRO) | 2,687 | 4,623 | 6,533 | [Plano 2015 (312712)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312712)<br>[Informe 2015 (312692)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312692)<br>[Informe 2017 (313654)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) |
 | FREIRINA (FREIRINA) | 392 | 1,700 | 3,061 | No hallamos plano ni informe |
 | VICUÑA MACKENNA (FREIRINA) | 227 | 1,223 | 1,467 | No hallamos plano ni informe |

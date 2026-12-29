@@ -175,9 +175,10 @@ fn main() -> Result<()> {
     }
     if args.peek().is_some_and(|a| a.as_os_str() == "towns") {
         let (Some(work), Some(out)) = (args.nth(1), args.next()) else {
-            return Err("usage: cauce-scene towns <prepared towns dir> <out dir>".into());
+            return Err("usage: cauce-scene towns <prepared towns dir> <out dir> [region]".into());
         };
-        return towns::build(&work, &out);
+        let region = args.next().unwrap_or_else(|| "atacama".into());
+        return towns::build(&work, &out, &region.to_string_lossy());
     }
     let (Some(work), Some(out)) = (args.next(), args.next()) else {
         return Err("usage: cauce-scene <prepared dir> <out dir>".into());
