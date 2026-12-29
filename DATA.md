@@ -207,3 +207,20 @@ municipality.
 The page on chile.gob.cl (source of 134 and 137, and also listing 131, 132 and
 133) says of itself that it is more than three years old. PDI's own site refused
 our request.
+
+## Links to official documents
+
+`data/official-maps.csv`: for one place a row, the title, year, body and direct
+link of an official map or report about mudflow or flood hazard, what it covers
+(Spanish and English) and the day the link was opened. Only links and titles:
+no map or data is copied. `covers_*` says when it rests on the catalogue title
+alone. We did not check that any document is still in force.
+
+So far: the twelve places with most mudflow records, ordered by records that
+name the place, then all records, then people. A place with no row **has not
+been searched yet**; that is not the same as finding nothing, and never that no
+document exists. The last row covers the three regions at once. The catalogue of
+SERNAGEOMIN gives a record of each document, not always the file.
+
+Also not found, for those twelve: the official risk study of the Chañaral,
+El Salado, Diego de Almagro or Copiapó zoning plans.
