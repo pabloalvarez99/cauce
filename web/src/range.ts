@@ -56,6 +56,9 @@ export function parseScore(text: string): Comparison {
   };
 }
 
+/** Lost scenarios where the only winner is the height fitted on the same footprint. */
+export const onlyFitted = (scores: Comparison[]) => scores.filter((c) => !c.won && c.equal.csi < c.model.csi).length;
+
 export interface Packed {
   factor: number;
   frames: number;

@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { combine, parseScore, publishable, spread } from "../src/range.ts";
+import { combine, parseScore, publishable, spread, onlyFitted } from "../src/range.ts";
 
 // The format of crates/scene/src/score.rs.
 const line = (name: string, hit: string, wrong: string, csi: string) =>
@@ -57,4 +57,10 @@ test("what the real scorer prints can be read", (t) => {
   assert.deepEqual(got.model, { hit: 0, false: 0, csi: 0 });
   assert.ok(got.fitted.hit > 0 && got.fitted.csi > 0, "the fitted height method finds some of the mud");
   assert.equal(got.won, false);
+});
+
+test("a loss only against the height fitted on the footprint is told apart", () => {
+  const score = (csi: number) => ({ hit: 0, false: 0, csi });
+  const of = (model: number, fitted: number, equal: number) => ({ model: score(model), fitted: score(fitted), equal: score(equal), won: model > fitted && model > equal });
+  assert.equal(onlyFitted([of(0.3, 0.4, 0.2), of(0.3, 0.4, 0.35), of(0.5, 0.4, 0.3)]), 1);
 });
