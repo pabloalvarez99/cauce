@@ -59,14 +59,24 @@ def links(documents):
     )
 
 
+def differs():
+    """Places where no watercourse of the official map is covered by the computed lines."""
+    return {
+        r["place"]
+        for r in read("channel-check.csv")
+        if r["tolerance_m"] == "200" and r["official_covered"] == "0" and int(r["official_missing"]) > 0
+    }
+
+
 def table(rows, studies):
+    apart = differs()
     out = [
         "| Poblado (comuna) | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |",
         "|---|---:|---:|---:|---|",
     ]
     for r in rows:
         out.append(
-            f"| {r['place']} ({r['comuna']}) | {int(r['people_within_200_m']):,} "
+            f"| {r['place']} ({r['comuna']}){' ⚠' if r['place'] in apart else ''} | {int(r['people_within_200_m']):,} "
             f"| {int(r['people_within_500_m']):,} | {int(r['people']):,} "
             f"| {links([s for s in studies if s['place'] == r['place']])} |"
         )
@@ -106,6 +116,8 @@ def page():
             "*English: places of the Atacama region where a drainage line computed from the",
             "terrain reaches the town. Not a hazard or risk map: no rain, no probability, no",
             "levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md).*",
+            "",
+            "⚠ = aquí el mapa oficial dibuja los cauces en otra parte: no confíe en estas líneas.",
             "",
             "## Por aquí pasaría un cauce, según la forma del terreno",
             "",

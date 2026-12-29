@@ -22,6 +22,8 @@ ubicada por más de una cuadra. En una emergencia manda
 terrain reaches the town. Not a hazard or risk map: no rain, no probability, no
 levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md).*
 
+⚠ = aquí el mapa oficial dibuja los cauces en otra parte: no confíe en estas líneas.
+
 ## Por aquí pasaría un cauce, según la forma del terreno
 
 Calculado a 200 m o menos; puede haber obras o errores del mapa.
@@ -33,7 +35,7 @@ Ordenado por personas a 500 m o menos.
 | VALLENAR (VALLENAR) | 9,835 | 26,016 | 44,168 | No hallamos plano ni informe |
 | CALDERA (CALDERA) | 6,536 | 12,077 | 16,593 | No hallamos plano ni informe |
 | CHAÑARAL (CHAÑARAL) | 3,311 | 8,658 | 10,195 | [Plano 2015 (312710)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312710)<br>[Informe 2015 (312689)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312689)<br>[Informe 2017 (313657)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313657) |
-| TIERRA AMARILLA (TIERRA AMARILLA) | 3,356 | 5,105 | 9,115 | [Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
+| TIERRA AMARILLA (TIERRA AMARILLA) ⚠ | 3,356 | 5,105 | 9,115 | [Plano 2015 (312714)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714)<br>[Plano 2015 (312715)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)<br>[Informe 2017 (313652)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
 | DIEGO DE ALMAGRO (DIEGO DE ALMAGRO) | 2,687 | 4,623 | 6,533 | [Plano 2015 (312712)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312712)<br>[Informe 2015 (312692)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312692)<br>[Informe 2017 (313654)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) |
 | FREIRINA (FREIRINA) | 392 | 1,700 | 3,061 | No hallamos plano ni informe |
 | VICUÑA MACKENNA (FREIRINA) | 227 | 1,223 | 1,467 | No hallamos plano ni informe |
