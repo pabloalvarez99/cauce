@@ -124,7 +124,7 @@ def band(href, box, out):
     subprocess.run(["gdalwarp", "-q", "-overwrite", "-t_srs", "EPSG:32719", "-te",
                     *map(str, box), "-tr", "10", "10", "-r", "bilinear", "-ot", "UInt16",
                     "-of", "ENVI", f"/vsicurl/{href}", str(out)], check=True,
-                   env={**os.environ, "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR"})
+                   env={**os.environ, "GDAL_HTTP_MAX_RETRY": "4", "GDAL_HTTP_RETRY_DELAY": "3"})
     return array.array("H", out.read_bytes())
 
 
