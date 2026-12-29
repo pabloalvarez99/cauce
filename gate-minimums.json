@@ -1,0 +1,15 @@
+{
+  "rust:cauce-basin": 10,
+  "rust:cauce-bindings": 4,
+  "rust:cauce-rain": 3,
+  "rust:cauce-run": 2,
+  "rust:cauce-scene": 16,
+  "rust:cauce-shallow": 16,
+  "wasm-build": 1,
+  "licences": 1,
+  "watercourses": 1,
+  "web": 28,
+  "web-browser/access": 5,
+  "web-browser/safety": 12,
+  "web-browser/phone": 1
+}
