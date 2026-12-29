@@ -11,8 +11,8 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Sobre Ovalle encontramos poco.** Eso no quiere decir que haya poco peligro.
 
-**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
-ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
+es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: las quebradas y los ríos traen agua de lugares más altos. No
