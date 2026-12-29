@@ -9,8 +9,9 @@ import { join } from "node:path";
 import type { Scene } from "../src/scene.ts";
 
 const ROOT = join(import.meta.dirname, "../..");
-// Whatever of these exists: the solver, the quadtree and the native frame program.
-const ENGINE = ["crates/shallow", "crates/mesh", "crates/run"];
+// Whatever of these exists: the solver, the quadtree, both ways of running a scene and
+// the depth classes a frame stores.
+const ENGINE = ["crates/shallow/src", "crates/mesh/src", "crates/run/src", "crates/bindings/src", "web/src/water.ts"];
 
 export function inputsSha(scene: Scene, terrain: Uint8Array): string {
   const { grid, manning, edges, rain, inflows, duration_s } = scene;
@@ -23,13 +24,15 @@ export function inputsSha(scene: Scene, terrain: Uint8Array): string {
 
 export function engineSha(root = ROOT): string {
   const hash = createHash("sha256");
-  for (const crate of ENGINE) {
-    const src = join(root, crate, "src");
-    if (!existsSync(src)) continue;
-    const files = (readdirSync(src, { recursive: true }) as string[]).filter((f) => f.endsWith(".rs")).sort();
+  for (const path of ENGINE) {
+    const at = join(root, path);
+    if (!existsSync(at)) continue;
+    const files = path.endsWith(".ts")
+      ? [""]
+      : (readdirSync(at, { recursive: true }) as string[]).filter((f) => f.endsWith(".rs")).sort();
     for (const file of files) {
-      const text = readFileSync(join(src, file));
-      hash.update(`${crate}/${file}\0${text.length}\0`).update(text);
+      const text = readFileSync(join(at, file));
+      hash.update(`${path}/${file}\0${text.length}\0`).update(text);
     }
   }
   return hash.digest("hex");

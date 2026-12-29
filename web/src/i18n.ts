@@ -50,6 +50,23 @@ const es = {
   damWhy: "Cómo se comprueba",
   damMethod:
     "En un canal plano y sin roce, este problema tiene solución exacta: Ritter (1892) si río abajo está seco y Stoker (1957) si hay agua. La página corre el mismo motor de los mapas con 200 celdas y mide la diferencia media de altura en todo el canal, incluida el agua que aún no se mueve; donde se mueve, la diferencia es mayor. La altura está exagerada en el dibujo. Acertar aquí no basta para confiar en un valle real: allí pesan el relieve, el roce y la lluvia.",
+  // Copied from https://senapred.cl/aluviones/ (consulted 2026-12-28). No advice of ours goes here.
+  toRavine: "Qué hacer si vives junto a una quebrada",
+  ravineFrom: "Son las recomendaciones de SENAPRED, copiadas de su página (consultada el 28 de diciembre de 2026). cauce no agrega ninguna.",
+  signsTitle: "Si vives, trabajas o visitas zonas con riesgo de aluvión, presta atención a las siguientes señales",
+  sign1: "Lluvia fuerte y sostenida mayor a lo normal.",
+  sign2: "En zonas cordilleranas, temperatura ambiental más alta de lo normal.",
+  sign3: "Aumento de turbiedad del agua en los cauces.",
+  sign4: "Cambios repentinos en la disminución o aumento del nivel y caudal de un curso de agua.",
+  sign5: "Fuerte ruido de fondo, como de muchos camiones acercándose.",
+  doTitle: "¿Qué hacer en caso de un aluvión?",
+  do1: "Si estás cercano a sectores altos, precordillera, cordillera, laderas, no te ubiques en quebradas o desembocaduras por donde podrían pasar aluviones, ni en obras como puentes o badenes.",
+  do2: "Si debes evacuar, hazlo hacia lugares que la autoridad haya definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.",
+  do3: "Si el aluvión se está acercando y no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u otra estructura.",
+  do4: "Si estás conduciendo y llegas a un área afectada por el aluvión, evita cruzarla y aléjate del lugar.",
+  do5: "Aléjate de la zona afectada por el aluvión, podrían generarse otros en la cercanía.",
+  do6: "Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo.",
+  ravineSource: "Ver la página de SENAPRED sobre aluviones",
   other: "English",
 };
 
@@ -101,6 +118,23 @@ const en: typeof es = {
   damWhy: "How it is checked",
   damMethod:
     "On a flat channel without friction this problem has an exact solution: Ritter (1892) when the bed downstream is dry, Stoker (1957) when it holds water. The page runs the same solver as the maps with 200 cells and measures the mean difference in depth over the whole channel, including water that has not moved yet; where it moves the difference is larger. Heights are exaggerated in the drawing. Being right here is not enough to trust a real valley, where terrain, friction and rain matter.",
+  // Signs and first four actions from SENAPRED's English leaflet; the last one translated from its web page.
+  toRavine: "What to do if you live next to a ravine",
+  ravineFrom: "These are the recommendations of SENAPRED, Chile's disaster agency (consulted on 28 December 2026). cauce adds none.",
+  signsTitle: "If you live, work, or visit areas at risk of mudslides, pay attention to the following signs",
+  sign1: "Heavy and sustained rainfall greater than normal.",
+  sign2: "In mountain areas, unusually high ambient temperatures.",
+  sign3: "Increased turbidity (muddy appearance) of water in streams or rivers.",
+  sign4: "Sudden changes in the decrease or increase of the level and flow of a watercourse.",
+  sign5: "Loud background noise, like the sound of many trucks approaching.",
+  doTitle: "What to do in case of a mudslide?",
+  do1: "If you are near high areas, foothills, mountains, or slopes, do not stay in ravines or outlets where mudslides can pass, nor in structures like bridges or fords.",
+  do2: "If you must evacuate, do so to places designated by authorities as Meeting Points. If none are indicated, move away from river courses, streams, and ravines.",
+  do3: "If the mudslide is approaching and you cannot evacuate to a Meeting Point, evacuate to higher areas—such as rooftops, upper floors, or sturdy elevated structures.",
+  do4: "If you are driving and reach an area affected by the mudslide, do not attempt to cross the area and move away from the place to safety.",
+  do5: "Move away from the area affected by the mudslide, as others could occur nearby.",
+  do6: "Return home when the authorities say it is safe to do so.",
+  ravineSource: "See SENAPRED's page on mudslides (in Spanish)",
   other: "Español",
 };
 

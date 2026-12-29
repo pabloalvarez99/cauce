@@ -33,8 +33,16 @@ for (const id of ids) {
 }
 
 const index = ids.map((id) => {
-  cpSync(join(from, id), join(to, id), { recursive: true });
-  const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as { title: unknown };
+  const scene = JSON.parse(readFileSync(join(from, id, "scene.json"), "utf8")) as {
+    title: unknown;
+    terrain: { file: string };
+    observed?: { file: string };
+  };
+  mkdirSync(join(to, id), { recursive: true });
+  const frames = factorsOf(id).map((f) => `frames-${Math.round(f * 100)}.bin`);
+  for (const file of ["scene.json", scene.terrain.file, ...(scene.observed ? [scene.observed.file] : []), ...frames]) {
+    cpSync(join(from, id, file), join(to, id, file));
+  }
   return { id, title: scene.title, factors: factorsOf(id) };
 });
 writeFileSync(join(to, "index.json"), JSON.stringify(index));
