@@ -276,7 +276,7 @@ export const SAFETY: Safety[] = [
   { what: "unmapped watercourses (close)", es: "Puede haber cauces que ningún mapa muestra.", en: "There may be watercourses that no map shows.", above: "#town-docs", town: "close", print: "#town-docs" },
   { what: "how many are missing (near)", es: "Se nos escaparon:", en: "We missed:", above: "#town-docs", town: "near", print: "#town-docs" },
   { what: "drawn and not official (near)", es: "no están en ese mapa:", en: "are not on that map:", above: "#town-docs", town: "near", print: "#town-docs" },
-  { what: "an empty official map is not an empty place", es: "El mapa oficial no dibuja ningún cauce aquí. Eso no significa que no haya.", en: "The official map draws no watercourse here. That does not mean there is none.", above: "#town-docs", town: "close", print: "#town-docs" },
+  { what: "an empty official map is not an empty place", es: "El mapa oficial no dibuja ningún cauce a 500 m de las manzanas. Eso no significa que no haya.", en: "The official map draws no watercourse within 500 m of the blocks. That does not mean there is none.", above: "#town-docs", town: "close", print: "#town-docs" },
   { what: "drawn and not official (close)", es: "no están en ese mapa:", en: "are not on that map:", above: "#town-docs", town: "close", print: "#town-docs" },
   { what: "how far the count reaches (near)", es: "Contamos a 500 m o menos de las manzanas.", en: "We count within 500 m of the blocks.", above: "#town-docs", town: "near", print: "#town-docs" },
   { what: "how far the count reaches (close)", es: "Contamos a 500 m o menos de las manzanas.", en: "We count within 500 m of the blocks.", above: "#town-docs", town: "close", print: "#town-docs" },

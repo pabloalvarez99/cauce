@@ -94,6 +94,13 @@ export function drawTown(canvas: HTMLCanvasElement, meta: TownMeta, grids: TownG
     g.fill();
   }
   stroke(channel(grids.official, nx, ny), thick);
+  // A cell with no neighbour has no segment to draw it.
+  grids.official.forEach((v, i) => {
+    if (v !== 1) return;
+    g.beginPath();
+    g.arc(((i % nx) + 0.5) * s, (Math.floor(i / nx) + 0.5) * s, thick / 2, 0, 2 * Math.PI);
+    g.fill();
+  });
   g.lineWidth = 2;
   grids.blocks.forEach((b, i) => {
     if (b) g.strokeRect((i % nx) * s + 1, Math.floor(i / nx) * s + 1, s - 2, s - 2);
