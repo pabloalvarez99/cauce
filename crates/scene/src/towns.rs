@@ -1,0 +1,257 @@
+//! Which places of the Atacama census lie next to the drainage line of a large
+//! catchment. This is topography only: no rain, no flood depth, no danger level.
+
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+use std::fs;
+use std::path::Path;
+
+use cauce_basin::{Grid, closed_basins, drain};
+
+use crate::io::{self, Result};
+use crate::{CLOSED_CELLS, CLOSED_DEPTH_M, Frame};
+
+/// The grid of `scripts/prepare.py` (`TOWNS_GRID`).
+const REGION: Frame = Frame {
+    nx: 3890,
+    ny: 5556,
+    cell: 90.0,
+    west: 249_930.0,
+    north: 7_219_980.0,
+};
+/// A drainage line counts from this catchment area up, km2.
+const CHANNEL_KM2: f64 = 10.0;
+/// Distances from the point of a block to the drainage line, m.
+const NEAR_M: [f64; 2] = [200.0, 500.0];
+const SENSITIVITY_KM2: [f64; 4] = [1.0, 10.0, 100.0, 1000.0];
+
+/// The largest catchment, km2, among the cells with their centre within
+/// `radius` of a point, and the cell that has it.
+fn largest_near(
+    frame: &Frame,
+    km2: &[f64],
+    (east, north): (f64, f64),
+    radius: f64,
+) -> Option<(f64, usize)> {
+    let steps = (radius / frame.cell).ceil() as i64;
+    let mut best: Option<(f64, usize)> = None;
+    for dj in -steps..=steps {
+        for di in -steps..=steps {
+            let at = (
+                east + di as f64 * frame.cell,
+                north + dj as f64 * frame.cell,
+            );
+            let Some(k) = frame.index(at.0, at.1) else {
+                continue;
+            };
+            let (e, n) = frame.centre(k);
+            if (e - east).hypot(n - north) <= radius && best.is_none_or(|(a, _)| km2[k] > a) {
+                best = Some((km2[k], k));
+            }
+        }
+    }
+    best
+}
+
+#[derive(Default)]
+struct Place {
+    people: u32,
+    near: [u32; 2],
+    largest_km2: f64,
+    cut: bool,
+}
+
+fn rows(path: &Path, columns: usize) -> Result<Vec<Vec<String>>> {
+    let text = String::from_utf8(io::read(path)?)?;
+    text.lines()
+        .skip(1)
+        .map(|line| {
+            let row: Vec<String> = line.split('\t').map(str::to_owned).collect();
+            if row.len() == columns {
+                Ok(row)
+            } else {
+                Err(format!("{}: bad row {line:?}", path.display()).into())
+            }
+        })
+        .collect()
+}
+
+/// A CSV field; census names have no quotes or line breaks.
+fn field(name: &str) -> String {
+    if name.contains([',', '"']) {
+        format!("\"{}\"", name.replace('"', "\"\""))
+    } else {
+        name.to_owned()
+    }
+}
+
+pub fn build(work: &Path, out: &Path) -> Result<()> {
+    let n = REGION.nx * REGION.ny;
+    let dem = Grid::new(REGION.nx, REGION.ny, io::f32s(&work.join("dem.bin"), n)?);
+    let mut outlet: Vec<bool> = dem.data.iter().map(|&z| z <= 0.0).collect();
+    let spilled = drain(&dem, &outlet);
+    let sinks = closed_basins(&dem, &spilled, CLOSED_DEPTH_M, CLOSED_CELLS);
+    for &k in &sinks {
+        outlet[k] = true;
+    }
+    let flow = drain(&dem, &outlet);
+    let cell_km2 = REGION.cell * REGION.cell / 1e6;
+    let km2 = flow.accumulate(&vec![cell_km2; n]);
+    // Catchments that reach the edge of the grid may be larger than computed.
+    let edge: Vec<f64> = (0..n)
+        .map(|k| f64::from(u8::from(dem.on_edge(k) && dem.data[k] > 0.0)))
+        .collect();
+    let edge = flow.accumulate(&edge);
+
+    // How much the answer depends on what counts as a drainage line.
+    let mut by_threshold = [0u32; SENSITIVITY_KM2.len()];
+    let mut in_blocks = 0;
+    let mut places: BTreeMap<[String; 4], Place> = BTreeMap::new();
+    for row in rows(&work.join("blocks.tsv"), 7)? {
+        let people: u32 = row[4].parse()?;
+        let point = (row[5].parse()?, row[6].parse()?);
+        if REGION.index(point.0, point.1).is_none() {
+            return Err(format!("block outside the grid: {row:?}").into());
+        }
+        let key = [0, 1, 2, 3].map(|i| row[i].clone());
+        let place = places.entry(key).or_default();
+        place.people += people;
+        in_blocks += people;
+        let widest = largest_near(&REGION, &km2, point, NEAR_M[1]).map_or(0.0, |v| v.0);
+        for (total, &threshold) in by_threshold.iter_mut().zip(&SENSITIVITY_KM2) {
+            if widest >= threshold {
+                *total += people;
+            }
+        }
+        for (i, radius) in NEAR_M.iter().enumerate() {
+            let Some((area, k)) = largest_near(&REGION, &km2, point, *radius) else {
+                continue;
+            };
+            if area >= CHANNEL_KM2 {
+                place.near[i] += people;
+                place.largest_km2 = place.largest_km2.max(area);
+                place.cut |= edge[k] > 0.0;
+            }
+        }
+    }
+    let mut places: Vec<_> = places.into_iter().collect();
+    places.sort_by(|a, b| b.1.near[1].cmp(&a.1.near[1]).then_with(|| a.0.cmp(&b.0)));
+    let mut csv = format!(
+        "comuna,locality,place,category,people,people_within_{:.0}_m,people_within_{:.0}_m,\
+         largest_catchment_km2,catchment_cut_by_grid\n",
+        NEAR_M[0], NEAR_M[1]
+    );
+    for ([comuna, locality, name, category], p) in &places {
+        let largest = if p.near[1] > 0 {
+            format!("{:.0}", p.largest_km2)
+        } else {
+            String::new()
+        };
+        writeln!(
+            csv,
+            "{},{},{},{},{},{},{},{largest},{}",
+            field(comuna),
+            field(locality),
+            field(name),
+            field(category),
+            p.people,
+            p.near[0],
+            p.near[1],
+            if p.cut { "yes" } else { "no" }
+        )?;
+    }
+    fs::create_dir_all(out)?;
+    fs::write(out.join("atacama-places.csv"), csv)?;
+
+    // Rural census areas: only whether a drainage line crosses them.
+    let ids = io::u16s(&work.join("areas.bin"), n)?;
+    let mut crossed: BTreeMap<u16, (f64, f64, bool)> = BTreeMap::new();
+    for (k, &id) in ids.iter().enumerate() {
+        if id > 0 {
+            let a = crossed.entry(id).or_insert((0.0, 0.0, false));
+            a.0 += cell_km2;
+            a.1 = a.1.max(km2[k]);
+            a.2 |= km2[k] >= CHANNEL_KM2 && edge[k] > 0.0;
+        }
+    }
+    let (mut rural, mut rural_crossed) = (0, 0);
+    let mut areas = Vec::new();
+    for row in rows(&work.join("areas.tsv"), 6)? {
+        let found = crossed.get(&row[0].parse()?).copied();
+        let people: u32 = row[5].parse()?;
+        rural += people;
+        if found.is_some_and(|f| f.1 >= CHANNEL_KM2) {
+            rural_crossed += people;
+        }
+        areas.push((row, found));
+    }
+    areas.sort_by(|a, b| {
+        let largest = |x: &Option<(f64, f64, bool)>| x.map_or(-1.0, |v| v.1);
+        largest(&b.1)
+            .total_cmp(&largest(&a.1))
+            .then_with(|| a.0.cmp(&b.0))
+    });
+    let mut csv = String::from(
+        "comuna,locality,place,category,people,census_area_km2,largest_catchment_km2,\
+         catchment_cut_by_grid\n",
+    );
+    for (row, found) in &areas {
+        let (size, largest, cut) = match found {
+            Some((size, largest, cut)) => (
+                format!("{size:.1}"),
+                format!("{largest:.0}"),
+                if *cut { "yes" } else { "no" },
+            ),
+            None => (String::new(), String::new(), ""),
+        };
+        writeln!(
+            csv,
+            "{},{},{},{},{},{size},{largest},{cut}",
+            field(&row[1]),
+            field(&row[2]),
+            field(&row[3]),
+            field(&row[4]),
+            row[5]
+        )?;
+    }
+    fs::write(out.join("atacama-rural.csv"), csv)?;
+    println!(
+        "{} closed basins; {} places, {} rural areas",
+        sinks.len(),
+        places.len(),
+        areas.len()
+    );
+    println!("people in urban and village blocks: {in_blocks}");
+    for (total, threshold) in by_threshold.iter().zip(&SENSITIVITY_KM2) {
+        println!(
+            "  within {:.0} m of a line draining {threshold:.0} km2 or more: {total}",
+            NEAR_M[1]
+        );
+    }
+    println!(
+        "people in rural areas: {rural}; in areas crossed by a line draining \
+         {CHANNEL_KM2:.0} km2 or more: {rural_crossed}"
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_cells_inside_the_radius_count() {
+        let frame = Frame {
+            nx: 9,
+            ny: 1,
+            cell: 90.0,
+            west: 0.0,
+            north: 90.0,
+        };
+        let km2 = [50.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 20.0, 0.0];
+        let point = frame.centre(4);
+        assert_eq!(largest_near(&frame, &km2, point, 200.0), Some((1.0, 4)));
+        assert_eq!(largest_near(&frame, &km2, point, 270.0), Some((20.0, 7)));
+        assert_eq!(largest_near(&frame, &km2, point, 360.0), Some((50.0, 0)));
+    }
+}

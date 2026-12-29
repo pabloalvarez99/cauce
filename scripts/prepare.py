@@ -5,6 +5,7 @@ Writes little-endian binary rasters and CSV into $CAUCE_DATA/work/<event>/.
 Needs the GDAL command line tools; Python standard library only.
 """
 
+import csv
 import io
 import json
 import zipfile
@@ -72,6 +73,56 @@ def discharge_table(work):
                 rows.append(f"{cells[0]},{cells[column]}")
     (work / "discharge.csv").write_text("\n".join(rows) + "\n")
 
+# UTM 19S grid over the whole Atacama region, with the Andes that drain into it.
+TOWNS_GRID = (249930, 6719940, 600030, 7219980, 90)
+
+
+def census_table(source, sql, dest):
+    """Query the census map and write the result as tab-separated text."""
+    out = subprocess.run(
+        ["ogr2ogr", "-f", "CSV", "/vsistdout/", str(source), "-dialect", "sqlite", "-sql", sql],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    rows = csv.reader(io.StringIO(out))
+    dest.write_text("".join("\t".join(" ".join(c.split()) for c in r) + "\n" for r in rows))
+
+
+def towns():
+    """Elevation and census places for `cauce-scene towns`."""
+    work = DATA / "work" / "towns"
+    warp(work / "dem.bin", sorted((DATA / "dem").glob("*.tif")), TOWNS_GRID, "average")
+    census = work / "census"
+    source = census / "Cartografia_censo2024_R03.gpkg"
+    if not source.exists():
+        with zipfile.ZipFile(DATA / "census" / "Cartografia_censo2024_R03.zip") as z:
+            z.extract(source.name, census)
+    names = "COMUNA, COALESCE(LOCALIDAD, ''), COALESCE(ENTIDAD, ''), CATEGORIA"
+    point = "ST_Transform(ST_PointOnSurface(SHAPE), 32719)"
+    # One point per urban or village block: blocks are about a hectare.
+    census_table(source, f"SELECT {names}, CAST(n_per AS INTEGER), ST_X({point}), ST_Y({point}) "
+                 "FROM Manzanas_CPV24 WHERE n_per > 0 ORDER BY OBJECTID", work / "blocks.tsv")
+    # Rural census areas are too large to be a point: keep their outline.
+    census_table(source, f"SELECT OBJECTID + 0 AS id, {names}, CAST(n_per AS INTEGER) "
+                 "FROM Entidades_CPV24 WHERE n_per > 0 ORDER BY OBJECTID", work / "areas.tsv")
+    areas = work / "areas.bin"
+    if not areas.exists():
+        w, s, e, n, cell = TOWNS_GRID
+        utm = work / "areas.gpkg"
+        utm.unlink(missing_ok=True)
+        subprocess.run(
+            ["ogr2ogr", "-f", "GPKG", "-t_srs", "EPSG:32719", "-nln", "areas", "-nlt", "MULTIPOLYGON", str(utm), str(source),
+             "-dialect", "sqlite", "-sql",
+             "SELECT OBJECTID + 0 AS burn, SHAPE FROM Entidades_CPV24 WHERE n_per > 0"],
+            check=True,
+        )
+        subprocess.run(
+            ["gdal_rasterize", "-q", "-at", "-a", "burn", "-ot", "UInt16", "-of", "ENVI",
+             "-te", str(w), str(s), str(e), str(n), "-tr", str(cell), str(cell), str(utm), str(areas)],
+            check=True,
+        )
+    print("prepared", work)
+
+
 def main():
     for name, event in EVENTS.items():
         work = DATA / "work" / name
@@ -108,6 +159,7 @@ def main():
                            f"soil_moisture_{depth}cm", "m3_m3")
             discharge_table(work)
         print("prepared", work)
+    towns()
 
 
 if __name__ == "__main__":

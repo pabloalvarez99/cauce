@@ -50,6 +50,10 @@ of them, more rain in the mountains than ERA5 and the few gauges show, its
 higher hourly intensity, or the difference between daily means (table) and the
 highest reading (5,300).
 
+The comparison is not like for like: the values for the earlier floods subtract
+the base flow, and the 0.59 to 0.70 of 2023 does not, because we have no gauge
+record for 2023. Subtracting it would lower those figures and narrow the gap.
+
 ## What could not be checked
 
 - Rain gauge by rain gauge: we have no DGA or DMC station series for June 2023

@@ -87,3 +87,34 @@ fn licanten_peaks_are_what_the_texts_say() {
     };
     assert_eq!(rain(&untuned), rain(&gauged));
 }
+
+/// Places known to sit on the large rivers of Atacama must come out that way,
+/// and the block totals must add up to what the census map holds.
+#[test]
+fn town_table_matches_known_places() {
+    let path =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns/atacama-places.csv");
+    let csv = fs::read_to_string(path).unwrap();
+    let rows: Vec<Vec<&str>> = csv
+        .lines()
+        .skip(1)
+        .map(|l| l.split(',').collect())
+        .collect();
+    let people = |r: &[&str], i: usize| r[i].parse::<u32>().unwrap();
+    assert_eq!(rows.iter().map(|r| people(r, 4)).sum::<u32>(), 270_103);
+    assert!(
+        rows.iter().all(|r| {
+            people(r, 5) <= people(r, 6) && people(r, 6) <= people(r, 4) && r[8] == "no"
+        })
+    );
+    for name in [
+        "CHAÑARAL",
+        "DIEGO DE ALMAGRO",
+        "EL SALADO",
+        "COPIAPÓ",
+        "VALLENAR",
+    ] {
+        let row = rows.iter().find(|r| r[2] == name).unwrap();
+        assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
+    }
+}

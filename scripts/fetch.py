@@ -4,7 +4,7 @@
 Standard library only; raster windows are cut with the GDAL command line tools.
 Files already present are never downloaded again.
 
-    python3 scripts/fetch.py [dem soil rain sonde flow sat ...]
+    python3 scripts/fetch.py [dem census soil rain sonde flow sat ...]
 """
 
 import json
@@ -26,6 +26,12 @@ BASINS = {
     "atacama": (-70.75, -28.6, -68.75, -25.6),
     "mataquito": (-72.25, -35.7, -70.25, -34.6),
 }
+
+# The whole Atacama region, for the table of towns: elevation only.
+TOWNS_BOX = (-71.7, -29.6, -68.2, -25.2)
+# Census 2024 map of the region (INE, CC BY-SA 4.0).
+CENSUS = ("https://storage.googleapis.com/bktdescargascenso2024/Cartografia/GPKG/"
+          "Cartografia_censo2024_R03.zip")
 
 
 def get(url, dest, pause=0.5):
@@ -76,12 +82,16 @@ def gdal(dest, *args):
 def dem():
     base = "https://copernicus-dem-30m.s3.amazonaws.com"
     get(f"{base}/readme.html", DATA / "licenses/copernicus-dem-readme.html")
-    for west, south, east, north in BASINS.values():
+    for west, south, east, north in (*BASINS.values(), TOWNS_BOX):
         for lat in range(int(-north // 1) + 1, int(-south // 1) + 2):
             for lon in range(int(-east // 1) + 1, int(-west // 1) + 2):
                 name = f"Copernicus_DSM_COG_10_S{lat:02d}_00_W{lon:03d}_00_DEM"
                 if not get(f"{base}/{name}/{name}.tif", DATA / "dem" / f"{name}.tif"):
                     print("no tile (sea)", name)
+
+
+def census():
+    get(CENSUS, DATA / "census" / "Cartografia_censo2024_R03.zip")
 
 
 def soil():
@@ -208,7 +218,7 @@ def sat():
                 )
 
 
-STEPS = {"dem": dem, "soil": soil, "rain": rain, "sonde": sonde, "flow": flow, "sat": sat}
+STEPS = {"dem": dem, "census": census, "soil": soil, "rain": rain, "sonde": sonde, "flow": flow, "sat": sat}
 
 if __name__ == "__main__":
     for step in sys.argv[1:] or STEPS:

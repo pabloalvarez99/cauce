@@ -22,6 +22,10 @@ not cover them.
 | `licanten-2023/observed.u8` | Sentinel-1 RTC new water; slopes from the DEM | CC BY 4.0; DEM licence | Sentinel, DEM |
 | `licanten-2023/scene.json`, `scene-gauged.json` | ERA5 rain and forecast freezing level via Open-Meteo, routed on the DEM; cited discharge; one OpenStreetMap coordinate | CC BY 4.0, DEM licence, ODbL 1.0 (the hospital location), cited figure | DEM, ERA5 / Open-Meteo, CIGIDEN, OpenStreetMap |
 
+| File under `data/towns/` | Made from | Licence | Attribution |
+|---|---|---|---|
+| `atacama-places.csv`, `atacama-rural.csv` | Census 2024 populations and outlines; catchment areas from the DEM ([TOWNS.md](TOWNS.md)) | CC BY-SA 4.0 | INE, DEM |
+
 Attributions in full:
 
 - **DEM:** "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and
@@ -35,6 +39,8 @@ Attributions in full:
   information; weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0.
 - **Sentinel:** contains modified Copernicus Sentinel data 2023.
 - **OpenStreetMap:** © OpenStreetMap contributors, ODbL 1.0.
+- **INE:** Instituto Nacional de Estadísticas, Censo de Población y Vivienda
+  2024, cartografía censal, Región de Atacama; adapted. CC BY-SA 4.0.
 - **Wilcox et al. / CIGIDEN:** a number cited from each; their works are not copied.
 
 Test fixtures are synthetic. No raw download is committed.
@@ -44,6 +50,7 @@ Test fixtures are synthetic. No raw download is committed.
 | Data | Source | Licence | In the repository |
 |---|---|---|---|
 | Elevation, 30 m | Copernicus DEM GLO-30, [AWS open data](https://registry.opendata.aws/copernicus-dem/) | Copernicus DEM licence: free use and redistribution with attribution (below) | Derived scene grid |
+| Census blocks and rural areas, 2024 | [INE](https://censo2024.ine.gob.cl/), cartografía censal, GeoPackage of region 3 ([terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)) | CC BY-SA 4.0 | Totals by place |
 | Soil, 250 m | [SoilGrids 2.0](https://soilgrids.org), ISRIC | CC BY 4.0 | No |
 | Hourly precipitation | ERA5 (ECMWF, Copernicus C3S) via [Open-Meteo](https://open-meteo.com/en/license) | CC BY 4.0; the free API is for non-commercial use | Derived series |
 | 0 °C level, 2023 | Open-Meteo historical forecast | CC BY 4.0 | No |

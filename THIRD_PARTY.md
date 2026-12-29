@@ -122,3 +122,6 @@ As credited by the published scenes; details in `DATA.md`.
 | [Landsat 7 and 8 Collection 2 surface reflectance, USGS, via Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2) | Public domain | atacama-2015-chanaral |
 | [SoilGrids 2.0 soil texture, ISRIC (tried for infiltration, not used in the inflow)](https://soilgrids.org/) | CC BY 4.0 | atacama-2015-chanaral |
 | [Wilcox et al. 2016, Geophys. Res. Lett. 43, 8035: Salado flood peak of about 1000 m3/s](https://doi.org/10.1002/2016GL069751) | Cited figure | atacama-2015-chanaral |
+
+The tables in `data/towns/` are adapted from INE, Censo de Población y Vivienda 2024,
+and shared under CC BY-SA 4.0; see `TOWNS.md`.

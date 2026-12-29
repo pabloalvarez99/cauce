@@ -80,6 +80,8 @@ def render():
               "| Source | Licence | Events |", "|---|---|---|"]
     lines += [f"| [{name}]({url}) | {lic} | {', '.join(sorted(events))} |"
               for (name, url, lic), events in data_sources()]
+    lines += ["", "The tables in `data/towns/` are adapted from INE, Censo de Población y Vivienda 2024,",
+              "and shared under CC BY-SA 4.0; see `TOWNS.md`."]
     return "\n".join(lines) + "\n"
 
 
