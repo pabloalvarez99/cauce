@@ -48,3 +48,13 @@ footprint can.
 
 The freezing level (4300 m) comes from the Antofagasta soundings of 24 and
 27 March; there is none for the 25th and 26th, the days that mattered.
+
+## A simple method that fails, stated
+
+Green-Ampt with the Rawls class parameters and SoilGrids texture predicts **no
+runoff at all** for March 2015, even with the soil 90 % saturated (`cauce-scene`
+prints it). Hourly ERA5 rain never exceeds the infiltration capacity of those
+texture classes, yet the flood happened. Likely reasons, none tested: 0.25 degree
+rain smooths out intensities, and desert crusts and bare rock infiltrate far
+less than their texture suggests. Infiltration from these two sources alone must
+not be used to call a ravine safe.

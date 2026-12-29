@@ -8,7 +8,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use cauce_basin::route::Hydrograph;
-use cauce_basin::{Grid, closed_basins, drain, utm_south_to_lonlat};
+use cauce_basin::{GreenAmpt, Grid, Texture, closed_basins, drain, utm_south_to_lonlat};
 use cauce_rain::liquid_fraction;
 use io::Result;
 
@@ -162,6 +162,8 @@ fn build(work: &Path, out: &Path) -> Result<()> {
         return Err("the published peak needs more water than fell".into());
     }
 
+    report_green_ampt(work, &dem, &travel, &rain)?;
+
     // The window starts when the river reaches 2 % of its peak.
     let first = gross_q
         .iter()
@@ -193,6 +195,56 @@ fn build(work: &Path, out: &Path) -> Result<()> {
             per_hour,
         },
     )
+}
+
+/// What Green-Ampt with textbook parameters and SoilGrids texture would let run
+/// off, for comparison with the fitted coefficient. Printed, not used.
+fn report_green_ampt(
+    work: &Path,
+    dem: &Grid<f64>,
+    travel: &[Option<f64>],
+    rain: &io::RainTable,
+) -> Result<()> {
+    let n = dem.data.len();
+    let mut texture = Vec::new();
+    for prop in ["sand", "clay"] {
+        // Mean of the top 30 cm, weighted by thickness, from g/kg to percent.
+        let mut mean = vec![0.0; n];
+        for (depth, weight) in [("0-5cm", 5.0), ("5-15cm", 10.0), ("15-30cm", 15.0)] {
+            let layer = io::f32s(&work.join(format!("basin_{prop}_{depth}.bin")), n)?;
+            for (m, v) in mean.iter_mut().zip(layer) {
+                *m += v * weight / 30.0 / 10.0;
+            }
+        }
+        texture.push(mean);
+    }
+    let (sand, clay) = (&texture[0], &texture[1]);
+    for saturation in [0.1, 0.5, 0.9] {
+        let (mut liquid, mut runoff, mut blank, mut total) = (0.0, 0.0, 0u64, 0u64);
+        for k in (0..n).filter(|&k| travel[k].is_some()) {
+            total += 1;
+            if sand[k] + clay[k] <= 0.0 {
+                blank += 1;
+                continue;
+            }
+            let mut soil = GreenAmpt::new(Texture::classify(sand[k], clay[k]).soil(), saturation);
+            let (e, north) = BASIN.centre(k);
+            let (lon, lat) = utm_south_to_lonlat(e, north, 19);
+            let near = rain.lattice.weights(lon, lat);
+            let fraction = liquid_fraction(dem.data[k], FREEZING_LEVEL_M);
+            for hour in 0..HOURS {
+                let depth = rain.at(&near, hour) * 1e-3 * fraction;
+                liquid += depth;
+                runoff += depth - soil.step(depth / 3600.0, 3600.0);
+            }
+        }
+        println!(
+            "Green-Ampt, initial saturation {saturation}: runoff coefficient {:.4} ({:.0} % of cells without soil data)",
+            runoff / liquid,
+            100.0 * blank as f64 / total as f64
+        );
+    }
+    Ok(())
 }
 
 struct SceneInput<'a> {
