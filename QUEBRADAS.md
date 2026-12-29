@@ -15,7 +15,8 @@ levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md)
 
 ## Aquí hay una quebrada que llega al poblado
 
-Hay manzanas del poblado a 200 m o menos. Ordenado por personas a 500 m o menos.
+Según el cálculo con el relieve, hay manzanas del poblado a 200 m o menos del
+cauce. Ordenado por personas a 500 m o menos.
 
 | Poblado (comuna) | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |
 |---|---:|---:|---:|---|
