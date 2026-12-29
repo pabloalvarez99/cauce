@@ -163,6 +163,7 @@ const es = {
   credit: "Relieve: Copernicus WorldDEM-30 © DLR e.V. y © Airbus, provisto por la Unión Europea y la ESA.",
   dem: "El relieve: producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, entregado bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus por ley o por delegación no asumen ninguna responsabilidad por el uso del Copernicus WorldDEM-30.",
   // The project's own test, failed. Wording fixed in CONTRATO.md.
+  licantenShort: "No sirve para decidir en ríos grandes: ver Licantén.",
   licanten: "El cálculo se quedó cuatro veces corto. Fue en Licantén, en junio de 2023. Calculó como máximo 1.241 metros cúbicos por segundo. Se registraron al menos 5.300. No sirve para decidir en ríos grandes.",
   other: "English",
 };
@@ -327,6 +328,7 @@ const en: typeof es = {
   ravineSource: "See SENAPRED's leaflet on mudslides",
   credit: "Terrain: Copernicus WorldDEM-30 © DLR e.V. and © Airbus, provided by the European Union and ESA.",
   dem: "Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+  licantenShort: "No good for deciding on large rivers: see Licantén.",
   licanten: "The computation fell four times short. It was in Licantén, June 2023. It computed a peak of 1,241 cubic metres per second. At least 5,300 were recorded. It is no good for deciding on large rivers.",
   other: "Español",
 };

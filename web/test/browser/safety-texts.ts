@@ -32,6 +32,13 @@ export const SAFETY: Safety[] = [
     href: both("https://senapred.cl/"),
   },
   {
+    what: "not for large rivers, at the top",
+    es: "No sirve para decidir en ríos grandes: ver Licantén.",
+    en: "No good for deciding on large rivers: see Licantén.",
+    above: "#towns",
+    href: both("#licanten"),
+  },
+  {
     what: "not validated",
     es: "El cálculo se quedó cuatro veces corto. Fue en Licantén, en junio de 2023. Calculó como máximo 1.241 metros cúbicos por segundo. Se registraron al menos 5.300. No sirve para decidir en ríos grandes.",
     en: "The computation fell four times short. It was in Licantén, June 2023. It computed a peak of 1,241 cubic metres per second. At least 5,300 were recorded. It is no good for deciding on large rivers.",
