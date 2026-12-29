@@ -75,6 +75,7 @@ section h2 { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
 #ravine h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
 #ravine ul { margin: 0; padding-left: 1.1rem; }
 #ravine li { margin-bottom: .35rem; }
+.stay { font-weight: 600; overflow-wrap: anywhere; }
 .warning a { display: inline-block; margin-right: 1rem; }
 figure { margin: 0; }
 canvas { display: block; width: 100%; border: 1px solid var(--ink); outline: 1px solid var(--line); outline-offset: 2px; }

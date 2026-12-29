@@ -23,7 +23,7 @@ const es = {
   dry: "el cálculo no llega aquí",
   pending: "aún sin calcular",
   detail: "El detalle",
-  estimated: "Caudal estimado, no medido.",
+  estimated: "Agua calculada con un caudal estimado, no medido.",
   scenarios: "Calculado tres veces: con la mitad, con esa estimación y con una vez y media.",
   inOne: "agua solo en 1 de los 3",
   inTwo: "en 2 de los 3",
@@ -63,6 +63,8 @@ const es = {
   // Copied from https://senapred.cl/aluviones/ (consulted 2026-12-28). No advice of ours goes here.
   toRavine: "Qué hacer si vives junto a una quebrada",
   ravineFrom: "Son las recomendaciones de SENAPRED, copiadas de su página (consultada el 28 de diciembre de 2026). cauce no agrega ninguna.",
+  stayWeather: "Mantente informado sobre las condiciones de tiempo en",
+  stayAlerts: "y de alertas vigentes en",
   signsTitle: "Si vives, trabajas o visitas zonas con riesgo de aluvión, presta atención a las siguientes señales",
   sign1: "Lluvia fuerte y sostenida mayor a lo normal.",
   sign2: "En zonas cordilleranas, temperatura ambiental más alta de lo normal.",
@@ -78,6 +80,7 @@ const es = {
   do6: "Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo.",
   ravineSource: "Ver la página de SENAPRED sobre aluviones",
   // Copernicus DEM licence, article 6: this notice travels with the derived terrain.
+  credit: "Relieve: Copernicus WorldDEM-30 © DLR e.V. y © Airbus, provisto por la Unión Europea y la ESA.",
   dem: "El relieve: producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, entregado bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus por ley o por delegación no asumen ninguna responsabilidad por el uso del Copernicus WorldDEM-30.",
   // The project's own test, failed. Wording fixed in CONTRATO.md.
   licanten: "El cálculo se quedó cuatro veces corto: para Licantén, junio de 2023, dio un máximo de 1.241 m³/s y se registraron al menos 5.300. No sirve para decidir en ríos grandes.",
@@ -145,6 +148,9 @@ const en: typeof es = {
   // From SENAPRED's English leaflet.
   toRavine: "What to do if you live next to a ravine",
   ravineFrom: "These are the recommendations of SENAPRED, Chile's disaster agency (consulted on 28 December 2026). cauce adds none.",
+  // The English leaflet's own sentence; the addresses are those of the Spanish one.
+  stayWeather: "Stay informed about weather forecasts and active alerts. Weather:",
+  stayAlerts: "· Alerts:",
   signsTitle: "If you live, work, or visit areas at risk of mudslides, pay attention to the following signs",
   sign1: "Heavy and sustained rainfall greater than normal.",
   sign2: "In mountain areas, unusually high ambient temperatures.",
@@ -159,6 +165,7 @@ const en: typeof es = {
   do5: "Move away from the area affected by the mudslide, as others could occur nearby.",
   do6: "Return to your home only when authorities declare it safe to do so.",
   ravineSource: "See SENAPRED's leaflet on mudslides",
+  credit: "Terrain: Copernicus WorldDEM-30 © DLR e.V. and © Airbus, provided by the European Union and ESA.",
   dem: "Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
   licanten: "The computation fell four times short: for Licantén, June 2023, it gave a peak of 1,241 m³/s and at least 5,300 were recorded. It is no good for deciding on large rivers.",
   other: "Español",
