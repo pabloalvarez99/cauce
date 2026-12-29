@@ -1,0 +1,17 @@
+name: links
+# Once a week, open every official link the page shows. Not part of the gate and never run on a
+# push or a pull request: a public body taking a document down must warn, not hold back a fix.
+# A failed run is the warning; its log names the address, what is wrong and the places that show it.
+on:
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: ./scripts/check-links
