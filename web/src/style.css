@@ -86,6 +86,8 @@ select { font: inherit; color: inherit; background: var(--paper); border: 1px so
 #ravine h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
 #ravine ul { margin: 0; padding-left: 1.1rem; }
 #ravine li { margin-bottom: .35rem; }
+#numbers a[href^="tel"] { font-weight: 700; }
+#numbers .source { font-size: .85rem; color: var(--soft); }
 .stay { font-weight: 600; overflow-wrap: anywhere; }
 .warning a { display: inline-block; margin-right: 1rem; }
 figure { margin: 0; }
@@ -145,5 +147,6 @@ input[type="checkbox"] { accent-color: var(--ink); }
   body.town #ravine { break-before: page; border-top: 0; font-size: 12pt; }
   body.town li { margin: 0; break-inside: avoid; }
   body.town #town-docs a::after { font-size: 7.5pt; }
+  body.town #numbers .source::after { content: " " attr(href); font-size: 7pt; overflow-wrap: anywhere; }
   body.town #towns a[href^="http"]::after, body.town #ravine > p:last-child a::after { content: " " attr(href); overflow-wrap: anywhere; }
 }

@@ -9,6 +9,7 @@ import { GROUPS, groupTowns } from "./towns.ts";
 import { decodeTown, drawTown, type TownMeta } from "./town-map.ts";
 import { gunzipped } from "./frames.ts";
 import townsCsv from "../../data/towns/atacama-places.csv?raw";
+import numbersCsv from "../../data/emergency.csv?raw";
 import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
@@ -18,6 +19,11 @@ const timeInput = $<HTMLInputElement>("time");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
 const towns = groupTowns(townsCsv, studiesCsv);
+// Names come from i18n in both languages (test/towns.test.ts holds them to the file).
+const numbers = numbersCsv.trim().split(/\r?\n/).slice(1).map((row) => {
+  const cells = row.split(",");
+  return { number: cells[0]!, source: cells.at(-2)! };
+});
 const townInput = $<HTMLSelectElement>("town");
 const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps/*/meta.json", { eager: true, import: "default" }))
   .map(([path, meta]) => ({ slug: path.split("/").at(-2)!, meta }));
@@ -121,6 +127,22 @@ function render(): void {
     setText(el, s[el.dataset.t as keyof typeof s]);
   }
   setText($("lang"), s.other);
+  rebuild(
+    "numbers",
+    numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),
+    ([number, name, source, label]) => {
+      const li = document.createElement("li");
+      const call = document.createElement("a");
+      call.href = `tel:${number}`;
+      call.textContent = `${number} · ${name}`;
+      const from = document.createElement("a");
+      from.href = source!;
+      from.className = "source";
+      from.textContent = label!;
+      li.append(call, " ", from);
+      return li;
+    },
+  );
   renderTown();
   $("lang").lang = lang === "es" ? "en" : "es";
   const progress = status === "loading" && frames.length ? ` ${25 * Math.floor((4 * frames.length) / (Number(timeInput.max) + 1))} %` : "";

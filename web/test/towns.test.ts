@@ -48,3 +48,10 @@ test("the drawn line joins neighbouring cells, without doubling corners", () => 
   assert.deepEqual(channel(Uint8Array.from([1, 1, 0, 1]), 2, 2), [0, 0, 1, 0, 1, 0, 1, 1]);
   assert.deepEqual(channel(Uint8Array.from([0, 1, 1, 0]), 2, 2), [1, 0, 0, 1]);
 });
+
+test("the emergency numbers and their names are the ones of data/emergency.csv", () => {
+  const rows = read("data/emergency.csv").trim().split("\n").slice(1).map((l) => l.split(","));
+  const named = Object.entries(strings.es).filter(([k]) => /^n\d+$/.test(k)).map(([k, v]) => [k.slice(1), v]);
+  assert.deepEqual(rows.map((r) => [r[0], r[1]]).sort(), named.sort());
+  assert.deepEqual(Object.keys(strings.en).sort(), Object.keys(strings.es).sort());
+});

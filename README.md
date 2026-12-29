@@ -60,8 +60,8 @@ computed drainage line over the relief and shows which of
 the three groups of `QUEBRADAS.md` it is in, in the same words, and its
 SERNAGEOMIN documents, next to what SENAPRED says to do. No address or location
 is asked for. "Print" gives a black-and-white sheet for that town, for a
-neighbours' board or a school: map and documents on the front, SENAPRED's advice
-on the back. It is not a hazard map, and a town that is not
+neighbours' board or a school: map and documents on the front; on the back, SENAPRED's advice
+and the national emergency numbers, each with its official source (`data/emergency.csv`). It is not a hazard map, and a town that is not
 listed is not thereby safe.
 
 ## Safety texts
