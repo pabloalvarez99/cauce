@@ -1,5 +1,6 @@
 """check-links against a server on this machine, and the shape of the table it reads."""
 import csv
+import re
 import http.server
 import io
 import tempfile
@@ -151,6 +152,22 @@ class Table(unittest.TestCase):
         for row in rows:
             self.assertEqual(row["url"] == "", row["title"] == "no encontramos", row)
             self.assertNotIn("/Archivos/", row["url"], "link the record, not the file")
+
+    def test_the_counts_in_data_md_are_those_of_the_table(self):
+        root = HERE.parent
+        said = re.search(
+            r"(\d+) of (\d+) distinct comuna and place names have a document and (\d+) say `no\s+encontramos`",
+            (root / "DATA.md").read_text(encoding="utf-8"),
+        )
+        self.assertIsNotNone(said, "DATA.md no longer states the counts")
+        listed = set()
+        for region in ("atacama", "coquimbo", "antofagasta"):
+            with open(root / "data" / "towns" / f"{region}-places.csv", newline="", encoding="utf-8") as handle:
+                listed |= {(row["comuna"], row["place"]) for row in csv.DictReader(handle)}
+        with open(root / "data" / "official-maps.csv", newline="", encoding="utf-8") as handle:
+            found = {(row["comuna"], row["place"]) for row in csv.DictReader(handle) if row["url"]}
+        with_one = len(listed & found)
+        self.assertEqual(tuple(map(int, said.groups())), (with_one, len(listed), len(listed) - with_one))
 
     def test_a_dead_file_is_told_with_the_day_it_was_tried_and_the_record_linked(self):
         with open(HERE.parent / "data" / "official-maps.csv", newline="", encoding="utf-8") as handle:
