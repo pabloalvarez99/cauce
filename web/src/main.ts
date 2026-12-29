@@ -49,6 +49,8 @@ function render(): void {
   $("day").textContent = at(frame?.t ?? 0, long);
   timeInput.setAttribute("aria-valuetext", `${$("hour").textContent}, ${$("day").textContent}`);
   $("limits").textContent = pick(scene.limits);
+  $("detail").hidden = !scene.limits_detail;
+  $("limits-detail").textContent = scene.limits_detail ? pick(scene.limits_detail) : "";
   const last = Number(timeInput.max);
   $("partial").hidden = last + 1 >= WHOLE;
   $("partial").textContent = s.partial.replace("{}", at((scene.duration_s * last) / (WHOLE - 1), hm));
@@ -66,7 +68,7 @@ function render(): void {
       const value = document.createElement("b");
       // Frames are 20 minutes apart and the inflow timing was tuned: the hour is enough.
       const hour = when == null ? "" : s.about.replace("{}", at(Math.round(when / 3600) * 3600, hm));
-      value.textContent = when == null ? s.dry : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
+      value.textContent = when == null ? (last + 1 < WHOLE ? s.pending : s.dry) : `${hour} · ${at(when, { weekday: "short", day: "numeric" })}`;
       li.className = when == null ? "" : "wet";
       li.append(name, value);
       return li;
