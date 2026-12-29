@@ -40,7 +40,7 @@ published and searched than about the place.
 
 Printed by `scripts/town-priority`. "Official plan: not found" is about regulatory
 and communal plans only: places 1 to 8 have SERNAGEOMIN maps or reports listed in
-`data/official-maps.csv`, several of them with files that did not open. The record
+`data/official-maps.csv`, most of them with files that did not open. The record
 links of SERNAGEOMIN are catalogue records. People: INE, Censo 2024.
 
 | # | Place (comuna) | Record | Newest such record | Official plan | People within 200 m |
