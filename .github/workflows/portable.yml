@@ -1,0 +1,67 @@
+# Once a day on main, and by hand: macOS, Windows and the same digest as Linux. It informs; nothing
+# waits for it. Ubuntu's full run is gate.yml's.
+name: portable
+on:
+  schedule:
+    - cron: '30 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portable-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  CARGO_INCREMENTAL: 0
+defaults:
+  run:
+    shell: bash
+jobs:
+  digest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: rustup toolchain install
+      # Each test asserts a constant: the same bits here as on every other system.
+      # A filter that matches nothing also passes, so the count is checked.
+      - name: native bits
+        run: |
+          cargo test --locked -p cauce-shallow --test engine 2>&1 | tee engine.txt
+          grep -q 'test result: ok. 1 passed' engine.txt
+          cargo test --locked -p cauce-bindings native_bits_match_the_wasm_build 2>&1 | tee native.txt
+          grep -q 'test result: ok. 1 passed' native.txt
+          cargo test --locked --release -p cauce-shallow --test engine --test identity 2>&1 | tee release.txt
+          test "$(grep -c 'test result: ok. 1 passed' release.txt)" = 2
+      - name: wasm bits
+        run: |
+          cd web
+          node scripts/wasm.ts
+          node --test --test-reporter=tap --test-name-pattern='same bits' test/wasm.test.ts | tee wasm.txt
+          grep -q '^# pass 1$' wasm.txt
+  portable:
+    name: portable-${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: rustup toolchain install
+      # Everything that needs no browser.
+      - run: ./ci.sh "rust + web"
+      # No browser here: only that the test server gives the built page at its root.
+      - run: |
+          cd web
+          node --input-type=module -e "const { serve } = await import('./test/browser/serve.ts'); const s = await serve('dist'); const r = await fetch(s.url); console.log('root', r.status); s.close(); process.exit(r.ok ? 0 : 1)"

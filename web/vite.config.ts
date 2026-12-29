@@ -39,7 +39,7 @@ function offline(): Plugin {
     closeBundle() {
       const files = (readdirSync(dist, { recursive: true, withFileTypes: true }))
         .filter((f) => f.isFile())
-        .map((f) => relative(dist, join(f.parentPath, f.name)))
+        .map((f) => relative(dist, join(f.parentPath, f.name)).replaceAll("\\", "/"))
         .filter((f) => f !== "sw.js")
         .sort();
       // The maps of the other regions are saved when their region is picked (public/sw.js).
