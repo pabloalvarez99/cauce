@@ -67,6 +67,8 @@ const es = {
   do5: "Aléjate de la zona afectada por el aluvión, podrían generarse otros en la cercanía.",
   do6: "Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo.",
   ravineSource: "Ver la página de SENAPRED sobre aluviones",
+  // Copernicus DEM licence, article 6: this notice travels with the derived terrain.
+  dem: "El relieve: producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, entregado bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus por ley o por delegación no asumen ninguna responsabilidad por el uso del Copernicus WorldDEM-30.",
   other: "English",
 };
 
@@ -135,6 +137,7 @@ const en: typeof es = {
   do5: "Move away from the area affected by the mudslide, as others could occur nearby.",
   do6: "Return home when the authorities say it is safe to do so.",
   ravineSource: "See SENAPRED's page on mudslides (in Spanish)",
+  dem: "Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
   other: "Español",
 };
 
