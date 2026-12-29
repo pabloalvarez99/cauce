@@ -23,9 +23,6 @@ qué fecha es y para qué amenaza. Ver [EVACUATION.md](../../EVACUATION.md).
 - MINVU, SEREMI de Atacama (2019),
   [informe ambiental del Plan Regulador Intercomunal del Huasco](https://eae.mma.gob.cl/storage/documents/02_IAC_PRI_Huasco.pdf.pdf).
   Documento de un plan en trámite; no comprobamos si ya rige.
-- MOP (2018),
-  [vulnerabilidad de las obras del MOP](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf)
-  (tabla 11, con datos de ONEMI y DOH).
 
 ## Qué dicen
 
@@ -37,10 +34,6 @@ que esté protegido.**
   Huasco, pág. 123). **Ojo si vives cerca del borde.**
 - El mismo informe dice que la comuna de Freirina está cruzada por numerosas
   quebradas que se activaron en 1997 (pág. 123). No dice cuáles.
-- Sobre marzo de 2015, la tabla del MOP habla de aluviones e inundaciones en la
-  cuenca del río Huasco y usa la desembocadura de una quebrada Maitencillo como
-  extremo del tramo del río afectado. **No sabemos si esa quebrada es la de este
-  pueblo.**
 
 ## Julio de 2026
 

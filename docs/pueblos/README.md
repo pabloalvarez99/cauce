@@ -22,7 +22,7 @@ agua hasta donde estás. Cada documento dice en qué se apoya.
 | [Chañaral](CHANARAL.md) | La quebrada El Salado y Conchuelas, y una crecida de golpe en marzo de 2015 |
 | [Ovalle](OVALLE.md) | Poco: una tabla de un borrador y viviendas anegadas en 2026 |
 | [Quebrada El Jilguero (Vallenar)](EL-JILGUERO.md) | La quebrada arrastró barro en 2015; el poblado está sobre una terraza |
-| [Serón (Río Hurtado)](SERON.md) | Una quebrada cruza el centro; el informe se contradice sobre el río |
+| [Serón (Río Hurtado)](SERON.md) | Se observó que una quebrada cruza el centro; el informe se contradice sobre el río |
 | [Maitencillo (Freirina)](MAITENCILLO.md) | Muy poco: está sobre una terraza del río |
 | [Huatulame (Monte Patria)](HUATULAME.md) | Quebradas que cruzan el pueblo y río que puede inundar |
 | [Antofagasta](ANTOFAGASTA.md) | Las quebradas que nombran informes y planes, y las que en 2022 figuraban sin obras de control |

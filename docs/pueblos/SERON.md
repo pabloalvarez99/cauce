@@ -36,9 +36,10 @@ que esté protegido.**
 - Una observación que el informe atribuye a la oficina de emergencia (ONEMI),
   sobre las alternativas del plan: una quebrada «se encuentra cruzando el área
   central» y «claramente podría generar problemas cuando se activara» (pág. 94).
-  El anteproyecto posterior dice considerar ocho quebradas y dejarlas como áreas
-  verdes (pág. 86). Una observación posterior, del MOP, dice que una alternativa
-  no las protegía como zonas de riesgo (pág. 95).
+  En la misma consulta, anterior al anteproyecto, el MOP observó que una
+  alternativa no protegía las quebradas como zonas de riesgo (pág. 95). El
+  anteproyecto, que es posterior, dice considerar ocho quebradas y dejarlas como
+  áreas verdes (pág. 86).
 - El informe propone densidades bajas en gran parte de la localidad
   «principalmente debido a la alta exposición a riesgos naturales asociados a la
   remoción en masa» (pág. 86).

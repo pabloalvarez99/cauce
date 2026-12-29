@@ -61,13 +61,17 @@ the distance to a watercourse or river, not a hazard level.
 | 1 | OVALLE (OVALLE) | 2 | 0 | 18407 |
 | 2 | QUEBRADA EL JILGUERO (VALLENAR) | 1 | 1 | 229 |
 | 3 | SERÓN (RÍO HURTADO) | 1 | 0 | 182 |
-| 4 | MAITENCILLO (FREIRINA) | 1 | 1 | 169 |
-| 5 | HUATULAME (MONTE PATRIA) | 1 | 0 | 41 |
-| 6 | LA SERENA (LA SERENA) | 0 | 1 | 51017 |
-| 7 | VALLENAR (VALLENAR) | 0 | 2 | 11176 |
-| 8 | VICUÑA (VICUÑA) | 0 | 2 | 5078 |
-| 9 | COMBARBALÁ (COMBARBALÁ) | 0 | 1 | 2898 |
-| 10 | TOCOPILLA (TOCOPILLA) | 0 | 1 | 2791 |
+| 4 | HUATULAME (MONTE PATRIA) | 1 | 0 | 41 |
+| 5 | LA SERENA (LA SERENA) | 0 | 1 | 51017 |
+| 6 | VALLENAR (VALLENAR) | 0 | 2 | 11176 |
+| 7 | VICUÑA (VICUÑA) | 0 | 2 | 5078 |
+| 8 | COMBARBALÁ (COMBARBALÁ) | 0 | 1 | 2898 |
+| 9 | TOCOPILLA (TOCOPILLA) | 0 | 1 | 2791 |
+| 10 | EL PALQUI (MONTE PATRIA) | 0 | 1 | 1801 |
+
+A first version ranked Maitencillo (Freirina) fourth, on a 2018 MOP table that names a
+Quebrada Maitencillo. That ravine is at Vallenar, not at the village, so the record was
+removed and El Palqui entered. Maitencillo already has its page.
 
 Coquimbo (45,302 people within 200 m) and Caldera (7,210) are left out only
 because the table has no record for them. That is a gap in our search, not a sign
