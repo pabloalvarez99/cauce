@@ -1,6 +1,7 @@
 # cauce
 
-Which ravines and rivers wake up with the coming rain.
+Which ravines and rivers pass near a town, and how past floods compare with a
+computation.
 
 Early development. **Past events only; this is not a hazard warning.** In an
 emergency follow [SENAPRED](https://senapred.cl/).
