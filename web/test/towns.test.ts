@@ -5,6 +5,8 @@ import { strings } from "../src/i18n.ts";
 import { channelCheck, fill } from "../src/channel.ts";
 import { channel, decodeTown } from "../src/town-map.ts";
 import { groupTowns } from "../src/towns.ts";
+import { histories, when } from "../src/history.ts";
+import { TIMES } from "./times.ts";
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 const page = read("QUEBRADAS.md");
@@ -26,7 +28,7 @@ test("the towns, their groups and their documents are the ones of QUEBRADAS.md",
       return m && !m[1]!.startsWith("Poblado") ? [[m[1]!, ...[...l.matchAll(/biblionumber=(\d+)/g)].map((x) => x[1]!)]] : [];
     });
   const of = (group: typeof towns.near, documents: boolean) =>
-    group.map((t) => [`${t.place} (${t.comuna})`, ...(documents ? t.studies.map((d) => d.record) : [])]);
+    group.map((t) => [`${t.place} (${t.comuna})`, ...(documents ? t.studies!.map((d) => d.record) : [])]);
   assert.deepEqual(of(towns.near, true), rows(near));
   assert.deepEqual(of(towns.close, true), rows(close));
   assert.deepEqual(of(towns.none, false), rows(none));
@@ -77,10 +79,48 @@ test("every town says what QUEBRADAS.md says about its official watercourses", (
   const check = channelCheck(read("data/towns/channel-all.csv"));
   const towns = groupTowns(read("data/towns/atacama-places.csv"), read("data/towns/studies.csv"));
   for (const t of [...towns.near, ...towns.close, ...towns.none]) {
-    const c = check.towns.get(`${t.comuna}/${t.place}`);
+    const c = check.towns.get(`${t.comuna}/${t.locality}/${t.place}`);
     assert.ok(c, t.place);
     const cell = c.official ? `encontramos ${c.found} de ${c.official}` : "el mapa oficial no dibuja ninguno a 500 m o menos";
     assert.ok(page.includes(`| ${t.place} (${t.comuna}) | ${cell} |`), `${t.place}: ${cell}`);
     assert.equal(c.found + c.missing, c.official, t.place);
   }
+});
+
+const REGIONS = [
+  { places: "atacama", check: "channel-all", maps: "maps" },
+  { places: "antofagasta", check: "antofagasta-channel-all", maps: "maps-antofagasta" },
+  { places: "coquimbo", check: "coquimbo-channel-all", maps: "maps-coquimbo" },
+];
+
+test("in every region each place has its own name, map, counts and history", () => {
+  const past = histories(read("data/towns/history.csv"));
+  const seen = new Set<string>();
+  for (const region of REGIONS) {
+    const towns = groupTowns(read(`data/towns/${region.places}-places.csv`));
+    const all = [...towns.near, ...towns.close, ...towns.none];
+    const key = (t: { comuna: string; locality: string; place: string }) => `${t.comuna}/${t.locality}/${t.place}`;
+    // The value of the list picks one place, and only that one.
+    assert.equal(new Set(all.map((t) => t.id)).size, all.length, region.places);
+    const check = channelCheck(read(`data/towns/${region.check}.csv`));
+    assert.deepEqual([...check.towns.keys()].sort(), all.map(key).sort(), region.places);
+    const dir = new URL(`../../data/towns/${region.maps}/`, import.meta.url);
+    const maps = readdirSync(dir).map((slug) => key(JSON.parse(readFileSync(new URL(`${slug}/meta.json`, dir), "utf8"))));
+    assert.deepEqual(maps.sort(), all.map(key).sort(), region.maps);
+    for (const t of all) {
+      seen.add(`${t.comuna}/${t.place}`);
+      assert.ok(past.has(`${t.comuna}/${t.place}`), t.name);
+    }
+  }
+  assert.deepEqual([...past.keys()].sort(), [...seen].sort());
+});
+
+test("a record is dated as written, and tells no travel time", () => {
+  for (const r of [...histories(read("data/towns/history.csv")).values()].flat()) {
+    assert.match(r.date, /^\d{4}-\d\d(-\d\d(\/\d{4}-\d\d-\d\d)?)?$/);
+    assert.match(r.url, /^https:\/\//);
+    assert.doesNotMatch(r.what, TIMES);
+  }
+  assert.deepEqual(when("2015-03", "es-CL"), ["marzo de 2015"]);
+  assert.deepEqual(when("2015-03-24/2015-03-26", "en-GB"), ["24 March 2015", "26 March 2015"]);
 });

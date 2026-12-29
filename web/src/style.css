@@ -81,6 +81,12 @@ select { font: inherit; color: inherit; background: var(--paper); border: 1px so
 .absent { font-weight: 600; }
 #towns h4 { font-size: .95rem; margin: 1rem 0 .3rem; }
 #town-docs { margin: 0; padding-left: 1.1rem; }
+/* Named or only its comuna: told apart by the words, and by the edge at a glance. */
+#town-history { list-style: none; margin: 0; padding: 0; }
+#town-history li { margin: .6rem 0; padding-left: .7rem; overflow-wrap: anywhere; }
+#town-history li.named { border-left: .4rem solid var(--ink); }
+#town-history li.comuna { border-left: 2px dashed var(--soft); color: var(--soft); }
+#town-history p { margin: .1rem 0; }
 #print { margin-top: 1rem; }
 #town-map { width: auto; max-width: 100%; max-height: 70vh; }
 @media (prefers-color-scheme: dark) { #town-map { filter: invert(.9); } }

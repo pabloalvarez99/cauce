@@ -60,7 +60,12 @@ Measure it with `scripts/compare_frames.py exact.raw film.raw 150000`.
 
 ## Is there a watercourse near my town?
 
-The page lists the towns of Atacama from `data/towns`. Picking one first says
+The page lists the places of Antofagasta, Atacama and Coquimbo from `data/towns`,
+one region at a time. In Antofagasta only the official network is drawn: our lines
+fail there too often. For each place, "What happened before here?" lists the dated
+records that name it or its sector, apart from those that only speak of its
+comuna; where there is none it says that this does not mean it never happened
+([HISTORY.md](HISTORY.md)). Picking a place first says
 how many watercourses of the official river network the computed lines find and
 miss, then draws that network (Biblioteca del Congreso Nacional de Chile,
 referential: a watercourse may be missing or shifted) as a solid line and our
