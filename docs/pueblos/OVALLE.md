@@ -23,7 +23,8 @@ pregunta de qué fecha es y para qué amenaza. Ver
 - El
   [informe ambiental del Plan Regulador Intercomunal de la Provincia de Limarí](https://eae.mma.gob.cl/storage/documents/02_IA_PRI_Limari.pdf.pdf)
   (SEREMI MINVU Coquimbo, 2018). Es un **borrador**, y el estudio de riesgos del
-  que sale su tabla aparece como «no vigente» en un plan de Monte Patria de 2023.
+  que sale su tabla aparece como «no vigente» en el estudio de riesgos de
+  diciembre de 2024 del plan de Monte Patria.
 - SERNAGEOMIN (2022),
   [remociones en masa y activación de quebradas de julio de 2022 en la región de Coquimbo](https://repositorio.sernageomin.cl/items/0edebcf1-d985-4eb4-a99a-1f72b3b85521).
   Las páginas son las impresas al pie. Advierte que solo registra los puntos
