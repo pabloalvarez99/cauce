@@ -6,9 +6,11 @@ upstream or an authority says to leave, leave; do not count hours. In an
 emergency follow [SENAPRED](https://senapred.cl/).
 
 *En simple: en 2015 el agua llegó a Chañaral cerca de un día después de que
-empezó a llover fuerte en la cordillera; en 2023 entró a Licantén unos dos días
-después, y cuando llegó subió en menos de una hora. No es un pronóstico: la
-próxima vez puede ser mucho más rápido.*
+empezó a llover fuerte en la cordillera. En 2023, unos dos días después de que
+empezó a llover fuerte, Bomberos avisó que Licantén se iba a inundar; ya con
+agua en las calles, en menos de una hora casi toda la comuna quedó bajo el agua,
+según La Tercera. No es un pronóstico: la próxima vez puede ser mucho más
+rápido.*
 
 "Heavy rain" here means the first hour in which the ERA5 reanalysis averages
 1 mm or more over the area upstream (`scripts/rain_onset.py`). Local time.
@@ -22,7 +24,7 @@ by 07:00 on the 25th.
 |---|---|---|---|
 | Diego de Almagro | 23:00, 24 March | about 14 | [1] |
 | El Salado | 04:00, 25 March | about 19 | [1] |
-| Chañaral | large flow under the bridge by 09:30; the flood after noon, 25 March | about 24 to 28 | [1], [2] |
+| Chañaral | large flow under the bridge by 09:30; a first surge photographed about 11:45; the flood after noon, 25 March | about 24 to 28 | [1], [2] |
 
 ## Licantén, June 2023
 
@@ -34,9 +36,10 @@ Heavy rain upstream from about **03:00 on 22 June**; its strongest hour was
 | The hospital was already working from a school, moved there beforehand | 04:30, 24 June | about 50 | [3] |
 | Firefighters announced that flooding was imminent | 06:40, 24 June | about 52 | [3] |
 
-The same report says that less than an hour after people were seen moving by
-boat, most of the commune was under water, and quotes a nurse who also lived the 2008 flood: then
-the water took about two hours to get in, this time everything was flooded in
+The same report says that, with water already in the streets (people were moving
+by boat), less than an hour later 90% of the commune was under water. About the
+**hospital**, not the town, it quotes a nurse who was there in the 2008 flood:
+then the water took about two hours to get in; in 2023 everything was flooded in
 20 minutes [3]. We found no measured hour for the water entering the town.
 
 ## How wrong this can be
