@@ -1,0 +1,71 @@
+# Ovalle: qué dicen los documentos sobre aluviones
+
+Revisado el 29 de diciembre de 2026. Salvo el apartado «Nuestro mapa», aquí no
+hay ningún cálculo nuestro. **Si tu calle, tu sector o tu quebrada no aparece
+aquí, no significa que estés a salvo.** En una emergencia manda lo que digan
+SENAPRED y la municipalidad.
+
+SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
+definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
+esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
+
+**Sobre Ovalle encontramos poco.** Eso no quiere decir que haya poco peligro.
+
+## Planos de evacuación
+
+No encontramos un plano de remoción en masa (aluvión) de Ovalle. Eso no quiere
+decir que no exista: **pídelo en la Municipalidad de Ovalle o a SENAPRED**, y
+pregunta de qué fecha es y para qué amenaza. Ver
+[EVACUATION.md](../../EVACUATION.md).
+
+## Documentos que abrimos
+
+- El
+  [informe ambiental del Plan Regulador Intercomunal de la Provincia de Limarí](https://eae.mma.gob.cl/storage/documents/02_IA_PRI_Limari.pdf.pdf)
+  (SEREMI MINVU Coquimbo, 2018). Es un **borrador**, y el estudio de riesgos del
+  que sale su tabla aparece como «no vigente» en un plan de Monte Patria de 2023.
+- SERNAGEOMIN (2022),
+  [remociones en masa y activación de quebradas de julio de 2022 en la región de Coquimbo](https://repositorio.sernageomin.cl/items/0edebcf1-d985-4eb4-a99a-1f72b3b85521).
+  Las páginas son las impresas al pie. Advierte que solo registra los puntos
+  visitados y que no trata las inundaciones urbanas causadas por intervención
+  humana (pág. 1).
+- Una
+  [noticia del MINVU de julio de 2026](https://www.minvu.gob.cl/noticia/ministro-ivan-poduje-mantiene-despliegue-en-la-region-de-coquimbo-para-enfrentar-emergencia-por-sistema-frontal/).
+
+## Qué quebradas y sectores nombran
+
+**Esta lista no es completa, y no nombrar una quebrada o un sector no significa
+que esté protegido.**
+
+- La tabla de 2018 marca para la localidad de Ovalle: flujos (aluvión),
+  inundación por desborde de cauces, anegamiento y procesos de laderas. No dice en
+  qué calles ni en qué quebradas.
+- En julio de 2026 hubo viviendas anegadas por las lluvias en los sectores
+  Costanera Ovalle y Los Ingleses (MINVU).
+- En el resto de la comuna, SERNAGEOMIN registra en julio de 2022 flujos y
+  quebradas activadas, sobre todo en caminos y sectores rurales. Allí un vehículo
+  fue arrastrado en la quebrada El Ingenio al intentar cruzar un badén (pág. 102).
+  **No cruces un badén con agua.**
+
+## En la ciudad, julio de 2022
+
+En el condominio Altos del Limarí hubo un deslizamiento de suelo, **no un
+aluvión**: volcó un muro de concreto sobre vehículos estacionados, el 15 de
+julio hacia las 5 de la madrugada según residentes (SERNAGEOMIN, pág. 39).
+
+Esta no es la lista de todos los eventos. Ver también
+[data/history.csv](../../data/history.csv).
+
+## Nuestro mapa
+
+Comparamos siete cauces del mapa oficial en Ovalle y nuestro cálculo encontró
+seis: **uno se nos escapa** ([QUEBRADAS-COQUIMBO.md](../../QUEBRADAS-COQUIMBO.md)).
+Mira primero el mapa oficial, que también puede estar incompleto.
+
+## Lo que no sabemos
+
+- Cuál es el plano de evacuación que rige, si hay uno.
+- Qué quebradas bajan hacia la ciudad y cuándo lo hicieron.
+- Qué áreas de riesgo marca el plan regulador vigente.
+- Qué pasó en la ciudad antes de 2022: no encontramos registros, lo que no
+  significa que no haya pasado nada.
