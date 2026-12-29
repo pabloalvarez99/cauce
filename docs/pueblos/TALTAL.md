@@ -8,6 +8,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en marzo de 2015 los grandes caudales habrían sido causados
 principalmente por lluvias en la precordillera (Naranjo y Olea-Encina, pág.
@@ -21,8 +24,12 @@ solicitar copia. **Pide el plano vigente en la Municipalidad de Taltal o a
 SENAPRED.** No lo abrimos ni sabemos su fecha. Un plano de tsunami no sirve para
 un aluvión. Ver también [EVACUATION.md](../../EVACUATION.md).
 
-En 2015, SERNAGEOMIN propuso zonas de evacuación, campamento y acopio. No las
-copiamos: eran propuestas de entonces y pueden haber dejado de servir.
+El título de la
+[ficha 312717](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312717)
+de SERNAGEOMIN dice que su plano de 2015 propone zonas para «evacuación,
+campamentos y acopio en Taltal». No lo abrimos ni copiamos esas zonas: eran
+propuestas de entonces y pueden haber dejado de servir. **No lo uses como
+plano.**
 
 ## Documentos que abrimos
 
@@ -109,7 +116,8 @@ otros, ver [data/history.csv](../../data/history.csv).
 El 29 de diciembre de 2026 el archivo de estos documentos daba error 404. Puedes
 pedirlos a biblioteca@sernageomin.cl:
 
-- Plano de 2015 de zonas afectadas y propuestas en Taltal
+- Plano de 2015 de zonas afectadas y propuestas en Taltal (no lo uses como
+  plano)
   ([312717](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312717)).
 
 Sepúlveda y otros citan además un informe inédito (INF-Antofagasta-05, 2015) y
@@ -117,10 +125,11 @@ un estudio de riesgos del plan regulador (Sereño y Rivas, 2012), que no abrimos
 
 ## Nuestro mapa
 
-No publicamos cauces calculados por nosotros en la región de Antofagasta. Mira el
-mapa oficial («Red hidrográfica», Biblioteca del Congreso Nacional,
-[descarga](https://www.bcn.cl/siit/mapas_vectoriales)): es referencial y puede
-faltar un cauce o estar corrido.
+No publicamos cauces calculados por nosotros en la región de Antofagasta. Para ver
+cauces está el mapa oficial de cauces («Red hidrográfica», Biblioteca del
+Congreso Nacional, [descarga](https://www.bcn.cl/siit/mapas_vectoriales)): es
+referencial, puede faltar un cauce o estar corrido, y no sirve para elegir por
+dónde salir.
 
 ## Lo que no sabemos
 

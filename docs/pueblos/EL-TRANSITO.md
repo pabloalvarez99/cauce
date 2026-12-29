@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en marzo de 2015, la primera crecida de la quebrada Las Pircas
 se atribuyó a lluvias a 1.900 m de altura, según una estación 110 km al sur
@@ -21,7 +24,8 @@ Municipalidad de Alto del Carmen o a SENAPRED**, y pregunta de qué fecha es y
 para qué amenaza.
 
 SERNAGEOMIN tiene una ficha de 2015 con zonas propuestas entonces para evacuar
-en El Tránsito. No es un plano vigente. Ver también [EVACUATION.md](../../EVACUATION.md).
+en El Tránsito. No es un plano vigente: no la uses como plano. Ver también
+[EVACUATION.md](../../EVACUATION.md).
 
 ## Lo que encontramos es muy poco
 
@@ -80,7 +84,8 @@ Un título no dice qué daños hubo. No es la lista de todos los eventos. Ver
 El 29 de diciembre de 2026 el archivo de estos documentos daba error 404. Puedes
 pedirlos a biblioteca@sernageomin.cl:
 
-- Plano de 2015, zonas afectadas y propuestas en El Tránsito
+- Plano de 2015, zonas afectadas y propuestas en El Tránsito (no lo uses como
+  plano)
   ([312709](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312709)).
 - INF-Atacama-02.2017, Valle del Tránsito, mayo de 2017
   ([313651](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313651)).

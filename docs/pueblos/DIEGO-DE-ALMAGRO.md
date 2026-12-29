@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: sobre marzo de 2015, los flujos más destructivos de la cuenca
 se generaron en la precordillera (Contreras y otros, 2015, pág. 785).
@@ -46,7 +49,7 @@ El catálogo de biblioteca de SERNAGEOMIN lista estos documentos, pero el 29 de
 diciembre de 2026 el archivo daba error 404. Puedes pedirlos a
 biblioteca@sernageomin.cl:
 
-- Plano de 2015, «Zonas afectadas por inundación y flujos de detritos (aluvión).
+- Plano de 2015 (no lo uses como plano), «Zonas afectadas por inundación y flujos de detritos (aluvión).
   Zonas propuestas para : evacuación, campamentos y acopio en Diego de Almagro»
   ([312712](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312712)).
 - INF-Atacama-04 (2015), efectos del evento de marzo y áreas propuestas en Diego
@@ -76,10 +79,11 @@ El informe de evaluación del plan regulador (antes de 2011) situaba la cuenca d
 Diego de Almagro «en la confluencia de ésta con la quebrada Caballo Muerto»,
 donde «ésta» es la quebrada del Salado.
 
-### Chañaral Alto
+### Quebrada Chañaral Alto, de la cuenca del Salado
 
 Contreras y otros, 2015, pág. 786: «aporta su caudal a la Quebrada El Salado 10
-km al oeste de la localidad de Diego de Almagro».
+km al oeste de la localidad de Diego de Almagro». No es el pueblo de Chañaral
+Alto de Monte Patria, en la región de Coquimbo, que tiene otro documento.
 
 ### Quebradas sin nombre
 

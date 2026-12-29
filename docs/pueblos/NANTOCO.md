@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en mayo de 2017 fuertes lluvias en la cordillera hicieron
 crecer rápido el río Copiapó, que se desbordó en varios puntos entre Los Loros y
@@ -21,8 +24,8 @@ Municipalidad de Tierra Amarilla o a SENAPRED**, y pregunta de qué fecha es y
 para qué amenaza.
 
 En 2015, después del aluvión, se propusieron zonas de evacuación, campamento y
-acopio. No las copiamos: eran propuestas de entonces y pueden haber dejado de
-servir. Ver también [EVACUATION.md](../../EVACUATION.md).
+acopio. No las copiamos: eran propuestas de entonces y
+pueden haber dejado de servir. **No las uses como plano.** Ver también [EVACUATION.md](../../EVACUATION.md).
 
 ## Documentos que abrimos
 
@@ -44,6 +47,13 @@ protegida.**
 
 Fuentes y otros dicen que la localidad «se encuentra en la intersección del rio
 Copiapó con la quebrada Nantoco» (pág. 794).
+
+### Una quebrada secundaria
+
+Fuentes y otros cuentan que «una quebrada secundaria, tuvo escorrentía
+superficial abundante, la cual produjo el rebalse y rotura de piscinas de
+riego», y la consideraban «un eventual peligro debido a su longitud de aprox.
+5 km» (pág. 794). No le da nombre ni precisa dónde está.
 
 ### Quebrada Carrizalillo
 
@@ -97,7 +107,8 @@ Esta no es la lista de todos los eventos. Para más, ver
 
 El 29 de diciembre de 2026 el archivo de estos documentos daba error 404:
 
-- Planos de 2015 de zonas inundadas y propuestas, láminas 1 y 2
+- Planos de 2015 de zonas inundadas y propuestas, láminas 1 y 2 (no los uses
+  como plano)
   ([312714](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714),
   [312715](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312715)).
 - Informe sobre mayo de 2017

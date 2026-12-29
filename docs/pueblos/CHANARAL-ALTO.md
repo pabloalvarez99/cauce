@@ -9,10 +9,17 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: el río y las quebradas reciben agua de lugares más altos. No
 encontramos, en los documentos que abrimos, una frase sobre esto para Chañaral
 Alto.
+
+Este documento es del pueblo de Chañaral Alto de Monte Patria, en la cuenca del
+río Huatulame (región de Coquimbo). No trata de la quebrada Chañaral Alto de la
+cuenca del Salado (región de Atacama).
 
 ## Planos de evacuación
 

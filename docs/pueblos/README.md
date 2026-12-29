@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: puede llover en la cordillera o en la precordillera y bajar el
 agua hasta donde estás. Cada documento dice en qué se apoya.
@@ -20,7 +23,7 @@ agua hasta donde estás. Cada documento dice en qué se apoya.
 | [Antofagasta](ANTOFAGASTA.md) | Las quebradas que nombran informes y planes, y las que en 2022 figuraban sin obras de control |
 | [Tierra Amarilla](TIERRA-AMARILLA.md) | La quebrada sobre cuyo cono está el pueblo, Carrizalillo, Nantoco y el río |
 | [Diego de Almagro](DIEGO-DE-ALMAGRO.md) | El río Salado, Caballo Muerto y lo que se recomendó |
-| [Chañaral Alto (Monte Patria)](CHANARAL-ALTO.md) | La quebrada «La Tonta», Las Cardas, el río y lo que marca el plan regulador vigente |
+| [Chañaral Alto (Monte Patria)](CHANARAL-ALTO.md) | Región de Coquimbo, cuenca del Huatulame: la quebrada «La Tonta», Las Cardas, el río y lo que marca el plan regulador vigente |
 | [Los Loros (Tierra Amarilla)](LOS-LOROS.md) | La quebrada Sacramento y por qué la lluvia del pueblo puede no anunciar la bajada |
 | [Nantoco (Tierra Amarilla)](NANTOCO.md) | Las quebradas Nantoco y Carrizalillo, y marzo de 2015 |
 | [El Salado (Chañaral)](EL-SALADO.md) | La quebrada El Salado, marzo de 2015 y lo que se recomendó |

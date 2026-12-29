@@ -7,6 +7,11 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDER = ROOT / "docs" / "pueblos"
 INDEX = FOLDER / "README.md"
 TOWNS = sorted(set(FOLDER.glob("*.md")) - {INDEX})
+SENAPRED_END = "aléjate del curso de ríos, esteros y quebradas.»"
+UNKNOWN_POINT = (
+    "Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: "
+    "aléjate ya de ríos, esteros y quebradas."
+)
 
 
 def flat(path):
@@ -53,6 +58,10 @@ class TownDocs(unittest.TestCase):
                 before, maps, _ = flat(page).partition(" ## Planos de evacuación ")
                 self.assertTrue(maps)
                 self.assertIn("Puede bajar un aluvión aunque aquí no llueva.", before)
+                self.assertIn(UNKNOWN_POINT, before.partition(SENAPRED_END)[2])
+
+    def test_the_index_says_what_to_do_without_a_known_meeting_point(self):
+        self.assertIn(UNKNOWN_POINT, flat(INDEX).partition(SENAPRED_END)[2])
 
     def test_every_page_says_what_we_do_not_know(self):
         for page in [INDEX, *TOWNS]:

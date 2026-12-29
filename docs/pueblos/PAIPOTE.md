@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en enero de 2017 bajaron flujos hasta Paipote con muy poca
 lluvia medida en los valles (informe IR-20-83 de SERNAGEOMIN, pág. 39), y el
@@ -23,7 +26,8 @@ solicitar copia: **pide el plano vigente.** No lo abrimos ni sabemos su fecha.
 
 Pídelo en la Municipalidad de Copiapó o a SENAPRED, y pregunta de qué fecha es y
 para qué amenaza. SERNAGEOMIN tiene una ficha de 2015 de un plano de Copiapó y
-Paipote; no es un plano vigente. Ver también [EVACUATION.md](../../EVACUATION.md).
+Paipote; no es un plano vigente y no la uses como plano. Ver también
+[EVACUATION.md](../../EVACUATION.md).
 
 ## Documentos que abrimos
 
@@ -112,7 +116,7 @@ no tienen registro de lluvia porque llovió lejos de la estación (pág. 52).
 El 29 de diciembre de 2026 el archivo de estos documentos daba error 404. Puedes
 pedirlos a biblioteca@sernageomin.cl:
 
-- Plano de 2015 de Copiapó y Paipote
+- Plano de 2015 de Copiapó y Paipote (no lo uses como plano)
   ([312713](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)).
 - Informe de marzo de 2015 sobre Paipote y Copiapó
   ([312693](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)).
@@ -124,7 +128,9 @@ No abrimos el informe de 2022 sobre susceptibilidad en la cuenca
 
 ## Nuestro mapa
 
-**El mapa oficial que usamos no dibuja ningún cauce a 500 m o menos de Paipote.**
+**El mapa oficial de cauces que usamos no dibuja ninguno a 500 m o menos de
+Paipote.** Esos 500 m son el límite de una comparación de mapas, no una distancia
+segura.
 La línea que mostramos es calculada por nosotros y puede fallar
 ([QUEBRADAS.md](../../QUEBRADAS.md)). Que no haya un cauce oficial dibujado no
 significa que no baje agua.

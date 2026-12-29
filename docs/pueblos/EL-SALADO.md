@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en marzo de 2015 llovió 44 mm en El Salado y hasta 92,5 mm en
 la precordillera (Garrido y otros, 2015, pág. 781).
@@ -24,8 +27,8 @@ Municipalidad de Chañaral o a SENAPRED**, y pregunta de qué fecha es y para qu
 amenaza.
 
 En 2015, después del aluvión, se propusieron zonas de evacuación, campamento y
-acopio. No las copiamos: eran propuestas de entonces y pueden haber dejado de
-servir. Ver también [EVACUATION.md](../../EVACUATION.md).
+acopio. No las copiamos: eran propuestas de entonces y
+pueden haber dejado de servir. **No las uses como plano.** Ver también [EVACUATION.md](../../EVACUATION.md).
 
 ## Documentos que abrimos
 
@@ -93,7 +96,8 @@ Esta no es la lista de todos los eventos. Para más, ver
 El 29 de diciembre de 2026 el archivo de estos documentos daba error 404. Puedes
 pedirlos a biblioteca@sernageomin.cl:
 
-- Plano de 2015 de zonas afectadas y propuestas en El Salado
+- Plano de 2015 de zonas afectadas y propuestas en El Salado (no lo uses como
+  plano)
   ([312716](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312716)).
 - INF-Atacama-02 (2015), quebrada del Salado entre Chañaral y Diego de Almagro
   ([312690](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312690)).

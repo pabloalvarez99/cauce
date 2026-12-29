@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en mayo de 2017 fuertes lluvias en la cordillera hicieron
 crecer rápido el río Copiapó, que se desbordó en varios puntos entre Los Loros y
@@ -47,7 +50,7 @@ El catálogo de biblioteca de SERNAGEOMIN lista estos documentos, pero el 29 de
 diciembre de 2026 no conseguimos el archivo. Puedes pedirlos a
 biblioteca@sernageomin.cl:
 
-- Planos de 2015, láminas 1 y 2, «Zonas afectadas por inundación y flujos de
+- Planos de 2015, láminas 1 y 2 (no los uses como plano), «Zonas afectadas por inundación y flujos de
   detritos. Zonas propuestas para evacuación, campamentos y acopio en Tierra
   Amarilla - Nantoco»
   ([312714](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312714),

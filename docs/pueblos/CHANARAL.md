@@ -9,6 +9,9 @@ SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
+**Si no sabes si tu sector tiene uno, o cuál es, no esperes a averiguarlo: aléjate
+ya de ríos, esteros y quebradas.**
+
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: en marzo de 2015 llovió 24,3 mm en Chañaral y 92,5 mm en la
 precordillera (Garrido y otros, 2015, pág. 781).
@@ -22,7 +25,8 @@ SENAPRED.** No lo abrimos ni sabemos su fecha. Un plano de tsunami no sirve para
 un aluvión. Ver también [EVACUATION.md](../../EVACUATION.md).
 
 En 2015, SERNAGEOMIN propuso zonas de evacuación, campamento y acopio. No las
-copiamos: eran propuestas de entonces y pueden haber dejado de servir.
+copiamos: eran propuestas de entonces y
+pueden haber dejado de servir. **No las uses como plano.**
 
 ## Documentos que abrimos
 
@@ -66,7 +70,7 @@ y no sabemos si sigue vigente.
   Chañaral fueron severamente afectados (Naranjo y Olea-Encina, pág. 797).
 - **Creció de golpe:** el caudal en Chañaral, estimado a partir de videos, pasó de
   560 a 2.700 m³/s en menos de 2 minutos (pág. 797). El mismo trabajo da dos
-  explicaciones distintas: su resumen lo atribuye a la quebrada Chañaral Alto
+  explicaciones distintas: su resumen lo atribuye a la quebrada Chañaral Alto, de la cuenca del Salado
   (pág. 797), y su texto, a la suma del río Salado, la quebrada Las Ánimas y,
   principalmente, la quebrada Saladito (pág. 798).
 - Garrido y otros cuentan, para Chañaral, El Salado y Diego de Almagro en
@@ -103,7 +107,8 @@ Esta no es la lista de todos los eventos. Para más, ver
 El 29 de diciembre de 2026 el archivo de estos documentos daba error 404. Puedes
 pedirlos a biblioteca@sernageomin.cl:
 
-- Plano de 2015 de zonas afectadas y propuestas en la comuna
+- Plano de 2015 de zonas afectadas y propuestas en la comuna (no lo uses como
+  plano)
   ([312710](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312710)).
 - Informe de marzo de 2015 sobre la ciudad de Chañaral
   ([312689](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312689)).
@@ -112,9 +117,10 @@ pedirlos a biblioteca@sernageomin.cl:
 
 ## Nuestro mapa
 
-Comparamos tres cauces del mapa oficial en Chañaral y nuestro cálculo encontró
-dos: **uno se nos escapa** ([QUEBRADAS.md](../../QUEBRADAS.md)). Mira primero el
-mapa oficial, que también puede estar incompleto.
+Comparamos tres cauces del mapa oficial de cauces en Chañaral y nuestro
+cálculo encontró dos: **uno se nos escapa** ([QUEBRADAS.md](../../QUEBRADAS.md)). El mapa
+oficial de cauces también puede estar incompleto, y no sirve para elegir
+por dónde salir.
 
 ## Lo que no sabemos
 
