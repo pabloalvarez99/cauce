@@ -164,3 +164,13 @@ mean, at least 3 dB darker than on 14 June; slopes over 15° are left out. The
 same rule between the two dry dates marks 45 cells, against 5118 for the flood.
 The radar passed two days after the peak, and its pass does not cover the
 south-east of the window, so the layer misses much of what flooded.
+
+## SERNAGEOMIN catalogue records
+
+`data/towns/studies.csv` lists maps and reports about places of the table of
+towns: record number, year, kind, official title and address in the catalogue of
+the SERNAGEOMIN library (`catalogobiblioteca.sernageomin.cl`), read on
+2026-12-29. Only these bibliographic facts and the links are stored; none of the
+documents is downloaded or redistributed, and their licence was not checked. The
+PDF addresses given by those records answered 404 on that date. The list comes
+from searching the catalogue and may be incomplete.

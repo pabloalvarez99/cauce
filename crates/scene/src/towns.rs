@@ -24,6 +24,11 @@ const CHANNEL_KM2: f64 = 10.0;
 /// Distances from the point of a block to the drainage line, m.
 const NEAR_M: [f64; 2] = [200.0, 500.0];
 const SENSITIVITY_KM2: [f64; 4] = [1.0, 10.0, 100.0, 1000.0];
+/// Last column of every row, so that a file opened on its own says what it is.
+/// No commas or quotes: it goes into the CSV as it is.
+const NOTE: &str = "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro \
+    y 0 no significa seguro / Distance to a terrain drainage line only: not a hazard level \
+    and 0 does not mean safe. INE Censo 2024 (CC BY-SA 4.0); Copernicus DEM: see TOWNS.md";
 
 /// The largest catchment, km2, among the cells with their centre within
 /// `radius` of a point, and the cell that has it.
@@ -138,7 +143,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     places.sort_by(|a, b| b.1.near[1].cmp(&a.1.near[1]).then_with(|| a.0.cmp(&b.0)));
     let mut csv = format!(
         "comuna,locality,place,category,people,people_within_{:.0}_m,people_within_{:.0}_m,\
-         largest_catchment_km2,catchment_cut_by_grid\n",
+         largest_catchment_km2,catchment_cut_by_grid,read_this\n",
         NEAR_M[0], NEAR_M[1]
     );
     for ([comuna, locality, name, category], p) in &places {
@@ -149,7 +154,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         };
         writeln!(
             csv,
-            "{},{},{},{},{},{},{},{largest},{}",
+            "{},{},{},{},{},{},{},{largest},{},{NOTE}",
             field(comuna),
             field(locality),
             field(name),
@@ -193,7 +198,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     });
     let mut csv = String::from(
         "comuna,locality,place,category,people,census_area_km2,largest_catchment_km2,\
-         catchment_cut_by_grid\n",
+         catchment_cut_by_grid,read_this\n",
     );
     for (row, found) in &areas {
         let (size, largest, cut) = match found {
@@ -206,7 +211,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
         };
         writeln!(
             csv,
-            "{},{},{},{},{},{size},{largest},{cut}",
+            "{},{},{},{},{},{size},{largest},{cut},{NOTE}",
             field(&row[1]),
             field(&row[2]),
             field(&row[3]),

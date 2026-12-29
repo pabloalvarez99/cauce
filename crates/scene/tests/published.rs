@@ -118,3 +118,18 @@ fn town_table_matches_known_places() {
         assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
     }
 }
+
+/// Each of these files may be downloaded and opened on its own.
+#[test]
+fn every_town_row_says_it_is_not_a_hazard_level() {
+    for file in ["atacama-places.csv", "atacama-rural.csv"] {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
+        let csv = fs::read_to_string(path.join(file)).unwrap();
+        let mut lines = csv.lines();
+        assert!(lines.next().unwrap().ends_with(",read_this"), "{file}");
+        assert!(
+            lines.all(|l| l.contains("no es nivel de peligro") && l.contains("not a hazard level")),
+            "{file}"
+        );
+    }
+}
