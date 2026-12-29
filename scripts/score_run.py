@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Score a finished run by the rule of SCORING.md, after checking that it may be.
 
-The run must be complete, made by ENGINE 3 or later, and its water must close:
+The run must be complete, made by ENGINE 3 or later from the inputs of the scene
+it is scored against, and its water must close:
 what the scene puts in, counted here, against the final depths summed here plus
 what the solver says left the grid or soaked in.
 
@@ -25,6 +26,13 @@ def main():
     scene = json.loads((event / "scene.json").read_text())
     grid, end = scene["grid"], scene["duration_s"]
     cells, area = grid["nx"] * grid["ny"], grid["cell_m"] ** 2
+    repo = Path(__file__).resolve().parent.parent
+    # The first of the two hashes is the physical inputs of the scene.
+    now = subprocess.run(["node", "web/scripts/inputs.ts", event.resolve().name],
+                         cwd=repo, check=True, capture_output=True, text=True).stdout.split()[0]
+    then = Path(f"{frames}.sha256").read_text().split()[0]
+    if now != then:
+        sys.exit("the frames were computed from other inputs than this scene")
     made = json.loads(Path(f"{frames}.engine").read_text())
     if made["engine"] < 3 or made["factor"] != factor or made["film_m"] is not None:
         sys.exit(f"not a run to score: {made}")
@@ -52,7 +60,7 @@ def main():
     sys.stdout.flush()
     subprocess.run(["cargo", "run", "--release", "-q", "-p", "cauce-scene", "--", "score",
                     str(event.resolve()), str(frames.resolve())],
-                   cwd=Path(__file__).resolve().parent.parent, check=True)
+                   cwd=repo, check=True)
 
 
 if __name__ == "__main__":

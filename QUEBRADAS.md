@@ -28,8 +28,8 @@ Nadie lo revisó en terreno. Detalle: [CHANNEL_CHECK.md](CHANNEL_CHECK.md).
 
 Una huella seca puede ser un cauce. **Esta lista no es un mapa de riesgo**: no usa
 lluvia, no dice cuándo ni cuánta agua puede bajar y no da niveles de peligro. Junta
-el mapa oficial y un cálculo con el relieve. «Quebrada» es aquí una línea de drenaje calculada, con
-1 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal
+el mapa oficial y un cálculo con el relieve. «Quebrada» es aquí una línea del mapa oficial o una línea de
+drenaje calculada con 1 km² o más de cuenca; puede ser una quebrada seca o un río, y puede estar mal
 ubicada por más de una cuadra. Las distancias se miden al cauce más cercano, sea del
 mapa oficial o calculado; la tabla dice cuál es. En una emergencia manda
 [SENAPRED](https://senapred.cl/) y tu municipalidad.
