@@ -26,5 +26,13 @@ name = "cauce-rain"
 version = "0.1.0"
 
 [[package]]
+name = "cauce-scene"
+version = "0.1.0"
+dependencies = [
+ "cauce-basin",
+ "cauce-rain",
+]
+
+[[package]]
 name = "cauce-shallow"
 version = "0.1.0"

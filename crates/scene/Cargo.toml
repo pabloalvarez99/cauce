@@ -1,0 +1,15 @@
+[package]
+name = "cauce-scene"
+description = "Builds the event scenes in data/events from prepared grids."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+cauce-basin = { path = "../basin" }
+cauce-rain = { path = "../rain" }
+
+[lints]
+workspace = true

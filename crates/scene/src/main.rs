@@ -1,0 +1,459 @@
+//! `cauce-scene <prepared dir> <out dir>`: the Atacama 2015 scene for Chañaral.
+
+mod io;
+mod observed;
+
+use std::fmt::Write as _;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use cauce_basin::route::Hydrograph;
+use cauce_basin::{GreenAmpt, Grid, Texture, closed_basins, drain, utm_south_to_lonlat};
+use cauce_rain::liquid_fraction;
+use io::Result;
+
+struct Frame {
+    nx: usize,
+    ny: usize,
+    cell: f64,
+    west: f64,
+    north: f64,
+}
+
+impl Frame {
+    fn centre(&self, k: usize) -> (f64, f64) {
+        (
+            self.west + ((k % self.nx) as f64 + 0.5) * self.cell,
+            self.north - ((k / self.nx) as f64 + 0.5) * self.cell,
+        )
+    }
+
+    fn index(&self, east: f64, north: f64) -> Option<usize> {
+        let i = ((east - self.west) / self.cell).floor();
+        let j = ((self.north - north) / self.cell).floor();
+        (i >= 0.0 && j >= 0.0 && i < self.nx as f64 && j < self.ny as f64)
+            .then(|| j as usize * self.nx + i as usize)
+    }
+}
+
+const BASIN: Frame = Frame {
+    nx: 2222,
+    ny: 1778,
+    cell: 90.0,
+    west: 325_080.0,
+    north: 7_170_030.0,
+};
+const SCENE: Frame = Frame {
+    nx: 500,
+    ny: 300,
+    cell: 30.0,
+    west: 336_000.0,
+    north: 7_086_500.0,
+};
+
+/// Antofagasta radiosonde (IGRA CIM00085442): 4265 m on 24 March 2015 at 12 UTC
+/// and 4283 m on 27 March; nothing on the two days in between.
+const FREEZING_LEVEL_M: f64 = 4300.0;
+/// Depressions at least this deep and wide keep their water (salt flats).
+const CLOSED_DEPTH_M: f64 = 30.0;
+const CLOSED_CELLS: usize = 500;
+/// Flow speeds, m/s, and the catchment area where a channel starts, m2. The
+/// speeds are not measured: they were chosen so that the peak falls on 25 March,
+/// the date the sources give for the flood in Chañaral.
+const HILLSLOPE_SPEED: f64 = 0.3;
+const CHANNEL_SPEED: f64 = 3.0;
+const CHANNEL_AREA_M2: f64 = 1.0e6;
+/// Peak of the Salado flood estimated by Wilcox et al. (2016), m3/s.
+const PUBLISHED_PEAK: f64 = 1000.0;
+/// Ground steeper than this (15 degrees) is left out of the satellite layer.
+const STEEP_SLOPE: f64 = 0.268;
+/// Routing interval, s, counted from 2015-03-23 00:00 UTC.
+const DT: f64 = 600.0;
+const HOURS: usize = 144;
+/// Length of the animated window, hours.
+const WINDOW_H: usize = 48;
+
+fn main() -> Result<()> {
+    let mut args = std::env::args_os().skip(1).map(PathBuf::from);
+    let (Some(work), Some(out)) = (args.next(), args.next()) else {
+        return Err("usage: cauce-scene <prepared dir> <out dir>".into());
+    };
+    build(&work, &out)
+}
+
+fn build(work: &Path, out: &Path) -> Result<()> {
+    let n = BASIN.nx * BASIN.ny;
+    let dem = Grid::new(
+        BASIN.nx,
+        BASIN.ny,
+        io::f32s(&work.join("basin_dem.bin"), n)?,
+    );
+    let mut outlet: Vec<bool> = dem.data.iter().map(|&z| z <= 0.0).collect();
+    let spilled = drain(&dem, &outlet);
+    let area_spilled = spilled.accumulate(&vec![1.0; n]);
+    let sinks = closed_basins(&dem, &spilled, CLOSED_DEPTH_M, CLOSED_CELLS);
+    for &k in &sinks {
+        outlet[k] = true;
+    }
+    let flow = drain(&dem, &outlet);
+    let upstream = flow.accumulate(&vec![1.0; n]);
+
+    // Where the river enters the scene: the largest drainage on its east side.
+    let east = SCENE.west + SCENE.nx as f64 * SCENE.cell - 60.0;
+    let entry = (0..SCENE.ny)
+        .filter_map(|j| BASIN.index(east, SCENE.centre(j * SCENE.nx).1))
+        .max_by(|&a, &b| upstream[a].total_cmp(&upstream[b]))
+        .ok_or("scene outside the basin grid")?;
+    let km2 = BASIN.cell * BASIN.cell / 1e6;
+    println!(
+        "closed basins: {}; area draining into the scene: {:.0} km2 ({:.0} km2 if they spilled)",
+        sinks.len(),
+        upstream[entry] * km2,
+        area_spilled[entry] * km2
+    );
+
+    // Route the rain that falls on the catchment to the entry point.
+    let rain = io::rain(&work.join("rain.csv"))?;
+    let travel = flow.distance_to(entry, |k| {
+        let speed = if upstream[k] * BASIN.cell * BASIN.cell >= CHANNEL_AREA_M2 {
+            CHANNEL_SPEED
+        } else {
+            HILLSLOPE_SPEED
+        };
+        BASIN.cell / speed
+    });
+    let steps = HOURS * (3600.0 / DT) as usize;
+    let mut gross = Hydrograph::new(DT, steps);
+    let (mut fallen, mut liquid_volume) = (0.0, 0.0);
+    let area = BASIN.cell * BASIN.cell;
+    for (k, t) in travel.iter().enumerate() {
+        let Some(t) = *t else { continue };
+        let (e, north) = BASIN.centre(k);
+        let (lon, lat) = utm_south_to_lonlat(e, north, 19);
+        let near = rain.lattice.weights(lon, lat);
+        let liquid = liquid_fraction(dem.data[k], FREEZING_LEVEL_M);
+        for hour in 0..HOURS.min(rain.mm[0].len()) {
+            let mm = rain.at(&near, hour);
+            if mm <= 0.0 {
+                continue;
+            }
+            fallen += mm * 1e-3 * area;
+            let volume = mm * 1e-3 * area * liquid;
+            liquid_volume += volume;
+            for part in 0..6 {
+                gross.add(hour as f64 * 3600.0 + f64::from(part) * DT, t, volume / 6.0);
+            }
+        }
+    }
+    let gross_q = gross.discharge();
+    let gross_peak = gross_q.iter().copied().fold(0.0, f64::max);
+    if gross_peak <= 0.0 {
+        return Err("no runoff reaches the scene".into());
+    }
+    let coefficient = PUBLISHED_PEAK / gross_peak;
+    println!(
+        "precipitation {:.0} Mm3, of it rain {:.0} Mm3; peak if all rain ran off {:.0} m3/s; runoff coefficient {:.3}",
+        fallen / 1e6,
+        liquid_volume / 1e6,
+        gross_peak,
+        coefficient
+    );
+    if coefficient > 1.0 {
+        return Err("the published peak needs more water than fell".into());
+    }
+
+    report_green_ampt(work, &dem, &travel, &rain)?;
+
+    // The window starts when the river reaches 2 % of its peak.
+    let first = gross_q
+        .iter()
+        .position(|&q| q >= 0.02 * gross_peak)
+        .ok_or("no onset")?;
+    let start_hour = first / (3600.0 / DT) as usize;
+    let per_hour = (3600.0 / DT) as usize;
+    let peak_step = gross_q
+        .iter()
+        .position(|&q| q == gross_peak)
+        .ok_or("no peak")?;
+    println!(
+        "onset at hour {start_hour}, peak at hour {:.1} after 2015-03-23 00 UTC",
+        peak_step as f64 * DT / 3600.0
+    );
+
+    write_scene(
+        work,
+        out,
+        &SceneInput {
+            dem: &dem,
+            flow: &flow,
+            upstream: &upstream,
+            entry,
+            rain: &rain,
+            gross_q: &gross_q,
+            coefficient,
+            start_hour,
+            per_hour,
+        },
+    )
+}
+
+/// What Green-Ampt with textbook parameters and SoilGrids texture would let run
+/// off, for comparison with the fitted coefficient. Printed, not used.
+fn report_green_ampt(
+    work: &Path,
+    dem: &Grid<f64>,
+    travel: &[Option<f64>],
+    rain: &io::RainTable,
+) -> Result<()> {
+    let n = dem.data.len();
+    let mut texture = Vec::new();
+    for prop in ["sand", "clay"] {
+        // Mean of the top 30 cm, weighted by thickness, from g/kg to percent.
+        let mut mean = vec![0.0; n];
+        for (depth, weight) in [("0-5cm", 5.0), ("5-15cm", 10.0), ("15-30cm", 15.0)] {
+            let layer = io::f32s(&work.join(format!("basin_{prop}_{depth}.bin")), n)?;
+            for (m, v) in mean.iter_mut().zip(layer) {
+                *m += v * weight / 30.0 / 10.0;
+            }
+        }
+        texture.push(mean);
+    }
+    let (sand, clay) = (&texture[0], &texture[1]);
+    for saturation in [0.1, 0.5, 0.9] {
+        let (mut liquid, mut runoff, mut blank, mut total) = (0.0, 0.0, 0u64, 0u64);
+        for k in (0..n).filter(|&k| travel[k].is_some()) {
+            total += 1;
+            if sand[k] + clay[k] <= 0.0 {
+                blank += 1;
+                continue;
+            }
+            let mut soil = GreenAmpt::new(Texture::classify(sand[k], clay[k]).soil(), saturation);
+            let (e, north) = BASIN.centre(k);
+            let (lon, lat) = utm_south_to_lonlat(e, north, 19);
+            let near = rain.lattice.weights(lon, lat);
+            let fraction = liquid_fraction(dem.data[k], FREEZING_LEVEL_M);
+            for hour in 0..HOURS {
+                let depth = rain.at(&near, hour) * 1e-3 * fraction;
+                liquid += depth;
+                runoff += depth - soil.step(depth / 3600.0, 3600.0);
+            }
+        }
+        println!(
+            "Green-Ampt, initial saturation {saturation}: runoff coefficient {:.4} ({:.0} % of cells without soil data)",
+            runoff / liquid,
+            100.0 * blank as f64 / total as f64
+        );
+    }
+    Ok(())
+}
+
+struct SceneInput<'a> {
+    dem: &'a Grid<f64>,
+    flow: &'a cauce_basin::Drainage,
+    upstream: &'a [f64],
+    entry: usize,
+    rain: &'a io::RainTable,
+    gross_q: &'a [f64],
+    coefficient: f64,
+    start_hour: usize,
+    per_hour: usize,
+}
+
+/// Height of each basin cell above the channel it drains to.
+fn above_drainage(input: &SceneInput) -> Vec<f64> {
+    let channel_cells = CHANNEL_AREA_M2 / (BASIN.cell * BASIN.cell);
+    let n = input.dem.data.len();
+    let mut base = vec![0.0; n];
+    for &k in input.flow.order.iter().rev() {
+        let k = k as usize;
+        base[k] = match input.flow.down[k] {
+            Some(d) if input.upstream[k] < channel_cells => base[d as usize],
+            _ => input.dem.data[k],
+        };
+    }
+    (0..n)
+        .map(|k| (input.dem.data[k] - base[k]).max(0.0))
+        .collect()
+}
+
+fn write_scene(work: &Path, out: &Path, input: &SceneInput) -> Result<()> {
+    let cells = SCENE.nx * SCENE.ny;
+    let bed = io::f32s(&work.join("scene_dem.bin"), cells)?;
+    let sea: Vec<bool> = bed.iter().map(|&z| z <= 0.0).collect();
+
+    let lowest = bed.iter().copied().fold(f64::INFINITY, f64::min);
+    let offset = lowest.min(0.0).floor();
+    let scale = 0.1;
+    let quantized: Vec<u16> = bed
+        .iter()
+        .map(|&z| ((z - offset) / scale).round() as u16)
+        .collect();
+    fs::create_dir_all(out)?;
+    fs::write(
+        out.join("terrain.u16"),
+        quantized
+            .iter()
+            .flat_map(|v| v.to_le_bytes())
+            .collect::<Vec<u8>>(),
+    )?;
+    fs::write(
+        out.join("bed.f32"),
+        quantized
+            .iter()
+            .flat_map(|&v| ((offset + f64::from(v) * scale) as f32).to_le_bytes())
+            .collect::<Vec<u8>>(),
+    )?;
+
+    let height = above_drainage(input);
+    let scene_height: Vec<f64> = (0..cells)
+        .map(|k| {
+            let (e, north) = SCENE.centre(k);
+            BASIN.index(e, north).map_or(0.0, |b| height[b])
+        })
+        .collect();
+    let seen = observed::change(
+        work,
+        "20150220_LC08",
+        &[
+            "20150409_LC08",
+            "20150425_LC08",
+            "20150503_LE07",
+            "20150924_LE07",
+        ],
+        &scene_height,
+        &sea,
+    )?;
+    let mut seen = seen;
+    // Shadows and vegetation on hillsides change too, and no flood stays there.
+    let slopes = Grid::new(SCENE.nx, SCENE.ny, bed.clone());
+    for k in 0..cells {
+        let steepest = slopes
+            .neighbours(k)
+            .map(|(m, dist)| (bed[k] - bed[m]).abs() / (dist * SCENE.cell))
+            .fold(0.0, f64::max);
+        if steepest > STEEP_SLOPE {
+            seen.mask[k] = observed::UNKNOWN;
+        }
+    }
+    fs::write(out.join("observed.u8"), &seen.mask)?;
+    let count = |v: u8| seen.mask.iter().filter(|&&m| m == v).count();
+    println!(
+        "observed: {} changed, {} unchanged, {} unseen; thresholds {:?}",
+        count(1),
+        count(0),
+        count(observed::UNKNOWN),
+        seen.threshold
+    );
+
+    // Inflow: the low cells of the channel two columns in from the east edge.
+    let col = SCENE.nx - 3;
+    let entry_north = BASIN.centre(input.entry).1;
+    let around = ((SCENE.north - entry_north) / SCENE.cell) as usize;
+    let rows = around.saturating_sub(15)..(around + 16).min(SCENE.ny - 1);
+    let floor = rows
+        .clone()
+        .map(|j| bed[j * SCENE.nx + col])
+        .fold(f64::INFINITY, f64::min);
+    let channel: Vec<usize> = rows
+        .filter(|j| bed[j * SCENE.nx + col] <= floor + 3.0)
+        .collect();
+    println!("inflow rows {channel:?} at {floor:.0} m");
+
+    let seconds = |step: usize| step * DT as usize;
+    let begin = input.start_hour * input.per_hour;
+    let end = (begin + WINDOW_H * input.per_hour).min(input.gross_q.len());
+    let mut inflows = String::new();
+    for (i, &row) in channel.iter().enumerate() {
+        let mut series = String::new();
+        for (t, q) in input.gross_q[begin..end].iter().enumerate() {
+            let share = q * input.coefficient / channel.len() as f64;
+            let comma = if t == 0 { "" } else { "," };
+            write!(
+                series,
+                "{comma}{{\"t_s\":{},\"m3_s\":{share:.2}}}",
+                seconds(t)
+            )?;
+        }
+        let comma = if i == 0 { "" } else { ",\n    " };
+        write!(
+            inflows,
+            "{comma}{{\"col\":{col},\"row\":{row},\"series\":[{series}]}}"
+        )?;
+    }
+
+    // Net rain over the scene itself, uniform, as seen from its centre.
+    let (lon, lat) = utm_south_to_lonlat(
+        SCENE.west + SCENE.nx as f64 * SCENE.cell / 2.0,
+        SCENE.north - SCENE.ny as f64 * SCENE.cell / 2.0,
+        19,
+    );
+    let near = input.rain.lattice.weights(lon, lat);
+    let rain_series: Vec<String> = (0..WINDOW_H)
+        .map(|h| {
+            let mm = input.rain.at(&near, input.start_hour + h);
+            format!(
+                "{{\"t_s\":{},\"mm_h\":{:.3}}}",
+                h * 3600,
+                mm * input.coefficient
+            )
+        })
+        .collect();
+
+    let (day, hour) = (23 + input.start_hour / 24, input.start_hour % 24);
+    let place = |name: &str, east: f64, north: f64| {
+        let k = SCENE.index(east, north).unwrap_or(0);
+        format!(
+            "{{\"name\":\"{name}\",\"col\":{},\"row\":{}}}",
+            k % SCENE.nx,
+            k / SCENE.nx
+        )
+    };
+    let json = format!(
+        r#"{{
+  "schema": 1,
+  "id": "atacama-2015-chanaral",
+  "title": {{"es": "Chañaral, marzo de 2015: el río Salado", "en": "Chañaral, March 2015: the Salado River"}},
+  "start_utc": "2015-03-{day:02}T{hour:02}:00:00Z",
+  "duration_s": {duration},
+  "grid": {{"nx": {nx}, "ny": {ny}, "cell_m": 30, "epsg": 32719, "west_m": {west}, "north_m": {north}}},
+  "terrain": {{"file": "terrain.u16", "offset_m": {offset}, "scale_m": {scale}}},
+  "manning": 0.04,
+  "edges": {{"north": "wall", "south": "wall", "west": "open", "east": "wall"}},
+  "rain": [{rain}],
+  "inflows": [
+    {inflows}
+  ],
+  "places": [{places}],
+  "observed": {{"file": "observed.u8", "source": 2}},
+  "sources": [
+    {{"name": "Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA", "url": "https://registry.opendata.aws/copernicus-dem/", "license": "Copernicus DEM licence (free, with attribution)", "retrieved": "2026-12-28"}},
+    {{"name": "ERA5 hourly precipitation (ECMWF / Copernicus Climate Change Service) via Open-Meteo", "url": "https://open-meteo.com/", "license": "CC BY 4.0", "retrieved": "2026-12-28"}},
+    {{"name": "Landsat 7 and 8 Collection 2 surface reflectance, USGS, via Microsoft Planetary Computer", "url": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2", "license": "Public domain", "retrieved": "2026-12-28"}},
+    {{"name": "Wilcox et al. 2016, Geophys. Res. Lett. 43, 8035: Salado flood peak of about 1000 m3/s", "url": "https://doi.org/10.1002/2016GL069751", "license": "Cited figure", "retrieved": "2026-12-28"}},
+    {{"name": "IGRA 2 radiosonde, Antofagasta (NOAA NCEI)", "url": "https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive", "license": "Public domain", "retrieved": "2026-12-28"}}
+  ],
+  "limits": {{
+    "es": "Reconstrucción, no un aviso. El caudal que entra es SUPUESTO: se calculó con lluvia del reanálisis ERA5 y se ajustó (solo escurre el {percent:.0} % de la lluvia) para que el máximo sea el estimado por un estudio, cerca de 1.000 m3/s. Por eso el máximo no valida nada, y las velocidades del agua aguas arriba se eligieron para que el máximo caiga el 25 de marzo: la hora tampoco valida nada. El terreno es de 30 m, incluye techos y no muestra calles. La mancha del satélite marca dónde cambió el suelo (barro), no la profundidad; con nubes o ruido puede faltar o sobrar. Las laderas de más de 15° no se evalúan.",
+    "en": "A reconstruction, not a warning. The river inflow is ASSUMED: it is computed from ERA5 reanalysis rain and scaled (only {percent:.0} % of the rain runs off) so that its peak matches a published estimate of about 1000 m3/s. The peak therefore validates nothing, and the upstream flow speeds were chosen so that the peak falls on 25 March, so the timing validates nothing either. The terrain is 30 m, includes roofs and shows no streets. The satellite layer marks where the ground changed (mud), not how deep the water was, and it can miss or over-mark. Slopes steeper than 15 degrees are not evaluated."
+  }}
+}}
+"#,
+        duration = (end - begin) * DT as usize,
+        nx = SCENE.nx,
+        ny = SCENE.ny,
+        west = SCENE.west,
+        north = SCENE.north,
+        rain = rain_series.join(","),
+        places = [place("Chañaral", 338_122.0, 7_084_770.0),].join(","),
+        percent = 100.0 * input.coefficient,
+    );
+    fs::write(out.join("scene.json"), json)?;
+    fs::write(
+        out.join("bed.json"),
+        format!(
+            "{{\"nx\":{},\"ny\":{},\"dx\":30,\"dy\":30,\"crs\":\"EPSG:32719\",\"west\":{},\"north\":{},\"source\":\"Copernicus DEM GLO-30\",\"licence\":\"Copernicus DEM licence, attribution required\"}}\n",
+            SCENE.nx, SCENE.ny, SCENE.west, SCENE.north
+        ),
+    )?;
+    Ok(())
+}
