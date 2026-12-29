@@ -27,6 +27,7 @@ not cover them.
 | File under `data/towns/` | Made from | Licence | Attribution |
 |---|---|---|---|
 | `atacama-places.csv`, `atacama-rural.csv` | Census 2024 populations and outlines; catchment areas from the DEM ([TOWNS.md](TOWNS.md)) | CC BY-SA 4.0 | INE, DEM |
+| `maps/<place>/terrain.u16`, `lines.u8`, `blocks.u8`, `meta.json` | DEM at 90 m; cells that drain 10 km² or more; cells that hold the point of a census block | CC BY-SA 4.0 | INE, DEM |
 
 Attributions in full:
 

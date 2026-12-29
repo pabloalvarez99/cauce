@@ -24,6 +24,9 @@ const CHANNEL_KM2: f64 = 10.0;
 /// Distances from the point of a block to the drainage line, m.
 const NEAR_M: [f64; 2] = [200.0, 500.0];
 const SENSITIVITY_KM2: [f64; 4] = [1.0, 10.0, 100.0, 1000.0];
+/// Margin of a town map around the points of its blocks, and its largest side, cells.
+const MARGIN: usize = 17;
+const MAX_SIDE: usize = 200;
 /// Last column of every row, so that a file opened on its own says what it is.
 /// No commas or quotes: it goes into the CSV as it is.
 const NOTE: &str = "Solo distancia a un cauce calculado con el relieve: no es nivel de peligro \
@@ -90,6 +93,105 @@ fn field(name: &str) -> String {
     }
 }
 
+/// A folder name: lower case ASCII, words joined by hyphens.
+fn slug(name: &str) -> String {
+    let plain: String = name
+        .chars()
+        .flat_map(char::to_lowercase)
+        .map(|c| match c {
+            'á' => 'a',
+            'é' => 'e',
+            'í' => 'i',
+            'ó' => 'o',
+            'ú' | 'ü' => 'u',
+            'ñ' => 'n',
+            c if c.is_ascii_alphanumeric() => c,
+            _ => ' ',
+        })
+        .collect();
+    plain.split_whitespace().collect::<Vec<_>>().join("-")
+}
+
+/// First cell and length of a map side that holds the block cells `at` plus the
+/// margin, inside a grid of `n` cells. A town wider than the largest side is cut
+/// around its mean block.
+fn side(at: &[usize], n: usize) -> (usize, usize, bool) {
+    let low = at.iter().min().map_or(0, |&v| v.saturating_sub(MARGIN));
+    let high = at.iter().max().map_or(0, |&v| (v + MARGIN + 1).min(n));
+    if high - low <= MAX_SIDE {
+        return (low, high - low, false);
+    }
+    let mean = at.iter().sum::<usize>() / at.len();
+    let from = mean.saturating_sub(MAX_SIDE / 2).min(n - MAX_SIDE);
+    (from, MAX_SIDE, true)
+}
+
+/// `terrain.u16`, `lines.u8`, `blocks.u8` and `meta.json` of one place.
+fn map(
+    out: &Path,
+    [comuna, locality, name]: [&str; 3],
+    cells: &[usize],
+    dem: &Grid<f64>,
+    km2: &[f64],
+) -> Result<()> {
+    let columns: Vec<usize> = cells.iter().map(|&k| k % REGION.nx).collect();
+    let lines: Vec<usize> = cells.iter().map(|&k| k / REGION.nx).collect();
+    let (i0, nx, cut_x) = side(&columns, REGION.nx);
+    let (j0, ny, cut_y) = side(&lines, REGION.ny);
+    let window: Vec<usize> = (j0..j0 + ny)
+        .flat_map(|j| (i0..i0 + nx).map(move |i| j * REGION.nx + i))
+        .collect();
+    let offset = window
+        .iter()
+        .fold(f64::MAX, |m, &k| m.min(dem.data[k]))
+        .floor()
+        - 1.0;
+    let terrain: Vec<u8> = window
+        .iter()
+        .flat_map(|&k| {
+            let v = ((dem.data[k] - offset) / 0.1).round();
+            (v.clamp(0.0, f64::from(u16::MAX)) as u16).to_le_bytes()
+        })
+        .collect();
+    let line: Vec<u8> = window
+        .iter()
+        .map(|&k| u8::from(km2[k] >= CHANNEL_KM2))
+        .collect();
+    let block: Vec<u8> = window.iter().map(|k| u8::from(cells.contains(k))).collect();
+    fs::create_dir_all(out)?;
+    fs::write(out.join("terrain.u16"), terrain)?;
+    fs::write(out.join("lines.u8"), line)?;
+    fs::write(out.join("blocks.u8"), block)?;
+    let text = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
+    let meta = format!(
+        r#"{{
+  "place": "{}",
+  "locality": "{}",
+  "comuna": "{}",
+  "nx": {nx},
+  "ny": {ny},
+  "cell_m": {cell},
+  "epsg": 32719,
+  "west_m": {west},
+  "north_m": {north},
+  "terrain": {{"file": "terrain.u16", "offset_m": {offset}, "scale_m": 0.1}},
+  "channel_km2": {CHANNEL_KM2},
+  "cropped": {cropped},
+  "read_this": "{NOTE}"
+}}
+"#,
+        text(name),
+        text(locality),
+        text(comuna),
+        cell = REGION.cell,
+        west = REGION.west + i0 as f64 * REGION.cell,
+        north = REGION.north - j0 as f64 * REGION.cell,
+        cropped = cut_x || cut_y,
+    );
+    fs::write(out.join("meta.json"), meta)?;
+    Ok(())
+}
+
 /// The region's elevation, its drainage and how many closed basins it has.
 pub fn drainage(work: &Path) -> Result<(Grid<f64>, Drainage, usize)> {
     let n = REGION.nx * REGION.ny;
@@ -119,13 +221,16 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     let mut by_threshold = [0u32; SENSITIVITY_KM2.len()];
     let mut in_blocks = 0;
     let mut places: BTreeMap<[String; 4], Place> = BTreeMap::new();
+    // The cells that hold the point of a block, one list per place.
+    let mut blocks: BTreeMap<[String; 4], Vec<usize>> = BTreeMap::new();
     for row in rows(&work.join("blocks.tsv"), 7)? {
         let people: u32 = row[4].parse()?;
         let point = (row[5].parse()?, row[6].parse()?);
-        if REGION.index(point.0, point.1).is_none() {
+        let Some(cell) = REGION.index(point.0, point.1) else {
             return Err(format!("block outside the grid: {row:?}").into());
-        }
+        };
         let key = [0, 1, 2, 3].map(|i| row[i].clone());
+        blocks.entry(key.clone()).or_default().push(cell);
         let place = places.entry(key).or_default();
         place.people += people;
         in_blocks += people;
@@ -145,6 +250,15 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
                 place.cut |= edge[k] > 0.0;
             }
         }
+    }
+    let mut folders = std::collections::BTreeSet::new();
+    for ([comuna, locality, name, _], cells) in &blocks {
+        let folder = slug(&format!("{comuna} {name}"));
+        if !folders.insert(folder.clone()) {
+            return Err(format!("two places would share the map {folder}").into());
+        }
+        let names = [comuna.as_str(), locality, name];
+        map(&out.join("maps").join(folder), names, cells, &dem, &km2)?;
     }
     let mut places: Vec<_> = places.into_iter().collect();
     places.sort_by(|a, b| b.1.near[1].cmp(&a.1.near[1]).then_with(|| a.0.cmp(&b.0)));
@@ -250,6 +364,14 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_town_map_holds_its_blocks_and_has_a_largest_side() {
+        assert_eq!(side(&[100, 120], 1000), (83, 55, false));
+        assert_eq!(side(&[3], 1000), (0, 21, false));
+        assert_eq!(side(&[100, 500], 1000), (200, 200, true));
+        assert_eq!(slug("CHAÑARAL EL SALADO"), "chanaral-el-salado");
+    }
 
     #[test]
     fn only_cells_inside_the_radius_count() {
