@@ -59,6 +59,7 @@ const es = {
   differs: "Se aparta {} de la solución exacta.",
   damImage: "Corte del canal: el agua calculada y la solución exacta",
   damWhy: "Cómo se comprueba",
+  engineBug: "El motor de agua tiene un error en las pendientes. Puede crear agua. Este canal es plano. Aún no confíes en su exactitud.",
   damEnough: "Acertar aquí no basta para confiar en un valle real: allí pesan el relieve, el roce y la lluvia.",
   damMethod:
     "En un canal plano y sin roce, este problema tiene solución exacta: Ritter (1892) si río abajo está seco y Stoker (1957) si hay agua. La página corre el mismo motor de los mapas con 200 celdas y mide la diferencia media de altura en todo el canal, incluida el agua que aún no se mueve; donde se mueve, la diferencia es mayor. La altura está exagerada en el dibujo.",
@@ -82,8 +83,8 @@ const es = {
   s137: "rescate marítimo",
   sos: "Emergencias (números consultados el {date}):",
   townsOrder: "La lista va por cuánta gente vive cerca del cauce. No va de más a menos peligro.",
-  channelAll: "Comparamos {places} poblados con el mapa oficial de la Biblioteca del Congreso. Ese mapa tiene {official} cauces allí. Se nos escaparon {missing}. Dibujamos {computed} tramos y {extra} no están en ese mapa. Nadie lo revisó en terreno. En los otros poblados: no comprobado.",
-  channelTown: "Cauces del mapa oficial aquí: {official}. Encontramos: {found}. Se nos escaparon: {missing}.",
+  channelAll: "Comparamos {places} poblados con el mapa oficial de la Biblioteca del Congreso. Ese mapa tiene {official} cauces allí. Se nos escaparon: {missing}. Dibujamos {computed} tramos y {extra} no están en ese mapa. Nadie lo revisó en terreno. En los otros poblados: no comprobado.",
+  channelTown: "Encontramos {found} de {official} cauces oficiales. Se nos escaparon: {missing}. Dibujamos {extra} tramos que no están en ese mapa. Comparamos mapas, no en terreno.",
   channelMissing: "Este mapa no muestra todos los cauces.",
   channelNot: "No comparamos este poblado con el mapa oficial. Pueden faltar cauces.",
   channelSource: "Red hidrográfica de la Biblioteca del Congreso Nacional",
@@ -96,14 +97,14 @@ const es = {
   n130: "Número de emergencias de la Corporación Nacional Forestal (CONAF)",
   n134: "Policía de Investigaciones (PDI)",
   n137: "Búsqueda y salvamento marítimo",
-  townsLegend: "La línea gruesa es el cauce. No es agua ni zona de peligro. Cada cuadrito marca una manzana, según el censo. Las líneas finas muestran cerros y bajos. El norte está arriba.",
+  townsLegend: "La línea gruesa es un cauce calculado con el relieve. Puede fallar. No es agua ni zona de peligro. Cada cuadrito marca una manzana, según el censo. Las líneas finas muestran cerros y bajos. El norte está arriba.",
   townsCropped: "El mapa no muestra todo el poblado.",
   townsImage: "Mapa de {}: relieve, cauce calculado y manzanas",
   townsDocs: "Documentos oficiales de SERNAGEOMIN",
   townsMap: "Plano",
   townsReport: "Informe",
   townsNoDocs: "No hallamos plano ni informe",
-  townsOld: "Hay planos de 2015. Muestran lo afectado entonces y dónde evacuar. Pueden no servir hoy.",
+  townsOld: "Hay planos de 2015. Muestran lo afectado entonces. También las zonas propuestas entonces para evacuar. Pueden no servir hoy.",
   townsPrint: "Imprimir la hoja de este poblado",
   townsPeople: "Población: datos del INE, censo 2024, adaptados. Licencia CC BY-SA 4.0. Esta lista tiene la misma licencia.",
   // Copied from https://senapred.cl/aluviones/ (consulted 2026-12-28). No advice of ours goes here.
@@ -130,7 +131,7 @@ const es = {
   credit: "Relieve: Copernicus WorldDEM-30 © DLR e.V. y © Airbus, provisto por la Unión Europea y la ESA.",
   dem: "El relieve: producido con Copernicus WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, entregado bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Las organizaciones a cargo del programa Copernicus por ley o por delegación no asumen ninguna responsabilidad por el uso del Copernicus WorldDEM-30.",
   // The project's own test, failed. Wording fixed in CONTRATO.md.
-  licanten: "El cálculo se quedó cuatro veces corto. Fue en Licantén, en junio de 2023. Calculó como máximo 1.241 metros cúbicos por segundo. Se midieron al menos 5.300. No sirve para decidir en ríos grandes.",
+  licanten: "El cálculo se quedó cuatro veces corto. Fue en Licantén, en junio de 2023. Calculó como máximo 1.241 metros cúbicos por segundo. Se registraron al menos 5.300. No sirve para decidir en ríos grandes.",
   other: "English",
 };
 
@@ -191,6 +192,7 @@ const en: typeof es = {
   differs: "{} away from the exact solution.",
   damImage: "Side view of the channel: computed water and exact solution",
   damWhy: "How it is checked",
+  engineBug: "The water solver has an error on slopes. It can create water. This channel is flat. Do not trust its accuracy yet.",
   damEnough: "Being right here is not enough to trust a real valley, where terrain, friction and rain matter.",
   damMethod:
     "On a flat channel without friction this problem has an exact solution: Ritter (1892) when the bed downstream is dry, Stoker (1957) when it holds water. The page runs the same solver as the maps with 200 cells and measures the mean difference in depth over the whole channel, including water that has not moved yet; where it moves the difference is larger. Heights are exaggerated in the drawing.",
@@ -215,7 +217,7 @@ const en: typeof es = {
   sos: "Emergencies (numbers checked {date}):",
   townsOrder: "The list goes by how many people live near the line. It does not go from more to less danger.",
   channelAll: "We compared {places} towns with an official map. It is from the Library of the National Congress of Chile. That map has {official} watercourses there. We missed {missing}. We drew {computed} stretches and {extra} are not on that map. Nobody checked it on the ground. In the other towns: not checked.",
-  channelTown: "Watercourses on the official map here: {official}. We found: {found}. We missed: {missing}.",
+  channelTown: "We found {found} of {official} official watercourses. We missed: {missing}. We drew {extra} stretches that are not on that map. We compared maps, not the ground.",
   channelMissing: "This map does not show every watercourse.",
   channelNot: "We did not compare this town with the official map. Watercourses may be missing.",
   channelSource: "River network of the Library of the National Congress of Chile (BCN)",
@@ -228,14 +230,14 @@ const en: typeof es = {
   n130: "Forestry corporation (CONAF) emergency number",
   n134: "Investigations police (PDI)",
   n137: "Maritime search and rescue",
-  townsLegend: "The thick line is the watercourse. It is not water or a danger zone. Each small square marks a block, from the census. The fine lines show hills and low ground. North is up.",
+  townsLegend: "The thick line is a watercourse computed from the terrain. It may be wrong. It is not water or a danger zone. Each small square marks a block, from the census. The fine lines show hills and low ground. North is up.",
   townsCropped: "The map does not show the whole town.",
   townsImage: "Map of {}: relief, computed watercourse and blocks",
   townsDocs: "Official documents of SERNAGEOMIN (Chile's geological service)",
   townsMap: "Map",
   townsReport: "Report",
   townsNoDocs: "We found no map or report",
-  townsOld: "Some maps are from 2015. They show what was hit then and where to go. They may no longer apply.",
+  townsOld: "Some maps are from 2015. They show what was hit then. Also the areas proposed then for evacuation. They may no longer apply.",
   townsPrint: "Print this town's sheet",
   townsPeople: "Population: INE data, census 2024, adapted. Licence CC BY-SA 4.0. This list has the same licence.",
   // From SENAPRED's English leaflet.
@@ -261,7 +263,7 @@ const en: typeof es = {
   ravineSource: "See SENAPRED's leaflet on mudslides",
   credit: "Terrain: Copernicus WorldDEM-30 © DLR e.V. and © Airbus, provided by the European Union and ESA.",
   dem: "Terrain: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
-  licanten: "The computation fell four times short. It was in Licantén, June 2023. It computed a peak of 1,241 cubic metres per second. At least 5,300 were measured. It is no good for deciding on large rivers.",
+  licanten: "The computation fell four times short. It was in Licantén, June 2023. It computed a peak of 1,241 cubic metres per second. At least 5,300 were recorded. It is no good for deciding on large rivers.",
   other: "Español",
 };
 
