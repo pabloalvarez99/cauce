@@ -92,3 +92,29 @@ catchment our terrain has within 200 m of it and how far the computed line is.
 
 Both can happen in any place, also in those not compared. We did not lower the
 10 km² threshold to make the count better: the rule was fixed first.
+
+## Changing the method: rule fixed on 2026-12-29, before computing any candidate
+
+Aim: fewer official watercourses that the map does not show. Extra lines are
+preferred to a hidden watercourse, and are counted.
+
+- **Candidates:** a drainage threshold of 10 (today), 5, 2, 1, 0.5 or 0.2 km²,
+  alone or with a **valley floor**: the cells within 500 m of a line of 10 km² or
+  more that stand no more than 0, 2 or 5 m above the nearest cell of that line.
+  Twenty-four candidates, nothing else.
+- **Measure:** the rule above, unchanged (200 m, at least half of an official
+  channel). «Shown» means the lines and the valley floor.
+- **Chance:** the share of the area of the places that lies within 200 m of what
+  is shown. An official channel can be «covered» that easily by luck.
+- **Choice:** among the candidates whose share is 50 % or less on the tuning
+  places (pooled), the one with fewest missing channels; then the smallest share;
+  then the largest threshold; then the lowest floor. The 50 % is our judgement of
+  when a map stops saying where the water goes.
+- **Tuning, five places** (already compared, those with most missing channels,
+  ties by region and name): Tocopilla, Coquimbo, La Serena, Tierra Amarilla,
+  Antofagasta.
+- **Check, five places** never compared before: of those with an official channel,
+  the first five by the SHA-256 of `region/comuna/locality/place`: Quebrada de
+  Talca, Panguecillo, Caleta Hornos, Huasco Bajo, Rivadavia.
+- The choice is not revised after seeing the check. All other places are compared
+  afterwards and reported, whatever they show.
