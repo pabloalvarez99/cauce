@@ -88,43 +88,65 @@ fn licanten_peaks_are_what_the_texts_say() {
     assert_eq!(rain(&untuned), rain(&gauged));
 }
 
-/// Places known to sit on the large rivers of Atacama must come out that way,
-/// and the block totals must add up to what the census map holds.
+const REGIONS: [&str; 3] = ["atacama", "antofagasta", "coquimbo"];
+
+/// Places known to sit on the large rivers of their region must come out that
+/// way, and the block totals must add up to what the census map holds.
 #[test]
-fn town_table_matches_known_places() {
-    let path =
-        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns/atacama-places.csv");
-    let csv = fs::read_to_string(path).unwrap();
-    let rows: Vec<Vec<&str>> = csv
-        .lines()
-        .skip(1)
-        .map(|l| l.split(',').collect())
-        .collect();
-    let people = |r: &[&str], i: usize| r[i].parse::<u32>().unwrap();
-    assert_eq!(rows.iter().map(|r| people(r, 4)).sum::<u32>(), 270_103);
-    assert!(
-        rows.iter().all(|r| {
-            people(r, 5) <= people(r, 6) && people(r, 6) <= people(r, 4) && r[8] == "no"
-        })
-    );
-    for name in [
-        "CHAÑARAL",
-        "DIEGO DE ALMAGRO",
-        "EL SALADO",
-        "COPIAPÓ",
-        "VALLENAR",
-    ] {
-        let row = rows.iter().find(|r| r[2] == name).unwrap();
-        assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
+fn town_tables_match_known_places() {
+    let known: [(&str, u32, &[&str]); 3] = [
+        (
+            "atacama",
+            270_103,
+            &[
+                "CHAÑARAL",
+                "DIEGO DE ALMAGRO",
+                "EL SALADO",
+                "COPIAPÓ",
+                "VALLENAR",
+            ],
+        ),
+        ("antofagasta", 606_180, &[]),
+        ("coquimbo", 696_722, &["LA SERENA", "OVALLE"]),
+    ];
+    for (region, total, on_rivers) in known {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join(format!("../../data/towns/{region}-places.csv"));
+        let csv = fs::read_to_string(path).unwrap();
+        let rows: Vec<Vec<&str>> = csv
+            .lines()
+            .skip(1)
+            .map(|l| l.split(',').collect())
+            .collect();
+        let people = |r: &[&str], i: usize| r[i].parse::<u32>().unwrap();
+        assert_eq!(rows.iter().map(|r| people(r, 4)).sum::<u32>(), total);
+        // Antofagasta publishes no distances to computed lines.
+        if region == "antofagasta" {
+            assert!(csv.starts_with("comuna,locality,place,category,people,read_this\n"));
+            continue;
+        }
+        assert!(
+            rows.iter()
+                .all(|r| { people(r, 5) <= people(r, 6) && people(r, 6) <= people(r, 4) })
+        );
+        for name in on_rivers {
+            let row = rows.iter().find(|r| r[2] == *name).unwrap();
+            assert!(row[7].parse::<f64>().unwrap() > 1000.0, "{name}: {row:?}");
+            assert_eq!(row[8], "no", "{name}: {row:?}");
+        }
     }
 }
 
 /// Each of these files may be downloaded and opened on its own.
 #[test]
 fn every_town_row_says_it_is_not_a_hazard_level() {
-    for file in ["atacama-places.csv", "atacama-rural.csv"] {
+    let files = REGIONS
+        .iter()
+        .flat_map(|r| [format!("{r}-places.csv"), format!("{r}-rural.csv")])
+        .filter(|f| f != "antofagasta-rural.csv");
+    for file in files {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
-        let csv = fs::read_to_string(path.join(file)).unwrap();
+        let csv = fs::read_to_string(path.join(&file)).unwrap();
         let mut lines = csv.lines();
         assert!(lines.next().unwrap().ends_with(",read_this"), "{file}");
         assert!(
@@ -148,12 +170,37 @@ fn copiapo_footprint_is_the_documented_one() {
     );
 }
 
+/// Every place is compared with the official network, and the counts add up.
+#[test]
+fn every_place_says_how_many_official_watercourses_were_found() {
+    let towns = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
+    for (prefix, region) in [
+        ("", "atacama"),
+        ("antofagasta-", "antofagasta"),
+        ("coquimbo-", "coquimbo"),
+    ] {
+        let read = |name: String| fs::read_to_string(towns.join(name)).unwrap();
+        let all = read(format!("{prefix}channel-all.csv"));
+        let places = read(format!("{region}-places.csv"));
+        assert_eq!(all.lines().count(), places.lines().count(), "{region}");
+        for line in all.lines().skip(1) {
+            let row: Vec<_> = line.split(',').collect();
+            let n = |i: usize| row[i].parse::<u32>().unwrap();
+            assert_eq!(n(3), n(4) + n(5), "{line}");
+        }
+    }
+}
+
 /// Each town map has the size it says, and its blocks sit where the table says
 /// they sit: with a drainage line close by, or without one.
 #[test]
 fn town_maps_agree_with_the_table() {
     let towns = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
-    let table = fs::read_to_string(towns.join("atacama-places.csv")).unwrap();
+    // The three tables, one after the other; their header lines match no map.
+    let table: String = REGIONS
+        .iter()
+        .map(|r| fs::read_to_string(towns.join(format!("{r}-places.csv"))).unwrap())
+        .collect();
     let text = |meta: &str, key: &str| {
         let rest = meta.split(&format!("\"{key}\": ")).nth(1).unwrap();
         rest.split(['\n', ','])
@@ -163,19 +210,36 @@ fn town_maps_agree_with_the_table() {
             .to_owned()
     };
     let mut maps = 0;
-    for dir in fs::read_dir(towns.join("maps")).unwrap() {
+    let dirs = ["maps", "maps-antofagasta", "maps-coquimbo"];
+    for dir in dirs
+        .iter()
+        .flat_map(|d| fs::read_dir(towns.join(d)).unwrap())
+    {
         let dir = dir.unwrap().path();
         let meta = fs::read_to_string(dir.join("meta.json")).unwrap();
         let nx: usize = text(&meta, "nx").parse().unwrap();
         let ny: usize = text(&meta, "ny").parse().unwrap();
         let read = |name: &str| fs::read(dir.join(name)).unwrap();
-        let (lines, blocks) = (read("lines.u8"), read("blocks.u8"));
-        assert!(nx <= 200 && ny <= 200, "{dir:?}");
-        assert_eq!(
-            (read("terrain.u16").len(), lines.len(), blocks.len()),
-            (2 * nx * ny, nx * ny, nx * ny),
+        let blocks = read("blocks.u8");
+        // Every place shows the official network.
+        let official = read("official.u8");
+        assert!(
+            official.len() == nx * ny && official.iter().all(|&v| v <= 1),
             "{dir:?}"
         );
+        assert!(nx <= 200 && ny <= 200, "{dir:?}");
+        assert_eq!(
+            (read("terrain.u16").len(), blocks.len()),
+            (2 * nx * ny, nx * ny),
+            "{dir:?}"
+        );
+        if dir.parent().unwrap().ends_with("maps-antofagasta") {
+            assert!(!dir.join("lines.u8").exists(), "{dir:?}");
+            maps += 1;
+            continue;
+        }
+        let lines = read("lines.u8");
+        assert_eq!(lines.len(), nx * ny, "{dir:?}");
         // Distance in cells from the closest block to the closest line cell.
         let cells = |v: &[u8]| -> Vec<(f64, f64)> {
             (0..v.len())
@@ -191,7 +255,11 @@ fn town_maps_agree_with_the_table() {
         let row: Vec<_> = table
             .lines()
             .map(|l| l.split(',').collect::<Vec<_>>())
-            .find(|r| r[0] == text(&meta, "comuna") && r[2] == text(&meta, "place"))
+            .find(|r| {
+                r[0] == text(&meta, "comuna")
+                    && r[1] == text(&meta, "locality")
+                    && r[2] == text(&meta, "place")
+            })
             .unwrap();
         // 500 m is 5.6 cells; a block point is up to 0.7 cells from its cell centre.
         if row[6] == "0" {
@@ -201,7 +269,7 @@ fn town_maps_agree_with_the_table() {
         }
         maps += 1;
     }
-    assert_eq!(maps, table.lines().count() - 1);
+    assert_eq!(maps, table.lines().count() - REGIONS.len());
 }
 
 /// A phone number without its official source and date is not published.
