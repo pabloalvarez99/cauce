@@ -44,15 +44,13 @@ def blocks():
 
 
 def official():
-    path = OUT / "bcn.geojsonl"
+    path = OUT / "bcn.geojson"
     if not path.exists():
-        subprocess.run(["ogr2ogr", "-f", "GeoJSONSeq", "-preserve_fid", str(path),
-                        str(DATA / "work" / "hydro" / "bcn.gpkg"), "-t_srs", "EPSG:32719",
-                        "-s_srs", "EPSG:32719", "-spat", "200000", "6400000", "740000",
+        subprocess.run(["ogr2ogr", "-f", "GeoJSON", "-preserve_fid", str(path),
+                        str(DATA / "work" / "hydro" / "bcn.gpkg"), "-spat", "200000", "6400000", "740000",
                         "7720000"], check=True)
     with path.open() as f:
-        for line in f:
-            feature = json.loads(line.lstrip("\x1e"))
+        for feature in json.load(f)["features"]:
             g = feature["geometry"]
             if g:
                 parts = g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]
