@@ -70,7 +70,7 @@ test("the header's numbers and the comparison with the official map say what QUE
     assert.ok(flat.includes(part), part);
   }
   const said = fill(s.channelAll, { places: check.places, ...total });
-  for (const part of [`Comparamos ${check.places} poblados`, `tiene ${total.official} cauces`, `escaparon ${total.missing}.`, `${total.computed} tramos y ${total.extra} no`, "no comprobado"]) {
+  for (const part of [`Comparamos ${check.places} poblados`, `tiene ${total.official} cauces`, `escaparon: ${total.missing}.`, `${total.computed} tramos y ${total.extra} no`, "no comprobado"]) {
     assert.ok(said.includes(part), part);
   }
   assert.equal(check.towns.get("CHAÑARAL/CHAÑARAL")!.missing, 1);

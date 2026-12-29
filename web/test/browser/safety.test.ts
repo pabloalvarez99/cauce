@@ -114,13 +114,16 @@ test("a town says first how many official watercourses the map misses", async (t
   await open(site.url, "phone");
   await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
-  const said = "Cauces del mapa oficial aquí: 3. Encontramos: 2. Se nos escaparon: 1. Este mapa no muestra todos los cauces.";
+  const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Dibujamos 0 tramos que no están en ese mapa. Comparamos mapas, no en terreno. Este mapa no muestra todos los cauces.";
   // Right under the town's name, on screen and on paper, and not in small print.
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
   for (const media of ["", "print"]) {
     await browser.send("Emulation.setEmulatedMedia", { media });
     assert.deepEqual(await browser.evaluate(where), [said, "town-name", true, false], media || "screen");
   }
+  await browser.send("Emulation.setEmulatedMedia", { media: "" });
+  await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
+  assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 0 de 2 .*Dibujamos 4 tramos/);
 });
 
 test("the page answers its three questions in order, the technical part last", async (t) => {

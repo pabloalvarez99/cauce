@@ -35,8 +35,8 @@ export const SAFETY: Safety[] = [
   },
   {
     what: "not validated",
-    es: "El cálculo se quedó cuatro veces corto. Fue en Licantén, en junio de 2023. Calculó como máximo 1.241 metros cúbicos por segundo. Se midieron al menos 5.300. No sirve para decidir en ríos grandes.",
-    en: "The computation fell four times short. It was in Licantén, June 2023. It computed a peak of 1,241 cubic metres per second. At least 5,300 were measured. It is no good for deciding on large rivers.",
+    es: "El cálculo se quedó cuatro veces corto. Fue en Licantén, en junio de 2023. Calculó como máximo 1.241 metros cúbicos por segundo. Se registraron al menos 5.300. No sirve para decidir en ríos grandes.",
+    en: "The computation fell four times short. It was in Licantén, June 2023. It computed a peak of 1,241 cubic metres per second. At least 5,300 were recorded. It is no good for deciding on large rivers.",
     above: "#event",
   },
   {
@@ -110,6 +110,12 @@ export const SAFETY: Safety[] = [
     what: "the channel is an example",
     es: "canal de prueba de 100 m, no es un lugar real",
     en: "a 100 m test channel, not a real place",
+    above: "#dam",
+  },
+  {
+    what: "the solver has a known error",
+    es: "El motor de agua tiene un error en las pendientes. Puede crear agua.",
+    en: "The water solver has an error on slopes. It can create water.",
     above: "#dam",
   },
   {
@@ -268,4 +274,11 @@ export const SAFETY: Safety[] = [
   { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29", above: "#towns", print: "#towns" },
   { what: "order is not danger", es: "No va de más a menos peligro.", en: "It does not go from more to less danger.", above: "#town" },
   { what: "not checked elsewhere", es: "En los otros poblados: no comprobado.", en: "In the other towns: not checked.", above: "#town" },
+  { what: "compared on maps only (near)", es: "Comparamos mapas, no en terreno.", en: "We compared maps, not the ground.", above: "#town-docs", town: "near", print: "#town-docs" },
+  { what: "drawn but not official (near)", es: "tramos que no están en ese mapa.", en: "stretches that are not on that map.", above: "#town-docs", town: "near", print: "#town-docs" },
+  { what: "the line is computed (near)", es: "calculado con el relieve. Puede fallar.", en: "computed from the terrain. It may be wrong.", above: "#town-docs", town: "near", print: "#town-docs" },
+  { what: "compared on maps only (close)", es: "Comparamos mapas, no en terreno.", en: "We compared maps, not the ground.", above: "#town-docs", town: "close", print: "#town-docs" },
+  { what: "drawn but not official (close)", es: "tramos que no están en ese mapa.", en: "stretches that are not on that map.", above: "#town-docs", town: "close", print: "#town-docs" },
+  { what: "the line is computed (close)", es: "calculado con el relieve. Puede fallar.", en: "computed from the terrain. It may be wrong.", above: "#town-docs", town: "close", print: "#town-docs" },
+  { what: "not compared, may miss", es: "No comparamos este poblado con el mapa oficial. Pueden faltar cauces.", en: "We did not compare this town with the official map. Watercourses may be missing.", above: "#town-docs", town: "none", print: "#town-docs" },
 ];

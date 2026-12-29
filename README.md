@@ -27,14 +27,16 @@ How long the water took in past floods: [WARNING_TIME.md](WARNING_TIME.md).
 
 ## What works
 
-- `crates/shallow`: well-balanced finite volume shallow water solver, tested
-  against exact solutions and a real steep hillside. Blocks far from any water
+**Known error in the water solver:** on a slope it can create water. A case that
+reproduces it is recorded and the fix is not reviewed yet. Until it is closed we
+make no claim about the accuracy of the solver and publish no event water.
+
+- `crates/shallow`: finite volume shallow water solver. Blocks far from any water
   are skipped and bands of blocks run on several threads; a test requires the
   same bits either way.
 - `crates/run`: `cauce-run`, which computes an event's frames natively.
 - A page that runs that solver in the browser: lift the gate of a dam on a
-  100 m channel and compare with Ritter (dry bed) or Stoker (wet bed). The
-  test `web/test/dam.test.ts` requires a mean depth difference under 1.5 %.
+  100 m channel and compare with Ritter (dry bed) or Stoker (wet bed).
 - A viewer for reconstructed events. Atacama, March 2015 (Chañaral) shows the
   relief and the satellite mud footprint; its water is being recomputed.
   Its inflow was estimated, not measured, so the page says so and shows water
@@ -48,7 +50,7 @@ How long the water took in past floods: [WARNING_TIME.md](WARNING_TIME.md).
 cargo run --release -p cauce-run -- data/events/atacama-2015-chanaral target/frames.raw
 ```
 
-The result is exact: every cell that can change is computed. While it rains on
+Every cell that can change is computed. While it rains on
 the whole grid that means all of them. `--film-mm 1` holds water shallower than
 1 mm where it is, so that most blocks can be skipped: about six times faster over
 the first 4 h of the Chañaral scene, at the price of up to 5.6 % of the visible
