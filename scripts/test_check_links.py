@@ -31,9 +31,17 @@ PAGES = {
 
 class Server(http.server.BaseHTTPRequestHandler):
     headers_seen = []
+    paths_seen = []
 
     def do_GET(self):
         Server.headers_seen.append(dict(self.headers))
+        Server.paths_seen.append(self.path)
+        if self.path == "/flaky.pdf":
+            status, body = (503, b"") if Server.paths_seen.count(self.path) < 3 else (200, b"%PDF")
+            self.send_response(status)
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if self.path == "/moved.pdf":
             self.send_response(302)
             self.send_header("Location", "/login")
@@ -53,6 +61,8 @@ class Server(http.server.BaseHTTPRequestHandler):
 class Links(unittest.TestCase):
     def setUp(self):
         Server.headers_seen = []
+        Server.paths_seen = []
+        cl.Unhurried.pause = 0
         self.server = http.server.HTTPServer(("127.0.0.1", 0), Server)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.addCleanup(self.server.server_close)
@@ -70,7 +80,7 @@ class Links(unittest.TestCase):
                 url = f"http://127.0.0.1:{self.server.server_port}{path}" if path else ""
                 writer.writerow(["SOMEWHERE", "Flood map of Somewhere & around", url, covers])
         out = io.StringIO()
-        return cl.check(table, 0, out), out.getvalue()
+        return cl.check(table, 0, out, retry_wait=0), out.getvalue()
 
     def test_good_links_pass_and_empty_ones_are_not_asked_for(self):
         code, said = self.run_on("/map.pdf", "/opac-detail.pl?biblionumber=1", "")
@@ -86,6 +96,21 @@ class Links(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertTrue(said.startswith(word), said)
                 self.assertIn("shown for: SOMEWHERE", said)
+
+    def test_a_passing_failure_is_tried_again_before_it_is_called_broken(self):
+        code, said = self.run_on("/flaky.pdf")
+        self.assertEqual(code, 0, said)
+        self.assertEqual(len(Server.paths_seen), 3)
+
+    def test_who_is_asked_how_many_times(self):
+        self.run_on("/gone.pdf")
+        self.assertEqual(Server.paths_seen.count("/gone.pdf"), 3)
+        Server.paths_seen.clear()
+        self.run_on("/key.pdf")
+        self.assertEqual(Server.paths_seen, ["/key.pdf"])
+        Server.paths_seen.clear()
+        self.run_on("/opac-detail.pl?biblionumber=3", covers="no abria (error 404).")
+        self.assertEqual(Server.paths_seen.count("/gone.pdf"), 1)
 
     def test_a_live_record_with_a_dead_file_is_reported(self):
         code, said = self.run_on("/opac-detail.pl?biblionumber=3")
@@ -125,6 +150,16 @@ class Table(unittest.TestCase):
         self.assertEqual(listed - have, set())
         for row in rows:
             self.assertEqual(row["url"] == "", row["title"] == "no encontramos", row)
+            self.assertNotIn("/Archivos/", row["url"], "link the record, not the file")
+
+    def test_a_dead_file_is_told_with_the_day_it_was_tried_and_the_record_linked(self):
+        with open(HERE.parent / "data" / "official-maps.csv", newline="", encoding="utf-8") as handle:
+            rows = [row for row in csv.DictReader(handle) if cl.KNOWN in row["covers_es"]]
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertTrue(cl.is_record(row["url"]), row)
+            self.assertRegex(row["covers_es"], r"no abría el \d{4}-\d\d-\d\d \(error 404\)")
+            self.assertRegex(row["covers_en"], r"did not open on \d{4}-\d\d-\d\d \(error 404\)")
 
 
 if __name__ == "__main__":

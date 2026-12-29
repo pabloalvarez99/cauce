@@ -231,10 +231,13 @@ records link to did not open (error 404): those rows say so and whom to ask.
 Also not found, for those twelve: the official risk study of the Chañaral,
 El Salado, Diego de Almagro or Copiapó zoning plans.
 
-Links die. `scripts/check-links` opens each one, one at a time with a pause, and
-reports those that are broken, ask for a password, or (catalogue records) changed
+Links die. `scripts/check-links` opens each one, one at a time with a pause of
+at least a second, tries a failing one three times, and reports those that are broken, ask for a password, or (catalogue records) changed
 title. It also opens the files a catalogue record offers. On 2026-12-29 the
 files offered by 32 SERNAGEOMIN records answered 404; their rows say so, the
-script counts them apart and reports if one comes back. It stores nothing. It depends on other people's servers, so it is not in
-`ci.sh`: run it once a week. A file replaced by another PDF at the same address
+script counts them apart and reports if one comes back. It stores nothing. It
+depends on other people's servers, so it is not in the gate:
+`.github/workflows/links.yml` runs it every Monday, and a failed run is the
+warning. GitHub stops scheduled workflows after 60 days without activity in the
+repository. A file replaced by another PDF at the same address
 goes unnoticed.
