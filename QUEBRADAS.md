@@ -38,9 +38,9 @@ mapa oficial o calculado; la tabla dice cuál es. En una emergencia manda
 from the terrain, reaches the town. Not a hazard or risk map: no rain, no probability, no
 levels. In an emergency follow SENAPRED. Method and limits: [TOWNS.md](TOWNS.md).*
 
-## Por aquí pasaría un cauce, según la forma del terreno
+## Por aquí pasaría un cauce, según el mapa oficial o el cálculo
 
-Calculado a 200 m o menos; puede haber obras o errores del mapa.
+Cauce a 200 m o menos; puede haber obras o errores del mapa.
 Vale el cauce más cercano: el del mapa oficial o el calculado.
 En «Cauces oficiales»: cuántos del mapa oficial encuentra nuestro cálculo.
 Ordenado por personas a 500 m o menos.
@@ -69,9 +69,9 @@ Ordenado por personas a 500 m o menos.
 | PAIPOTE (COPIAPÓ) | el mapa oficial no dibuja ninguno aquí | calculado, puede fallar | 209 | 328 | 328 | [Plano 2015 (312713)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312713)<br>[Informe 2015 (312693)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312693)<br>[Informe 2017 (313650)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650)<br>[Informe 2022 (320784)](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=320784) |
 | BARQUITO (CHAÑARAL) | encontramos 1 de 1 | calculado, puede fallar | 283 | 308 | 308 | No hallamos plano ni informe |
 
-## Un poco más lejos, según la forma del terreno
+## Un poco más lejos, según el mapa oficial o el cálculo
 
-Calculado entre 200 y 500 m; puede haber obras o errores del mapa.
+Cauce entre 200 y 500 m; puede haber obras o errores del mapa.
 
 | Poblado (comuna) | Cauces oficiales | Cauce más cercano | Personas a ≤200 m | Personas a ≤500 m | Habitantes | SERNAGEOMIN |
 |---|---|---|---:|---:|---:|---|
@@ -81,14 +81,7 @@ Calculado entre 200 y 500 m; puede haber obras o errores del mapa.
 
 ## Sin resultado con este método
 
-**No encontramos uno, y eso no significa que estés a salvo.** Ni el mapa oficial ni el cálculo muestran un cauce a 500 m o menos.
-No significa que sean seguros: hay quebradas chicas que no se ven en ninguno.
-
-
 Hoy ningún poblado de esta lista queda en este grupo.
-
-| Poblado (comuna) | Cauces oficiales |
-|---|---|
 
 ## Sobre los enlaces
 

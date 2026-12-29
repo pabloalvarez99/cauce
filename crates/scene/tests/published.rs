@@ -333,3 +333,35 @@ fn past_arrival_times_stay_out_of_the_town_documents() {
         assert!(read("QUEBRADAS.md").contains(number), "{number}");
     }
 }
+
+/// No place may be said to have no watercourse near when the official network
+/// has one within 500 m of it.
+#[test]
+fn no_place_is_told_none_where_the_official_map_has_one() {
+    let towns = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data/towns");
+    let mut checked = 0;
+    for (prefix, region) in [
+        ("", "atacama"),
+        ("antofagasta-", "antofagasta"),
+        ("coquimbo-", "coquimbo"),
+    ] {
+        let read = |name: String| fs::read_to_string(towns.join(name)).unwrap();
+        let places = read(format!("{region}-places.csv"));
+        let head: Vec<_> = places.lines().next().unwrap().split(',').collect();
+        let at = |name: &str| head.iter().position(|&h| h == name).unwrap();
+        let (within, line) = (at("people_within_500_m"), at("nearest_line"));
+        for seen in read(format!("{prefix}channel-all.csv")).lines().skip(1) {
+            let seen: Vec<_> = seen.split(',').collect();
+            let row: Vec<_> = places
+                .lines()
+                .map(|l| l.split(',').collect::<Vec<_>>())
+                .find(|r| r[..3] == seen[..3])
+                .unwrap();
+            if seen[3] != "0" {
+                assert!(row[within] != "0" && !row[line].is_empty(), "{row:?}");
+            }
+            checked += 1;
+        }
+    }
+    assert_eq!(checked, 151);
+}
