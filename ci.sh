@@ -2,6 +2,8 @@
 # Every check this repository has. GitHub Actions runs this same file.
 set -euo pipefail
 cd "$(dirname "$0")"
+# The preview switch lets unfinished water into the page.
+if [ -n "${CAUCE_PREVIEW:-}" ]; then echo "unset CAUCE_PREVIEW" >&2; exit 1; fi
 cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace

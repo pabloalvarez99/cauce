@@ -23,12 +23,21 @@
       <p id="status" role="status"></p>
       <noscript>Esta página necesita JavaScript. En una emergencia sigue a SENAPRED: https://senapred.cl</noscript>
       <article id="event" class="sheet" hidden>
-        <div class="when">
+        <!-- What protects the reader comes before what it is about (test/browser/safety.test.ts). -->
+        <div class="caveats">
           <h1 id="title"></h1>
           <p id="estimated" class="reading"></p>
+        <p id="partial" class="reading" hidden></p>
+          <p id="limits"></p>
+          <details id="detail" hidden>
+            <summary data-t="detail"></summary>
+            <p id="limits-detail"></p>
+          </details>
+          <p class="nodata" data-t="noData" hidden></p>
+        </div>
+        <div class="when">
           <p class="clock"><span id="hour" class="big"></span> <span id="day" class="under"></span></p>
         </div>
-        <p id="partial" class="reading" hidden></p>
         <figure>
           <canvas id="chart" role="img"></canvas>
           <p class="note" data-t="credit"></p>
@@ -37,7 +46,6 @@
             <span class="key k2" data-t="inTwo"></span>
             <span class="key k3" data-t="inThree"></span>
           </figcaption>
-          <p class="nodata" data-t="noData" hidden></p>
           <label id="seen" hidden><input id="observed" type="checkbox" checked /> <span data-t="observed"></span></label>
         </figure>
         <div class="controls">
@@ -47,8 +55,8 @@
         </div>
         <section>
           <h2 data-t="wakes"></h2>
-          <ul id="places"></ul>
           <p class="note" data-t="unreached"></p>
+          <ul id="places"></ul>
         </section>
         <section id="compare" hidden>
           <h2 data-t="compare"></h2>
@@ -56,12 +64,6 @@
           <ul id="scores"></ul>
         </section>
         <section>
-          <h2 data-t="limits"></h2>
-          <p id="limits"></p>
-          <details id="detail" hidden>
-            <summary data-t="detail"></summary>
-            <p id="limits-detail"></p>
-          </details>
           <details>
             <summary data-t="sources"></summary>
             <p data-t="method"></p>
@@ -99,9 +101,13 @@
         <p><a id="ravine-source" href="https://senapred.cl/aluviones/" data-t="ravineSource"></a></p>
       </section>
       <article class="sheet">
-        <div class="when">
+        <div class="caveats">
           <h2 data-t="damTitle"></h2>
-          <p class="clock"><span id="dam-clock" class="big">0,0 s</span> <span class="under" data-t="damWhere"></span></p>
+          <p class="note" data-t="damWhere"></p>
+          <p class="note" data-t="damEnough"></p>
+        </div>
+        <div class="when">
+          <p class="clock"><span id="dam-clock" class="big">0,0 s</span></p>
         </div>
         <figure>
           <canvas id="dam" role="img"></canvas>

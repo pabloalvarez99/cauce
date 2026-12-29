@@ -102,9 +102,10 @@ input[type="checkbox"] { accent-color: var(--ink); }
 #scores, #sources { padding-left: 1.1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (min-width: 52rem) {
-  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto 1fr; column-gap: 2rem; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto auto 1fr; column-gap: 2rem; }
   .sheet > * { grid-column: 2; }
-  .sheet > figure { grid-column: 1; grid-row: 1 / span 6; align-self: start; margin-top: 1.4rem; }
+  .sheet > .caveats { grid-column: 1 / -1; max-width: 46rem; }
+  .sheet > figure { grid-column: 1; grid-row: 2 / span 6; align-self: start; margin-top: 1.4rem; }
   .big { font-size: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
