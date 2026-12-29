@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """Put the listed places in the order TOWN_PRIORITY.md states, and print the first ten."""
 import csv
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DONE = {("CHAÑARAL", "CHAÑARAL"), ("COPIAPÓ", "COPIAPÓ")}
 NAMED = ("nombra este lugar", "nombra el sector o la quebrada")
+DOCUMENTED = {
+    ("ANTOFAGASTA", "ANTOFAGASTA"), ("TIERRA AMARILLA", "TIERRA AMARILLA"),
+    ("DIEGO DE ALMAGRO", "DIEGO DE ALMAGRO"), ("MONTE PATRIA", "CHAÑARAL ALTO"),
+    ("TIERRA AMARILLA", "LOS LOROS"), ("TIERRA AMARILLA", "NANTOCO"), ("CHAÑARAL", "EL SALADO"),
+    ("TALTAL", "TALTAL"), ("ALTO DEL CARMEN", "EL TRÁNSITO"), ("COPIAPÓ", "PAIPOTE"),
+}
 
 
 def read(path):
@@ -45,5 +52,31 @@ def table():
     return "\n".join(lines) + "\n"
 
 
+def following():
+    """Ten without a document: named by a record first, then comuna only, more people first."""
+    people = {}
+    for region in ("atacama", "coquimbo", "antofagasta"):
+        for row in read(f"data/towns/{region}-places.csv"):
+            key = row["comuna"], row["place"]
+            people[key] = people.get(key, 0) + int(row["people_within_200_m"])
+    history = read("data/towns/history.csv")
+    out = []
+    for key in people.keys() - DOCUMENTED:
+        dated = [row for row in history if (row["comuna"], row["place"]) == key and row["date"]]
+        named = {row["date"] for row in dated if row["scope"] in NAMED}
+        other = {row["date"] for row in dated} - named
+        if named or other:
+            out.append(((not named, -people[key], key), key, len(named), len(other), people[key]))
+    return [rest for _, *rest in sorted(out)][:10]
+
+
+def next_table():
+    lines = ["| # | Place (comuna) | Dates naming the place | Dates about the comuna only | People within 200 m |",
+             "|---|---|---|---|---|"]
+    for number, (key, named, other, count) in enumerate(following(), 1):
+        lines.append(f"| {number} | {key[1]} ({key[0]}) | {named} | {other} | {count} |")
+    return "\n".join(lines) + "\n"
+
+
 if __name__ == "__main__":
-    print(table(), end="")
+    print(next_table() if "--next" in sys.argv else table(), end="")

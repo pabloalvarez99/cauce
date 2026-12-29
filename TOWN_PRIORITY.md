@@ -45,6 +45,32 @@ Almagro, Chañaral Alto, Los Loros, El Salado, El Tránsito, Paipote, Taltal,
 Nantoco. Nantoco stays in the list. Antofagasta's count uses the official
 network only.
 
+## The next ten (a proposal, not yet decided)
+
+Written on 2026-12-29 for places with no document of their own yet. Printed by
+`scripts/town-priority --next`. First the places a record names, then places with
+records about their comuna only; within each, more people first. A record is a
+date in `data/towns/history.csv`, which is far from complete. "Within 200 m" is
+the distance to a watercourse or river, not a hazard level. Copiapó and Chañaral
+have an event worked in `data/events` but no document saying what to read.
+
+| # | Place (comuna) | Dates naming the place | Dates about the comuna only | People within 200 m |
+|---|---|---|---|---|
+| 1 | COPIAPÓ (COPIAPÓ) | 3 | 0 | 92707 |
+| 2 | CHAÑARAL (CHAÑARAL) | 2 | 1 | 4044 |
+| 3 | QUEBRADA EL JILGUERO (VALLENAR) | 1 | 1 | 229 |
+| 4 | SERÓN (RÍO HURTADO) | 1 | 0 | 182 |
+| 5 | MAITENCILLO (FREIRINA) | 1 | 1 | 169 |
+| 6 | HUATULAME (MONTE PATRIA) | 1 | 0 | 41 |
+| 7 | LA SERENA (LA SERENA) | 0 | 1 | 51017 |
+| 8 | VALLENAR (VALLENAR) | 0 | 2 | 11176 |
+| 9 | VICUÑA (VICUÑA) | 0 | 2 | 5078 |
+| 10 | COMBARBALÁ (COMBARBALÁ) | 0 | 1 | 2898 |
+
+Coquimbo (45,302 people within 200 m), Ovalle (18,407) and Caldera (7,210) are
+left out only because the table has no record for them. That is a gap in our
+search, not a sign that nothing happened there.
+
 ## The first ten
 
 Printed by `scripts/town-priority`. "Official plan: not found" is about regulatory
