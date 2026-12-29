@@ -5,6 +5,16 @@ Which ravines and rivers wake up with the coming rain.
 Early development. **Past events only; this is not a hazard warning.** In an
 emergency follow [SENAPRED](https://senapred.cl/).
 
+## The test it failed
+
+**The computation fell four times short, so it is no good for deciding anything
+on large rivers.** For the Mataquito at Licantén, June 2023, with everything set
+on another flood (Atacama 2015), it gives 1,241 m³/s. The gauge recorded at
+least 5,300 m³/s before it failed. Nothing was adjusted to close the gap; why it
+happens is being studied. Details in [DATA.md](DATA.md).
+
+Until that is understood, no danger level is computed from rain.
+
 ## What works
 
 - `crates/shallow`: well-balanced finite volume shallow water solver, tested
@@ -25,7 +35,9 @@ npm ci
 npm run dev   # http://127.0.0.1:5173
 ```
 
-`./ci.sh` runs every check. Data origins and licences are in [DATA.md](DATA.md).
+`./ci.sh` runs every check. How runs are scored against satellite footprints,
+and the simple method they have to beat, is fixed in [SCORING.md](SCORING.md).
+ Data origins and licences are in [DATA.md](DATA.md).
 
 ## License
 
