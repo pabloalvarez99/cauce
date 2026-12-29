@@ -8,6 +8,7 @@ cargo fmt --all --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
 cargo build --locked --workspace --lib --target wasm32-unknown-unknown
+python3 -m unittest discover -q -s scripts -p 'test_*.py'
 python3 scripts/third_party.py --check
 python3 scripts/quebradas.py --check
 python3 scripts/history.py --check

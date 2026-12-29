@@ -305,7 +305,11 @@ pub fn drainage(frame: &Frame, work: &Path) -> Result<(Grid<f64>, Drainage, usiz
 }
 
 pub fn build(work: &Path, out: &Path, region: &str) -> Result<()> {
-    let frame = frame_of(region)?;
+    build_on(frame_of(region)?, work, out, region)
+}
+
+/// The same on any grid, so that a test can give it a small one.
+fn build_on(frame: &Frame, work: &Path, out: &Path, region: &str) -> Result<()> {
     let n = frame.nx * frame.ny;
     let (dem, flow, sinks) = drainage(frame, work)?;
     let cell_km2 = frame.cell * frame.cell / 1e6;
@@ -549,5 +553,203 @@ mod tests {
         assert_eq!(largest_near(&frame, &km2, point, 200.0), Some((1.0, 4)));
         assert_eq!(largest_near(&frame, &km2, point, 270.0), Some((20.0, 7)));
         assert_eq!(largest_near(&frame, &km2, point, 360.0), Some((50.0, 0)));
+    }
+
+    /// A valley that falls to the west, 60 by 41 cells of 90 m: its floor is row
+    /// 20, column `i` of which drains 39 cells of each column from `i` to 58.
+    /// The official line is row 10.
+    const VALLEY: Frame = Frame {
+        nx: 60,
+        ny: 41,
+        cell: 90.0,
+        west: 0.0,
+        north: 3690.0,
+    };
+
+    /// A block at a cell centre: place, locality, people, column, row.
+    const BLOCKS: [(&str, &str, u32, usize, usize); 8] = [
+        ("BAJO", "UNO", 10, 30, 20),
+        ("BAJO", "UNO", 5, 30, 23),
+        ("ENTRE", "DOS", 7, 30, 15),
+        ("GEMELO", "SUR", 6, 30, 22),
+        ("ARRIBA", "TRES", 3, 30, 11),
+        ("GEMELO", "NORTE", 2, 30, 8),
+        ("BOCA", "CUATRO", 1, 2, 20),
+        ("LEJOS", "CINCO", 4, 30, 32),
+    ];
+
+    fn little_endian<const N: usize>(values: impl Iterator<Item = [u8; N]>) -> Vec<u8> {
+        values.flatten().collect()
+    }
+
+    /// Writes the inputs of the valley and runs the build. Returns the root folder.
+    fn built(region: &str) -> std::path::PathBuf {
+        let root =
+            std::env::temp_dir().join(format!("cauce-towns-{region}-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let work = root.join("work/towns");
+        fs::create_dir_all(&work).unwrap();
+        fs::create_dir_all(root.join("work/hydro")).unwrap();
+        let cells = || (0..VALLEY.ny).flat_map(|j| (0..VALLEY.nx).map(move |i| (i, j)));
+        let height = |(i, j): (usize, usize)| (2 * (i + 1) + 10 * j.abs_diff(20)) as f32;
+        let dem = little_endian(cells().map(|c| height(c).to_le_bytes()));
+        fs::write(work.join("dem.bin"), dem).unwrap();
+        let official: Vec<u8> = cells().map(|(_, j)| u8::from(j == 10)).collect();
+        fs::write(root.join(format!("work/hydro/bcn-{region}.bin")), official).unwrap();
+        let mut blocks = String::from("header\n");
+        for (place, locality, people, i, j) in BLOCKS {
+            let (east, north) = VALLEY.centre(j * VALLEY.nx + i);
+            writeln!(
+                blocks,
+                "C\t{locality}\t{place}\tAldea\t{people}\t{east}\t{north}"
+            )
+            .unwrap();
+        }
+        fs::write(work.join("blocks.tsv"), blocks).unwrap();
+        // Area 1 holds the valley floor, area 2 a hillside; area 3 has no cell.
+        let areas = little_endian(cells().map(|(i, j)| {
+            let id: u16 = match j {
+                18..=22 if (10..=30).contains(&i) => 1,
+                30..=35 if (10..=30).contains(&i) => 2,
+                _ => 0,
+            };
+            id.to_le_bytes()
+        }));
+        fs::write(work.join("areas.bin"), areas).unwrap();
+        fs::write(
+            work.join("areas.tsv"),
+            "header\n3\tC\tL\tSIN CELDAS\tFundo\t30\n2\tC\tL\tLADERA\tFundo\t20\n\
+             1\tC\tL\tFONDO\tFundo\t10\n",
+        )
+        .unwrap();
+        build_on(&VALLEY, &work, &root.join("out"), region).unwrap();
+        root
+    }
+
+    /// The rows of a table without the header and without the note.
+    fn table(path: &Path, note: &str) -> Vec<String> {
+        let text = fs::read_to_string(path).unwrap();
+        text.lines()
+            .skip(1)
+            .map(|l| l.strip_suffix(&format!(",{note}")).unwrap().to_owned())
+            .collect()
+    }
+
+    #[test]
+    fn the_build_of_a_small_valley_gives_the_distances_worked_by_hand() {
+        let root = built("coquimbo");
+        let out = root.join("out");
+        // Distances are rows times 90 m; catchments are cells times 0.0081 km2.
+        assert_eq!(
+            table(&out.join("coquimbo-places.csv"), NOTE),
+            [
+                "C,UNO,BAJO,Aldea,15,10,15,computed,0,11,no",
+                "C,DOS,ENTRE,Aldea,7,0,7,both,450,10,no",
+                "C,SUR,GEMELO,Aldea,6,6,6,computed,180,11,no",
+                "C,TRES,ARRIBA,Aldea,3,3,3,official,90,,no",
+                "C,NORTE,GEMELO,Aldea,2,2,2,official,180,,no",
+                "C,CUATRO,BOCA,Aldea,1,1,1,computed,0,18,yes",
+                "C,CINCO,LEJOS,Aldea,4,0,0,,,,no",
+            ]
+        );
+        assert_eq!(
+            table(&out.join("coquimbo-rural.csv"), RURAL_NOTE),
+            [
+                "C,L,FONDO,Fundo,10,0.9,15,no",
+                "C,L,LADERA,Fundo,20,1.0,0,no",
+                "C,L,SIN CELDAS,Fundo,30,,,",
+            ]
+        );
+        // Two villages called GEMELO: the locality tells their maps apart.
+        let maps = out.join("maps-coquimbo");
+        for folder in ["c-gemelo-norte", "c-gemelo-sur", "c-entre"] {
+            assert!(maps.join(folder).join("meta.json").is_file(), "{folder}");
+        }
+        // The map of BAJO: columns 13 to 47, rows 3 to 40.
+        let bajo = maps.join("c-bajo");
+        let meta = fs::read_to_string(bajo.join("meta.json")).unwrap();
+        for part in [
+            "\"nx\": 35,",
+            "\"ny\": 38,",
+            "\"west_m\": 1170,",
+            "\"north_m\": 3420,",
+            "\"offset_m\": 27,",
+            "\"channel_km2\": 1,",
+            "\"cropped\": false,",
+        ] {
+            assert!(meta.contains(part), "{part} in {meta}");
+        }
+        let terrain = fs::read(bajo.join("terrain.u16")).unwrap();
+        assert_eq!(terrain.len(), 35 * 38 * 2);
+        assert_eq!(u16::from_le_bytes([terrain[0], terrain[1]]), 1710);
+        let lines = fs::read(bajo.join("lines.u8")).unwrap();
+        let floor: Vec<u8> = (0..35 * 38).map(|k| u8::from(k / 35 == 17)).collect();
+        assert_eq!(lines, floor);
+        let blocks = fs::read(bajo.join("blocks.u8")).unwrap();
+        let marked: Vec<usize> = (0..blocks.len()).filter(|&k| blocks[k] == 1).collect();
+        assert_eq!(marked, [17 * 35 + 17, 20 * 35 + 17]);
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn where_lines_are_not_published_only_the_official_network_counts() {
+        let root = built("antofagasta");
+        let out = root.join("out");
+        assert_eq!(
+            table(&out.join("antofagasta-places.csv"), OFFICIAL_NOTE),
+            [
+                "C,DOS,ENTRE,Aldea,7,0,7,official,450",
+                "C,TRES,ARRIBA,Aldea,3,3,3,official,90",
+                "C,NORTE,GEMELO,Aldea,2,2,2,official,180",
+                "C,CINCO,LEJOS,Aldea,4,0,0,,",
+                "C,CUATRO,BOCA,Aldea,1,0,0,,",
+                "C,SUR,GEMELO,Aldea,6,0,0,,",
+                "C,UNO,BAJO,Aldea,15,0,0,,",
+            ]
+        );
+        assert!(!out.join("antofagasta-rural.csv").exists());
+        let map = out.join("maps-antofagasta/c-bajo");
+        assert!(map.join("blocks.u8").is_file());
+        assert!(!map.join("lines.u8").exists());
+        let meta = fs::read_to_string(map.join("meta.json")).unwrap();
+        assert!(!meta.contains("channel_km2"));
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn the_shortest_distance_matches_a_search_of_every_cell() {
+        let frame = Frame {
+            nx: 23,
+            ny: 17,
+            cell: 90.0,
+            west: 1000.0,
+            north: 5000.0,
+        };
+        // A fixed linear congruential sequence: the same cases on every run.
+        let mut state = 1u64;
+        let mut random = move || {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1);
+            (state >> 33) as f64 / f64::from(1u32 << 31)
+        };
+        let mut found = 0;
+        for _ in 0..2000 {
+            let on: Vec<bool> = (0..frame.nx * frame.ny).map(|_| random() < 0.03).collect();
+            // Also points outside the grid, close enough to reach into it.
+            let point = (700.0 + random() * 2700.0, 3200.0 + random() * 2100.0);
+            let radius = 50.0 + random() * 600.0;
+            let brute = (0..on.len())
+                .filter(|&k| on[k])
+                .map(|k| {
+                    let (e, n) = frame.centre(k);
+                    (e - point.0).hypot(n - point.1)
+                })
+                .filter(|&d| d <= radius)
+                .min_by(f64::total_cmp);
+            assert_eq!(nearest(&frame, point, radius, |k| on[k]), brute);
+            found += usize::from(brute.is_some());
+        }
+        assert!((500..1900).contains(&found), "{found} of 2000 reach a line");
     }
 }
