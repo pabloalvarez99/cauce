@@ -16,6 +16,7 @@
     <p class="warning">
       <span data-t="past">Solo eventos pasados. Esto no es un aviso de peligro.</span>
       <a href="https://senapred.cl/" data-t="official">En una emergencia sigue a SENAPRED</a>
+      <a href="#towns" data-t="townsAsk">¿Pasa un cauce cerca?</a>
       <a href="#ravine" data-t="toRavine">Qué hacer si vives junto a una quebrada</a>
     </p>
     <p class="failed" data-t="licanten"></p>
@@ -73,6 +74,25 @@
           </details>
         </section>
       </article>
+      <div class="pair">
+      <section id="towns" aria-labelledby="towns-title" tabindex="-1">
+        <h2 id="towns-title" data-t="townsAsk"></h2>
+        <p data-t="townsWhat"></p>
+        <label class="pick"><span data-t="townsPick"></span>
+          <select id="town"></select></label>
+        <p class="absent" data-t="townsAbsent"></p>
+        <div id="sheet" hidden>
+          <h3 id="town-name"></h3>
+          <p id="town-group" class="reading"></p>
+          <p id="town-how"></p>
+          <h4 data-t="townsDocs"></h4>
+          <ul id="town-docs"></ul>
+          <p id="town-old" class="note" data-t="townsOld"></p>
+          <p class="note"><span data-t="townsPeople"></span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" data-t="townsLicence"></a></p>
+          <p class="note" data-t="dem"></p>
+          <button id="print" type="button" data-t="townsPrint"></button>
+        </div>
+      </section>
       <section id="ravine" aria-labelledby="ravine-title" tabindex="-1">
         <h2 id="ravine-title" data-t="toRavine"></h2>
         <p class="note" data-t="ravineFrom"></p>
@@ -101,21 +121,7 @@
         </ul>
         <p><a id="ravine-source" href="https://senapred.cl/aluviones/" data-t="ravineSource"></a></p>
       </section>
-      <section id="towns" aria-labelledby="towns-title">
-        <h2 id="towns-title" data-t="townsTitle"></h2>
-        <p data-t="townsWhat"></p>
-        <h3 data-t="townsNear"></h3>
-        <p class="note" data-t="townsNearHow"></p>
-        <p id="towns-near" class="names"></p>
-        <h3 data-t="townsClose"></h3>
-        <p class="note" data-t="townsCloseHow"></p>
-        <p id="towns-close" class="names"></p>
-        <h3 data-t="townsNone"></h3>
-        <p class="note" data-t="townsNoneHow"></p>
-        <p id="towns-none" class="names"></p>
-        <p class="note" data-t="townsPeople"></p>
-        <p class="note" data-t="dem"></p>
-      </section>
+      </div>
       <article class="sheet">
         <div class="caveats">
           <h2 data-t="damTitle"></h2>

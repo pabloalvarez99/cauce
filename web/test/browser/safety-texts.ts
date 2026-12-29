@@ -11,19 +11,23 @@ export interface Safety {
   above: string;
   href?: { es: string; en: string };
   when?: "dry" | "water" | "partial";
+  /** Shown once a town of this group is picked. */
+  town?: "near" | "close" | "none";
+  /** Must also be on a town's printed sheet, no lower than this. */
+  print?: string;
 }
 
 const both = (url: string) => ({ es: url, en: url });
 
 export const SAFETY: Safety[] = [
   {
-    what: "what it does not do",
+    what: "what it does not do", print: "#towns",
     es: "Solo eventos pasados. Esto no es un aviso de peligro.",
     en: "Past events only. This is not a hazard warning.",
     above: "#event",
   },
   {
-    what: "who to follow",
+    what: "who to follow", print: "#towns",
     es: "En una emergencia sigue a SENAPRED",
     en: "In an emergency follow SENAPRED (Chile's disaster agency)",
     above: "#event",
@@ -122,21 +126,21 @@ export const SAFETY: Safety[] = [
     href: both("#ravine"),
   },
   {
-    what: "stay informed",
+    what: "stay informed", print: "#ravine ul",
     es: "Mantente informado sobre las condiciones de tiempo en www.meteochile.gob.cl y de alertas vigentes en www.senapred.cl",
     en: "Stay informed about weather forecasts and active alerts.",
     above: "#ravine ul",
   },
-  { what: "weather office", es: "www.meteochile.gob.cl", en: "www.meteochile.gob.cl", above: "#ravine ul", href: both("https://www.meteochile.gob.cl") },
-  { what: "alerts", es: "www.senapred.cl", en: "www.senapred.cl", above: "#ravine ul", href: both("https://www.senapred.cl") },
+  { what: "weather office", print: "#ravine ul", es: "www.meteochile.gob.cl", en: "www.meteochile.gob.cl", above: "#ravine ul", href: both("https://www.meteochile.gob.cl") },
+  { what: "alerts", print: "#ravine ul", es: "www.senapred.cl", en: "www.senapred.cl", above: "#ravine ul", href: both("https://www.senapred.cl") },
   {
-    what: "whose advice it is",
+    what: "whose advice it is", print: "#ravine ul",
     es: "Son las recomendaciones de SENAPRED",
     en: "These are the recommendations of SENAPRED",
     above: "#ravine ul",
   },
   {
-    what: "where the advice comes from",
+    what: "where the advice comes from", print: "#ravine > p:last-child a",
     es: "Ver la página de SENAPRED sobre aluviones",
     en: "See SENAPRED's leaflet on mudslides",
     above: "#dam",
@@ -149,30 +153,54 @@ export const SAFETY: Safety[] = [
     what: "the town list is not a risk map",
     es: "Esta lista no es un mapa de riesgo",
     en: "This list is not a risk map",
-    above: "#towns-near",
+    above: "#town",
+    print: "#town-docs",
+  },
+  {
+    what: "not on the list is not safe",
+    es: "Si tu poblado no está en la lista, eso no significa que estés a salvo.",
+    en: "If your town is not on the list, that does not mean you are safe.",
+    above: "#sheet",
+    town: "near",
+    print: "#town-docs",
   },
   {
     what: "a near town is a computed line",
     es: "Calculado a 200 m o menos; puede haber obras o errores del mapa.",
     en: "Computed at 200 m or less; there may be works or map errors.",
-    above: "#towns-near",
+    above: "#town-docs",
+    town: "near",
+    print: "#town-docs",
   },
   {
     what: "a further town is a computed line",
     es: "Calculado entre 200 y 500 m; puede haber obras o errores del mapa.",
     en: "Computed between 200 and 500 m; there may be works or map errors.",
-    above: "#towns-close",
+    above: "#town-docs",
+    town: "close",
+    print: "#town-docs",
   },
   {
     what: "no result is not safe",
     es: "No significa que sean seguros",
     en: "That does not mean they are safe",
-    above: "#towns-none",
+    above: "#town-docs",
+    town: "none",
+    print: "#town-docs",
+  },
+  {
+    what: "old maps may not be in force",
+    es: "pueden no estar vigentes",
+    en: "they may no longer be in force",
+    above: "#print",
+    town: "near",
   },
   {
     what: "whose population figures",
     es: "INE, Censo de Población y Vivienda 2024, CC BY-SA 4.0",
     en: "INE, Population and Housing Census 2024, CC BY-SA 4.0",
     above: "#dam",
+    town: "near",
+    print: "#ravine",
   },
 ];

@@ -5,8 +5,9 @@ import { Chart } from "./paint.ts";
 import { onlyFitted, SCENARIOS, spread, type Comparison } from "./range.ts";
 import type { Scene, Text } from "./scene.ts";
 import { setText } from "./text.ts";
-import { groupTowns } from "./towns.ts";
+import { GROUPS, groupTowns } from "./towns.ts";
 import townsCsv from "../../data/towns/atacama-places.csv?raw";
+import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
 
@@ -14,7 +15,8 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const timeInput = $<HTMLInputElement>("time");
 const canvas = $<HTMLCanvasElement>("chart");
 const base = import.meta.env.BASE_URL;
-const towns = groupTowns(townsCsv);
+const towns = groupTowns(townsCsv, studiesCsv);
+const townInput = $<HTMLSelectElement>("town");
 
 // The chosen language stays on this phone and goes nowhere. Storage can be refused.
 const remembered = (): string | null => {
@@ -42,6 +44,48 @@ function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLLIEl
   list.replaceChildren(...rows.map(item));
 }
 
+/** The picker, and the sheet of the town picked. No address, no location: a list. */
+function renderTown(): void {
+  const s = strings[lang];
+  const heading = { near: s.townsNear, close: s.townsClose, none: s.townsNone };
+  const how = { near: s.townsNearHow, close: s.townsCloseHow, none: s.townsNoneHow };
+  if (townInput.dataset.lang !== lang) {
+    const picked = townInput.value;
+    townInput.replaceChildren(
+      new Option(s.townsChoose, ""),
+      ...GROUPS.map((group) => {
+        const list = document.createElement("optgroup");
+        list.label = heading[group];
+        list.append(...towns[group].map((t) => new Option(`${t.place} (${t.comuna})`, `${group}:${t.place}`)));
+        return list;
+      }),
+    );
+    townInput.value = picked;
+    townInput.dataset.lang = lang;
+  }
+  const group = GROUPS.find((g) => townInput.value.startsWith(`${g}:`));
+  const town = group && towns[group].find((t) => `${group}:${t.place}` === townInput.value);
+  $("sheet").hidden = !town;
+  document.body.classList.toggle("town", !!town);
+  if (!group || !town) return;
+  setText($("town-name"), `${town.place} (${town.comuna})`);
+  setText($("town-group"), heading[group]);
+  setText($("town-how"), how[group]);
+  $("town-old").hidden = !town.studies.some((d) => d.kind === "map");
+  const rows = town.studies.map((d) => [`${d.kind === "map" ? s.townsMap : s.townsReport} ${d.year} (${d.record})`, d.url]);
+  rebuild("town-docs", rows.length ? rows : [[s.townsNoDocs]], ([text, url]) => {
+    const li = document.createElement("li");
+    if (!url) li.textContent = text!;
+    else {
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = text!;
+      li.append(a);
+    }
+    return li;
+  });
+}
+
 function render(): void {
   const s = strings[lang];
   document.documentElement.lang = lang === "es" ? "es-CL" : "en";
@@ -49,7 +93,7 @@ function render(): void {
     setText(el, s[el.dataset.t as keyof typeof s]);
   }
   setText($("lang"), s.other);
-  for (const group of ["near", "close", "none"] as const) setText($(`towns-${group}`), towns[group].join(" · "));
+  renderTown();
   $("lang").lang = lang === "es" ? "en" : "es";
   const progress = status === "loading" && frames.length ? ` ${25 * Math.floor((4 * frames.length) / (Number(timeInput.max) + 1))} %` : "";
   setText($("status"), status ? s[status] + progress : "");
@@ -236,6 +280,8 @@ async function start(): Promise<void> {
 }
 
 const renderDam = setupDam(() => lang);
+townInput.addEventListener("change", renderTown);
+$("print").addEventListener("click", () => print());
 $("lang").addEventListener("click", () => {
   lang = lang === "es" ? "en" : "es";
   try {
