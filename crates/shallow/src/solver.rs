@@ -1,6 +1,6 @@
 //! The uniform-grid solver.
 
-use crate::flux::{G, Side, interface};
+use crate::flux::{G, LANES, Lane, Side, interface, larger, smaller};
 use crate::math::cbrt;
 
 /// Ghost cells on each side; MUSCL needs two.
@@ -476,34 +476,31 @@ impl Solver {
             for j in 0..grid.ny + usize::from(!along_x) * 2 {
                 let row = first + j * s - usize::from(!along_x) * s - usize::from(along_x);
                 let len = grid.nx + usize::from(along_x) * 2;
-                for k in row..row + len {
-                    let (a, b) = (k - step, k + step);
-                    let wet = q.h[a] > params.dry && q.h[k] > params.dry && q.h[b] > params.dry;
-                    let slope = |f: &[f64]| {
-                        if wet {
-                            0.5 * limit(f[k] - f[a], f[b] - f[k])
-                        } else {
-                            0.0
-                        }
-                    };
-                    work.sh[k] = slope(&q.h);
-                    work.sw[k] = slope(&work.w);
-                    work.su[k] = slope(&work.u);
-                    work.sv[k] = slope(&work.v);
-                }
+                let h = &q.h;
+                slopes(h, h, &mut work.sh, row, len, step, params.dry);
+                slopes(h, &work.w, &mut work.sw, row, len, step, params.dry);
+                slopes(h, &work.u, &mut work.su, row, len, step, params.dry);
+                slopes(h, &work.v, &mut work.sv, row, len, step, params.dry);
             }
             let (un, ut, sun, sut) = if along_x {
                 (&work.u, &work.v, &work.su, &work.sv)
             } else {
                 (&work.v, &work.u, &work.sv, &work.su)
             };
-            let side = |k: usize, sign: f64| {
-                let h = (q.h[k] + sign * work.sh[k]).max(0.0);
+            // Reconstructed states on the `sign` face of cells `k..k + n`, `n <= LANES`.
+            // Lanes past `n` stay dry and their results are thrown away.
+            let side = |k: usize, sign: f64, n: usize| {
+                let h = load(&q.h, k, n);
+                let sh = load(&work.sh, k, n);
+                let (w, sw) = (load(&work.w, k, n), load(&work.sw, k, n));
+                let (un, sun) = (load(un, k, n), load(sun, k, n));
+                let (ut, sut) = (load(ut, k, n), load(sut, k, n));
+                let h: Lane = std::array::from_fn(|i| larger(h[i] + sign * sh[i], 0.0));
                 Side {
                     h,
-                    z: work.w[k] + sign * work.sw[k] - h,
-                    un: un[k] + sign * sun[k],
-                    ut: ut[k] + sign * sut[k],
+                    z: std::array::from_fn(|i| w[i] + sign * sw[i] - h[i]),
+                    un: std::array::from_fn(|i| un[i] + sign * sun[i]),
+                    ut: std::array::from_fn(|i| ut[i] + sign * sut[i]),
                 }
             };
             // Face `k` lies between cell `k` and cell `k + step`.
@@ -514,12 +511,13 @@ impl Solver {
             };
             for j in 0..rows {
                 let row = first + j * s - step;
-                for k in row..row + len {
-                    let f = interface(side(k, 1.0), side(k + step, -1.0), params.dry);
-                    work.mass[k] = f.mass;
-                    work.low[k] = f.low;
-                    work.high[k] = f.high;
-                    work.tang[k] = f.tangential;
+                for k in (row..row + len).step_by(LANES) {
+                    let n = LANES.min(row + len - k);
+                    let f = interface(&side(k, 1.0, n), &side(k + step, -1.0, n), params.dry);
+                    work.mass[k..k + n].copy_from_slice(&f.mass[..n]);
+                    work.low[k..k + n].copy_from_slice(&f.low[..n]);
+                    work.high[k..k + n].copy_from_slice(&f.high[..n]);
+                    work.tang[k..k + n].copy_from_slice(&f.tangential[..n]);
                 }
             }
             let inv = 1.0 / grid.dx;
@@ -530,13 +528,16 @@ impl Solver {
             };
             for j in 0..grid.ny {
                 let row = first + j * s;
-                for k in row..row + grid.nx {
+                for k in (row..row + grid.nx).step_by(LANES) {
+                    let n = LANES.min(row + grid.nx - k);
+                    let (lo, hi) = (side(k, -1.0, n), side(k, 1.0, n));
                     let a = k - step;
-                    let (lo, hi) = (side(k, -1.0), side(k, 1.0));
-                    let bed = 0.5 * G * (lo.h + hi.h) * (lo.z - hi.z);
-                    rate.h[k] -= (work.mass[k] - work.mass[a]) * inv;
-                    rn[k] -= (work.low[k] - work.high[a] - bed) * inv;
-                    rt[k] -= (work.tang[k] - work.tang[a]) * inv;
+                    for i in 0..n {
+                        let bed = 0.5 * G * (lo.h[i] + hi.h[i]) * (lo.z[i] - hi.z[i]);
+                        rate.h[k + i] -= (work.mass[k + i] - work.mass[a + i]) * inv;
+                        rn[k + i] -= (work.low[k + i] - work.high[a + i] - bed) * inv;
+                        rt[k + i] -= (work.tang[k + i] - work.tang[a + i]) * inv;
+                    }
                 }
             }
             if along_x {
@@ -566,14 +567,56 @@ impl Solver {
     }
 }
 
+#[inline(always)]
+fn load(field: &[f64], k: usize, n: usize) -> Lane {
+    let mut lane = [0.0; LANES];
+    if n == LANES {
+        lane.copy_from_slice(&field[k..k + LANES]);
+    } else {
+        lane[..n].copy_from_slice(&field[k..k + n]);
+    }
+    lane
+}
+
+/// Limited half differences of `field` along `step` for cells `row..row + len`, zero
+/// beside dry cells.
+fn slopes(
+    h: &[f64],
+    field: &[f64],
+    out: &mut [f64],
+    row: usize,
+    len: usize,
+    step: usize,
+    dry: f64,
+) {
+    let out = &mut out[row..row + len];
+    let n = out.len();
+    let (ha, hk, hb) = (&h[row - step..][..n], &h[row..][..n], &h[row + step..][..n]);
+    let (a, k, b) = (
+        &field[row - step..][..n],
+        &field[row..][..n],
+        &field[row + step..][..n],
+    );
+    for i in 0..n {
+        let wet = smaller(smaller(ha[i], hk[i]), hb[i]) > dry;
+        out[i] = if wet {
+            0.5 * limit(k[i] - a[i], b[i] - k[i])
+        } else {
+            0.0
+        };
+    }
+}
+
 /// Monotonized central limiter.
-#[inline]
+#[inline(always)]
 fn limit(a: f64, b: f64) -> f64 {
+    let m = smaller(smaller(2.0 * a.abs(), 2.0 * b.abs()), 0.5 * (a + b).abs());
     if a * b <= 0.0 {
         0.0
+    } else if a > 0.0 {
+        m
     } else {
-        let m = (2.0 * a.abs()).min(2.0 * b.abs()).min(0.5 * (a + b).abs());
-        m.copysign(a)
+        -m
     }
 }
 
