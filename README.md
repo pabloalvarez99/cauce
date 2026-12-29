@@ -85,7 +85,7 @@ official network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)), map against map and not
 on the ground. It is not a hazard map, and a town that is not
 listed is not thereby safe.
 
-What the reports say about each of sixteen towns, in Spanish:
+What the reports say about each of seventeen towns, in Spanish:
 [docs/pueblos](docs/pueblos/README.md). A town that is not there is not thereby
 safe.
 
