@@ -5,6 +5,7 @@ computation.
 
 Early development. **Past events only; this is not a hazard warning.** In an
 emergency follow [SENAPRED](https://senapred.cl/).
+[En español](#en-español).
 
 ## The test it failed
 
@@ -51,7 +52,8 @@ and we make no claim about the accuracy of the solver.
 cargo run --release -p cauce-run -- data/events/atacama-2015-chanaral target/frames.raw
 ```
 
-Every cell that can change is computed. While it rains on
+It takes long: on a busy 8-core desktop it wrote 18 of its 144 frames in the
+first six minutes. Every cell that can change is computed. While it rains on
 the whole grid that means all of them. `--film-mm 1` holds water shallower than
 1 mm where it is, so that most blocks can be skipped: about six times faster over
 the first 4 h of the Chañaral scene, at the price of up to 5.6 % of the visible
@@ -127,6 +129,22 @@ npm run dev   # http://127.0.0.1:5173
 `./ci.sh` runs every check. How runs are scored against satellite footprints,
 and the simple method they have to beat, is fixed in [SCORING.md](SCORING.md).
  Data origins and licences are in [DATA.md](DATA.md).
+
+## How to help
+
+[Open an issue](https://github.com/pabloalvarez99/cauce/issues/new/choose): the first form is for anything that could harm someone. In an emergency do not write an issue: call 131, 132 or 133. If you write code: [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
+
+## En español
+
+**Qué quebradas y ríos pasan cerca de un pueblo, y cómo se comparan crecidas
+pasadas con un cálculo.** En desarrollo temprano. **Solo eventos pasados; esto no
+es una alerta de peligro.** En una emergencia sigue a
+[SENAPRED](https://senapred.cl/). El cálculo falló su prueba en ríos grandes
+([The test it failed](#the-test-it-failed), en inglés), así que no calcula
+caudales desde la lluvia para avisar ni pronosticar. No es un mapa de peligro, y
+un pueblo que no aparece no está por eso a salvo.
+
+[Abre un issue](https://github.com/pabloalvarez99/cauce/issues/new/choose): el primero del formulario es para lo que puede dañar a alguien. Ante una emergencia no escribas un issue: llama al 131, 132 o 133. Si programas: [guía para aportar](CONTRIBUTING.md) y [código de conducta](CODE_OF_CONDUCT.md).
 
 ## License
 
