@@ -92,7 +92,9 @@ que esté protegido.**
   badenes del acceso a La Marquesa no se pudieron cruzar en lo peor de las
   lluvias (pág. 26). Que las obras sirvieran esa vez no dice
   que aguanten otra.
-  **No cruces un badén con agua, tampoco cuando amaina.**
+  **No cruces un badén con agua, tampoco cuando amaina. En una
+  emergencia no lo cruces, aunque se vea seco, ni para llegar al Punto de
+  Encuentro.**
 - Julio de 2026: el MOP registra en la comuna nuevos aluviones que dificultaban
   el acceso
   ([noticia del 21 de julio](https://www.mop.gob.cl/biministro-louis-de-grange-no-dejaremos-de-trabajar-hasta-recuperar-la-conectividad-en-las-regiones-de-atacama-y-coquimbo/)).

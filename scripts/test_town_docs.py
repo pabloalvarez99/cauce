@@ -41,6 +41,10 @@ NOT_TSUNAMI_EN = "A tsunami Meeting Point is not for mudflows."
 NO_BRIDGE = "No te quedes en un puente ni en un badén."
 NO_BRIDGE_EN = "Do not stay on a bridge or at a ford."
 
+NOT_EVEN_DRY = "En una emergencia no lo cruces, aunque se vea seco, ni para llegar al Punto de Encuentro."
+# A crossing forbidden only while there is water reads as allowed once there is none.
+ONLY_WHILE_WET = re.compile(r"[Nn]o (?:lo |la )?(?:cruces|atravieses|pases)\b[^.]*(?:con agua|amain|crec)[^.]*\.")
+
 
 def flat(path):
     """The text on one line, without bold marks, so that wrapping changes nothing."""
@@ -128,6 +132,16 @@ class TownDocs(unittest.TestCase):
         for said in (NO_CROSS, NO_CROSS_EN):
             self.assertIn(said, texts)
         self.assertIn(NO_CROSS_EN, flat(ROOT / "EVACUATION.md"))
+
+    def test_no_crossing_is_forbidden_only_while_it_carries_water(self):
+        found = 0
+        for page in [INDEX, *TOWNS]:
+            said = flat(page).replace(NO_CROSS, "")
+            for warning in ONLY_WHILE_WET.finditer(said):
+                found += 1
+                with self.subTest(page=page.name, said=warning[0]):
+                    self.assertTrue(said[warning.end():].lstrip().startswith(NOT_EVEN_DRY))
+        self.assertGreaterEqual(found, 3, "the pattern no longer finds the warnings on fords")
 
     def test_the_evacuation_page_gives_the_sentence_in_both_languages(self):
         said = flat(ROOT / "EVACUATION.md")
