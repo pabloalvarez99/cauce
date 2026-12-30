@@ -36,6 +36,8 @@ body {
   overflow-wrap: anywhere;
 }
 [hidden] { display: none !important; }
+/* English nobody was reading when the script came (src/main.ts), back with the link to it. */
+body:not(:has(#do-en:target)) .folded { display: none; }
 a { color: inherit; text-underline-offset: .2em; }
 header {
   display: flex;

@@ -22,9 +22,9 @@ function written(): Plugin {
       html
         // What to do is written once (src/todo.html) and put the same on every place that says it.
         .replaceAll("<!--todo-->", todo)
-        // The same in English, there until the script takes over (src/main.ts removes it): on a
+        // The same in English, for before the script takes over (src/main.ts, takeOver): on a
         // bad signal the module may not arrive, and then <noscript> shows nothing either.
-        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape((strings.en as Record<string, string>)[key]!)}</`)}</div>`)
+        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape((strings.en as Record<string, string>)[key]!)}</`)}</div>`)
         .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {
           if (!(key in s)) throw new Error(`index.html: no string "${key}"`);
           return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;

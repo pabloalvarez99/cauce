@@ -409,6 +409,31 @@ function render(): void {
   chart?.draw(frame?.classes, $<HTMLInputElement>("observed").checked, s.sea);
 }
 
+/**
+ * Redraws over the English written in the page for before the script (vite.config.ts) without
+ * losing whoever is reading it. In English the page says it again, so the reader is put on that
+ * copy. In Spanish it stays if it is on screen, and otherwise folds away until its link is taken.
+ */
+function takeOver(draw: () => void): void {
+  const written = [...document.querySelectorAll<HTMLElement>(".until-script")];
+  const top = (e: Element) => e.getBoundingClientRect().top;
+  const read = written.find((e) => {
+    const box = e.getBoundingClientRect();
+    return e.dataset.again && box.top < innerHeight && box.bottom > 0;
+  });
+  const was = read ? top(read) : 0;
+  draw();
+  let now = read;
+  if (lang === "en") {
+    for (const e of written) e.remove();
+    now &&= $(now.dataset.again!);
+  } else if (!read) {
+    // The first line stays: it is the way to the rest.
+    for (const e of written) if (e.dataset.again) e.classList.add("folded");
+  }
+  if (now) scrollBy(0, top(now) - was);
+}
+
 function show(index: number): void {
   shown = index;
   timeInput.value = String(index);
@@ -524,7 +549,7 @@ $("lang").addEventListener("click", () => {
   } catch {
     // Not remembered; the page works the same.
   }
-  render();
+  takeOver(render);
   renderDam();
 });
 $("play").addEventListener("click", () => {
@@ -545,10 +570,10 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
 
 // With storage blocked the browser refuses the worker: the page works, only not offline.
 if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
-render();
-// The English written in the page for whoever the script does not reach (vite.config.ts).
-for (const e of document.querySelectorAll(".until-script")) e.remove();
-recallTown();
+takeOver(() => {
+  render();
+  recallTown();
+});
 start().catch((error) => {
   console.error(error);
   status = "failed";

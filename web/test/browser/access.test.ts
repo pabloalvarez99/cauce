@@ -237,3 +237,99 @@ for (const [how, end, signal] of [
     assert.equal(left, 0);
   });
 }
+
+// On a bad signal the script lands while somebody is already reading what was written.
+test("the script arriving does not take away what is being read, in English or in Spanish", async (t) => {
+  const site = await serve(DIST);
+  const browser = await launch();
+  t.after(async () => {
+    await browser.close();
+    site.close();
+  });
+  await browser.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
+  const held: string[] = [];
+  browser.on((method, params) => {
+    if (method === "Fetch.requestPaused") held.push(params.requestId);
+  });
+  // Or the second visit takes the script from what the first one kept, with nothing to hold.
+  await browser.send("Network.enable", {});
+  await browser.send("Network.setCacheDisabled", { cacheDisabled: true });
+  await browser.send("Network.setBypassServiceWorker", { bypass: true });
+  await browser.send("Page.enable");
+  await browser.send("Fetch.enable", { patterns: [{ urlPattern: "*/assets/index-*.js" }] });
+  const until = async (what: string, ok: () => boolean | Promise<boolean>) => {
+    for (let i = 0; i < 100; i++) {
+      if (await ok()) return;
+      await sleep(100);
+    }
+    throw new Error(`never: ${what}`);
+  };
+  // The page as written, the script still on its way.
+  const written = async (lang: string, size: string) => {
+    await browser.send("Page.navigate", { url: "about:blank" });
+    held.length = 0;
+    const { identifier } = await browser.send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem("cauce-lang", "${lang}")` });
+    await browser.send("Page.navigate", { url: site.url });
+    await until("script asked for", () => held.length > 0);
+    await until("page laid out", () => browser.evaluate("!!document.getElementById('do-en') && [...document.styleSheets].length > 0"));
+    await browser.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+    await browser.evaluate(`document.documentElement.style.fontSize = "${size}"`);
+  };
+  const arrive = async (lang: string) => {
+    await browser.send("Fetch.continueRequest", { requestId: held[0] });
+    await until("script run", () => browser.evaluate("!!document.getElementById('title').textContent"));
+    await sleep(300);
+    assert.equal(await browser.evaluate("document.documentElement.lang.slice(0, 2)"), lang);
+  };
+  // Where each shown copy of a sentence is, from the top of the screen.
+  const tops = (text: string) =>
+    browser.evaluate<number[]>(`[...document.querySelectorAll("body p, body q, body span, body h3")]
+      .filter((e) => e.checkVisibility() && e.textContent.includes(${JSON.stringify(text)}))
+      .map((e) => Math.round(e.getBoundingClientRect().top))`);
+  // Puts the start of a sentence a little below the top of the screen, with the wheel: to the
+  // browser only that says a person is reading, and it stops going back to the link's target.
+  const scrollTo = async (within: string, text: string) => {
+    const deltaY = await browser.evaluate<number>(`[...document.querySelectorAll('${within} p, ${within} q')].concat(...document.querySelectorAll('${within}'))
+      .find((e) => e.textContent.includes(${JSON.stringify(text)})).getBoundingClientRect().top - 40`);
+    await browser.send("Input.dispatchMouseEvent", { type: "mouseWheel", x: 160, y: 320, deltaX: 0, deltaY });
+    await sleep(500);
+  };
+  const { es, en } = strings;
+  for (const size of ["100%", "200%"]) {
+    const reads = [
+      { who: "English phone, on the guide", lang: "en", text: en.noCross, go: () => scrollTo("#do-en", en.noCross) },
+      { who: "Spanish phone, on the English guide", lang: "es", text: en.noCross, go: () => scrollTo("#do-en", en.noCross) },
+      { who: "Spanish phone, followed the link", lang: "es", text: en.doDown, go: () => browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`) },
+      { who: "English phone, on the English paragraph", lang: "en", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
+      { who: "Spanish phone, on the English paragraph", lang: "es", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
+      { who: "Spanish phone, on the Spanish guide", lang: "es", text: es.noCross, go: () => scrollTo("#do", es.noCross) },
+    ];
+    for (const { who, lang, text, go } of reads) {
+      await written(lang, size);
+      await go();
+      const before = (await tops(text)).filter((y) => y >= -2 && y < 640);
+      assert.equal(before.length, 1, `${who} at ${size}: not on screen before the script`);
+      await arrive(lang);
+      const after = await tops(text);
+      // Once, and where it was.
+      assert.ok(after.length === 1 && Math.abs(after[0]! - before[0]!) <= 2, `${who} at ${size}: was at ${before[0]}, now at [${after}]`);
+    }
+
+    // A Spanish reader who is elsewhere gets no English in the way, and still has the way to it.
+    await written("es", size);
+    await arrive("es");
+    assert.deepEqual([await tops(en.noCross), await tops(en.floodAny)], [[], []], size);
+    await browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`);
+    assert.deepEqual([(await tops(en.noCross)).length, (await tops(en.floodAny)).length], [1, 1], `${size}, after the link`);
+
+    // Changing the language while on the English leaves it on screen, said once.
+    await written("es", size);
+    await arrive("es");
+    await browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`);
+    await scrollTo("#do-en", en.noCross);
+    const before = (await tops(en.noCross))[0]!;
+    await browser.evaluate(`document.getElementById("lang").click()`);
+    const after = await tops(en.noCross);
+    assert.ok(after.length === 1 && Math.abs(after[0]! - before) <= 2, `language changed at ${size}: was at ${before}, now at [${after}]`);
+  }
+});
