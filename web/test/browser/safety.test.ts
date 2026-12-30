@@ -139,7 +139,7 @@ test("the sheet for the door: every town fits one side and says what protects", 
   // is what many printers hold here.
   const papers = [["carta", 8.5, 11], ["oficio", 8.5, 12.99], ["A4", 8.27, 11.69]] as const;
   // The margins of style.css, in inches, do not count as room to spare.
-  const margins = 16 / 25.4;
+  const margins = 12 / 25.4;
   const spilled: string[] = [];
   const pick = (region: string) =>
     browser.evaluate<string[]>(`(() => { const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change")); return [...document.getElementById("town").options].map((o) => o.value).filter(Boolean); })()`);

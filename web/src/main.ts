@@ -422,7 +422,9 @@ function takeOver(draw: () => void): void {
     const box = e.getBoundingClientRect();
     return e.dataset.again && box.top < innerHeight && box.bottom > 0;
   });
-  const was = read ? top(read) : 0;
+  // The English signs end with a line that the page says above them: it is followed there.
+  const night = lang === "en" && read?.id === "signs-en" && top(read) < 0 && top(read.lastElementChild!) < innerHeight / 2 ? read.lastElementChild! : undefined;
+  const was = read ? top(night ?? read) : 0;
   draw();
   let now = read;
   if (lang === "en") {
@@ -431,7 +433,7 @@ function takeOver(draw: () => void): void {
       // A link to the English as written still leads to the same part.
       if (location.hash === `#${e.id}`) location.replace(`#${e.dataset.again}`);
     }
-    now &&= $(now.dataset.again!);
+    now &&= $(night ? "flood-night" : now.dataset.again!);
   } else if (!read) {
     // The first line stays: it is the way to the rest.
     for (const e of written) if (e.dataset.again) e.classList.add("folded");

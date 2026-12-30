@@ -401,6 +401,7 @@ test("the script arriving does not take away what is being read, in English or i
         await browser.evaluate(`document.querySelector('#do-en a[href="#signs-en"]').click()`);
       } },
       { who: "English phone, on the English signs", lang: "en", text: en.sign1, go: () => scrollTo("#signs-en", en.sign1) },
+      { who: "English phone, on the night line under the English signs", lang: "en", text: en.floodNight, go: () => scrollTo("#signs-en", en.floodNight) },
       { who: "Spanish phone, on the Spanish guide", lang: "es", text: es.noCross, go: () => scrollTo("#do", es.noCross) },
       { who: "Spanish phone, one tap from the first screen", lang: "es", text: es.doDown, go: () => browser.evaluate(`document.querySelector('.warning a[href="#do"]').click()`) },
     ];

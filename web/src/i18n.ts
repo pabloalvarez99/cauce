@@ -176,6 +176,8 @@ const es = {
   floodRead: "Esto lo leímos en informes de SERNAGEOMIN y en trabajos de congreso.",
   floodAgain: "Puede venir más de una vez: no vuelvas porque bajó. SENAPRED dice: «Aléjate de la zona afectada por el aluvión, podrían generarse otros en la cercanía.» También: «Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo.»",
   notAgain: "Puede venir más de una vez: no vuelvas porque bajó.",
+  // On paper one sentence says this and do5: there is no room for both.
+  posterAgain: "Puede venir más de una vez: aléjate de la zona afectada y no vuelvas porque bajó, ni a buscar a alguien.",
   floodShort: "Un aluvión puede bajar aunque aquí no haya caído ni una gota, o ya haya parado.",
   ravineFrom: "Son consejos de SENAPRED para quienes viven junto a quebradas. En «Qué hacer», lo de SENAPRED va entre comillas. Leímos su página el 28 de diciembre de 2026.",
   stayWeather: "Mantente informado sobre las condiciones de tiempo en",
@@ -377,6 +379,7 @@ const en: typeof es = {
   floodRead: "We read this in SERNAGEOMIN reports and in conference papers.",
   floodAgain: 'It can come more than once: do not go back because it dropped. SENAPRED says, in our translation: "Move away from the area hit by the debris flow, others could form nearby." Also: "Go back home when the authorities say it is safe to do so."',
   notAgain: "It can come more than once: do not go back because it dropped.",
+  posterAgain: "It can come more than once: move away from the affected area and do not go back because it went down, not even to look for someone.",
   floodShort: "A debris flow can come down even if not one drop has fallen here, or the rain has stopped.",
   ravineFrom: "This is SENAPRED's advice for people living next to ravines. SENAPRED is Chile's disaster agency. Under \"What to do\", SENAPRED's words are in quotation marks. We read its page on 28 December 2026.",
   // The English leaflet's own sentence; the addresses are those of the Spanish one.

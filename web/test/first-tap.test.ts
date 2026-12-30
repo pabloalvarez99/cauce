@@ -24,3 +24,19 @@ test("the block reached by one tap holds every warning that was read before it",
     assert.ok(notAgain && floodAgain!.startsWith(`${notAgain} `), `${lang}: the same words`);
   }
 });
+
+test("no printed sheet loses a warning of what to do", () => {
+  const todo = file("src/todo.html");
+  assert.ok(file("index.html").split('<div id="poster">')[1]!.includes("<!--todo-->"), "the sheet holds what to do");
+  const print = file("src/style.css").split("@media print")[1]!;
+  const hidden = [...print.matchAll(/^([^{}\n]*#poster[^{}\n]*)\{ display: none/gm)].flatMap((rule) => [...rule[1]!.matchAll(/data-t="(\w+)"/g)].map((m) => m[1]));
+  // Only the two that the sentence for paper says.
+  assert.deepEqual(hidden.sort(), ["do5", "notAgain"]);
+  assert.match(print, /#poster \.todo \[data-t="posterAgain"\] \{ display: inline; \}/);
+  assert.ok(todo.indexOf('"posterAgain"') >= 0 && todo.indexOf('"posterAgain"') < todo.indexOf('"do6"'), "before when to go back");
+  const said = {
+    es: "Puede venir más de una vez: aléjate de la zona afectada y no vuelvas porque bajó, ni a buscar a alguien.",
+    en: "It can come more than once: move away from the affected area and do not go back because it went down, not even to look for someone.",
+  };
+  for (const lang of ["es", "en"] as const) assert.equal((strings[lang] as Record<string, string>).posterAgain, said[lang]);
+});
