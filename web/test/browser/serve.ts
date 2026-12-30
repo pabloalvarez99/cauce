@@ -1,6 +1,7 @@
 // Serves the built page on a free loopback port. Text is compressed as static hosts do;
 // binary files are sent as they are. A link, if given, is shared by all requests and
 // slows every one of them, workers and service worker included.
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import * as native from "node:path";
@@ -32,16 +33,20 @@ export async function serve(root: string, link?: Link): Promise<{ url: string; s
       const type = TYPES[extname(file)] ?? "application/octet-stream";
       const compress = type !== "application/octet-stream";
       const raw = await readFile(file);
-      const body = compress ? gzipSync(raw) : raw;
+      // As GitHub Pages does: a file the browser already holds is confirmed, not sent again.
+      const etag = `"${createHash("sha256").update(raw).digest("hex").slice(0, 16)}"`;
+      const same = request.headers["if-none-match"] === etag;
+      const body = same ? Buffer.alloc(0) : compress ? gzipSync(raw) : raw;
       if (link) {
         const now = Date.now();
         free = Math.max(free, now + link.latencyMs) + (1000 * body.length) / link.bytesPerSecond;
         await new Promise((r) => setTimeout(r, free - now));
       }
       sent += body.length;
-      response.writeHead(200, {
+      response.writeHead(same ? 304 : 200, {
         "content-type": type,
-        ...(compress && { "content-encoding": "gzip" }),
+        etag,
+        ...(compress && !same && { "content-encoding": "gzip" }),
         "content-length": body.length,
         "cache-control": "max-age=600",
       });
