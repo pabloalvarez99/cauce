@@ -35,8 +35,8 @@ test("no printed sheet loses a warning of what to do", () => {
   assert.match(print, /#poster \.todo \[data-t="posterAgain"\] \{ display: inline; \}/);
   assert.ok(todo.indexOf('"posterAgain"') >= 0 && todo.indexOf('"posterAgain"') < todo.indexOf('"do6"'), "before when to go back");
   const said = {
-    es: "Puede venir más de una vez: aléjate de la zona afectada y no vuelvas porque bajó, ni a buscar a alguien.",
-    en: "It can come more than once: move away from the affected area and do not go back because it went down, not even to look for someone.",
+    es: "Puede venir más de una vez: aléjate de la zona afectada. No vuelvas porque bajó, ni a buscar a alguien.",
+    en: "It can come more than once: move away from the affected area. Do not go back because it went down, not even to look for someone.",
   };
   for (const lang of ["es", "en"] as const) assert.equal((strings[lang] as Record<string, string>).posterAgain, said[lang]);
 });
