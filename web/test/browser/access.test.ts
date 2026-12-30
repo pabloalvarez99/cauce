@@ -201,8 +201,68 @@ test("without the script the page still says whom to call and what to do", async
   // What to do is in the file as built, three times in Spanish and once in English, with nothing left empty.
   assert.deepEqual(await browser.evaluate(`[document.querySelectorAll(".todo").length,
     [...document.querySelectorAll(".todo *:not(noscript), #numbers, #numbers *")].filter((e) => !e.textContent.trim()).map((e) => e.outerHTML)]`), [4, []]);
+  // It says what still works, and no longer that nothing does.
+  for (const text of ["Sin JavaScript se leen «Qué hacer» y los teléfonos.", "No funcionan el mapa, las horas ni la lista de poblados.", "Without JavaScript you can read what to do and the phone numbers.", "The map, the hours and the list of towns do not work.", "https://senapred.cl"]) {
+    assert.ok(shown.includes(text), text);
+  }
+  assert.ok(!shown.includes("necesita JavaScript"));
+  assert.deepEqual(await browser.evaluate("[document.getElementById('town').options.length <= 1, document.getElementById('hour').textContent]"), [true, ""]);
   const calls = await browser.evaluate<string[]>(`[...document.querySelectorAll("#sos a")].filter((a) => a.offsetHeight).map((a) => a.getAttribute("href"))`);
   for (const number of ["131", "132", "133"]) assert.ok(calls.includes(`tel:${number}`), number);
+});
+
+// The first link goes straight to what to do, so the warning that no rain is needed has to
+// come before it, and what the link jumps over has to be within reach at the end.
+test("one tap leads to what to do, past no warning, at 320 px and twice the text size", async (t) => {
+  const site = await serve(DIST);
+  const browser = await launch();
+  t.after(async () => {
+    await browser.close();
+    site.close();
+  });
+  await browser.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 568, deviceScaleFactor: 1, mobile: true });
+  await browser.send("Network.enable", {});
+  await browser.send("Network.setCacheDisabled", { cacheDisabled: true });
+  await browser.send("Network.setBypassServiceWorker", { bypass: true });
+  for (const [script, lang] of [["held", "es"], ["run", "es"], ["run", "en"]] as const) {
+    for (const size of ["100%", "200%"]) {
+      const at = `script ${script}, ${lang}, ${size}`;
+      await browser.send("Network.setBlockedURLs", { urls: script === "held" ? ["*.js"] : [] });
+      await browser.send("Page.navigate", { url: "about:blank" });
+      await browser.send("Page.navigate", { url: site.url });
+      await sleep(script === "held" ? 1000 : 2000);
+      if (script === "run") await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+      await browser.evaluate(`document.documentElement.style.fontSize = "${size}"`);
+      const seen = await browser.evaluate<{ said: string; href: string; above: number; top: number; bottom: number }>(`(() => {
+        scrollTo(0, 0);
+        const warned = document.querySelector('.warning [data-t="floodShort"]');
+        const link = document.querySelector('.warning [data-t="toRavine"]');
+        // The screen on which the whole link first shows, coming down the page.
+        scrollTo(0, Math.max(0, link.getBoundingClientRect().bottom - innerHeight));
+        const w = warned.getBoundingClientRect(), l = link.getBoundingClientRect();
+        return { said: warned.textContent, href: link.getAttribute("href"), above: l.top - w.bottom, top: w.top, bottom: l.bottom + scrollY };
+      })()`);
+      assert.equal(seen.said, strings[lang].floodShort, at);
+      assert.equal(seen.href, "#do", at);
+      assert.ok(seen.above >= 0 && seen.above < 20, `${at}: ${seen.above} px between the warning and the link`);
+      assert.ok(seen.top >= 0, `${at}: the warning starts ${-seen.top} px above the screen that shows the link`);
+      // At the usual size both are on the first screen. At twice the size neither fits there.
+      if (size === "100%") assert.ok(seen.bottom <= 568, `${at}: the link ends at ${seen.bottom} px`);
+      const landed = await browser.evaluate<[number, string]>(`(() => {
+        document.querySelector('.warning [data-t="toRavine"]').click();
+        const back = document.querySelector('#do > .todo ~ p a');
+        return [document.querySelector('#do .todo-head').getBoundingClientRect().top, back?.getAttribute("href") + " " + back?.textContent];
+      })()`);
+      assert.ok(landed[0] >= 0 && landed[0] < 100, `${at}: what to do starts at ${landed[0]} px`);
+      assert.equal(landed[1], `#ravine ${strings[lang].toSigns}`, at);
+    }
+  }
+  // Before the script, a reader of English has the guide in English, with the same way back.
+  await browser.send("Network.setBlockedURLs", { urls: ["*.js"] });
+  await browser.send("Page.navigate", { url: "about:blank" });
+  await browser.send("Page.navigate", { url: site.url });
+  await sleep(1000);
+  assert.equal(await browser.evaluate("document.querySelector('#do-en > .todo ~ p a[href=\"#ravine\"]')?.textContent"), strings.en.toSigns);
 });
 
 /** Processes whose command line names a file under `folder`. */
@@ -303,6 +363,7 @@ test("the script arriving does not take away what is being read, in English or i
       { who: "English phone, on the English paragraph", lang: "en", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
       { who: "Spanish phone, on the English paragraph", lang: "es", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
       { who: "Spanish phone, on the Spanish guide", lang: "es", text: es.noCross, go: () => scrollTo("#do", es.noCross) },
+      { who: "Spanish phone, one tap from the first screen", lang: "es", text: es.doDown, go: () => browser.evaluate(`document.querySelector('.warning a[href="#do"]').click()`) },
     ];
     for (const { who, lang, text, go } of reads) {
       await written(lang, size);

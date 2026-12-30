@@ -286,7 +286,7 @@ test("the page answers its three questions in order, the technical part last", a
   const site = await serve(DIST);
   t.after(() => site.close());
   await open(site.url, "desktop");
-  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('.warning a[href^=\"#\"]')].map((a) => a.getAttribute('href'))"), ["#towns", "#ravine", "#before"]);
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('.warning a[href^=\"#\"]')].map((a) => a.getAttribute('href'))"), ["#towns", "#do", "#before"]);
   assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#towns, #ravine, #before, #event, #dam')].map((e) => e.id)"), ["towns", "ravine", "before", "event", "dam"]);
 });
 

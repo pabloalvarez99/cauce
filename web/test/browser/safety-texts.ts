@@ -157,7 +157,7 @@ export const SAFETY: Safety[] = [
     es: "¿Qué hago si viene un aluvión?",
     en: "What do I do if a debris flow comes?",
     above: "#event",
-    href: both("#ravine"),
+    href: both("#do"),
   },
   {
     what: "stay informed",
