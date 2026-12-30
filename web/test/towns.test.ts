@@ -156,6 +156,6 @@ test("a record is dated as written, and tells no travel time", () => {
 });
 
 test("beside the date of the numbers, both languages say what to do if one fails", () => {
-  assert.ok(strings.es.sos.includes("si uno no contesta o pudo cambiar, llama al 132 o al 133"), strings.es.sos);
-  assert.ok(strings.en.sos.includes("if one does not answer or may have changed, call 132 or 133"), strings.en.sos);
+  assert.equal(strings.es.sosFail, "Si un número no contesta o pudo cambiar, llama al 132 o al 133.");
+  assert.equal(strings.en.sosFail, "If a number does not answer or may have changed, call 132 or 133.");
 });
