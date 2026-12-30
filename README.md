@@ -1,5 +1,9 @@
 # cauce
 
+**In an emergency, call: 131 ambulance, 132 fire brigade (Bomberos), 133 police (Carabineros).** GitHub issues are for problems with the page; nobody reads them right away.
+
+**Ante una emergencia, llama: 131 ambulancia, 132 Bomberos, 133 Carabineros.** Los issues de GitHub son para problemas de la página; nadie los lee al momento.
+
 Which ravines and rivers pass near a town, and how past floods compare with a
 computation.
 
@@ -132,7 +136,7 @@ and the simple method they have to beat, is fixed in [SCORING.md](SCORING.md).
 
 ## How to help
 
-[Open an issue](https://github.com/pabloalvarez99/cauce/issues/new/choose): the first form is for anything that could harm someone. In an emergency do not write an issue: call 131, 132 or 133. If you write code: [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
+[Open an issue](https://github.com/pabloalvarez99/cauce/issues/new/choose): the “Peligro / Wrong or dangerous advice” form is for anything that could harm someone. Issues are for problems with the page, not for emergencies. If you write code: [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
 
 ## En español
 
@@ -144,8 +148,9 @@ es una alerta de peligro.** En una emergencia sigue a
 caudales desde la lluvia para avisar ni pronosticar. No es un mapa de peligro, y
 un pueblo que no aparece no está por eso a salvo.
 
-[Abre un issue](https://github.com/pabloalvarez99/cauce/issues/new/choose): el primero del formulario es para lo que puede dañar a alguien. Ante una emergencia no escribas un issue: llama al 131, 132 o 133. Si programas: [guía para aportar](CONTRIBUTING.md) y [código de conducta](CODE_OF_CONDUCT.md).
+[Abre un issue](https://github.com/pabloalvarez99/cauce/issues/new/choose): el formulario «Peligro» es para lo que puede dañar a alguien. Los issues son para problemas de la página, no para emergencias. Si programas: [guía para aportar](CONTRIBUTING.md) y [código de conducta](CODE_OF_CONDUCT.md).
 
 ## License
 
-MIT
+Code: [MIT](LICENSE). The [code of conduct](CODE_OF_CONDUCT.md) is adapted from the
+Contributor Covenant 2.1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
