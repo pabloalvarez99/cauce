@@ -176,6 +176,9 @@ test("without the script the page still says whom to call and what to do", async
     await browser.close();
     site.close();
   });
+  // The styles come in the page itself, with no second request to wait for.
+  const page = await (await fetch(site.url)).text();
+  assert.ok(page.includes("<style>") && !page.includes('rel="stylesheet"'));
   // Scripts allowed but the page's own never arriving: there <noscript> shows nothing.
   await browser.send("Network.enable", {});
   await browser.send("Network.setBlockedURLs", { urls: ["*.js"] });

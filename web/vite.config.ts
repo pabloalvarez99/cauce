@@ -24,7 +24,7 @@ function written(): Plugin {
         .replaceAll("<!--todo-->", todo)
         // The same in English, for before the script takes over (src/main.ts, takeOver): on a
         // bad signal the module may not arrive, and then <noscript> shows nothing either.
-        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape((strings.en as Record<string, string>)[key]!)}</`)}</div>`)
+        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape((strings.en as Record<string, string>)[key]!)}</`)}<p><a href="#ravine">${escape(strings.en.toSigns)}</a></p></div>`)
         .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {
           if (!(key in s)) throw new Error(`index.html: no string "${key}"`);
           return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;
@@ -33,6 +33,28 @@ function written(): Plugin {
           `<p id="sos"><span>${escape(fill(s.sos!, { date }))}</span>${numbers.map(({ number }) => call(number, `${number} ${s[`s${number}`]}`)).join("")}</p>`)
         .replace('<ul id="numbers"></ul>', () =>
           `<ul id="numbers">${numbers.map(({ number }) => `<li>${call(number, `${number} · ${s[`n${number}`]}`)}</li>`).join("")}</ul>`),
+  };
+}
+
+/** Puts the stylesheet in the page: on a slow link a second request holds the first screen. */
+function inlined(): Plugin {
+  return {
+    name: "inlined",
+    apply: "build",
+    enforce: "post",
+    generateBundle(_, bundle) {
+      const page = bundle["index.html"];
+      if (page?.type !== "asset") throw new Error("inlined: no index.html");
+      let html = String(page.source);
+      for (const [name, file] of Object.entries(bundle)) {
+        if (file.type !== "asset" || !name.endsWith(".css")) continue;
+        const link = new RegExp(`<link rel="stylesheet"[^>]*href="\\./${name}">`);
+        if (!link.test(html)) throw new Error(`inlined: index.html does not link ${name}`);
+        html = html.replace(link, () => `<style>${String(file.source)}</style>`);
+        delete bundle[name];
+      }
+      page.source = html;
+    },
   };
 }
 
@@ -63,4 +85,4 @@ function offline(): Plugin {
   };
 }
 
-export default defineConfig({ base: "./", plugins: [written(), offline()], worker: { format: "es" } });
+export default defineConfig({ base: "./", plugins: [written(), inlined(), offline()], worker: { format: "es" } });

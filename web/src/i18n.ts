@@ -166,6 +166,7 @@ const es = {
   // Copied from https://senapred.cl/aluviones/ (consulted 2026-12-28). Quoted lines are theirs, word for word in Spanish; ours carry no quotes.
   before: "¿Qué pasó antes?",
   toRavine: "¿Qué hago si viene un aluvión?",
+  toSigns: "Señales, y por qué puede llegar de noche",
   floodAny: "Puede bajar un aluvión aunque donde estás no haya caído ni una gota, o ya haya parado: el agua puede venir de arriba. En enero de 2017 llegaron flujos a Paipote. En los valles se había medido muy poca lluvia. En marzo de 2015 llovió fuerte en Taltal el día 25. El barro siguió bajando todo el día 26.",
   floodNight: "Puede llegar de noche o de madrugada. En marzo de 2015 la quebrada Paipote empezó a inundar de madrugada. Fue entre las 4 y las 5. En Taltal, el día 26, bajaba barro a las 2 de la mañana.",
   floodRead: "Esto lo leímos en informes de SERNAGEOMIN y en trabajos de congreso.",
@@ -361,6 +362,7 @@ const en: typeof es = {
   // From SENAPRED's English leaflet.
   before: "What happened before?",
   toRavine: "What do I do if a debris flow comes?",
+  toSigns: "Warning signs, and why it can come at night",
   floodAny: "A debris flow can come even if not one drop has fallen where you are, or the rain has stopped: water can come from higher up. In January 2017 flows reached Paipote. Very little rain had been measured in the valleys. In March 2015 it rained hard in Taltal on the 25th. Mud kept coming down all through the 26th.",
   floodNight: "It can come at night or before dawn. In March 2015 the Paipote ravine began flooding before dawn. That was between 4 and 5. In Taltal, mud was coming down at 2 a.m. on the 26th.",
   floodRead: "We read this in SERNAGEOMIN reports and in conference papers.",
