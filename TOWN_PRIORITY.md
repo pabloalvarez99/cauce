@@ -40,13 +40,18 @@ published and searched than about the place.
 
 Decided on 2026-12-29, **after seeing the list below**. The rule above still
 says which ten; it does not say in what order they are worked. That is by
-`people_within_200_m`, more first: Ovalle, Antofagasta, Tierra Amarilla, Diego
-de Almagro, Los Loros, El Salado, El Tránsito, Paipote, Taltal, Nantoco. Nantoco
-stays in the list. Antofagasta's count uses the official network only.
+`people_within_200_m`, more first: Ovalle, Tierra Amarilla, Diego de Almagro,
+Cruz de Caña, Los Loros, El Salado, El Tránsito, Paipote, Taltal, Nantoco. Nantoco
+stays in the list.
 
 Changed later on 2026-12-29: two published records were found for Ovalle, so the
 rule now places it among the ten and leaves Chañaral Alto out. Chañaral Alto
 already has its document, which stays.
+
+Changed on 2026-12-30: the record of the debris flow of 19 and 20 July 2026 at
+Cruz de Caña was added, so the rule places it third and leaves Antofagasta out.
+Antofagasta already has its document, which stays. The record of the same storm
+at Islón was added too.
 
 ## The next ten (a proposal, not yet decided)
 
@@ -59,19 +64,20 @@ the distance to a watercourse or river, not a hazard level.
 | # | Place (comuna) | Dates naming the place | Dates about the comuna only | People within 200 m |
 |---|---|---|---|---|
 | 1 | OVALLE (OVALLE) | 2 | 0 | 18407 |
-| 2 | QUEBRADA EL JILGUERO (VALLENAR) | 1 | 1 | 229 |
-| 3 | SERÓN (RÍO HURTADO) | 1 | 0 | 182 |
-| 4 | HUATULAME (MONTE PATRIA) | 1 | 0 | 41 |
-| 5 | LA SERENA (LA SERENA) | 0 | 1 | 51017 |
-| 6 | VALLENAR (VALLENAR) | 0 | 2 | 11176 |
-| 7 | VICUÑA (VICUÑA) | 0 | 2 | 5078 |
-| 8 | COMBARBALÁ (COMBARBALÁ) | 0 | 1 | 2898 |
-| 9 | TOCOPILLA (TOCOPILLA) | 0 | 1 | 2791 |
-| 10 | EL PALQUI (MONTE PATRIA) | 0 | 1 | 1801 |
+| 2 | CRUZ DE CAÑA (COQUIMBO) | 1 | 0 | 1074 |
+| 3 | ISLÓN (LA SERENA) | 1 | 1 | 285 |
+| 4 | QUEBRADA EL JILGUERO (VALLENAR) | 1 | 1 | 229 |
+| 5 | SERÓN (RÍO HURTADO) | 1 | 0 | 182 |
+| 6 | HUATULAME (MONTE PATRIA) | 1 | 0 | 41 |
+| 7 | LA SERENA (LA SERENA) | 0 | 1 | 51017 |
+| 8 | VALLENAR (VALLENAR) | 0 | 2 | 11176 |
+| 9 | VICUÑA (VICUÑA) | 0 | 2 | 5078 |
+| 10 | COMBARBALÁ (COMBARBALÁ) | 0 | 1 | 2898 |
 
 A first version ranked Maitencillo (Freirina) fourth, on a 2018 MOP table that names a
 Quebrada Maitencillo. That ravine is at Vallenar, not at the village, so the record was
-removed and El Palqui entered. Maitencillo already has its page.
+removed and El Palqui entered. Maitencillo already has its page. On 2026-12-30 the records
+of July 2026 put Cruz de Caña and Islón in, and Tocopilla and El Palqui out.
 
 Coquimbo (45,302 people within 200 m) and Caldera (7,210) are left out only
 because the table has no record for them. That is a gap in our search, not a sign
@@ -80,7 +86,7 @@ that nothing happened there.
 ## The first ten
 
 Printed by `scripts/town-priority`. "Official plan: not found" is about regulatory
-and communal plans only: places 1 to 8 have SERNAGEOMIN maps or reports listed in
+and communal plans only: places 1, 2 and 4 to 9 have SERNAGEOMIN maps or reports listed in
 `data/official-maps.csv`, most of them with files that did not open. The record
 links of SERNAGEOMIN are catalogue records. People: INE, Censo 2024.
 
@@ -88,11 +94,11 @@ links of SERNAGEOMIN are catalogue records. People: INE, Censo 2024.
 |---|---|---|---|---|---|
 | 1 | TIERRA AMARILLA (TIERRA AMARILLA) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 7510 |
 | 2 | DIEGO DE ALMAGRO (DIEGO DE ALMAGRO) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) | not found | 5595 |
-| 3 | LOS LOROS (TIERRA AMARILLA) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652) | not found | 922 |
-| 4 | EL SALADO (CHAÑARAL) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) | not found | 531 |
-| 5 | EL TRÁNSITO (ALTO DEL CARMEN) | names the place | [2020-01-27](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=318263) | not found | 390 |
-| 6 | PAIPOTE (COPIAPÓ) | names the place | [2017-01-23](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650) | not found | 209 |
-| 7 | TALTAL (TALTAL) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 106 |
-| 8 | NANTOCO (TIERRA AMARILLA) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 0 |
-| 9 | OVALLE (OVALLE) | names the place | [2026-07](https://www.minvu.gob.cl/noticia/ministro-ivan-poduje-mantiene-despliegue-en-la-region-de-coquimbo-para-enfrentar-emergencia-por-sistema-frontal/) | [found](https://eae.mma.gob.cl/storage/documents/02_IA_PRI_Limari.pdf.pdf) | 18407 |
-| 10 | ANTOFAGASTA (ANTOFAGASTA) | names the place | [1991-06-18](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=261133) | [found](https://municipalidaddeantofagasta.cl/phocadownload/planregulador/MemoriaExplicativaParte1.pdf) | 15514 |
+| 3 | CRUZ DE CAÑA (COQUIMBO) | names the place | [2026-07-19/2026-07-20](https://www.minvu.gob.cl/wp-content/uploads/2026/09/Resolucion-Exenta-837-de-fecha-16.09.2026.pdf#page=19) | not found | 1074 |
+| 4 | LOS LOROS (TIERRA AMARILLA) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313652) | not found | 922 |
+| 5 | EL SALADO (CHAÑARAL) | names the place | [2017-05-11/2017-05-13](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313654) | not found | 531 |
+| 6 | EL TRÁNSITO (ALTO DEL CARMEN) | names the place | [2020-01-27](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=318263) | not found | 390 |
+| 7 | PAIPOTE (COPIAPÓ) | names the place | [2017-01-23](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=313650) | not found | 209 |
+| 8 | TALTAL (TALTAL) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 106 |
+| 9 | NANTOCO (TIERRA AMARILLA) | names the place | [2015-03-24/2015-03-26](https://dgop.mop.gob.cl/uploads/sites/5/2024/08/VulnerabilidadObrasMOPyMedidasdeAdaptacionalCCMOP.pdf) | not found | 0 |
+| 10 | OVALLE (OVALLE) | names the place | [2026-07](https://www.minvu.gob.cl/noticia/ministro-ivan-poduje-mantiene-despliegue-en-la-region-de-coquimbo-para-enfrentar-emergencia-por-sistema-frontal/) | [found](https://eae.mma.gob.cl/storage/documents/02_IA_PRI_Limari.pdf.pdf) | 18407 |

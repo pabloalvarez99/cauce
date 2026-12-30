@@ -17,7 +17,7 @@ On 29 December this page said that no plan could be downloaded. That was wrong.
 | Chañaral | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
 | El Salado | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
 | Paipote | April 2019 | [9221](https://bibliogrd.senapred.gob.cl/handle/1671/9221) |
-| Cruz de Caña | July 2025 | [9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210) |
+| Cruz de Caña | July 2025 | [9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210). **Do not use its stretch along Cruz de Caña street in an emergency, even if it looks dry:** a deadly debris flow came down there in July 2026 (see below) |
 | Diego de Almagro | April 2019 | [9224](https://bibliogrd.senapred.gob.cl/handle/1671/9224) |
 | Islón | July 2025 | [9209](https://bibliogrd.senapred.gob.cl/handle/1671/9209) |
 | Taltal | September 2024 | [9219](https://bibliogrd.senapred.gob.cl/handle/1671/9219) |
