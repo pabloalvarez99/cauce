@@ -257,7 +257,7 @@ function renderTown(): void {
   });
   $("town-old").hidden = !town.studies?.some((d) => d.kind === "map");
   const rows = (town.studies ?? []).map((d) => [`${d.kind === "map" ? s.townsMap : s.townsReport} ${d.year} (${d.record})`, d.url]);
-  rebuild("town-docs", rows.length ? rows : [[town.studies ? s.townsNoDocs : s.townsNotSearched]], ([text, url]) => {
+  rebuild("town-docs", rows.length ? rows : [[town.studies ? `${s.townsNoDocs}. ${s.notSafe}` : s.townsNotSearched]], ([text, url]) => {
     const li = document.createElement("li");
     if (!url) li.textContent = text!;
     else {

@@ -370,7 +370,7 @@ test("the script arriving does not take away what is being read, in English or i
       { who: "Spanish phone, followed the link", lang: "es", text: en.doDown, go: () => browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`) },
       { who: "English phone, on the English paragraph", lang: "en", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
       { who: "Spanish phone, on the English paragraph", lang: "es", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
-      { who: "Spanish phone, from the English guide to its signs", lang: "es", text: en.sign5, go: async () => {
+      { who: "Spanish phone, from the English guide to its signs", lang: "es", text: en.sign1, go: async () => {
         await browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`);
         await browser.evaluate(`document.querySelector('#do-en a[href="#signs-en"]').click()`);
       } },
