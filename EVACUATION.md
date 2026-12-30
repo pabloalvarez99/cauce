@@ -25,9 +25,9 @@ Two of these plans draw a route. **Before opening either one:**
 | Chañaral | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
 | El Salado | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
 | Paipote | April 2019 | [9221](https://bibliogrd.senapred.gob.cl/handle/1671/9221) |
-| Cruz de Caña | July 2025 | [9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210) |
+| Cruz de Caña. **Do not use its stretch along Cruz de Caña street in an emergency, even if it looks dry.** | July 2025 | [9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210) |
 | Diego de Almagro | April 2019 | [9224](https://bibliogrd.senapred.gob.cl/handle/1671/9224) |
-| Islón | July 2025 | [9209](https://bibliogrd.senapred.gob.cl/handle/1671/9209) |
+| Islón. **Do not cross the Santa Gracia ravine, by the ford of road D-305 or anywhere else, even if it looks dry, and not even to reach the Meeting Point.** | July 2025 | [9209](https://bibliogrd.senapred.gob.cl/handle/1671/9209) |
 | Taltal | September 2024 | [9219](https://bibliogrd.senapred.gob.cl/handle/1671/9219) |
 | Los Loros | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) |
 | Tierra Amarilla | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) |

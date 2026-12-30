@@ -136,7 +136,11 @@ test("every evacuation plan is of a listed place, with the sector and edition it
       assert.match(p.edition, /^20\d\d-(0[1-9]|1[0-2])$/, key);
       const id = /^https:\/\/bibliogrd\.senapred\.gob\.cl\/handle\/1671\/(\d+)$/.exec(p.record)?.[1];
       assert.ok(id && p.url.startsWith(`https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/${id}/`), key);
-      assert.ok(page.includes(`| ${p.sector} | ${when(p.edition, "en-GB")[0]} | [${id}](${p.record}) |`), `EVACUATION.md: ${p.sector}`);
+      const row = page.split("\n").find((line) => line.startsWith(`| ${p.sector}`)) ?? "";
+      assert.ok(row.endsWith(` | ${when(p.edition, "en-GB")[0]} | [${id}](${p.record}) |`), `EVACUATION.md: ${p.sector}`);
+      // Whoever looks the sector up in the table reads, before the link, where its drawn route must not be taken.
+      const warned = p.crosses ? `Do not cross the ${p.crosses} ravine` : p.hit ? `Do not use its stretch along ${p.hit_streets.replace("avenida ", "")} street in an emergency` : "";
+      assert.ok(warned ? row.includes(`**${warned}`) && row.includes("even if it looks dry") : !row.includes("**"), `EVACUATION.md, warning in the row: ${p.sector}`);
     }
   }
 });
