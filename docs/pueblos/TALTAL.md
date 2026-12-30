@@ -10,11 +10,18 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
 sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
-las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+las calles por donde baje agua o barro.**
 
-Si ya no puedes salir, SENAPRED dice: «Si el aluvión se está acercando y no
-puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
-casas, techos, edificios u otra estructura.»
+**No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
+ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.**
+
+Si se acerca y no alcanzas a salir, sube ya: no esperes a que te corte el paso.
+SENAPRED dice: «Si el aluvión se está acercando y no puedes evacuar hacia un
+Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u
+otra estructura.»
+
+Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
+que es seguro hacerlo.»
 
 Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.»
@@ -27,15 +34,16 @@ principalmente por lluvias en la precordillera (Naranjo y Olea-Encina, pág.
 
 ## Planos de evacuación
 
-SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Taltal,
-según copias archivadas de julio a septiembre de 2026. Hoy su biblioteca pide
-solicitar copia. **Pide el plano vigente en la Municipalidad de Taltal o a
-SENAPRED.** No lo abrimos ni sabemos su fecha. Un plano o un punto de tsunami no
-confirma ni una ruta ni un punto para aluviones. Ver también
-[EVACUATION.md](../../EVACUATION.md).
+SENAPRED tiene en su biblioteca un [plano de evacuación por aluvión (remoción en
+masa) de Taltal](https://bibliogrd.senapred.gob.cl/handle/1671/9219), edición de
+septiembre de 2024. Lo abrimos el 30 de diciembre de 2026. No sabemos si sigue
+vigente ni si cubre tu calle, y el mismo plano dice que es solo una imagen de
+referencia: **confírmalo en la Municipalidad de Taltal o con SENAPRED.** Un
+plano o un punto de tsunami no confirma ni una ruta ni un punto para aluviones.
+Ver también [EVACUATION.md](../../EVACUATION.md).
 
-El título de la
-[ficha 312717](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312717)
+El título de la [ficha
+312717](https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=312717)
 de SERNAGEOMIN dice que su plano de 2015 propone zonas para «evacuación,
 campamentos y acopio en Taltal». No lo abrimos ni copiamos esas zonas: eran
 propuestas de entonces y pueden haber dejado de servir. **No lo uses como

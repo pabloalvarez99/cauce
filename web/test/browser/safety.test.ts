@@ -9,7 +9,8 @@ import { POSTER, SAFETY } from "./safety-texts.ts";
 import { TIMES } from "../times.ts";
 import { dots } from "../../src/town-map.ts";
 import { channelCheck } from "../../src/channel.ts";
-import { histories } from "../../src/history.ts";
+import { histories, when } from "../../src/history.ts";
+import { plans } from "../../src/plans.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -190,14 +191,69 @@ test("a town says first how many official watercourses the map misses", async (t
   // After how near the watercourse is and what to do, and not in small print. The sheet
   // for the door draws the official watercourses themselves (its own test).
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
-  assert.deepEqual(await browser.evaluate(where), [said, "print-first", true, false]);
+  assert.deepEqual(await browser.evaluate(where), [said, "town-edge", true, false]);
   // What to do and whom to call, then the distance.
-  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-nearest, #town-do, #town-channel')].map((e) => e.id)"), ["town-do", "town-nearest", "town-channel"]);
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-nearest, #town-edge, #town-do, #town-channel, #print-first')].map((e) => e.id)"), ["town-do", "town-nearest", "town-edge", "town-channel", "print-first"]);
   // Written once: the same words on the sheet, the paper and the general advice.
   assert.equal(await browser.evaluate("new Set([...document.querySelectorAll('.todo')].map((e) => e.textContent.replace(/\\s+/g, ' '))).size + ':' + document.querySelectorAll('.todo').length"), "1:3");
   assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-do a[href^=\"tel:\"]')].filter((a) => a.checkVisibility()).map((a) => a.getAttribute('href'))"), ["tel:131", "tel:132", "tel:133"]);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
   assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 1 de 2 .*no están en ese mapa: 4\./);
+});
+
+// SENAPRED's plan for the town, with its sector and edition, on the sheet and on the paper.
+test("each town names the evacuation plan it has, or says that none was found", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const read = (file: string) => readFileSync(new URL(`../../../data/towns/${file}`, import.meta.url), "utf8");
+  const known = plans(read("plans.csv"));
+  const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED." };
+  const ask = { es: "No sabemos si sigue vigente ni si cubre tu calle: confírmalo en tu municipalidad.", en: "It may be out of date or miss your street. Check with your town hall." };
+  let named = 0;
+  for (const lang of ["es", "en"] as const) {
+    await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+    for (const region of ["antofagasta", "atacama", "coquimbo"]) {
+      const seen = await browser.evaluate<[string, string, string, string, string[]][]>(`(() => {
+        const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change"));
+        const s = document.getElementById("town"), text = (id) => document.getElementById(id).textContent;
+        return [...s.options].map((o) => o.value).filter(Boolean).map((v) => {
+          s.value = v; s.dispatchEvent(new Event("change"));
+          return [text("town-name"), text("town-plan"), text("poster-plan"), text("poster-plan-at"), [...document.querySelectorAll("#town-plans a")].map((a) => a.href)];
+        });
+      })()`);
+      for (const [name, sheet, paper, at, links] of seen) {
+        const [, place, comuna] = /^(.*) \((.*)\)$/.exec(name)!;
+        const found = [...known].filter(([key]) => key.startsWith(`${comuna}/`) && key.endsWith(`/${place}`)).flatMap(([, list]) => list);
+        assert.equal(sheet, paper, name);
+        assert.deepEqual(links, [...new Set(found.map((p) => p.url))], name);
+        if (!found.length) {
+          assert.deepEqual([sheet, at], [none[lang], ""], name);
+          continue;
+        }
+        named++;
+        assert.ok(sheet.includes(ask[lang]), name);
+        for (const p of found) {
+          assert.ok(sheet.includes(`${p.sector}, ${when(p.edition, lang === "es" ? "es-CL" : "en-GB")[0]}`), name);
+          assert.ok(at.includes(p.record.replace("https://", "")), name);
+        }
+      }
+    }
+  }
+  assert.equal(named, 2 * known.size);
+});
+
+test("a town whose name another comuna has is remembered too", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const picked = await browser.evaluate<string>(`(() => {
+    const r = document.getElementById("region"); r.value = "coquimbo"; r.dispatchEvent(new Event("change"));
+    const s = document.getElementById("town"); s.value = [...s.options].find((o) => o.value.includes("/")).value; s.dispatchEvent(new Event("change"));
+    return s.value; })()`);
+  await open(site.url, "phone");
+  assert.equal(await browser.evaluate("document.getElementById('town').value"), picked);
+  await browser.evaluate("document.getElementById('forget').click()");
 });
 
 test("the page answers its three questions in order, the technical part last", async (t) => {

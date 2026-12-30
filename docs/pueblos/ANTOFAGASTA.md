@@ -10,11 +10,18 @@ Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.»
 
 **Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
 sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
-las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+las calles por donde baje agua o barro.**
 
-Si ya no puedes salir, SENAPRED dice: «Si el aluvión se está acercando y no
-puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
-casas, techos, edificios u otra estructura.»
+**No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
+ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.**
+
+Si se acerca y no alcanzas a salir, sube ya: no esperes a que te corte el paso.
+SENAPRED dice: «Si el aluvión se está acercando y no puedes evacuar hacia un
+Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u
+otra estructura.»
+
+Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
+que es seguro hacerlo.»
 
 Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.»
@@ -27,21 +34,20 @@ una frase oficial que lo diga así.
 
 ## Planos de evacuación
 
-- **No pudimos abrir un plano oficial vigente de evacuación por aluvión**, así
-  que no sabemos qué puntos de encuentro define hoy. Pídelo en la municipalidad
-  o a SENAPRED.
+- SENAPRED tiene en su biblioteca un [plano de evacuación por aluvión (remoción
+  en masa) de Antofagasta](https://bibliogrd.senapred.gob.cl/handle/1671/9217),
+  edición de julio de 2021; el mismo archivo trae el de la quebrada Bonilla, de
+  mayo de 2022. Los abrimos el 30 de diciembre de 2026. No sabemos si siguen
+  vigentes ni si cubren tu calle, y los mismos planos dicen que son solo una
+  imagen de referencia: **confírmalo en la municipalidad o con SENAPRED.**
 - **Un plano o un punto de tsunami no confirma ni una ruta ni un punto para
   aluviones.** La página municipal
   «[Planos de Evacuación](https://municipalidaddeantofagasta.cl/index.php/campanas/planos-de-evacuacion)»
   muestra planos de tsunami; no encontramos ahí uno de aluviones.
-- SENAPRED tenía en su sitio un plano de «remoción en masa» de Antofagasta
-  (según copias archivadas de julio a septiembre de 2026). Hoy esa dirección
-  lleva a un índice general y la biblioteca responde con un formulario para
-  pedir copia.
-- En agosto de 2022 se presentó a vecinas y vecinos un plano de evacuación por
-  aluvión en el sector de la quebrada Bonilla, hecho con ONEMI y la
-  municipalidad ([nota de AdaptaClima](https://adaptaclima.org/2022/08/12/antofagasta-cuenta-con-plan-de-evacuacion-ante-aluvion/),
-  que no es una fuente oficial). No encontramos el plano.
+- En agosto de 2022 se presentó a vecinas y vecinos el plano de la quebrada
+  Bonilla ([nota de
+  AdaptaClima](https://adaptaclima.org/2022/08/12/antofagasta-cuenta-con-plan-de-evacuacion-ante-aluvion/),
+  que no es una fuente oficial).
 
 Más detalle de la búsqueda en [EVACUATION.md](../../EVACUATION.md).
 

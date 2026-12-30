@@ -22,7 +22,7 @@
       <a href="#ravine" data-t="toRavine">¿Qué hago si viene un aluvión?</a>
       <a href="#before" data-t="before">¿Qué pasó antes?</a>
     </p>
-    <noscript><p lang="en">A debris flow can come down even if not one drop has fallen here, or the rain has stopped.</p></noscript>
+    <p class="until-script" lang="en">A debris flow can come down even if not one drop has fallen here, or the rain has stopped. <a href="#do-en">What to do now, in English</a></p>
     <p class="short"><a href="#licanten" data-t="licantenShort"></a></p>
     <main>
       <p id="status" role="status"></p>
@@ -47,14 +47,15 @@
         <div id="sheet" hidden>
           <p id="town-restored" class="reading" hidden><span id="town-restored-text"></span> <button id="town-change" type="button" data-t="townChange"></button></p>
           <h3 id="town-name"></h3>
-          <p id="town-plan" class="reading" data-t="planNone"></p>
+          <p id="town-plan" class="reading"></p>
+          <ul id="town-plans"></ul>
           <div id="town-do">
             <!--todo-->
           </div>
           <p id="town-nearest" class="reading"></p>
           <p id="town-edge" class="note" data-t="fromEdge"></p>
-          <button id="print-first" type="button" data-t="townsPrint"></button>
           <p id="town-channel" class="reading"></p>
+          <button id="print-first" type="button" data-t="townsPrint"></button>
           <p class="note"><a href="https://www.bcn.cl/siit/mapas_vectoriales" data-t="channelSource"></a></p>
           <p id="town-group" class="reading"></p>
           <p id="town-how"></p>
@@ -82,7 +83,7 @@
         <p class="reading" data-t="floodNight"></p>
         <p class="note" data-t="floodRead"></p>
         <p class="reading" data-t="floodAgain"></p>
-        <noscript><p lang="en">A debris flow can come even if not one drop has fallen where you are, or the rain has stopped: water can come from higher up. In January 2017 flows reached Paipote. Very little rain had been measured in the valleys. In March 2015 it rained hard in Taltal on the 25th. Mud kept coming down all through the 26th. It can come at night or before dawn. In March 2015 the Paipote ravine began flooding before dawn. That was between 4 and 5. In Taltal, mud was coming down at 2 a.m. on the 26th. We read this in SERNAGEOMIN reports and in conference papers. It can come more than once: do not go back because it dropped. SENAPRED says, in our translation: "Move away from the area hit by the debris flow, others could form nearby." Also: "Go back home when the authorities say it is safe to do so."</p></noscript>
+        <p class="until-script" lang="en">A debris flow can come even if not one drop has fallen where you are, or the rain has stopped: water can come from higher up. In January 2017 flows reached Paipote. Very little rain had been measured in the valleys. In March 2015 it rained hard in Taltal on the 25th. Mud kept coming down all through the 26th. It can come at night or before dawn. In March 2015 the Paipote ravine began flooding before dawn. That was between 4 and 5. In Taltal, mud was coming down at 2 a.m. on the 26th. We read this in SERNAGEOMIN reports and in conference papers. It can come more than once: do not go back because it dropped. SENAPRED says, in our translation: "Move away from the area hit by the debris flow, others could form nearby." Also: "Go back home when the authorities say it is safe to do so."</p>
         <p><a href="#do" data-t="doTitle"></a></p>
         <p class="note" data-t="ravineFrom"></p>
         <p class="stay">
@@ -102,16 +103,15 @@
           <li data-t="sign4"></li>
           <li data-t="sign5"></li>
         </ul>
+        <!--todo-en-->
         <div id="do" tabindex="-1">
           <!--todo-->
         </div>
-        <noscript><p lang="en"><!--unsure-en--></p></noscript>
         <h3 data-t="doTitle"></h3>
         <ul>
           <li data-t="do1"></li>
           <li data-t="do4"></li>
           <li data-t="do5"></li>
-          <li data-t="do6"></li>
         </ul>
         <p><a id="ravine-source" href="https://senapred.cl/aluviones/" data-t="ravineSource"></a></p>
       </section>
@@ -204,10 +204,11 @@
     <!-- The sheet for the door: paper only, one side. -->
     <div id="poster">
       <h1 id="poster-name"></h1>
-      <p class="big-line" data-t="planNone"></p>
+      <p id="poster-plan" class="big-line"></p>
+      <p id="poster-plan-at" class="from"></p>
       <!--todo-->
       <p id="poster-nearest" class="big-line"></p>
-      <p id="poster-edge" class="from" data-t="fromEdge"></p>
+      <p class="from"><span data-t="fromEdge"></span> <span id="poster-missing"></span></p>
       <figure id="poster-figure" hidden>
         <canvas id="poster-map" aria-hidden="true"></canvas>
         <figcaption id="poster-legend"></figcaption>

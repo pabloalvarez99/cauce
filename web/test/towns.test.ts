@@ -6,6 +6,7 @@ import { channelCheck, fill } from "../src/channel.ts";
 import { channel, decodeTown } from "../src/town-map.ts";
 import { groupTowns } from "../src/towns.ts";
 import { histories, when } from "../src/history.ts";
+import { plans } from "../src/plans.ts";
 import { TIMES } from "./times.ts";
 
 const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -113,6 +114,25 @@ test("in every region each place has its own name, map, counts and history", () 
     }
   }
   assert.deepEqual([...past.keys()].sort(), [...seen].sort());
+});
+
+test("every evacuation plan is of a listed place, with the sector and edition it has printed", () => {
+  const listed = new Set(REGIONS.flatMap((r) => {
+    const t = groupTowns(read(`data/towns/${r.places}-places.csv`));
+    return [...t.near, ...t.close, ...t.none].map((x) => `${x.comuna}/${x.locality}/${x.place}`);
+  }));
+  const found = plans(read("data/towns/plans.csv"));
+  const page = read("EVACUATION.md");
+  assert.equal(found.size, 12);
+  for (const [key, list] of found) {
+    assert.ok(listed.has(key), key);
+    for (const p of list) {
+      assert.match(p.edition, /^20\d\d-(0[1-9]|1[0-2])$/, key);
+      const id = /^https:\/\/bibliogrd\.senapred\.gob\.cl\/handle\/1671\/(\d+)$/.exec(p.record)?.[1];
+      assert.ok(id && p.url.startsWith(`https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/${id}/`), key);
+      assert.ok(page.includes(`| ${p.sector} | ${when(p.edition, "en-GB")[0]} | [${id}](${p.record}) |`), `EVACUATION.md: ${p.sector}`);
+    }
+  }
 });
 
 test("a record is dated as written, and tells no travel time", () => {

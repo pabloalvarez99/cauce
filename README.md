@@ -71,9 +71,10 @@ miss, then draws that network (Biblioteca del Congreso Nacional de Chile,
 referential: a watercourse may be missing or shifted) as a solid line and our
 computed line as a thinner dotted one, over the
 relief. Printing a town gives one side for the door: the nearest watercourse, the
-map, SENAPRED's advice on where to go and the numbers 131, 132 and 133. We found
-no current official evacuation plan ([EVACUATION.md](EVACUATION.md)), and the page
-says so. It says how far the nearest watercourse of either layer is from the
+map, SENAPRED's advice on where to go and the numbers 131, 132 and 133. SENAPRED's
+library has mudflow evacuation plans for 12 of the places
+([EVACUATION.md](EVACUATION.md)): the page links each with its sector and edition,
+and says it does not know whether it is still in force. It says how far the nearest watercourse of either layer is from the
 census blocks, rounded to 100 m, and which layer it is. It also shows which of the three groups of `QUEBRADAS.md` the town is in,
 in the same words, and its SERNAGEOMIN documents, next to what SENAPRED says to
 do. No address or location is asked for. "Print" gives a black-and-white sheet

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { strings } from "../src/i18n.ts";
 
-const AS_WRITTEN = /^(sign\d|do\d|signsTitle|doTitle|stay\w+|dem|credit|n\d+|dam\w+|method|floodAgain|unsure|floodAny|floodShort|licantenShort|fromEdge)$/;
+const AS_WRITTEN = /^(sign\d|do\d|signsTitle|doTitle|stay\w+|dem|credit|n\d+|dam\w+|method|floodAgain|unsure|noCross|floodAny|floodShort|licantenShort|fromEdge)$/;
 
 test("our own sentences have fewer than 15 words and no technical units", () => {
   const long: string[] = [];

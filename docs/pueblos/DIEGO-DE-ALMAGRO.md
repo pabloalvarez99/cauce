@@ -11,11 +11,18 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
 sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
-las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+las calles por donde baje agua o barro.**
 
-Si ya no puedes salir, SENAPRED dice: «Si el aluvión se está acercando y no
-puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
-casas, techos, edificios u otra estructura.»
+**No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
+ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.**
+
+Si se acerca y no alcanzas a salir, sube ya: no esperes a que te corte el paso.
+SENAPRED dice: «Si el aluvión se está acercando y no puedes evacuar hacia un
+Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u
+otra estructura.»
+
+Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
+que es seguro hacerlo.»
 
 Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.»
@@ -27,18 +34,17 @@ se generaron en la precordillera (Contreras y otros, 2015, pág. 785).
 
 ## Planos de evacuación
 
-SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Diego de Almagro,
-según copias archivadas de julio a septiembre de 2026. Hoy su biblioteca pide
-solicitar copia: **pide el plano vigente.** No lo abrimos ni sabemos su fecha.
-
-No abrimos un plano de evacuación vigente de Diego de Almagro. **Pídelo en la
-Municipalidad de Diego de Almagro o a SENAPRED**, y pregunta de qué fecha es y
-para qué amenaza.
+SENAPRED tiene en su biblioteca un [plano de evacuación por aluvión (remoción en
+masa) de Diego de Almagro](https://bibliogrd.senapred.gob.cl/handle/1671/9224),
+edición de abril de 2019. Lo abrimos el 30 de diciembre de 2026. No sabemos si
+sigue vigente ni si cubre tu calle, y el mismo plano dice que es solo una imagen
+de referencia: **confírmalo en la Municipalidad de Diego de Almagro o con
+SENAPRED.** Ver también [EVACUATION.md](../../EVACUATION.md).
 
 En 2015, después del aluvión, se propusieron zonas de evacuación, campamento y
 acopio. No las copiamos: eran propuestas de entonces y pueden haber dejado de
-servir. Aparecen en la figura 3 del primer documento de la tabla; no la uses como
-plano. Ver también [EVACUATION.md](../../EVACUATION.md).
+servir. Aparecen en la figura 3 del primer documento de la tabla; no la uses
+como plano.
 
 ## Documentos que abrimos
 

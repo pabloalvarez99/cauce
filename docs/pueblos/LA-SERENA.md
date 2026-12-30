@@ -15,11 +15,18 @@ interior.**
 
 **Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
 sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
-las calles por donde baje agua o barro. No las cruces, ni a pie ni en auto.**
+las calles por donde baje agua o barro.**
 
-Si ya no puedes salir, SENAPRED dice: «Si el aluvión se está acercando y no
-puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
-casas, techos, edificios u otra estructura.»
+**No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
+ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.**
+
+Si se acerca y no alcanzas a salir, sube ya: no esperes a que te corte el paso.
+SENAPRED dice: «Si el aluvión se está acercando y no puedes evacuar hacia un
+Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u
+otra estructura.»
+
+Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
+que es seguro hacerlo.»
 
 Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.»
@@ -36,11 +43,12 @@ aluviones. Pregunta para qué amenaza es cada plano.
 
 ## Planos de evacuación
 
-No encontramos un plano de evacuación por aluvión de la ciudad de La Serena que
-se pueda abrir. Eso no quiere decir que no exista: **pídelo en la Municipalidad de
-La Serena o a SENAPRED**, y pregunta de qué fecha es y para qué amenaza. Copias
-archivadas de páginas de SENAPRED listaban un plano de remoción en masa para
-Islón, en la comuna; no pudimos abrirlo. Ver
+No encontramos un plano de evacuación por aluvión de la ciudad de La Serena. Eso
+no quiere decir que no exista: **pídelo en la Municipalidad de La Serena o a
+SENAPRED**, y pregunta de qué fecha es y para qué amenaza. SENAPRED tiene en su
+biblioteca un [plano de
+Islón](https://bibliogrd.senapred.gob.cl/handle/1671/9209), en la comuna,
+edición de julio de 2025; no cubre la ciudad. Ver
 [EVACUATION.md](../../EVACUATION.md).
 
 ## Documentos que abrimos

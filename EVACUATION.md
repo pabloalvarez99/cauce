@@ -1,21 +1,41 @@
 # Official evacuation plans for mudflows
 
-Checked on 29 December 2026. **We found no current official mudflow evacuation
-plan that can be downloaded, for any of the 151 listed places.** So the page
-links none. That is not the same as saying none exists: ask the municipality.
+Checked on 30 December 2026. **SENAPRED's library has mudflow evacuation plans
+that anyone can download for 12 of the 151 listed places.** The page links each
+one from its town, with the sector and the edition printed on it. We do not know
+whether they are still in force, and each says it is only a reference image: the
+page says to check with the municipality. For the other places we found none,
+which is not the same as saying none exists.
 
-## What was looked at
+On 29 December this page said that no plan could be downloaded. That was wrong.
 
-- SENAPRED's regional pages (`senapred.cl/planos-de-evacuacion-<region>/`) now
-  redirect to a general index, which only leads to its library and its viewer.
-- Archived copies of those pages (web.archive.org, July to September 2026) listed
-  mudflow plans («remoción en masa») for:
-  Atacama: Alto del Carmen, Chañaral, Diego de Almagro, El Salado, Los Loros,
-  Paipote, Tierra Amarilla. Coquimbo: Cruz de Caña, Islón. Antofagasta:
-  Antofagasta, Taltal, Tocopilla, Hornito, Michilla.
-- The library links of those files answer today with a «request a copy» form
-  instead of the file. We did not go round it, so their dates, licence and
-  present validity are unknown.
+| Sector | Edition | Library record |
+| --- | --- | --- |
+| Alto del Carmen | April 2019 | [9208](https://bibliogrd.senapred.gob.cl/handle/1671/9208) |
+| Antofagasta | July 2021 | [9217](https://bibliogrd.senapred.gob.cl/handle/1671/9217) |
+| Quebrada Bonilla | May 2022 | [9217](https://bibliogrd.senapred.gob.cl/handle/1671/9217) |
+| Chañaral | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
+| El Salado | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
+| Paipote | April 2019 | [9221](https://bibliogrd.senapred.gob.cl/handle/1671/9221) |
+| Diego de Almagro | April 2019 | [9224](https://bibliogrd.senapred.gob.cl/handle/1671/9224) |
+| Islón | July 2025 | [9209](https://bibliogrd.senapred.gob.cl/handle/1671/9209) |
+| Taltal | September 2024 | [9219](https://bibliogrd.senapred.gob.cl/handle/1671/9219) |
+| Los Loros | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) |
+| Tierra Amarilla | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) |
+| Tocopilla | November 2020 | [9230](https://bibliogrd.senapred.gob.cl/handle/1671/9230) |
+| Quebrada Reverso | May 2022 | [9220](https://bibliogrd.senapred.gob.cl/handle/1671/9220) |
+
+The same rows, by place, are in [`data/towns/plans.csv`](data/towns/plans.csv).
+The plan filed under Copiapó covers Paipote only. There are also plans for places
+that are not on our list: Hornitos and Michilla
+([9218](https://bibliogrd.senapred.gob.cl/handle/1671/9218), May 2024) and Cruz de Caña, in Coquimbo
+([9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210), July 2025).
+
+We opened every file and read its title, sector and edition. We do not copy its
+meeting points: the file itself is the source, and it may have been replaced.
+
+## What else was looked at
+
 - SENAPRED's public viewer has layers of meeting points and evacuation routes
   (`CDC/PUNTO_ENCUENTRO`, `CDC/VIAS_EVAC`). Their records have no field saying
   for which hazard, and they state no licence or date. In a coastal town they may
@@ -34,11 +54,17 @@ In English (our translation): "If you must evacuate, do so to places designated
 by authorities as Meeting Points. If none are indicated, move away from river
 courses, streams, and ravines."
 
-For someone who can no longer leave, it says: «Si el aluvión se está acercando y
+For someone who cannot get out in time, it says: «Si el aluvión se está acercando y
 no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
-casas, techos, edificios u otra estructura.» In English (our translation): "If
-the mudflow is approaching and you cannot evacuate to a Meeting Point, evacuate
-to upper parts of houses, rooftops, buildings or other structures."
+casas, techos, edificios u otra estructura.» In its
+[English leaflet](https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/8861/04_get_ready_with_senapred_mudslides_eng.pdf):
+"If the mudslide is approaching and you cannot evacuate to a Meeting Point,
+evacuate to higher areas—such as rooftops, upper floors, or sturdy elevated
+structures." Nobody should wait for the way to be cut before going up.
+
+On going back: «Vuelve a tu hogar cuando las autoridades indiquen que es seguro
+hacerlo.» In the leaflet: "Return to your home only when authorities declare it
+safe to do so."
 
 For drivers, the same page says: «Si estás conduciendo y llegas a un área
 afectada por el aluvión, evita cruzarla y aléjate del lugar.» In English (our
@@ -50,12 +76,19 @@ not cross it, and move away."
 This is our own advice, not SENAPRED's: "If you have to leave and do not know of
 a Meeting Point for mudflows in your area, do not wait to find out: move away now
 from rivers, streams and ravines, and from streets where water or mud is coming
-down. Do not cross them, on foot or by car."
+down."
 
 In Spanish: «Si tienes que salir y no conoces un Punto de Encuentro para
 aluviones en tu sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y
-quebradas, y de las calles por donde baje agua o barro. No las cruces, ni a pie
-ni en auto.»
+quebradas, y de las calles por donde baje agua o barro.»
+
+And for everybody, whether or not they know their Meeting Point:
+
+«No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
+ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.»
+
+"Do not cross rivers, streams or ravines, or streets where water or mud is
+coming down: not on foot, not by car, not even to reach a Meeting Point."
 
 A tsunami map or meeting point confirms neither a route nor a meeting point for
 mudflows.

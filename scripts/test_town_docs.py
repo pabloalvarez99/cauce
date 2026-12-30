@@ -11,13 +11,23 @@ SENAPRED_END = "aléjate del curso de ríos, esteros y quebradas.»"
 UNKNOWN_POINT = (
     "Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu sector, "
     "no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de las calles "
-    "por donde baje agua o barro. No las cruces, ni a pie ni en auto."
+    "por donde baje agua o barro."
 )
 UNKNOWN_POINT_EN = (
     "If you have to leave and do not know of a Meeting Point for mudflows in your area, "
     "do not wait to find out: move away now from rivers, streams and ravines, and from "
-    "streets where water or mud is coming down. Do not cross them, on foot or by car."
+    "streets where water or mud is coming down."
 )
+
+NO_CROSS = (
+    "No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro: "
+    "ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro."
+)
+NO_CROSS_EN = (
+    "Do not cross rivers, streams or ravines, or streets where water or mud is coming "
+    "down: not on foot, not by car, not even to reach a Meeting Point."
+)
+GO_BACK = "Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo."
 
 CANNOT_LEAVE = (
     "Si el aluvión se está acercando y no puedes evacuar hacia un Punto de Encuentro, "
@@ -78,6 +88,20 @@ class TownDocs(unittest.TestCase):
         for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md", ROOT / "web" / "src" / "i18n.ts"]:
             with self.subTest(page=page.name):
                 self.assertIn(CANNOT_LEAVE, flat(page))
+                # Nobody waits for the way to be cut before going up.
+                self.assertNotIn("Si ya no puedes salir", flat(page))
+                self.assertIn(GO_BACK, flat(page))
+
+    def test_not_crossing_is_said_to_everybody(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md"]:
+            with self.subTest(page=page.name):
+                # A paragraph of its own, not the end of the one on unknown Meeting Points.
+                paragraphs = [" ".join(p.replace("**", "").split()) for p in page.read_text(encoding="utf-8").split("\n\n")]
+                self.assertTrue(any(p.strip("«»").endswith(NO_CROSS) and UNKNOWN_POINT not in p for p in paragraphs))
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        for said in (NO_CROSS, NO_CROSS_EN):
+            self.assertIn(said, texts)
+        self.assertIn(NO_CROSS_EN, flat(ROOT / "EVACUATION.md"))
 
     def test_the_evacuation_page_gives_the_sentence_in_both_languages(self):
         said = flat(ROOT / "EVACUATION.md")

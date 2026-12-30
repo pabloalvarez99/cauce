@@ -18,6 +18,8 @@ import atacamaCheckCsv from "../../data/towns/channel-all.csv?raw";
 import coquimboCheckCsv from "../../data/towns/coquimbo-channel-all.csv?raw";
 import { histories, when, type Past } from "./history.ts";
 import { channelCheck, fill } from "./channel.ts";
+import plansCsv from "../../data/towns/plans.csv?raw";
+import { plans, type Plan } from "./plans.ts";
 import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
@@ -38,6 +40,7 @@ const REGIONS = {
   coquimbo: { name: "Coquimbo", towns: groupTowns(coquimboCsv), check: channelCheck(coquimboCheckCsv), computed: true },
 };
 const past = histories(historyCsv);
+const official = plans(plansCsv);
 const regionInput = $<HTMLSelectElement>("region");
 const townInput = $<HTMLSelectElement>("town");
 const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps*/*/meta.json", { eager: true, import: "default" }))
@@ -120,7 +123,8 @@ function recallTown(): void {
   } catch {
     return;
   }
-  const [region, name] = kept?.split("/") ?? [];
+  // Only the first bar: a place whose name another comuna has keeps its own ("EL TRAPICHE/OVALLE").
+  const [, region, name] = kept?.match(/^([^/]+)\/(.+)$/) ?? [];
   if (!region || !Object.hasOwn(REGIONS, region)) return;
   regionInput.value = region;
   renderTown();
@@ -161,6 +165,24 @@ function renderHistory(records: Past[]): void {
     const text = Object.assign(document.createElement("p"), { textContent: what!, lang: "es" });
     const from = Object.assign(document.createElement("a"), { textContent: source!, href: url!, className: "source" });
     li.append(Object.assign(document.createElement("b"), { textContent: label! }), ` ${date}`, text, from);
+    return li;
+  });
+}
+
+/** The evacuation plan that covers the place, if SENAPRED has one, on the sheet and on paper. */
+function renderPlans(found: Plan[]): void {
+  const s = strings[lang];
+  const has = found.map((p) => fill(s.planHas, { sector: p.sector, edition: when(p.edition, lang === "es" ? "es-CL" : "en-GB")[0]! }));
+  const said = found.length ? [...has, s.planAsk].join(" ") : s.planNone;
+  setText($("town-plan"), said);
+  setText($("poster-plan"), said);
+  const records = [...new Set(found.map((p) => p.record.replace("https://", "")))];
+  setText($("poster-plan-at"), found.length ? `${s.planAt} ${records.join(` ${s.and} `)}` : "");
+  // One file can hold the plans of two sectors.
+  const files = [...new Set(found.map((p) => p.url))];
+  rebuild("town-plans", files.map((url) => [url, fill(s.planOpen, { sector: found.filter((p) => p.url === url).map((p) => p.sector).join(` ${s.and} `) })]), ([url, text]) => {
+    const li = document.createElement("li");
+    li.append(Object.assign(document.createElement("a"), { href: url!, textContent: text! }));
     return li;
   });
 }
@@ -215,7 +237,8 @@ function renderTown(): void {
   setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : s.nearestNone);
   setText($("poster-name"), `${town.name} (${town.comuna})`);
   setText($("poster-nearest"), $("town-nearest").textContent!);
-  $("town-edge").hidden = $("poster-edge").hidden = !nearest;
+  setText($("poster-missing"), counts.missing ? fill(s.posterMissing, counts) : "");
+  renderPlans(official.get(`${town.comuna}/${town.locality}/${town.place}`) ?? []);
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.name));
   setText($("town-legend"), computed ? s.townsLegend : s.townsLegendOfficial);
   setText($("poster-legend"), computed ? s.posterLegend : s.posterLegendOfficial);
@@ -516,6 +539,8 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
 // With storage blocked the browser refuses the worker: the page works, only not offline.
 if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
 render();
+// The English written in the page for whoever the script does not reach (vite.config.ts).
+for (const e of document.querySelectorAll(".until-script")) e.remove();
 recallTown();
 start().catch((error) => {
   console.error(error);
