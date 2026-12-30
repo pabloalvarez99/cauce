@@ -23,13 +23,14 @@ export interface Link {
   bytesPerSecond: number;
 }
 
-export async function serve(root: string, link?: Link): Promise<{ url: string; sent: () => number; files: () => [string, number][]; close: () => void }> {
+export async function serve(root: string, link?: Link, missing?: RegExp): Promise<{ url: string; sent: () => number; files: () => [string, number][]; close: () => void }> {
   let sent = 0;
   const files: [string, number][] = [];
   let free = 0;
   const server = createServer(async (request, response) => {
     const file = fileFor(root, request.url!);
     try {
+      if (missing?.test(request.url!)) throw new Error("left out");
       const type = TYPES[extname(file)] ?? "application/octet-stream";
       const compress = type !== "application/octet-stream";
       const raw = await readFile(file);

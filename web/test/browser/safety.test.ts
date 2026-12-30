@@ -12,6 +12,7 @@ import { channelCheck } from "../../src/channel.ts";
 import { histories, when } from "../../src/history.ts";
 import { plans } from "../../src/plans.ts";
 import { serve } from "./serve.ts";
+import { strings } from "../../src/i18n.ts";
 
 let browser: Browser;
 before(async () => {
@@ -545,6 +546,22 @@ test("every place and every result that says there is nothing says that it is no
       other.close();
       page?.remove();
     }
+  }
+});
+
+test("an event that does not download leaves it said that this is not being safe", async (t) => {
+  for (const missing of [/events\/index\.json/, /events\/.+\/scene\.json/]) {
+    const site = await serve(DIST, undefined, missing);
+    t.after(site.close);
+    await browser.send("Page.navigate", { url: site.url });
+    let status = "";
+    for (let i = 0; i < 150 && status !== strings.es.failed; i++) {
+      await sleep(100);
+      status = await browser.evaluate<string>("document.getElementById('status')?.textContent ?? ''").catch(() => "");
+    }
+    assert.equal(status, strings.es.failed, String(missing));
+    const under = await browser.evaluate<string>("document.getElementById('before').nextElementSibling.innerText");
+    for (const lang of ["es", "en"] as const) assert.ok(under.includes(strings[lang].notLoaded), `${missing} ${lang}`);
   }
 });
 
