@@ -23,8 +23,9 @@ export interface Link {
   bytesPerSecond: number;
 }
 
-export async function serve(root: string, link?: Link): Promise<{ url: string; sent: () => number; close: () => void }> {
+export async function serve(root: string, link?: Link): Promise<{ url: string; sent: () => number; files: () => [string, number][]; close: () => void }> {
   let sent = 0;
+  const files: [string, number][] = [];
   let free = 0;
   const server = createServer(async (request, response) => {
     const file = fileFor(root, request.url!);
@@ -39,6 +40,7 @@ export async function serve(root: string, link?: Link): Promise<{ url: string; s
         await new Promise((r) => setTimeout(r, free - now));
       }
       sent += body.length;
+      files.push([request.url!, body.length]);
       response.writeHead(200, {
         "content-type": type,
         ...(compress && { "content-encoding": "gzip" }),
@@ -55,6 +57,7 @@ export async function serve(root: string, link?: Link): Promise<{ url: string; s
   return {
     url: `http://127.0.0.1:${port}/`,
     sent: () => sent,
+    files: () => files,
     close: () => {
       server.closeAllConnections();
       server.close();

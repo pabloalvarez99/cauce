@@ -4,6 +4,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { launch, sleep } from "../../scripts/chromium.ts";
+import { visit } from "../../scripts/phone.ts";
 import { serve } from "./serve.ts";
 
 const LINK = { latencyMs: 400, bytesPerSecond: 50_000 };
@@ -63,4 +64,16 @@ test("the first visit is light enough and the page then opens with no signal", a
   assert.ok(words <= 5, `words took ${words} s`);
   assert.ok(map <= 20, `map took ${map} s`);
   assert.ok(kb <= 700, `${kb} kB`);
+});
+
+// scripts/phone.ts measures it, five times over, when the figures themselves are wanted.
+test("whom to call and what to do are laid out within 3 s, with the script, without it and with no signal", async (t) => {
+  for (const script of ["arrives", "never comes"] as const) {
+    const v = await visit(script);
+    for (const [when, shown] of [["first visit", v.first], ["second visit, no signal", v.offline]] as const) {
+      if (!shown) continue;
+      t.diagnostic(`script ${script}, ${when}: numbers ${shown.numbers.toFixed(1)} s, what to do ${shown.todo.toFixed(1)} s`);
+      assert.ok(shown.numbers < 3 && shown.todo < 3, `script ${script}, ${when}: ${shown.numbers} s, ${shown.todo} s`);
+    }
+  }
 });
