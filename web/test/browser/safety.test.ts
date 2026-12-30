@@ -194,6 +194,12 @@ test("a town says first how many official watercourses the map misses", async (t
   assert.deepEqual(await browser.evaluate(where), [said, "town-edge", true, false]);
   // What to do and whom to call, then the distance.
   assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-nearest, #town-edge, #town-do, #town-channel, #print-first')].map((e) => e.id)"), ["town-do", "town-nearest", "town-edge", "town-channel", "print-first"]);
+  // The watercourse we missed is told before the distance to the one we found, on screen and on paper.
+  for (const id of ["town-nearest", "poster-nearest"]) {
+    assert.match(await browser.evaluate<string>(`document.getElementById("${id}").textContent`), /^Aquí nuestro cálculo no encontró 1 de 3 cauces oficiales\. El cauce más cercano/);
+  }
+  // Whoever asks what to do finds the way there before the accounts of past flows.
+  assert.equal(await browser.evaluate("document.querySelector('#ravine-title').nextElementSibling.querySelector('a').getAttribute('href')"), "#do");
   // Written once: the same words on the sheet, the paper and the general advice.
   assert.equal(await browser.evaluate("new Set([...document.querySelectorAll('.todo')].map((e) => e.textContent.replace(/\\s+/g, ' '))).size + ':' + document.querySelectorAll('.todo').length"), "1:3");
   assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-do a[href^=\"tel:\"]')].filter((a) => a.checkVisibility()).map((a) => a.getAttribute('href'))"), ["tel:131", "tel:132", "tel:133"]);
@@ -233,6 +239,9 @@ test("each town names the evacuation plan it has, or says that none was found", 
         }
         named++;
         assert.ok(sheet.includes(ask[lang]), name);
+        // A plan of one sector is not a plan of the town.
+        const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
+        assert.equal(sheet.includes(lang === "es" ? "cubre solo" : "covers only"), !whole, name);
         for (const p of found) {
           assert.ok(sheet.includes(`${p.sector}, ${when(p.edition, lang === "es" ? "es-CL" : "en-GB")[0]}`), name);
           assert.ok(at.includes(p.record.replace("https://", "")), name);
@@ -241,6 +250,9 @@ test("each town names the evacuation plan it has, or says that none was found", 
     }
   }
   assert.equal(named, 2 * known.size);
+  const pick = `(() => { const r = document.getElementById("region"); r.value = "atacama"; r.dispatchEvent(new Event("change"));
+    const s = document.getElementById("town"); s.value = "near:COPIAPÓ"; s.dispatchEvent(new Event("change")); return document.getElementById("town-plan").textContent; })()`;
+  assert.ok((await browser.evaluate<string>(pick)).includes("That plan covers only Paipote, not the rest of COPIAPÓ."));
 });
 
 test("a town whose name another comuna has is remembered too", async (t) => {

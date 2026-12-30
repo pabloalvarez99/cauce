@@ -74,21 +74,23 @@ not cross it, and move away."
 ## What this project adds
 
 This is our own advice, not SENAPRED's: "If you have to leave and do not know of
-a Meeting Point for mudflows in your area, do not wait to find out: move away now
+a Meeting Point for mudflows, or cannot get to it, do not wait: move away now
 from rivers, streams and ravines, and from streets where water or mud is coming
 down."
 
 In Spanish: «Si tienes que salir y no conoces un Punto de Encuentro para
-aluviones en tu sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y
+aluviones, o no puedes llegar a él, no esperes: aléjate ya de ríos, esteros y
 quebradas, y de las calles por donde baje agua o barro.»
 
 And for everybody, whether or not they know their Meeting Point:
 
-«No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
-ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.»
+«No cruces ríos, esteros ni quebradas, ni calles con agua, barro o escombros,
+aunque ya no se muevan: ni a pie ni en auto, ni siquiera para llegar a un Punto
+de Encuentro. Si vas manejando, aléjate del lugar.»
 
-"Do not cross rivers, streams or ravines, or streets where water or mud is
-coming down: not on foot, not by car, not even to reach a Meeting Point."
+"Do not cross rivers, streams or ravines, or streets with water, mud or debris,
+even if it has stopped moving: not on foot, not by car, not even to reach a
+Meeting Point. If you are driving, move away from the place."
 
 A tsunami map or meeting point confirms neither a route nor a meeting point for
 mudflows.

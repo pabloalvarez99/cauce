@@ -11,17 +11,18 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **La quebrada del Jilguero ha traído aluvión.** En 2015 arrastró mucho material.
 
-**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
-sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones, o no
+puedes llegar a él, no esperes: aléjate ya de ríos, esteros y quebradas, y de
 las calles por donde baje agua o barro.**
 
-**No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
-ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.**
+**No cruces ríos, esteros ni quebradas, ni calles con agua, barro o escombros,
+aunque ya no se muevan: ni a pie ni en auto, ni siquiera para llegar a un Punto
+de Encuentro. Si vas manejando, aléjate del lugar.**
 
-Si se acerca y no alcanzas a salir, sube ya: no esperes a que te corte el paso.
-SENAPRED dice: «Si el aluvión se está acercando y no puedes evacuar hacia un
-Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u
-otra estructura.»
+Si se acerca y ya no alcanzas a alejarte, sube ya a algo firme: no esperes a que
+te corte el paso. SENAPRED dice: «Si el aluvión se está acercando y no puedes
+evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas,
+techos, edificios u otra estructura.»
 
 Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
 que es seguro hacerlo.»

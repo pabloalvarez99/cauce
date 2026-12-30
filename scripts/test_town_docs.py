@@ -9,23 +9,25 @@ INDEX = FOLDER / "README.md"
 TOWNS = sorted(set(FOLDER.glob("*.md")) - {INDEX})
 SENAPRED_END = "aléjate del curso de ríos, esteros y quebradas.»"
 UNKNOWN_POINT = (
-    "Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu sector, "
-    "no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de las calles "
+    "Si tienes que salir y no conoces un Punto de Encuentro para aluviones, o no puedes "
+    "llegar a él, no esperes: aléjate ya de ríos, esteros y quebradas, y de las calles "
     "por donde baje agua o barro."
 )
 UNKNOWN_POINT_EN = (
-    "If you have to leave and do not know of a Meeting Point for mudflows in your area, "
-    "do not wait to find out: move away now from rivers, streams and ravines, and from "
+    "If you have to leave and do not know of a Meeting Point for mudflows, or cannot "
+    "get to it, do not wait: move away now from rivers, streams and ravines, and from "
     "streets where water or mud is coming down."
 )
 
 NO_CROSS = (
-    "No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro: "
-    "ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro."
+    "No cruces ríos, esteros ni quebradas, ni calles con agua, barro o escombros, "
+    "aunque ya no se muevan: ni a pie ni en auto, ni siquiera para llegar a un Punto de "
+    "Encuentro. Si vas manejando, aléjate del lugar."
 )
 NO_CROSS_EN = (
-    "Do not cross rivers, streams or ravines, or streets where water or mud is coming "
-    "down: not on foot, not by car, not even to reach a Meeting Point."
+    "Do not cross rivers, streams or ravines, or streets with water, mud or debris, "
+    "even if it has stopped moving: not on foot, not by car, not even to reach a "
+    "Meeting Point. If you are driving, move away from the place."
 )
 GO_BACK = "Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo."
 

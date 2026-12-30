@@ -13,21 +13,22 @@ esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 Un plan de 2014 nombraba sobre todo avenida Oriente hacia el río, y no
 descartaba que se repitieran.**
 
-**Si tienes que salir y no conoces un Punto de Encuentro para aluviones en tu
-sector, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas, y de
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones, o no
+puedes llegar a él, no esperes: aléjate ya de ríos, esteros y quebradas, y de
 las calles por donde baje agua o barro.**
 
-**No cruces ríos, esteros ni quebradas, ni calles por donde baje agua o barro:
-ni a pie ni en auto, ni siquiera para llegar a un Punto de Encuentro.**
+**No cruces ríos, esteros ni quebradas, ni calles con agua, barro o escombros,
+aunque ya no se muevan: ni a pie ni en auto, ni siquiera para llegar a un Punto
+de Encuentro. Si vas manejando, aléjate del lugar.**
 
 En Combarbalá, según un plan de 2014, el agua y el barro bajaban por **avenida
 Oriente** en toda su extensión, y la zona de inundación que ese plan dibujó no
 incluía esas calles.
 
-Si se acerca y no alcanzas a salir, sube ya: no esperes a que te corte el paso.
-SENAPRED dice: «Si el aluvión se está acercando y no puedes evacuar hacia un
-Punto de Encuentro, evacua hacia zonas superiores de casas, techos, edificios u
-otra estructura.»
+Si se acerca y ya no alcanzas a alejarte, sube ya a algo firme: no esperes a que
+te corte el paso. SENAPRED dice: «Si el aluvión se está acercando y no puedes
+evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas,
+techos, edificios u otra estructura.»
 
 Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
 que es seguro hacerlo.»

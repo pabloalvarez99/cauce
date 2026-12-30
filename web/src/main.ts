@@ -170,10 +170,13 @@ function renderHistory(records: Past[]): void {
 }
 
 /** The evacuation plan that covers the place, if SENAPRED has one, on the sheet and on paper. */
-function renderPlans(found: Plan[]): void {
+function renderPlans(found: Plan[], place: string): void {
   const s = strings[lang];
   const has = found.map((p) => fill(s.planHas, { sector: p.sector, edition: when(p.edition, lang === "es" ? "es-CL" : "en-GB")[0]! }));
-  const said = found.length ? [...has, s.planAsk].join(" ") : s.planNone;
+  // Copiapó's file holds the plan of Paipote alone: a plan of one sector is not one of the town.
+  const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
+  const only = whole ? [] : [fill(s.planOnly, { sector: found.map((p) => p.sector).join(` ${s.and} `), town: place })];
+  const said = found.length ? [...has, ...only, s.planAsk].join(" ") : s.planNone;
   setText($("town-plan"), said);
   setText($("poster-plan"), said);
   const records = [...new Set(found.map((p) => p.record.replace("https://", "")))];
@@ -234,11 +237,12 @@ function renderTown(): void {
   setText($("town-channel"), counts.missing ? `${said} ${s.channelMissing}` : said);
   const { nearest } = town;
   const distance = nearest && (nearest.metres < 100 ? s.nearestUnder : fill(s.nearestAbout, { metres: Math.round(nearest.metres / 100) * 100 }));
-  setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : s.nearestNone);
+  // What we missed goes before the distance to what we found.
+  const near = nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : s.nearestNone;
+  setText($("town-nearest"), counts.missing ? `${fill(s.posterMissing, counts)} ${near}` : near);
   setText($("poster-name"), `${town.name} (${town.comuna})`);
   setText($("poster-nearest"), $("town-nearest").textContent!);
-  setText($("poster-missing"), counts.missing ? fill(s.posterMissing, counts) : "");
-  renderPlans(official.get(`${town.comuna}/${town.locality}/${town.place}`) ?? []);
+  renderPlans(official.get(`${town.comuna}/${town.locality}/${town.place}`) ?? [], town.place);
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.name));
   setText($("town-legend"), computed ? s.townsLegend : s.townsLegendOfficial);
   setText($("poster-legend"), computed ? s.posterLegend : s.posterLegendOfficial);
