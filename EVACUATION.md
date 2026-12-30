@@ -40,9 +40,14 @@ to the only meeting point. SERNAGEOMIN's [report on July
 2022](https://repositorio.sernageomin.cl/items/0edebcf1-d985-4eb4-a99a-1f72b3b85521)
 says (page 34 of the PDF) that the road crosses there by a ford with nothing
 that shows how deep the flow is. The page says, beside the link and on paper,
-that the route is only for leaving early. The plan of Cruz de Caña draws no
-watercourse under its routes, though they run along streets inside the area to
-evacuate.
+not to cross it in an emergency, even if it looks dry. The plan of Cruz de Caña
+draws no watercourse under its routes, but they run along streets inside the area
+to evacuate. **On 19 and 20 July 2026, a year after that edition, a debris flow
+came down there and killed two people.** The ministry of housing names the sector
+of Cruz de Caña street among the hardest hit
+([Resolución Exenta 837](https://www.minvu.gob.cl/wp-content/uploads/2026/09/Resolucion-Exenta-837-de-fecha-16.09.2026.pdf#page=19),
+section 5.2), and the arrows of the plan run along that avenue. The page says so
+beside the link and on paper. We do not know whether the plan was replaced since.
 
 We opened every file and read its title, sector and edition. We do not copy its
 meeting points: the file itself is the source, and it may have been replaced.

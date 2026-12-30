@@ -128,6 +128,8 @@ test("every evacuation plan is of a listed place, with the sector and edition it
   assert.ok(read("README.md").replace(/\s+/g, " ").includes(`evacuation plans for ${found.size} of the places`));
   // The one route drawn on a plan that crosses a watercourse drawn on it.
   assert.deepEqual([...found].filter(([, list]) => list.some((p) => p.crosses)).map(([key, list]) => [key, list[0]!.crosses]), [["LA SERENA/ISLÓN/ISLÓN", "Santa Gracia"]]);
+  // The one plan whose drawn route took a debris flow after its edition.
+  assert.deepEqual([...found].filter(([, list]) => list.some((p) => p.hit)).map(([key, list]) => [key, list[0]!.hit, list[0]!.hit_streets]), [["COQUIMBO/CRUZ DE CAÑA/CRUZ DE CAÑA", "2026-07-19/2026-07-20", "avenida Cruz de Caña"]]);
   for (const [key, list] of found) {
     assert.ok(listed.has(key), key);
     for (const p of list) {

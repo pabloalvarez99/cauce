@@ -10,12 +10,15 @@ export interface Plan {
   url: string;
   /** The ravine that the route drawn on the plan crosses, or nothing. */
   crosses: string;
+  /** When a debris flow came down after the edition, and the streets of the drawn route it ran along, or nothing. */
+  hit: string;
+  hit_streets: string;
 }
 
 /** The plans of each place, by comuna, locality and place. */
 export function plans(csv: string): Map<string, Plan[]> {
   const out = new Map<string, Plan[]>();
-  for (const { comuna, locality, place, ...plan } of table(csv, ["comuna", "locality", "place", "sector", "edition", "record", "url", "crosses"])) {
+  for (const { comuna, locality, place, ...plan } of table(csv, ["comuna", "locality", "place", "sector", "edition", "record", "url", "crosses", "hit", "hit_streets"])) {
     const key = `${comuna}/${locality}/${place}`;
     out.set(key, [...(out.get(key) ?? []), plan]);
   }

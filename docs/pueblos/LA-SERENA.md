@@ -52,7 +52,9 @@ no quiere decir que no exista: **pídelo en la Municipalidad de La Serena o a
 SENAPRED**, y pregunta de qué fecha es y para qué amenaza. SENAPRED tiene en su
 biblioteca un [plano de
 Islón](https://bibliogrd.senapred.gob.cl/handle/1671/9209), en la comuna,
-edición de julio de 2025; no cubre la ciudad. Ver
+edición de julio de 2025; no cubre la ciudad. **Su ruta cruza la quebrada Santa
+Gracia por un badén de la D-305: en una emergencia no lo cruces, aunque se vea
+seco, ni para llegar al Punto de Encuentro.** Ver
 [EVACUATION.md](../../EVACUATION.md).
 
 ## Documentos que abrimos

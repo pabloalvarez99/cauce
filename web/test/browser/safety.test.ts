@@ -217,8 +217,8 @@ test("each town names the evacuation plan it has, or says that none was found", 
   const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED." };
   const ask = { es: "No sabemos si sigue vigente ni si cubre tu calle: confírmalo en tu municipalidad.", en: "It may be out of date or miss your street. Check with your town hall." };
   const crossing = {
-    es: "Ojo: la ruta de ese plano cruza la quebrada {}. Sirve solo para salir antes. Si ya puede venir agua o barro, no la cruces.",
-    en: "Careful: the route on that plan crosses the {} ravine. It is only for leaving early. If water or mud may already be coming, do not cross it.",
+    es: "Ojo: la ruta de ese plano cruza la quebrada {}. En una emergencia no la cruces, aunque se vea seca. Tampoco para llegar al Punto de Encuentro. Quédate de tu lado y aléjate del cauce.",
+    en: "Careful: the route on that plan crosses the {} ravine. In an emergency do not cross it, even if it looks dry. Not even to reach the meeting point. Stay on your side and move away from the channel.",
   };
   let named = 0;
   for (const lang of ["es", "en"] as const) {
@@ -248,6 +248,11 @@ test("each town names the evacuation plan it has, or says that none was found", 
         const warned = over ? crossing[lang].replace("{}", over.crosses) : "";
         assert.equal(sheet.includes(crossing[lang].split("{}")[0]!), !!over, name);
         assert.ok(sheet.includes(warned) && sheet.indexOf(warned) < sheet.indexOf(ask[lang]), name);
+        // A route that a later debris flow ran along says so in the same place.
+        const hit = found.some((p) => p.hit);
+        const since = lang === "es" ? "Ojo: el 19 de julio de 2026 un aluvión mortal bajó por calles de esa ruta" : "Careful: on 19 July 2026 a deadly debris flow ran along streets of that route";
+        assert.equal(sheet.includes(lang === "es" ? "no sigas esas flechas" : "do not follow those arrows"), hit, name);
+        if (hit) assert.ok(sheet.includes("Cruz de Caña") && sheet.includes(since) && sheet.indexOf(since) < sheet.indexOf(ask[lang]), sheet);
         // A plan of one sector is not a plan of the town.
         const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
         assert.equal(sheet.includes(lang === "es" ? "cubre solo" : "covers only"), !whole, name);

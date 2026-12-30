@@ -178,7 +178,8 @@ function renderPlans(found: Plan[], place: string): void {
   const only = whole ? [] : [fill(s.planOnly, { sector: found.map((p) => p.sector).join(` ${s.and} `), town: place })];
   // Beside the link, not further down: whoever opens the plan may follow its route at once.
   const over = found.filter((p) => p.crosses).map((p) => fill(s.planCrosses, { ravine: p.crosses }));
-  const said = found.length ? [...has, ...only, ...over, s.planAsk].join(" ") : s.planNone;
+  const since = found.filter((p) => p.hit).map((p) => fill(s.planHit, { when: when(p.hit.split("/")[0]!, lang === "es" ? "es-CL" : "en-GB")[0]!, streets: p.hit_streets }));
+  const said = found.length ? [...has, ...only, ...over, ...since, s.planAsk].join(" ") : s.planNone;
   setText($("town-plan"), said);
   setText($("poster-plan"), said);
   const records = [...new Set(found.map((p) => p.record.replace("https://", "")))];
