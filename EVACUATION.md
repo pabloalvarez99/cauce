@@ -9,22 +9,22 @@ which is not the same as saying none exists.
 
 On 29 December this page said that no plan could be downloaded. That was wrong.
 
-| Sector | Edition | Library record |
-| --- | --- | --- |
-| Alto del Carmen | April 2019 | [9208](https://bibliogrd.senapred.gob.cl/handle/1671/9208) |
-| Antofagasta | July 2021 | [9217](https://bibliogrd.senapred.gob.cl/handle/1671/9217) |
-| Quebrada Bonilla | May 2022 | [9217](https://bibliogrd.senapred.gob.cl/handle/1671/9217) |
-| Chañaral | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
-| El Salado | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
-| Paipote | April 2019 | [9221](https://bibliogrd.senapred.gob.cl/handle/1671/9221) |
-| Cruz de Caña | July 2025 | [9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210). **Do not use its stretch along Cruz de Caña street in an emergency, even if it looks dry:** a deadly debris flow came down there in July 2026 (see below) |
-| Diego de Almagro | April 2019 | [9224](https://bibliogrd.senapred.gob.cl/handle/1671/9224) |
-| Islón | July 2025 | [9209](https://bibliogrd.senapred.gob.cl/handle/1671/9209) |
-| Taltal | September 2024 | [9219](https://bibliogrd.senapred.gob.cl/handle/1671/9219) |
-| Los Loros | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) |
-| Tierra Amarilla | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) |
-| Tocopilla | November 2020 | [9230](https://bibliogrd.senapred.gob.cl/handle/1671/9230) |
-| Quebrada Reverso | May 2022 | [9220](https://bibliogrd.senapred.gob.cl/handle/1671/9220) |
+| Sector | Edition | Library record | Before using it |
+| --- | --- | --- |---|
+| Alto del Carmen | April 2019 | [9208](https://bibliogrd.senapred.gob.cl/handle/1671/9208) | |
+| Antofagasta | July 2021 | [9217](https://bibliogrd.senapred.gob.cl/handle/1671/9217) | |
+| Quebrada Bonilla | May 2022 | [9217](https://bibliogrd.senapred.gob.cl/handle/1671/9217) | |
+| Chañaral | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) | |
+| El Salado | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) | |
+| Paipote | April 2019 | [9221](https://bibliogrd.senapred.gob.cl/handle/1671/9221) | |
+| Cruz de Caña | July 2025 | [9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210) | **Do not use its stretch along Cruz de Caña street in an emergency, even if it looks dry:** a deadly debris flow came down there in July 2026 (see below) |
+| Diego de Almagro | April 2019 | [9224](https://bibliogrd.senapred.gob.cl/handle/1671/9224) | |
+| Islón | July 2025 | [9209](https://bibliogrd.senapred.gob.cl/handle/1671/9209) | |
+| Taltal | September 2024 | [9219](https://bibliogrd.senapred.gob.cl/handle/1671/9219) | |
+| Los Loros | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) | |
+| Tierra Amarilla | April 2019 | [9222](https://bibliogrd.senapred.gob.cl/handle/1671/9222) | |
+| Tocopilla | November 2020 | [9230](https://bibliogrd.senapred.gob.cl/handle/1671/9230) | |
+| Quebrada Reverso | May 2022 | [9220](https://bibliogrd.senapred.gob.cl/handle/1671/9220) | |
 
 The same rows, by place, are in [`data/towns/plans.csv`](data/towns/plans.csv).
 The plan filed under Copiapó covers Paipote only. There are also plans for
