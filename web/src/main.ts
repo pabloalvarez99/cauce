@@ -18,6 +18,8 @@ import atacamaCheckCsv from "../../data/towns/channel-all.csv?raw";
 import coquimboCheckCsv from "../../data/towns/coquimbo-channel-all.csv?raw";
 import { histories, when, type Past } from "./history.ts";
 import { channelCheck, fill } from "./channel.ts";
+import plansCsv from "../../data/towns/plans.csv?raw";
+import { plans, type Plan } from "./plans.ts";
 import studiesCsv from "../../data/towns/studies.csv?raw";
 import type { Load, Message } from "./worker.ts";
 import "./style.css";
@@ -38,6 +40,7 @@ const REGIONS = {
   coquimbo: { name: "Coquimbo", towns: groupTowns(coquimboCsv), check: channelCheck(coquimboCheckCsv), computed: true },
 };
 const past = histories(historyCsv);
+const official = plans(plansCsv);
 const regionInput = $<HTMLSelectElement>("region");
 const townInput = $<HTMLSelectElement>("town");
 const maps = Object.entries(import.meta.glob<TownMeta>("../../data/towns/maps*/*/meta.json", { eager: true, import: "default" }))
@@ -95,6 +98,45 @@ let frames: Extract<Message, { type: "frame" }>[] = [];
 let shown = 0;
 let timer: number | undefined;
 
+// The sheet shown is of a town picked another day: the reader may be somewhere else now.
+let restored = false;
+
+// The town picked stays on this phone, to have it at hand the next time. Storage can be refused.
+const TOWN = "cauce-town";
+function keepTown(value: string | null): void {
+  let kept = false;
+  try {
+    if (value) localStorage.setItem(TOWN, value);
+    else localStorage.removeItem(TOWN);
+    kept = !!value;
+  } catch {
+    // Not remembered; the page works the same.
+  }
+  $("town-kept").hidden = !kept;
+}
+
+/** Picks again the town kept, by name: it may have moved to another group of the list since. */
+function recallTown(): void {
+  let kept: string | null = null;
+  try {
+    kept = localStorage.getItem(TOWN);
+  } catch {
+    return;
+  }
+  // Only the first bar: a place whose name another comuna has keeps its own ("EL TRAPICHE/OVALLE").
+  const [, region, name] = kept?.match(/^([^/]+)\/(.+)$/) ?? [];
+  if (!region || !Object.hasOwn(REGIONS, region)) return;
+  regionInput.value = region;
+  renderTown();
+  const option = [...townInput.options].find((o) => o.value.slice(o.value.indexOf(":") + 1) === name);
+  if (!option) return;
+  townInput.value = option.value;
+  $("town-kept").hidden = false;
+  restored = true;
+  keepMaps(region);
+  renderTown();
+}
+
 /** Replaces a list only when what it says has changed, so focus stays where it was. */
 function rebuild(id: string, rows: string[][], item: (row: string[]) => HTMLElement): void {
   const list = $(id);
@@ -123,6 +165,30 @@ function renderHistory(records: Past[]): void {
     const text = Object.assign(document.createElement("p"), { textContent: what!, lang: "es" });
     const from = Object.assign(document.createElement("a"), { textContent: source!, href: url!, className: "source" });
     li.append(Object.assign(document.createElement("b"), { textContent: label! }), ` ${date}`, text, from);
+    return li;
+  });
+}
+
+/** The evacuation plan that covers the place, if SENAPRED has one, on the sheet and on paper. */
+function renderPlans(found: Plan[], place: string): void {
+  const s = strings[lang];
+  const has = found.map((p) => fill(s.planHas, { sector: p.sector, edition: when(p.edition, lang === "es" ? "es-CL" : "en-GB")[0]! }));
+  // Copiapó's file holds the plan of Paipote alone: a plan of one sector is not one of the town.
+  const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
+  const only = whole ? [] : [fill(s.planOnly, { sector: found.map((p) => p.sector).join(` ${s.and} `), town: place })];
+  // Beside the link, not further down: whoever opens the plan may follow its route at once.
+  const over = found.filter((p) => p.crosses).map((p) => fill(s.planCrosses, { ravine: p.crosses }));
+  const since = found.filter((p) => p.hit).map((p) => fill(s.planHit, { when: when(p.hit.split("/")[0]!, lang === "es" ? "es-CL" : "en-GB")[0]!, streets: p.hit_streets }));
+  const said = found.length ? [...has, ...only, ...over, ...since, s.planAsk].join(" ") : s.planNone;
+  setText($("town-plan"), said);
+  setText($("poster-plan"), said);
+  const records = [...new Set(found.map((p) => p.record.replace("https://", "")))];
+  setText($("poster-plan-at"), found.length ? `${s.planAt} ${records.join(` ${s.and} `)}` : "");
+  // One file can hold the plans of two sectors.
+  const files = [...new Set(found.map((p) => p.url))];
+  rebuild("town-plans", files.map((url) => [url, fill(s.planOpen, { sector: found.filter((p) => p.url === url).map((p) => p.sector).join(` ${s.and} `) })]), ([url, text]) => {
+    const li = document.createElement("li");
+    li.append(Object.assign(document.createElement("a"), { href: url!, textContent: text! }));
     return li;
   });
 }
@@ -161,6 +227,8 @@ function renderTown(): void {
   document.body.classList.toggle("town", !!town);
   if (!group || !town) return;
   setText($("town-name"), `${town.name} (${town.comuna})`);
+  $("town-restored").hidden = !restored;
+  setText($("town-restored-text"), s.townRestored.replace("{town}", town.name));
   setText($("town-group"), heading[group]);
   setText($("town-how"), how[group]);
   const counts = check.towns.get(`${town.comuna}/${town.locality}/${town.place}`)!;
@@ -172,9 +240,12 @@ function renderTown(): void {
   setText($("town-channel"), counts.missing ? `${said} ${s.channelMissing}` : said);
   const { nearest } = town;
   const distance = nearest && (nearest.metres < 100 ? s.nearestUnder : fill(s.nearestAbout, { metres: Math.round(nearest.metres / 100) * 100 }));
-  setText($("town-nearest"), nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : s.nearestNone);
+  // What we missed goes before the distance to what we found.
+  const near = nearest ? fill({ official: s.nearestOfficial, computed: s.nearestComputed, both: s.nearestBoth }[nearest.line], { distance }) : s.nearestNone;
+  setText($("town-nearest"), counts.missing ? `${fill(s.posterMissing, counts)} ${near}` : near);
   setText($("poster-name"), `${town.name} (${town.comuna})`);
   setText($("poster-nearest"), $("town-nearest").textContent!);
+  renderPlans(official.get(`${town.comuna}/${town.locality}/${town.place}`) ?? [], town.place);
   $("town-map").setAttribute("aria-label", s.townsImage.replace("{}", town.name));
   setText($("town-legend"), computed ? s.townsLegend : s.townsLegendOfficial);
   setText($("poster-legend"), computed ? s.posterLegend : s.posterLegendOfficial);
@@ -213,12 +284,6 @@ function render(): void {
     if (number) (el as HTMLAnchorElement).href = `tel:${number}`;
     el.textContent = text!;
     return el;
-  });
-  // On the door only ambulance, firefighters and police.
-  rebuild("poster-numbers", numbers.filter((n) => ["131", "132", "133"].includes(n.number)).map(({ number }) => [number, s[`s${number}` as keyof typeof s] as string]), ([number, name]) => {
-    const li = document.createElement("li");
-    li.append(Object.assign(document.createElement("b"), { textContent: number }), name!);
-    return li;
   });
   setText($("poster-checked"), fill(s.sos, { date }));
   rebuild(
@@ -424,8 +489,30 @@ async function start(): Promise<void> {
 }
 
 const renderDam = setupDam(() => lang);
-townInput.addEventListener("change", renderTown);
+townInput.addEventListener("change", () => {
+  restored = false;
+  const value = townInput.value;
+  keepTown(value && `${regionInput.value}/${value.slice(value.indexOf(":") + 1)}`);
+  renderTown();
+});
+$("forget").addEventListener("click", () => {
+  keepTown(null);
+  restored = false;
+  townInput.value = "";
+  renderTown();
+  townInput.focus();
+});
+$("town-change").addEventListener("click", () => {
+  townInput.scrollIntoView({ block: "center" });
+  townInput.focus();
+  try {
+    townInput.showPicker();
+  } catch {
+    // The list is in view and focused.
+  }
+});
 regionInput.addEventListener("change", () => {
+  restored = false;
   keepMaps(regionInput.value);
   renderTown();
 });
@@ -459,6 +546,9 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaint);
 // With storage blocked the browser refuses the worker: the page works, only not offline.
 if (import.meta.env.PROD && "serviceWorker" in navigator) navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
 render();
+// The English written in the page for whoever the script does not reach (vite.config.ts).
+for (const e of document.querySelectorAll(".until-script")) e.remove();
+recallTown();
 start().catch((error) => {
   console.error(error);
   status = "failed";

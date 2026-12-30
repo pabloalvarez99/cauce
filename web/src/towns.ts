@@ -29,7 +29,7 @@ export const GROUPS = ["near", "close", "none"] as const;
 const RECORD = "https://catalogobiblioteca.sernageomin.cl/cgi-bin/koha/opac-detail.pl?biblionumber=";
 
 /** Rows as objects. Every column read here comes before the first one that can hold a comma. */
-function table<K extends string>(csv: string, wanted: K[]): Record<K, string>[] {
+export function table<K extends string>(csv: string, wanted: K[]): Record<K, string>[] {
   const [head = "", ...rows] = csv.trim().split(/\r?\n/);
   const names = head.split(",");
   const at = wanted.map((name) => {

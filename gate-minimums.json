@@ -8,10 +8,10 @@
   "wasm-build": 1,
   "licences": 1,
   "watercourses": 1,
-  "web": 33,
+  "web": 34,
   "web-browser/access": 10,
-  "web-browser/safety": 15,
+  "web-browser/safety": 18,
   "web-browser/phone": 1,
-  "scripts-tests": 36,
+  "scripts-tests": 39,
   "history": 1
 }

@@ -5,12 +5,32 @@ hay ningún cálculo nuestro. **Si tu calle, tu sector o tu quebrada no aparece
 aquí, no significa que estés a salvo.** En una emergencia manda lo que digan
 SENAPRED y la municipalidad.
 
+**Un Punto de Encuentro de tsunami no es para aluviones.**
+
 SENAPRED aconseja: «Si debes evacuar, hazlo hacia lugares que la autoridad haya
 definido como Puntos de Encuentro. Si no existen, aléjate del curso de ríos,
 esteros y quebradas.» ([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
-**Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál
-es, no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas.**
+**Si tienes que salir y no conoces un Punto de Encuentro para aluviones, o no
+puedes llegar a él, no esperes: aléjate ya de ríos, esteros y quebradas, y de
+las calles por donde baje agua o barro.**
+
+**No cruces ríos, esteros ni quebradas, ni calles con agua, barro o escombros,
+aunque ya no se muevan: ni a pie ni en auto, ni siquiera para llegar a un Punto
+de Encuentro. Si vas manejando, aléjate del lugar.**
+
+Si se acerca y ya no alcanzas a alejarte, sube ya a algo firme: no esperes a que
+te corte el paso. SENAPRED dice: «Si el aluvión se está acercando y no puedes
+evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas,
+techos, edificios u otra estructura.» **No te quedes en un puente ni en un
+badén.**
+
+Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
+que es seguro hacerlo.»
+
+Para quien conduce, SENAPRED dice: «Si estás conduciendo y llegas a un área
+afectada por el aluvión, evita cruzarla y aléjate del lugar.»
+([senapred.cl/aluviones](https://senapred.cl/aluviones/))
 
 **Puede bajar un aluvión aunque aquí no llueva.** No esperes a ver llover. Es
 nuestra lectura: sobre marzo de 2015, los flujos más destructivos de la cuenca
@@ -18,18 +38,17 @@ se generaron en la precordillera (Contreras y otros, 2015, pág. 785).
 
 ## Planos de evacuación
 
-SENAPRED listaba en su sitio un plano de remoción en masa (aluvión) de Diego de Almagro,
-según copias archivadas de julio a septiembre de 2026. Hoy su biblioteca pide
-solicitar copia: **pide el plano vigente.** No lo abrimos ni sabemos su fecha.
-
-No abrimos un plano de evacuación vigente de Diego de Almagro. **Pídelo en la
-Municipalidad de Diego de Almagro o a SENAPRED**, y pregunta de qué fecha es y
-para qué amenaza.
+SENAPRED tiene en su biblioteca un [plano de evacuación por aluvión (remoción en
+masa) de Diego de Almagro](https://bibliogrd.senapred.gob.cl/handle/1671/9224),
+edición de abril de 2019. Lo abrimos el 30 de diciembre de 2026. No sabemos si
+sigue vigente ni si cubre tu calle, y el mismo plano dice que es solo una imagen
+de referencia: **confírmalo en la Municipalidad de Diego de Almagro o con
+SENAPRED.** Ver también [EVACUATION.md](../../EVACUATION.md).
 
 En 2015, después del aluvión, se propusieron zonas de evacuación, campamento y
 acopio. No las copiamos: eran propuestas de entonces y pueden haber dejado de
-servir. Aparecen en la figura 3 del primer documento de la tabla; no la uses como
-plano. Ver también [EVACUATION.md](../../EVACUATION.md).
+servir. Aparecen en la figura 3 del primer documento de la tabla; no la uses
+como plano.
 
 ## Documentos que abrimos
 

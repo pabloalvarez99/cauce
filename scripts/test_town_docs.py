@@ -9,9 +9,37 @@ INDEX = FOLDER / "README.md"
 TOWNS = sorted(set(FOLDER.glob("*.md")) - {INDEX})
 SENAPRED_END = "aléjate del curso de ríos, esteros y quebradas.»"
 UNKNOWN_POINT = (
-    "Si tienes que salir y no sabes si tu sector tiene un Punto de Encuentro, o cuál es, "
-    "no esperes a averiguarlo: aléjate ya de ríos, esteros y quebradas."
+    "Si tienes que salir y no conoces un Punto de Encuentro para aluviones, o no puedes "
+    "llegar a él, no esperes: aléjate ya de ríos, esteros y quebradas, y de las calles "
+    "por donde baje agua o barro."
 )
+UNKNOWN_POINT_EN = (
+    "If you have to leave and do not know of a Meeting Point for mudflows, or cannot "
+    "get to it, do not wait: move away now from rivers, streams and ravines, and from "
+    "streets where water or mud is coming down."
+)
+
+NO_CROSS = (
+    "No cruces ríos, esteros ni quebradas, ni calles con agua, barro o escombros, "
+    "aunque ya no se muevan: ni a pie ni en auto, ni siquiera para llegar a un Punto de "
+    "Encuentro. Si vas manejando, aléjate del lugar."
+)
+NO_CROSS_EN = (
+    "Do not cross rivers, streams or ravines, or streets with water, mud or debris, "
+    "even if it has stopped moving: not on foot, not by car, not even to reach a "
+    "Meeting Point. If you are driving, move away from the place."
+)
+GO_BACK = "Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo."
+
+CANNOT_LEAVE = (
+    "Si el aluvión se está acercando y no puedes evacuar hacia un Punto de Encuentro, "
+    "evacua hacia zonas superiores de casas, techos, edificios u otra estructura."
+)
+
+NOT_TSUNAMI = "Un Punto de Encuentro de tsunami no es para aluviones."
+NOT_TSUNAMI_EN = "A tsunami Meeting Point is not for mudflows."
+NO_BRIDGE = "No te quedes en un puente ni en un badén."
+NO_BRIDGE_EN = "Do not stay on a bridge or at a ford."
 
 
 def flat(path):
@@ -62,6 +90,54 @@ class TownDocs(unittest.TestCase):
 
     def test_the_index_says_what_to_do_without_a_known_meeting_point(self):
         self.assertIn(UNKNOWN_POINT, flat(INDEX).partition(SENAPRED_END)[2])
+
+    def test_every_page_says_what_to_do_when_it_is_too_late_to_leave(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md", ROOT / "web" / "src" / "i18n.ts"]:
+            with self.subTest(page=page.name):
+                self.assertIn(CANNOT_LEAVE, flat(page))
+                # Nobody waits for the way to be cut before going up.
+                self.assertNotIn("Si ya no puedes salir", flat(page))
+                self.assertIn(GO_BACK, flat(page))
+
+    def test_the_meeting_points_are_not_those_for_a_tsunami(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md"]:
+            with self.subTest(page=page.name):
+                said = flat(page)
+                self.assertIn(NOT_TSUNAMI, said)
+                # Read before the order to go to one.
+                self.assertLess(said.index(NOT_TSUNAMI), said.index("Si debes evacuar, hazlo"))
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        for said in (NOT_TSUNAMI, NOT_TSUNAMI_EN):
+            self.assertIn(said, texts)
+
+    def test_nobody_is_left_waiting_on_a_bridge(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md"]:
+            with self.subTest(page=page.name):
+                self.assertIn(f"u otra estructura.» {NO_BRIDGE}", flat(page))
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        for said in (NO_BRIDGE, NO_BRIDGE_EN):
+            self.assertIn(said, texts)
+
+    def test_not_crossing_is_said_to_everybody(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md"]:
+            with self.subTest(page=page.name):
+                # A paragraph of its own, not the end of the one on unknown Meeting Points.
+                paragraphs = [" ".join(p.replace("**", "").split()) for p in page.read_text(encoding="utf-8").split("\n\n")]
+                self.assertTrue(any(p.strip("«»").endswith(NO_CROSS) and UNKNOWN_POINT not in p for p in paragraphs))
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        for said in (NO_CROSS, NO_CROSS_EN):
+            self.assertIn(said, texts)
+        self.assertIn(NO_CROSS_EN, flat(ROOT / "EVACUATION.md"))
+
+    def test_the_evacuation_page_gives_the_sentence_in_both_languages(self):
+        said = flat(ROOT / "EVACUATION.md")
+        self.assertIn(UNKNOWN_POINT, said)
+        self.assertIn(UNKNOWN_POINT_EN, said)
+
+    def test_the_web_page_says_the_same_sentence_as_the_documents(self):
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        self.assertIn(UNKNOWN_POINT, texts)
+        self.assertIn(UNKNOWN_POINT_EN, texts)
 
     def test_every_page_says_what_we_do_not_know(self):
         for page in [INDEX, *TOWNS]:

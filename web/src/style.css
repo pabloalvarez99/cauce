@@ -43,7 +43,7 @@ header {
   gap: 1rem;
   justify-content: space-between;
   align-items: center;
-  padding: max(.75rem, env(safe-area-inset-top)) 0 .75rem;
+  padding: max(.4rem, env(safe-area-inset-top)) 0 .4rem;
   border-bottom: 1px solid var(--ink);
   box-shadow: 0 3px 0 -2px var(--line);
 }
@@ -62,7 +62,8 @@ button {
 }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 3px solid var(--water-2); outline-offset: 2px; }
-.warning { margin: .75rem 0; font-size: .95rem; }
+.warning { margin: .15rem 0; font-size: .95rem; }
+.short { margin: .2rem 0; font-weight: 600; line-height: 1.2; }
 .failed { margin: .75rem 0; padding: .5rem .75rem; border: 2px solid var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .warning span { font-weight: 600; margin-right: .4rem; }
 h2, #title { font-weight: 600; font-size: 1.1rem; margin: 1.2rem 0 0; }
@@ -95,9 +96,10 @@ select { font: inherit; color: inherit; background: var(--paper); border: 1px so
 #ravine h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
 #ravine ul { margin: 0; padding-left: 1.1rem; }
 #ravine li { margin-bottom: .35rem; }
+#ravine li.ours { font-weight: 600; }
 #numbers a[href^="tel"] { font-weight: 700; }
 #numbers .source { font-size: .85rem; color: var(--soft); }
-#sos { display: flex; flex-wrap: wrap; gap: .1rem .9rem; font-size: .85rem; margin: .5rem 0; }
+#sos { display: flex; flex-wrap: wrap; gap: .1rem .9rem; font-size: .85rem; margin: .1rem 0; }
 .stay { font-weight: 600; overflow-wrap: anywhere; }
 .warning a { display: inline-block; margin-right: 1rem; }
 figure { margin: 0; }
@@ -140,6 +142,11 @@ input[type="checkbox"] { accent-color: var(--ink); }
 @page { margin: 8mm; }
 #poster { display: none; }
 
+.todo ul.calls, #ravine ul.calls { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.calls a { display: inline-block; padding: .5rem 0; }
+.todo h3 { margin: 1rem 0 0; }
+.todo h4 { margin: .8rem 0 .2rem; }
+.todo p { margin: .3rem 0; }
 @media print {
   :root { --paper: #fff; --ink: #000; --soft: #000; --line: #000; --rule: #000; }
   body { font-size: 11pt; line-height: 1.35; padding: 0; max-width: none; }
@@ -149,17 +156,31 @@ input[type="checkbox"] { accent-color: var(--ink); }
      tight so that a wider font still fits; no notice is shortened for it. */
   body.town #poster { display: flex; flex-direction: column; min-height: 99vh; }
   #poster > * { flex: none; }
-  #poster h1 { font-size: 30pt; line-height: 1.05; margin: 0; }
+  #poster h1 { font-size: 22pt; line-height: 1.05; margin: 0; }
   #poster h2 { font-size: 19pt; line-height: 1.05; margin: 1.5mm 0 0; border-top: 2pt solid #000; padding-top: 1mm; }
   #poster p { margin: .5mm 0; }
-  #poster .big-line { font-size: 18pt; line-height: 1.08; font-weight: 600; }
-  #poster figure:not([hidden]) { margin: 0; text-align: center; display: flex; flex-direction: column; flex: 1 1 0; min-height: 62mm; }
-  #poster canvas { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; border: 0; background: none; }
-  #poster figcaption { font-size: 12pt; }
+  #poster .big-line { font-size: 18pt; line-height: 1.03; letter-spacing: -.01em; font-weight: 500; }
+  /* What to do has the full width; where the water may come from shares what is left with the map. */
+  #poster .where { flex: 1 1 auto; display: flex; gap: 4mm; border-top: 2pt solid #000; margin-top: 1mm; padding-top: 1mm; }
+  #poster .where > div { flex: 1 1 0; }
+  #poster figure:not([hidden]) { margin: 0; text-align: center; display: flex; flex-direction: column; flex: 0 0 28%; min-width: 0; }
+  #poster canvas { flex: 1 1 0; min-height: 27mm; width: 100%; object-fit: contain; border: 0; background: none; }
+  /* What the lines are, only beside the map that has them. */
+  #poster figure[hidden] + div #poster-legend { display: none; }
   #poster ul { display: flex; justify-content: space-between; gap: 4mm; list-style: none; margin: 1mm 0 0; padding: 1mm 0 0; border-top: 2pt solid #000; }
-  #poster li { text-align: center; font-size: 14pt; flex: 1; }
-  #poster li b { display: block; font-size: 42pt; line-height: 1; }
-  #poster .from { font-size: 10pt; line-height: 1.1; }
-  #poster .limits { font-size: 13pt; line-height: 1.1; }
+  #poster li { text-align: center; font-size: 11pt; line-height: 1.1; flex: 1; }
+  #poster li b { font-size: 24pt; line-height: 1; }
+  #poster .from, #poster .note { font-size: 10pt; line-height: 1.1; margin: .3mm 0; color: #000; }
+  #poster .todo { border-top: 2pt solid #000; margin-top: 1mm; }
+  #poster .todo h3 { display: inline; font-size: 18pt; line-height: 1.05; margin: 0 2mm 0 0; }
+  #poster .todo h3 + p { display: inline; }
+  #poster .todo h4 { font-size: 11pt; line-height: 1.1; margin: 0; }
+  /* Follows on the same line: the sheet has no room to spare. */
+  #poster .run-in { font-size: 10pt; line-height: 1.1; }
+  #poster .run-in > * { display: inline; margin: 0 1.5mm 0 0; }
+  #poster .calls a { color: #000; text-decoration: none; padding: 0; }
+  #poster ul.calls { margin: 0; padding-top: 0; border-top: 0; }
+  #poster .limits { font-size: 12pt; line-height: 1.1; }
+  #poster .where .limits, #poster .where + div .limits { font-size: 11pt; }
   #poster .tiny { font-size: 6pt; line-height: 1.2; }
 }

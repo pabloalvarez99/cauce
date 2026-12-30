@@ -9,7 +9,8 @@ import { POSTER, SAFETY } from "./safety-texts.ts";
 import { TIMES } from "../times.ts";
 import { dots } from "../../src/town-map.ts";
 import { channelCheck } from "../../src/channel.ts";
-import { histories } from "../../src/history.ts";
+import { histories, when } from "../../src/history.ts";
+import { plans } from "../../src/plans.ts";
 import { serve } from "./serve.ts";
 
 let browser: Browser;
@@ -187,12 +188,98 @@ test("a town says first how many official watercourses the map misses", async (t
   await browser.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:CHAÑARAL"; s.dispatchEvent(new Event("change")); })()`);
   const said = "Encontramos 2 de 3 cauces oficiales. Se nos escaparon: 1. Tramos que dibujamos y no están en ese mapa: 1. Lo nuestro es calculado, no comprobado en terreno. Contamos a 500 m o menos de las manzanas. Nuestro cálculo no ve todos los cauces.";
-  // Right under the town's name and its plan, and not in small print. The sheet for the
-  // door draws the official watercourses themselves (its own test).
+  // After how near the watercourse is and what to do, and not in small print. The sheet
+  // for the door draws the official watercourses themselves (its own test).
   const where = `(() => { const e = document.getElementById("town-channel"); return [e.textContent, e.previousElementSibling.id, e.checkVisibility(), e.classList.contains("note")]; })()`;
-  assert.deepEqual(await browser.evaluate(where), [said, "town-plan", true, false]);
+  assert.deepEqual(await browser.evaluate(where), [said, "town-edge", true, false]);
+  // What to do and whom to call, then the distance.
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-nearest, #town-edge, #town-do, #town-channel, #print-first')].map((e) => e.id)"), ["town-do", "town-nearest", "town-edge", "town-channel", "print-first"]);
+  // The watercourse we missed is told before the distance to the one we found, on screen and on paper.
+  for (const id of ["town-nearest", "poster-nearest"]) {
+    assert.match(await browser.evaluate<string>(`document.getElementById("${id}").textContent`), /^Aquí nuestro cálculo no encontró 1 de 3 cauces oficiales\. El cauce más cercano/);
+  }
+  // Whoever asks what to do finds the way there before the accounts of past flows.
+  assert.equal(await browser.evaluate("document.querySelector('#ravine-title').nextElementSibling.querySelector('a').getAttribute('href')"), "#do");
+  // Written once: the same words on the sheet, the paper and the general advice.
+  assert.equal(await browser.evaluate("new Set([...document.querySelectorAll('.todo')].map((e) => e.textContent.replace(/\\s+/g, ' '))).size + ':' + document.querySelectorAll('.todo').length"), "1:3");
+  assert.deepEqual(await browser.evaluate("[...document.querySelectorAll('#town-do a[href^=\"tel:\"]')].filter((a) => a.checkVisibility()).map((a) => a.getAttribute('href'))"), ["tel:131", "tel:132", "tel:133"]);
   await browser.evaluate(`(() => { const s = document.getElementById("town"); s.value = "near:TIERRA AMARILLA"; s.dispatchEvent(new Event("change")); })()`);
   assert.match(await browser.evaluate<string>(where + "[0]"), /^Encontramos 1 de 2 .*no están en ese mapa: 4\./);
+});
+
+// SENAPRED's plan for the town, with its sector and edition, on the sheet and on the paper.
+test("each town names the evacuation plan it has, or says that none was found", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const read = (file: string) => readFileSync(new URL(`../../../data/towns/${file}`, import.meta.url), "utf8");
+  const known = plans(read("plans.csv"));
+  const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED." };
+  const ask = { es: "No sabemos si sigue vigente ni si cubre tu calle: confírmalo en tu municipalidad.", en: "It may be out of date or miss your street. Check with your town hall." };
+  const crossing = {
+    es: "Ojo: la ruta de ese plano cruza la quebrada {}. En una emergencia no la cruces, aunque se vea seca. Tampoco para llegar al Punto de Encuentro. Quédate de tu lado y aléjate del cauce.",
+    en: "Careful: the route on that plan crosses the {} ravine. In an emergency do not cross it, even if it looks dry. Not even to reach the meeting point. Stay on your side and move away from the channel.",
+  };
+  let named = 0;
+  for (const lang of ["es", "en"] as const) {
+    await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+    for (const region of ["antofagasta", "atacama", "coquimbo"]) {
+      const seen = await browser.evaluate<[string, string, string, string, string[]][]>(`(() => {
+        const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change"));
+        const s = document.getElementById("town"), text = (id) => document.getElementById(id).textContent;
+        return [...s.options].map((o) => o.value).filter(Boolean).map((v) => {
+          s.value = v; s.dispatchEvent(new Event("change"));
+          return [text("town-name"), text("town-plan"), text("poster-plan"), text("poster-plan-at"), [...document.querySelectorAll("#town-plans a")].map((a) => a.href)];
+        });
+      })()`);
+      for (const [name, sheet, paper, at, links] of seen) {
+        const [, place, comuna] = /^(.*) \((.*)\)$/.exec(name)!;
+        const found = [...known].filter(([key]) => key.startsWith(`${comuna}/`) && key.endsWith(`/${place}`)).flatMap(([, list]) => list);
+        assert.equal(sheet, paper, name);
+        assert.deepEqual(links, [...new Set(found.map((p) => p.url))], name);
+        if (!found.length) {
+          assert.deepEqual([sheet, at], [none[lang], ""], name);
+          continue;
+        }
+        named++;
+        assert.ok(sheet.includes(ask[lang]), name);
+        // A route over a ravine says so beside the link, before anything about the paper's date.
+        const over = found.find((p) => p.crosses);
+        const warned = over ? crossing[lang].replace("{}", over.crosses) : "";
+        assert.equal(sheet.includes(crossing[lang].split("{}")[0]!), !!over, name);
+        assert.ok(sheet.includes(warned) && sheet.indexOf(warned) < sheet.indexOf(ask[lang]), name);
+        // A route that a later debris flow ran along says so in the same place.
+        const hit = found.some((p) => p.hit);
+        const since = lang === "es" ? "Ojo: el 19 de julio de 2026 un aluvión mortal bajó por calles de esa ruta" : "Careful: on 19 July 2026 a deadly debris flow ran along streets of that route";
+        assert.equal(sheet.includes(lang === "es" ? "En una emergencia no uses ese tramo, aunque se vea seco. Sigue lo que digan los equipos de emergencia." : "In an emergency do not use that stretch, even if it looks dry. Follow what the emergency crews say."), hit, name);
+        if (hit) assert.ok(sheet.includes("Cruz de Caña") && sheet.includes(since) && sheet.indexOf(since) < sheet.indexOf(ask[lang]), sheet);
+        // A plan of one sector is not a plan of the town.
+        const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
+        assert.equal(sheet.includes(lang === "es" ? "cubre solo" : "covers only"), !whole, name);
+        for (const p of found) {
+          assert.ok(sheet.includes(`${p.sector}, ${when(p.edition, lang === "es" ? "es-CL" : "en-GB")[0]}`), name);
+          assert.ok(at.includes(p.record.replace("https://", "")), name);
+        }
+      }
+    }
+  }
+  assert.equal(named, 2 * known.size);
+  const pick = `(() => { const r = document.getElementById("region"); r.value = "atacama"; r.dispatchEvent(new Event("change"));
+    const s = document.getElementById("town"); s.value = "near:COPIAPÓ"; s.dispatchEvent(new Event("change")); return document.getElementById("town-plan").textContent; })()`;
+  assert.ok((await browser.evaluate<string>(pick)).includes("That plan covers only Paipote, not the rest of COPIAPÓ."));
+});
+
+test("a town whose name another comuna has is remembered too", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const picked = await browser.evaluate<string>(`(() => {
+    const r = document.getElementById("region"); r.value = "coquimbo"; r.dispatchEvent(new Event("change"));
+    const s = document.getElementById("town"); s.value = [...s.options].find((o) => o.value.includes("/")).value; s.dispatchEvent(new Event("change"));
+    return s.value; })()`);
+  await open(site.url, "phone");
+  assert.equal(await browser.evaluate("document.getElementById('town').value"), picked);
+  await browser.evaluate("document.getElementById('forget').click()");
 });
 
 test("the page answers its three questions in order, the technical part last", async (t) => {
@@ -212,6 +299,29 @@ test("the chosen language is remembered on this device", async (t) => {
   await browser.evaluate("document.getElementById('lang').click()");
   await open(site.url, "phone");
   assert.equal(await lang(), other);
+});
+
+test("the town picked is remembered on this device, until forgotten", async (t) => {
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  const shown = () => browser.evaluate<[boolean, boolean, string]>(
+    `[document.getElementById("sheet").checkVisibility(), document.getElementById("town-kept").checkVisibility(), document.getElementById("town").value]`);
+  assert.deepEqual(await shown(), [false, false, ""]);
+  await browser.evaluate(`(() => { const r = document.getElementById("region"); r.value = "coquimbo"; r.dispatchEvent(new Event("change")); const s = document.getElementById("town"); s.selectedIndex = 1; s.dispatchEvent(new Event("change")); })()`);
+  const picked = await shown();
+  await open(site.url, "phone");
+  assert.deepEqual(await shown(), picked);
+  // Opened another day: the sheet says which town it is and offers another.
+  assert.match(await browser.evaluate<string>("document.getElementById('town-restored').checkVisibility() ? document.getElementById('town-restored-text').textContent : ''"), /que elegiste antes|which you picked before/);
+  await browser.evaluate("document.getElementById('town-change').click()");
+  assert.equal(await browser.evaluate("document.activeElement.id"), "town");
+  assert.equal(await browser.evaluate("document.getElementById('region').value"), "coquimbo");
+  await browser.evaluate("document.getElementById('forget').click()");
+  assert.deepEqual(await shown(), [false, false, ""]);
+  assert.equal(await browser.evaluate("localStorage.getItem('cauce-town')"), null);
+  await open(site.url, "phone");
+  assert.deepEqual(await shown(), [false, false, ""]);
 });
 
 test("with the browser's storage blocked the page works the same", async (t) => {

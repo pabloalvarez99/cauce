@@ -176,15 +176,31 @@ test("without the script the page still says whom to call and what to do", async
     await browser.close();
     site.close();
   });
+  // Scripts allowed but the page's own never arriving: there <noscript> shows nothing.
+  await browser.send("Network.enable", {});
+  await browser.send("Network.setBlockedURLs", { urls: ["*.js"] });
+  await browser.send("Page.navigate", { url: site.url });
+  await sleep(2000);
+  const waiting = await browser.evaluate<string>("document.body.innerText");
+  assert.equal(await browser.evaluate("document.getElementById('title').textContent"), "", "the script did arrive");
+  for (const key of ["unsure", "noCross", "do2", "do3", "do6", "doStuck"] as const) {
+    for (const lang of ["es", "en"] as const) assert.ok(waiting.includes(strings[lang][key]), `${lang}.${key}, script on its way`);
+  }
+  await browser.send("Network.setBlockedURLs", { urls: [] });
   await browser.send("Emulation.setScriptExecutionDisabled", { value: true });
   await browser.send("Page.navigate", { url: site.url });
   await sleep(2000);
   // innerText holds only what is shown. Evaluating from outside still works.
   const shown = await browser.evaluate<string>("document.body.innerText");
   const s = strings.es;
-  for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6]) {
+  const e = strings.en;
+  const flood = ["floodShort", "floodAny", "floodNight", "floodRead", "floodAgain", "unsure", "noCross", "do2", "do3", "do6", "doStuck"] as const;
+  for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6, s.toRavine, ...flood.flatMap((k) => [s[k], e[k]])]) {
     assert.ok(shown.includes(text), text);
   }
+  // What to do is in the file as built, three times in Spanish and once in English, with nothing left empty.
+  assert.deepEqual(await browser.evaluate(`[document.querySelectorAll(".todo").length,
+    [...document.querySelectorAll(".todo *:not(noscript), #numbers, #numbers *")].filter((e) => !e.textContent.trim()).map((e) => e.outerHTML)]`), [4, []]);
   const calls = await browser.evaluate<string[]>(`[...document.querySelectorAll("#sos a")].filter((a) => a.offsetHeight).map((a) => a.getAttribute("href"))`);
   for (const number of ["131", "132", "133"]) assert.ok(calls.includes(`tel:${number}`), number);
 });
