@@ -292,6 +292,7 @@ export const SAFETY: Safety[] = [
   { what: "header number 134", es: "134 PDI", en: "134 investigations police (PDI)", above: "#towns", href: both("tel:134") },
   { what: "header number 137", es: "137 rescate marítimo", en: "137 sea rescue", above: "#towns", href: both("tel:137") },
   { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29", above: "#towns" },
+  { what: "what to do if a number fails", es: "si uno no contesta o pudo cambiar, llama al 132 o al 133", en: "if one does not answer or may have changed, call 132 or 133", above: "#towns" },
   { what: "order is not danger", es: "No va de más a menos peligro.", en: "It does not go from more to less danger.", above: "#town" },
   { what: "the comparison was not checked on the ground", es: "Nadie lo revisó en terreno.", en: "Nobody checked it on the ground.", above: "#town" },
   { what: "computed, not checked on the ground (near)", es: "Lo nuestro es calculado, no comprobado en terreno.", en: "Ours is computed, not checked on the ground.", above: "#town-docs", town: "near" },
@@ -338,6 +339,7 @@ export const POSTER: { what: string; es: string; en: string; official?: { es: st
   { what: "firefighters", es: "132Bomberos", en: "132fire brigade" },
   { what: "police", es: "133Carabineros", en: "133police (Carabineros)" },
   { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29" },
+  { what: "what to do if a number fails (door)", es: "si uno no contesta o pudo cambiar, llama al 132 o al 133", en: "if one does not answer or may have changed, call 132 or 133" },
   { what: "not a warning, not checked, not safe", es: "No es un aviso ni una zona de peligro. Nadie lo revisó en terreno. Pueden faltar cauces. Que no salga una línea no significa estar a salvo.", en: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. No line does not mean you are safe." },
   { what: "who to follow", es: "En una emergencia sigue a SENAPRED", en: "In an emergency follow SENAPRED" },
 ];
