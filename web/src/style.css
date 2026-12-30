@@ -163,7 +163,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
   #poster p { margin: .5mm 0; }
   #poster .big-line { font-size: 18pt; line-height: 1.03; letter-spacing: -.01em; font-weight: 500; }
   /* What to do has the full width; where the water may come from shares what is left with the map. */
-  #poster .where { flex: 1 1 auto; display: flex; gap: 4mm; border-top: 2pt solid #000; margin-top: 1mm; padding-top: 1mm; }
+  #poster .where { flex: 1 1 auto; display: flex; gap: 4mm; border-top: 2pt solid #000; margin-top: .5mm; padding-top: .5mm; }
   #poster .where > div { flex: 1 1 0; }
   #poster figure:not([hidden]) { margin: 0; text-align: center; display: flex; flex-direction: column; flex: 0 0 28%; min-width: 0; }
   #poster canvas { flex: 1 1 0; min-height: 27mm; width: 100%; object-fit: contain; border: 0; background: none; }
@@ -173,12 +173,12 @@ input[type="checkbox"] { accent-color: var(--ink); }
   #poster li { text-align: center; font-size: 11pt; line-height: 1.1; flex: 1; }
   #poster li b { font-size: 24pt; line-height: 1; }
   #poster .from, #poster .note { font-size: 10pt; line-height: 1.1; margin: .3mm 0; color: #000; }
-  #poster .todo { border-top: 2pt solid #000; margin-top: 1mm; }
+  #poster .todo { border-top: 2pt solid #000; margin-top: .5mm; }
   #poster .todo h3 { display: inline; font-size: 18pt; line-height: 1.05; margin: 0 2mm 0 0; }
   #poster .todo h3 + p { display: inline; }
   #poster .todo h4 { font-size: 11pt; line-height: 1.1; margin: 0; }
-  /* With these two the sheet of a town no longer fits one side; on screen they are there. */
-  #poster .todo [data-t="notAgain"], #poster .todo [data-t="do5"] { display: none; }
+  /* With this one too the sheet of a town no longer fits one side; on screen it is there. */
+  #poster .todo [data-t="do5"] { display: none; }
   /* Follows on the same line: the sheet has no room to spare. */
   #poster .run-in { font-size: 10pt; line-height: 1.1; }
   #poster .run-in > * { display: inline; margin: 0 1.5mm 0 0; }

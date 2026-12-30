@@ -286,7 +286,7 @@ function render(): void {
     el.textContent = text!;
     return el;
   });
-  setText($("poster-checked"), fill(s.sos, { date }));
+  setText($("poster-checked"), fill(s.posterChecked, { date }));
   rebuild(
     "numbers",
     numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),
