@@ -93,7 +93,7 @@ def checked(prefix):
 
 def links(documents):
     if not documents:
-        return "No hallamos plano ni informe"
+        return "No hallamos plano ni informe. Eso no significa que estés a salvo."
     return "<br>".join(
         f"[{'Plano' if d['kind'] == 'map' else 'Informe'} {d['year']} ({d['catalog_record']})]"
         f"({RECORD}{d['catalog_record']})"

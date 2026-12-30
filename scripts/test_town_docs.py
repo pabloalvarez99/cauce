@@ -65,6 +65,13 @@ class TownDocs(unittest.TestCase):
         self.assertEqual({town.resolve() for town in TOWNS}, listed)
         self.assertIn(INDEX.resolve(), [found for _, found in internal_links(ROOT / "README.md")])
 
+    def test_a_place_without_a_plan_or_report_is_not_told_it_is_safe(self):
+        cells = []
+        for page in ROOT.glob("QUEBRADAS*.md"):
+            cells += [c.strip() for c in page.read_text(encoding="utf-8").split("|") if "No hallamos plano ni informe" in c]
+        self.assertTrue(cells)
+        self.assertEqual({"No hallamos plano ni informe. Eso no significa que estés a salvo."}, set(cells))
+
     def test_every_internal_link_leads_to_a_file_of_the_repository(self):
         for page in [INDEX, *TOWNS]:
             for target, found in internal_links(page):
