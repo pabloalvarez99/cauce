@@ -251,7 +251,7 @@ test("each town names the evacuation plan it has, or says that none was found", 
         // A route that a later debris flow ran along says so in the same place.
         const hit = found.some((p) => p.hit);
         const since = lang === "es" ? "Ojo: el 19 de julio de 2026 un aluvión mortal bajó por calles de esa ruta" : "Careful: on 19 July 2026 a deadly debris flow ran along streets of that route";
-        assert.equal(sheet.includes(lang === "es" ? "no sigas esas flechas" : "do not follow those arrows"), hit, name);
+        assert.equal(sheet.includes(lang === "es" ? "En una emergencia no uses ese tramo, aunque se vea seco. Sigue lo que digan los equipos de emergencia." : "In an emergency do not use that stretch, even if it looks dry. Follow what the emergency crews say."), hit, name);
         if (hit) assert.ok(sheet.includes("Cruz de Caña") && sheet.includes(since) && sheet.indexOf(since) < sheet.indexOf(ask[lang]), sheet);
         // A plan of one sector is not a plan of the town.
         const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
