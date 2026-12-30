@@ -1,6 +1,7 @@
 // A cheap phone on a bad signal: CPU six times slower and a slow 3G link.
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { appendFileSync, cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { launch, sleep } from "../../scripts/chromium.ts";
@@ -76,4 +77,33 @@ test("whom to call and what to do are laid out within 3 s, with the script, with
       assert.ok(shown.numbers < 3 && shown.todo < 3, `script ${script}, ${when}: ${shown.numbers} s, ${shown.todo} s`);
     }
   }
+});
+
+// Static hosts let the browser keep a file for some minutes (GitHub Pages: ten).
+test("a new version is saved from the server, not from what the browser still holds", async (t) => {
+  const root = mkdtempSync(join(tmpdir(), "cauce-update-"));
+  cpSync(join(import.meta.dirname, "../../dist"), root, { recursive: true });
+  const site = await serve(root);
+  const browser = await launch();
+  t.after(async () => {
+    await browser.close();
+    site.close();
+    rmSync(root, { recursive: true, force: true });
+  });
+  const until = async (expression: string) => {
+    for (let i = 0; !(await browser.evaluate<boolean>(expression).catch(() => false)); i++) {
+      assert.ok(i < 300, `never: ${expression}`);
+      await sleep(100);
+    }
+  };
+  await browser.send("Page.navigate", { url: site.url });
+  await until("!!navigator.serviceWorker.controller");
+
+  appendFileSync(join(root, "index.html"), "<!-- next version -->");
+  const sw = join(root, "sw.js");
+  writeFileSync(sw, readFileSync(sw, "utf8").replace(/cauce-[0-9a-f]{12}/, "cauce-next"));
+  await browser.evaluate("navigator.serviceWorker.getRegistration().then((r) => r.update())");
+  await until("caches.keys().then((keys) => keys.join() === 'cauce-next')");
+  const saved = await browser.evaluate<string>("caches.match('./').then((r) => r.text())");
+  assert.ok(saved.includes("next version"), "the page saved is the one of the version before");
 });
