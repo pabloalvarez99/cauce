@@ -198,7 +198,7 @@ test("without the script the page still says whom to call and what to do", async
   const s = strings.es;
   const e = strings.en;
   const flood = ["floodShort", "floodAny", "floodNight", "floodRead", "floodAgain", "unsure", "noCross", "do2", "do3", "do6", "doStuck"] as const;
-  for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6, s.toRavine, ...flood.flatMap((k) => [s[k], e[k]])]) {
+  for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6, s.toRavine, e.signsTitle, e.sign1, e.sign2, e.sign3, e.sign4, e.sign5, ...flood.flatMap((k) => [s[k], e[k]])]) {
     assert.ok(shown.includes(text), text);
   }
   // What to do is in the file as built, three times in Spanish and once in English, with nothing left empty.
@@ -265,7 +265,12 @@ test("one tap leads to what to do, past no warning, at 320 px and twice the text
   await browser.send("Page.navigate", { url: "about:blank" });
   await browser.send("Page.navigate", { url: site.url });
   await sleep(1000);
-  assert.equal(await browser.evaluate("document.querySelector('#do-en > .todo ~ p a[href=\"#ravine\"]')?.textContent"), strings.en.toSigns);
+  await browser.evaluate("document.querySelector('#do-en > .todo ~ p a').click()");
+  const signs = await browser.evaluate<[string, number, string]>(`[document.querySelector('#do-en > .todo ~ p a').textContent,
+    document.getElementById("signs-en").getBoundingClientRect().top, document.getElementById("signs-en").innerText]`);
+  assert.equal(signs[0], strings.en.toSigns);
+  assert.ok(signs[1] > -1 && signs[1] < 100, `the signs in English start at ${signs[1]} px`);
+  for (const key of ["signsTitle", "sign1", "sign2", "sign3", "sign4", "sign5", "floodNight"] as const) assert.ok(signs[2].includes(strings.en[key]), key);
 });
 
 /** Processes whose command line names a file under `folder`. */
@@ -346,13 +351,13 @@ test("the script arriving does not take away what is being read, in English or i
   };
   // Where each shown copy of a sentence is, from the top of the screen.
   const tops = (text: string) =>
-    browser.evaluate<number[]>(`[...document.querySelectorAll("body p, body q, body span, body h3")]
+    browser.evaluate<number[]>(`[...document.querySelectorAll("body p, body q, body span, body h3, body li")]
       .filter((e) => e.checkVisibility() && e.textContent.includes(${JSON.stringify(text)}))
       .map((e) => Math.round(e.getBoundingClientRect().top))`);
   // Puts the start of a sentence a little below the top of the screen, with the wheel: to the
   // browser only that says a person is reading, and it stops going back to the link's target.
   const scrollTo = async (within: string, text: string) => {
-    const deltaY = await browser.evaluate<number>(`[...document.querySelectorAll('${within} p, ${within} q')].concat(...document.querySelectorAll('${within}'))
+    const deltaY = await browser.evaluate<number>(`[...document.querySelectorAll('${within} p, ${within} q, ${within} li')].concat(...document.querySelectorAll('${within}'))
       .find((e) => e.textContent.includes(${JSON.stringify(text)})).getBoundingClientRect().top - 40`);
     await browser.send("Input.dispatchMouseEvent", { type: "mouseWheel", x: 160, y: 320, deltaX: 0, deltaY });
     await sleep(500);
@@ -365,6 +370,11 @@ test("the script arriving does not take away what is being read, in English or i
       { who: "Spanish phone, followed the link", lang: "es", text: en.doDown, go: () => browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`) },
       { who: "English phone, on the English paragraph", lang: "en", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
       { who: "Spanish phone, on the English paragraph", lang: "es", text: en.floodAny, go: () => scrollTo("#ravine p.until-script", en.floodAny) },
+      { who: "Spanish phone, from the English guide to its signs", lang: "es", text: en.sign5, go: async () => {
+        await browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`);
+        await browser.evaluate(`document.querySelector('#do-en a[href="#signs-en"]').click()`);
+      } },
+      { who: "English phone, on the English signs", lang: "en", text: en.sign1, go: () => scrollTo("#signs-en", en.sign1) },
       { who: "Spanish phone, on the Spanish guide", lang: "es", text: es.noCross, go: () => scrollTo("#do", es.noCross) },
       { who: "Spanish phone, one tap from the first screen", lang: "es", text: es.doDown, go: () => browser.evaluate(`document.querySelector('.warning a[href="#do"]').click()`) },
     ];

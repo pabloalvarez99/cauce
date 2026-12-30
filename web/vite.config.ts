@@ -16,6 +16,9 @@ function written(): Plugin {
   const date = numbers[0]!.consulted.split("-").reverse().join("-");
   const call = (number: string, text: string) => `<a href="tel:${number}">${escape(text)}</a>`;
   const todo = () => readFileSync(join(import.meta.dirname, "src/todo.html"), "utf8").trimEnd();
+  const en = strings.en as Record<string, string>;
+  const signsEn = () =>
+    `<div id="signs-en" class="until-script" lang="en" tabindex="-1" data-again="signs"><h3>${escape(en.signsTitle!)}</h3><ul>${[1, 2, 3, 4, 5].map((n) => `<li>${escape(en[`sign${n}`]!)}</li>`).join("")}</ul><p class="reading">${escape(en.floodNight!)}</p></div>`;
   return {
     name: "written",
     transformIndexHtml: (html) =>
@@ -24,7 +27,8 @@ function written(): Plugin {
         .replaceAll("<!--todo-->", todo)
         // The same in English, for before the script takes over (src/main.ts, takeOver): on a
         // bad signal the module may not arrive, and then <noscript> shows nothing either.
-        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape((strings.en as Record<string, string>)[key]!)}</`)}<p><a href="#ravine">${escape(strings.en.toSigns)}</a></p></div>`)
+        .replace("<!--signs-en-->", signsEn)
+        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape(en[key]!)}</`)}<p><a href="#signs-en">${escape(en.toSigns!)}</a></p></div>`)
         .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {
           if (!(key in s)) throw new Error(`index.html: no string "${key}"`);
           return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;
