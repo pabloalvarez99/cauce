@@ -177,6 +177,8 @@ input[type="checkbox"] { accent-color: var(--ink); }
   #poster .todo h3 { display: inline; font-size: 18pt; line-height: 1.05; margin: 0 2mm 0 0; }
   #poster .todo h3 + p { display: inline; }
   #poster .todo h4 { font-size: 11pt; line-height: 1.1; margin: 0; }
+  /* With these two the sheet of a town no longer fits one side; on screen they are there. */
+  #poster .todo [data-t="notAgain"], #poster .todo [data-t="do5"] { display: none; }
   /* Follows on the same line: the sheet has no room to spare. */
   #poster .run-in { font-size: 10pt; line-height: 1.1; }
   #poster .run-in > * { display: inline; margin: 0 1.5mm 0 0; }
