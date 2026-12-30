@@ -198,9 +198,9 @@ test("without the script the page still says whom to call and what to do", async
   for (const text of [s.past, s.official, s.stayWeather, s.sign1, s.do1, s.do2, s.do3, s.do4, s.do5, s.do6, s.toRavine, ...flood.flatMap((k) => [s[k], e[k]])]) {
     assert.ok(shown.includes(text), text);
   }
-  // What to do is in the file as built, three times over, with nothing left empty.
+  // What to do is in the file as built, three times in Spanish and once in English, with nothing left empty.
   assert.deepEqual(await browser.evaluate(`[document.querySelectorAll(".todo").length,
-    [...document.querySelectorAll(".todo *:not(noscript), #numbers, #numbers *")].filter((e) => !e.textContent.trim()).map((e) => e.outerHTML)]`), [3, []]);
+    [...document.querySelectorAll(".todo *:not(noscript), #numbers, #numbers *")].filter((e) => !e.textContent.trim()).map((e) => e.outerHTML)]`), [4, []]);
   const calls = await browser.evaluate<string[]>(`[...document.querySelectorAll("#sos a")].filter((a) => a.offsetHeight).map((a) => a.getAttribute("href"))`);
   for (const number of ["131", "132", "133"]) assert.ok(calls.includes(`tel:${number}`), number);
 });
