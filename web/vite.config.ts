@@ -19,6 +19,8 @@ function written(): Plugin {
   const en = strings.en as Record<string, string>;
   const signsEn = () =>
     `<div id="signs-en" class="until-script" lang="en" tabindex="-1" data-again="signs"><h3>${escape(en.signsTitle!)}</h3><ul>${[1, 2, 3, 4, 5].map((n) => `<li>${escape(en[`sign${n}`]!)}</li>`).join("")}</ul><p class="reading">${escape(en.floodNight!)}</p></div>`;
+  // Until the script fills that part: empty must not read as nothing there.
+  const notLoaded = `<p class="reading not-loaded"><span>${escape(s.notLoaded!)}</span> <span lang="en">${escape(en.notLoaded!)}</span></p>`;
   return {
     name: "written",
     transformIndexHtml: (html) =>
@@ -27,6 +29,7 @@ function written(): Plugin {
         .replaceAll("<!--todo-->", todo)
         // The same in English, for before the script takes over (src/main.ts, takeOver): on a
         // bad signal the module may not arrive, and then <noscript> shows nothing either.
+        .replaceAll("<!--not-loaded-->", () => notLoaded)
         .replace("<!--signs-en-->", signsEn)
         .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape(en[key]!)}</`)}<p><a href="#signs-en">${escape(en.toSigns!)}</a></p></div>`)
         .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {

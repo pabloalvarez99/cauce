@@ -479,6 +479,7 @@ test("every place and every result that says there is nothing says that it is no
     "map not loaded": SAFE,
     "map cut": SAFE,
     "place not listed": SAFE,
+    "every map on screen": { es: "Que no salga una línea no significa estar a salvo.", en: "No line does not mean you are safe." },
     "every sheet on paper": { es: "Que no salga una línea no significa estar a salvo.", en: "No line does not mean you are safe." },
   };
   const site = await serve(DIST);
@@ -513,6 +514,7 @@ test("every place and every result that says there is nothing says that it is no
           }
           add("map not loaded", at, "town-unsaved");
           add("map cut", at, "town-cropped");
+          add("every map on screen", at, "town-figure");
           out.push(["every sheet on paper", at, $("poster").textContent]);
         }
       }
@@ -521,6 +523,8 @@ test("every place and every result that says there is nothing says that it is no
     assert.deepEqual(said.filter(([kind, , text]) => !text.includes(CASES[kind]![lang])), [], lang);
     // Each case was met, so none of them passed by not happening.
     assert.deepEqual([...new Set(said.map(([kind]) => kind))].sort(), Object.keys(CASES).sort(), lang);
+    // What says that a part has not loaded is gone once it has.
+    assert.equal(await browser.evaluate("document.querySelectorAll('.not-loaded').length"), 0, lang);
   }
   // The event, with no water computed, unfinished and finished: what is dry on it is not safe.
   const event = {

@@ -18,6 +18,14 @@ export interface Safety {
 const both = (url: string) => ({ es: url, en: url });
 
 export const SAFETY: Safety[] = [
+  // A block away from every line must not read as out of reach.
+  ...(["near", "close"] as const).map((town) => ({
+    what: `no line is not safety, beside the map of a ${town} town`,
+    es: "Que no salga una línea no significa estar a salvo.",
+    en: "No line does not mean you are safe.",
+    above: "#town-map",
+    town,
+  })),
   {
     what: "what it does not do",
     es: "Solo eventos pasados. Esto no es un aviso de peligro.",

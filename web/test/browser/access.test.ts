@@ -189,12 +189,22 @@ test("without the script the page still says whom to call and what to do", async
   for (const key of ["unsure", "noCross", "do2", "do3", "do6", "doStuck"] as const) {
     for (const lang of ["es", "en"] as const) assert.ok(waiting.includes(strings[lang][key]), `${lang}.${key}, script on its way`);
   }
+  // An empty list of towns, or nothing under «what happened before», is not being safe.
+  const unloaded = () =>
+    browser.evaluate<string[]>(`[document.getElementById("towns"), document.getElementById("before").nextElementSibling].map((e) => e.innerText)`);
+  const notLoaded = [
+    "Esta parte todavía no se carga. Eso no significa que estés a salvo.",
+    "This part has not loaded yet. That does not mean you are safe.",
+  ];
+  const lacking = (parts: string[]) => parts.flatMap((part, i) => notLoaded.filter((text) => !part.includes(text)).map((text) => `${i}: ${text}`));
+  assert.deepEqual(lacking(await unloaded()), [], "script on its way");
   await browser.send("Network.setBlockedURLs", { urls: [] });
   await browser.send("Emulation.setScriptExecutionDisabled", { value: true });
   await browser.send("Page.navigate", { url: site.url });
   await sleep(2000);
   // innerText holds only what is shown. Evaluating from outside still works.
   const shown = await browser.evaluate<string>("document.body.innerText");
+  assert.deepEqual(lacking(await unloaded()), [], "without scripts");
   const s = strings.es;
   const e = strings.en;
   const flood = ["floodShort", "floodAny", "floodNight", "floodRead", "floodAgain", "unsure", "noCross", "do2", "do3", "do6", "doStuck"] as const;
