@@ -214,7 +214,7 @@ test("each town names the evacuation plan it has, or says that none was found", 
   await open(site.url, "phone");
   const read = (file: string) => readFileSync(new URL(`../../../data/towns/${file}`, import.meta.url), "utf8");
   const known = plans(read("plans.csv"));
-  const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED." };
+  const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED. Eso no significa que estés a salvo.", en: "We found no official plan to download; ask your town hall or SENAPRED. That does not mean you are safe." };
   const ask = { es: "No sabemos si sigue vigente ni si cubre tu calle: confírmalo en tu municipalidad.", en: "It may be out of date or miss your street. Check with your town hall." };
   const crossing = {
     es: "Ojo: la ruta de ese plano cruza la quebrada {}. En una emergencia no la cruces, aunque se vea seca. Tampoco para llegar al Punto de Encuentro. Quédate de tu lado y aléjate del cauce.",
@@ -458,6 +458,89 @@ test("no town is told there is no watercourse where the official map has one wit
     assert.doesNotMatch(sheet, /lejos|further|far from/i, name);
     assert.match(nearest, /(menos de 100|unos \d+00) metros|(under 100|about \d+00) metres/, name);
     assert.doesNotMatch(sheet, /No encontramos uno|no encontró|No hallamos un cauce|We found none|found no watercourse/, name);
+  }
+});
+
+// The computation left ground dry in Chañaral where there was damage. Wherever the page
+// says that it has nothing for a place, it also says that this is not being safe.
+test("every place and every result that says there is nothing says that it is not safe there", async (t) => {
+  const SAFE = { es: "Eso no significa que estés a salvo.", en: "That does not mean you are safe." };
+  const CASES: Record<string, { es: string; en: string }> = {
+    "no watercourse near: heading": { es: "no significa que estés a salvo", en: "does not mean you are safe" },
+    "no watercourse near: distance": SAFE,
+    "no watercourse near: paper": SAFE,
+    "none on the official map": { es: "Eso no significa que no haya.", en: "That does not mean there is none." },
+    "no record": { es: "Eso no significa que nunca haya pasado.", en: "That does not mean it never happened." },
+    "no record names the place": { es: "Eso no significa que nunca haya pasado.", en: "That does not mean it never happened." },
+    "no plan": SAFE,
+    "plan of one sector": SAFE,
+    "no map or report": SAFE,
+    "not searched for maps": { es: "Puede que existan.", en: "Some may exist." },
+    "map not loaded": SAFE,
+    "map cut": SAFE,
+    "place not listed": SAFE,
+    "every sheet on paper": { es: "Que no salga una línea no significa estar a salvo.", en: "No line does not mean you are safe." },
+  };
+  const site = await serve(DIST);
+  t.after(() => site.close());
+  await open(site.url, "phone");
+  for (const lang of ["es", "en"] as const) {
+    await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+    const said = await browser.evaluate<[string, string, string][]>(`(() => {
+      const out = [];
+      const $ = (id) => document.getElementById(id);
+      const add = (kind, where, id) => out.push([kind, where, $(id).textContent]);
+      const set = (select, value) => { select.value = value; select.dispatchEvent(new Event("change")); };
+      for (const region of ["antofagasta", "atacama", "coquimbo"]) {
+        set($("region"), region);
+        add("place not listed", region, "towns-absent");
+        for (const o of [...$("town").options].filter((o) => o.value)) {
+          set($("town"), o.value);
+          const at = o.text;
+          if (o.value.startsWith("none:")) {
+            add("no watercourse near: heading", at, "town-how");
+            add("no watercourse near: distance", at, "town-nearest");
+            add("no watercourse near: paper", at, "poster-nearest");
+          }
+          if (/no dibuja cauces|draws no watercourse/.test($("town-channel").textContent)) add("none on the official map", at, "town-channel");
+          if (!$("history-none").hidden) add($("town-history").children.length ? "no record names the place" : "no record", at, "history-none");
+          const plans = $("town-plans").children.length;
+          if (!plans) for (const id of ["town-plan", "poster-plan"]) add("no plan", at, id);
+          else if (/cubre solo|covers only/.test($("town-plan").textContent)) for (const id of ["town-plan", "poster-plan"]) add("plan of one sector", at, id);
+          for (const li of $("town-docs").children) {
+            if (li.querySelector("a")) continue;
+            out.push([/Aún no buscamos|have not searched/.test(li.textContent) ? "not searched for maps" : "no map or report", at, li.textContent]);
+          }
+          add("map not loaded", at, "town-unsaved");
+          add("map cut", at, "town-cropped");
+          out.push(["every sheet on paper", at, $("poster").textContent]);
+        }
+      }
+      return out;
+    })()`);
+    assert.deepEqual(said.filter(([kind, , text]) => !text.includes(CASES[kind]![lang])), [], lang);
+    // Each case was met, so none of them passed by not happening.
+    assert.deepEqual([...new Set(said.map(([kind]) => kind))].sort(), Object.keys(CASES).sort(), lang);
+  }
+  // The event, with no water computed, unfinished and finished: what is dry on it is not safe.
+  const event = {
+    es: ["no significa que sea seguro", "Si el cálculo no llega a un lugar, el agua pudo llegar igual."],
+    en: ["is not thereby safe", "If the computation misses a place, water may still have reached it."],
+  };
+  for (const frames of [null, 100, undefined]) {
+    const page = frames === null ? undefined : await withWater(frames);
+    const other = await serve(page?.root ?? DIST);
+    try {
+      await open(other.url, "phone");
+      for (const lang of ["es", "en"] as const) {
+        await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
+        const shown = await browser.evaluate<string>(`document.getElementById("event").innerText`);
+        for (const text of event[lang]) assert.ok(shown.includes(text), `${lang}, ${frames} frames: ${text}`);
+      }
+    } finally {
+      other.close();
+      page?.remove();
+    }
   }
 });
 
