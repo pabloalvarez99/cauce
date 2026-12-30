@@ -36,6 +36,11 @@ CANNOT_LEAVE = (
     "evacua hacia zonas superiores de casas, techos, edificios u otra estructura."
 )
 
+NOT_TSUNAMI = "Un Punto de Encuentro de tsunami no es para aluviones."
+NOT_TSUNAMI_EN = "A tsunami Meeting Point is not for mudflows."
+NO_BRIDGE = "No te quedes en un puente ni en un badén."
+NO_BRIDGE_EN = "Do not stay on a bridge or at a ford."
+
 
 def flat(path):
     """The text on one line, without bold marks, so that wrapping changes nothing."""
@@ -93,6 +98,25 @@ class TownDocs(unittest.TestCase):
                 # Nobody waits for the way to be cut before going up.
                 self.assertNotIn("Si ya no puedes salir", flat(page))
                 self.assertIn(GO_BACK, flat(page))
+
+    def test_the_meeting_points_are_not_those_for_a_tsunami(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md"]:
+            with self.subTest(page=page.name):
+                said = flat(page)
+                self.assertIn(NOT_TSUNAMI, said)
+                # Read before the order to go to one.
+                self.assertLess(said.index(NOT_TSUNAMI), said.index("Si debes evacuar, hazlo"))
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        for said in (NOT_TSUNAMI, NOT_TSUNAMI_EN):
+            self.assertIn(said, texts)
+
+    def test_nobody_is_left_waiting_on_a_bridge(self):
+        for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md"]:
+            with self.subTest(page=page.name):
+                self.assertIn(f"u otra estructura.» {NO_BRIDGE}", flat(page))
+        texts = (ROOT / "web" / "src" / "i18n.ts").read_text(encoding="utf-8")
+        for said in (NO_BRIDGE, NO_BRIDGE_EN):
+            self.assertIn(said, texts)
 
     def test_not_crossing_is_said_to_everybody(self):
         for page in [INDEX, *TOWNS, ROOT / "EVACUATION.md"]:

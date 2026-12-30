@@ -204,21 +204,27 @@
     <!-- The sheet for the door: paper only, one side. -->
     <div id="poster">
       <h1 id="poster-name"></h1>
-      <p id="poster-plan" class="limits"></p>
-      <p id="poster-plan-at" class="from"></p>
+      <div class="run-in">
+        <p id="poster-plan" class="limits"></p>
+        <p id="poster-plan-at" class="from"></p>
+      </div>
       <!--todo-->
       <p id="poster-checked" class="from"></p>
       <div class="where">
         <figure id="poster-figure" hidden>
           <canvas id="poster-map" aria-hidden="true"></canvas>
-          <figcaption id="poster-legend"></figcaption>
         </figure>
         <div>
           <p id="poster-nearest" class="limits"></p>
-          <p class="from"><span data-t="fromEdge"></span></p>
-          <p class="limits" data-t="posterLimits"></p>
-          <p class="limits" data-t="official"></p>
+          <div class="run-in">
+            <p id="poster-legend" class="from"></p>
+            <p class="from" data-t="fromEdge"></p>
+          </div>
         </div>
+      </div>
+      <div class="run-in">
+        <p class="limits" data-t="posterLimits"></p>
+        <p class="limits" data-t="official"></p>
       </div>
       <p class="tiny"><span data-t="channelSource"></span>. <span data-t="townsPeople"></span> <span data-t="dem"></span></p>
     </div>

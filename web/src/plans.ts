@@ -8,12 +8,14 @@ export interface Plan {
   edition: string;
   record: string;
   url: string;
+  /** The ravine that the route drawn on the plan crosses, or nothing. */
+  crosses: string;
 }
 
 /** The plans of each place, by comuna, locality and place. */
 export function plans(csv: string): Map<string, Plan[]> {
   const out = new Map<string, Plan[]>();
-  for (const { comuna, locality, place, ...plan } of table(csv, ["comuna", "locality", "place", "sector", "edition", "record", "url"])) {
+  for (const { comuna, locality, place, ...plan } of table(csv, ["comuna", "locality", "place", "sector", "edition", "record", "url", "crosses"])) {
     const key = `${comuna}/${locality}/${place}`;
     out.set(key, [...(out.get(key) ?? []), plan]);
   }

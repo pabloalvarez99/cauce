@@ -1,7 +1,7 @@
 # Official evacuation plans for mudflows
 
 Checked on 30 December 2026. **SENAPRED's library has mudflow evacuation plans
-that anyone can download for 12 of the 151 listed places.** The page links each
+that anyone can download for 13 of the 151 listed places.** The page links each
 one from its town, with the sector and the edition printed on it. We do not know
 whether they are still in force, and each says it is only a reference image: the
 page says to check with the municipality. For the other places we found none,
@@ -17,6 +17,7 @@ On 29 December this page said that no plan could be downloaded. That was wrong.
 | Chañaral | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
 | El Salado | April 2019 | [9223](https://bibliogrd.senapred.gob.cl/handle/1671/9223) |
 | Paipote | April 2019 | [9221](https://bibliogrd.senapred.gob.cl/handle/1671/9221) |
+| Cruz de Caña | July 2025 | [9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210) |
 | Diego de Almagro | April 2019 | [9224](https://bibliogrd.senapred.gob.cl/handle/1671/9224) |
 | Islón | July 2025 | [9209](https://bibliogrd.senapred.gob.cl/handle/1671/9209) |
 | Taltal | September 2024 | [9219](https://bibliogrd.senapred.gob.cl/handle/1671/9219) |
@@ -26,10 +27,22 @@ On 29 December this page said that no plan could be downloaded. That was wrong.
 | Quebrada Reverso | May 2022 | [9220](https://bibliogrd.senapred.gob.cl/handle/1671/9220) |
 
 The same rows, by place, are in [`data/towns/plans.csv`](data/towns/plans.csv).
-The plan filed under Copiapó covers Paipote only. There are also plans for places
-that are not on our list: Hornitos and Michilla
-([9218](https://bibliogrd.senapred.gob.cl/handle/1671/9218), May 2024) and Cruz de Caña, in Coquimbo
-([9210](https://bibliogrd.senapred.gob.cl/handle/1671/9210), July 2025).
+The plan filed under Copiapó covers Paipote only. There are also plans for
+places that are not on our list: Hornitos and Michilla
+([9218](https://bibliogrd.senapred.gob.cl/handle/1671/9218), May 2024).
+
+Until 30 December this page said that Cruz de Caña was not on our list. It is,
+and its sheet said that no plan had been found. That was wrong.
+
+Only the plans of Islón and Cruz de Caña draw routes; the others mark meeting
+points. **The route of Islón crosses the Santa Gracia ravine along road D-305**,
+to the only meeting point. SERNAGEOMIN's [report on July
+2022](https://repositorio.sernageomin.cl/items/0edebcf1-d985-4eb4-a99a-1f72b3b85521)
+says (page 34 of the PDF) that the road crosses there by a ford with nothing
+that shows how deep the flow is. The page says, beside the link and on paper,
+that the route is only for leaving early. The plan of Cruz de Caña draws no
+watercourse under its routes, though they run along streets inside the area to
+evacuate.
 
 We opened every file and read its title, sector and edition. We do not copy its
 meeting points: the file itself is the source, and it may have been replaced.
@@ -45,6 +58,9 @@ meeting points: the file itself is the source, and it may have been replaced.
 
 ## What SENAPRED says to do
 
+Our words, before theirs: «Un Punto de Encuentro de tsunami no es para
+aluviones.» In English: "A tsunami Meeting Point is not for mudflows."
+
 From <https://senapred.cl/aluviones/>, read on 29 December 2026, in Spanish:
 «Si debes evacuar, hazlo hacia lugares que la autoridad haya definido como
 Puntos de Encuentro. Si no existen, aléjate del curso de ríos, esteros y
@@ -54,10 +70,12 @@ In English (our translation): "If you must evacuate, do so to places designated
 by authorities as Meeting Points. If none are indicated, move away from river
 courses, streams, and ravines."
 
-For someone who cannot get out in time, it says: «Si el aluvión se está acercando y
-no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de
-casas, techos, edificios u otra estructura.» In its
-[English leaflet](https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/8861/04_get_ready_with_senapred_mudslides_eng.pdf):
+For someone who cannot get out in time, it says: «Si el aluvión se está
+acercando y no puedes evacuar hacia un Punto de Encuentro, evacua hacia zonas
+superiores de casas, techos, edificios u otra estructura.» No te quedes en un
+puente ni en un badén. (That last sentence is ours: "Do not stay on a bridge or
+at a ford.") In its [English
+leaflet](https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/8861/04_get_ready_with_senapred_mudslides_eng.pdf):
 "If the mudslide is approaching and you cannot evacuate to a Meeting Point,
 evacuate to higher areas—such as rooftops, upper floors, or sturdy elevated
 structures." Nobody should wait for the way to be cut before going up.

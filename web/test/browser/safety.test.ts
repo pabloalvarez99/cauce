@@ -216,6 +216,10 @@ test("each town names the evacuation plan it has, or says that none was found", 
   const known = plans(read("plans.csv"));
   const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED." };
   const ask = { es: "No sabemos si sigue vigente ni si cubre tu calle: confírmalo en tu municipalidad.", en: "It may be out of date or miss your street. Check with your town hall." };
+  const crossing = {
+    es: "Ojo: la ruta de ese plano cruza la quebrada {}. Sirve solo para salir antes. Si ya puede venir agua o barro, no la cruces.",
+    en: "Careful: the route on that plan crosses the {} ravine. It is only for leaving early. If water or mud may already be coming, do not cross it.",
+  };
   let named = 0;
   for (const lang of ["es", "en"] as const) {
     await browser.evaluate(`document.documentElement.lang.startsWith("${lang}") || document.getElementById("lang").click()`);
@@ -239,6 +243,11 @@ test("each town names the evacuation plan it has, or says that none was found", 
         }
         named++;
         assert.ok(sheet.includes(ask[lang]), name);
+        // A route over a ravine says so beside the link, before anything about the paper's date.
+        const over = found.find((p) => p.crosses);
+        const warned = over ? crossing[lang].replace("{}", over.crosses) : "";
+        assert.equal(sheet.includes(crossing[lang].split("{}")[0]!), !!over, name);
+        assert.ok(sheet.includes(warned) && sheet.indexOf(warned) < sheet.indexOf(ask[lang]), name);
         // A plan of one sector is not a plan of the town.
         const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
         assert.equal(sheet.includes(lang === "es" ? "cubre solo" : "covers only"), !whole, name);

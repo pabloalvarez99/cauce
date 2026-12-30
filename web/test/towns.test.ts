@@ -123,7 +123,11 @@ test("every evacuation plan is of a listed place, with the sector and edition it
   }));
   const found = plans(read("data/towns/plans.csv"));
   const page = read("EVACUATION.md");
-  assert.equal(found.size, 12);
+  assert.equal(found.size, 13);
+  assert.ok(page.includes(`${found.size} of the 151 listed places`));
+  assert.ok(read("README.md").replace(/\s+/g, " ").includes(`evacuation plans for ${found.size} of the places`));
+  // The one route drawn on a plan that crosses a watercourse drawn on it.
+  assert.deepEqual([...found].filter(([, list]) => list.some((p) => p.crosses)).map(([key, list]) => [key, list[0]!.crosses]), [["LA SERENA/ISLÓN/ISLÓN", "Santa Gracia"]]);
   for (const [key, list] of found) {
     assert.ok(listed.has(key), key);
     for (const p of list) {

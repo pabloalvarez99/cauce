@@ -176,7 +176,9 @@ function renderPlans(found: Plan[], place: string): void {
   // Copiapó's file holds the plan of Paipote alone: a plan of one sector is not one of the town.
   const whole = found.some((p) => p.sector.toLocaleUpperCase("es") === place);
   const only = whole ? [] : [fill(s.planOnly, { sector: found.map((p) => p.sector).join(` ${s.and} `), town: place })];
-  const said = found.length ? [...has, ...only, s.planAsk].join(" ") : s.planNone;
+  // Beside the link, not further down: whoever opens the plan may follow its route at once.
+  const over = found.filter((p) => p.crosses).map((p) => fill(s.planCrosses, { ravine: p.crosses }));
+  const said = found.length ? [...has, ...only, ...over, s.planAsk].join(" ") : s.planNone;
   setText($("town-plan"), said);
   setText($("poster-plan"), said);
   const records = [...new Set(found.map((p) => p.record.replace("https://", "")))];

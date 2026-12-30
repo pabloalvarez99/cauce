@@ -4,6 +4,8 @@ Revisado el 29 de diciembre de 2026. Aquí no hay ningún cálculo nuestro.
 **Si tu calle, tu sector o tu quebrada no aparece aquí, no significa que estés
 a salvo.** En una emergencia manda lo que digan SENAPRED y la municipalidad.
 
+**Un Punto de Encuentro de tsunami no es para aluviones.**
+
 Lo que SENAPRED pide hacer, en <https://senapred.cl/aluviones/>: «Si debes
 evacuar, hazlo hacia lugares que la autoridad haya definido como Puntos de
 Encuentro. Si no existen, aléjate del curso de ríos, esteros y quebradas.»
@@ -19,7 +21,8 @@ de Encuentro. Si vas manejando, aléjate del lugar.**
 Si se acerca y ya no alcanzas a alejarte, sube ya a algo firme: no esperes a que
 te corte el paso. SENAPRED dice: «Si el aluvión se está acercando y no puedes
 evacuar hacia un Punto de Encuentro, evacua hacia zonas superiores de casas,
-techos, edificios u otra estructura.»
+techos, edificios u otra estructura.» **No te quedes en un puente ni en un
+badén.**
 
 Para volver, SENAPRED dice: «Vuelve a tu hogar cuando las autoridades indiquen
 que es seguro hacerlo.»
