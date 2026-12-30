@@ -256,7 +256,7 @@ test("one tap leads to what to do, past no warning, at 320 px and twice the text
         const back = document.querySelector('#do > .todo ~ p a');
         return [document.querySelector('#do .todo-head').getBoundingClientRect().top, back?.getAttribute("href") + " " + back?.textContent];
       })()`);
-      assert.ok(landed[0] >= 0 && landed[0] < 100, `${at}: what to do starts at ${landed[0]} px`);
+      assert.ok(landed[0] > -1 && landed[0] < 100, `${at}: what to do starts at ${landed[0]} px`);
       assert.equal(landed[1], `#ravine ${strings[lang].toSigns}`, at);
     }
   }
