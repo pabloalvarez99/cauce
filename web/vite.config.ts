@@ -17,6 +17,9 @@ function written(): Plugin {
   const call = (number: string, text: string) => `<a href="tel:${number}">${escape(text)}</a>`;
   const todo = () => readFileSync(join(import.meta.dirname, "src/todo.html"), "utf8").trimEnd();
   const en = strings.en as Record<string, string>;
+  const known = () => readFileSync(join(import.meta.dirname, "src/known.html"), "utf8").trimEnd();
+  const inEnglish = (html: string) =>
+    html.replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape(en[key]!)}</`);
   const signsEn = () =>
     `<div id="signs-en" class="until-script" lang="en" tabindex="-1" data-again="signs"><h3>${escape(en.signsTitle!)}</h3><ul>${[1, 2, 3, 4, 5].map((n) => `<li>${escape(en[`sign${n}`]!)}</li>`).join("")}</ul><p class="reading">${escape(en.floodNight!)}</p></div>`;
   // Until the script fills that part: empty must not read as nothing there.
@@ -31,7 +34,8 @@ function written(): Plugin {
         // bad signal the module may not arrive, and then <noscript> shows nothing either.
         .replaceAll("<!--not-loaded-->", () => notLoaded)
         .replace("<!--signs-en-->", signsEn)
-        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape(en[key]!)}</`)}<p><a href="#signs-en">${escape(en.toSigns!)}</a></p></div>`)
+        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1" data-again="do">${inEnglish(todo())}<p><a href="#signs-en">${escape(en.toSigns!)}</a></p>${inEnglish(known())}</div>`)
+        .replace("<!--known-->", known)
         .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {
           if (!(key in s)) throw new Error(`index.html: no string "${key}"`);
           return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;

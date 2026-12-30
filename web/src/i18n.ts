@@ -174,6 +174,7 @@ const es = {
   floodNight: "Puede llegar de noche o de madrugada. En marzo de 2015 la quebrada Paipote empezó a inundar de madrugada. Fue entre las 4 y las 5. En Taltal, el día 26, bajaba barro a las 2 de la mañana.",
   floodRead: "Esto lo leímos en informes de SERNAGEOMIN y en trabajos de congreso.",
   floodAgain: "Puede venir más de una vez: no vuelvas porque bajó. SENAPRED dice: «Aléjate de la zona afectada por el aluvión, podrían generarse otros en la cercanía.» También: «Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo.»",
+  notAgain: "Puede venir más de una vez: no vuelvas porque bajó.",
   floodShort: "Un aluvión puede bajar aunque aquí no haya caído ni una gota, o ya haya parado.",
   ravineFrom: "Son consejos de SENAPRED para quienes viven junto a quebradas. En «Qué hacer», lo de SENAPRED va entre comillas. Leímos su página el 28 de diciembre de 2026.",
   stayWeather: "Mantente informado sobre las condiciones de tiempo en",
@@ -328,7 +329,7 @@ const en: typeof es = {
   n137: "Maritime search and rescue",
   townsLegend: "The solid line is on the official map. The Library of the National Congress of Chile made it. That map is for reference only: a watercourse may be missing or shifted. The line may be off; where we checked, by up to 280 metres. The thinner dotted line is the computed line: computed, it may be wrong. There may be watercourses that no map shows. The lines are not water or a danger zone. Each small square marks a block, from the census. The fine lines show hills and low ground. The coast is a thin dark line. North is up.",
   townsCropped: "The map does not show the whole town. That does not mean you are safe.",
-  noLine: "No line does not mean you are safe.",
+  noLine: "You may still be in danger where the map shows no line.",
   notLoaded: "This part has not loaded yet. That does not mean you are safe.",
   townsImage: "Map of {}: relief, watercourses and blocks",
   townsDocs: "Official documents of SERNAGEOMIN (Chile's geological service)",
@@ -363,7 +364,7 @@ const en: typeof es = {
   townChange: "Pick it",
   unsure: "If you have to leave and do not know of a Meeting Point for mudflows, or cannot get to it, do not wait: move away now from rivers, streams and ravines, and from streets where water or mud is coming down.",
   noCross: "Do not cross rivers, streams or ravines, or streets with water, mud or debris, even if it has stopped moving: not on foot, not by car, not even to reach a Meeting Point. If you are driving, move away from the place.",
-  posterLimits: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. No line does not mean you are safe.",
+  posterLimits: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. You may still be in danger where the map shows no line.",
   townsPeople: "Population: INE data, census 2024, adapted. Licence CC BY-SA 4.0. This list has the same licence.",
   // From SENAPRED's English leaflet.
   before: "What happened before?",
@@ -373,6 +374,7 @@ const en: typeof es = {
   floodNight: "It can come at night or before dawn. In March 2015 the Paipote ravine began flooding before dawn. That was between 4 and 5. In Taltal, mud was coming down at 2 a.m. on the 26th.",
   floodRead: "We read this in SERNAGEOMIN reports and in conference papers.",
   floodAgain: 'It can come more than once: do not go back because it dropped. SENAPRED says, in our translation: "Move away from the area hit by the debris flow, others could form nearby." Also: "Go back home when the authorities say it is safe to do so."',
+  notAgain: "It can come more than once: do not go back because it dropped.",
   floodShort: "A debris flow can come down even if not one drop has fallen here, or the rain has stopped.",
   ravineFrom: "This is SENAPRED's advice for people living next to ravines. SENAPRED is Chile's disaster agency. Under \"What to do\", SENAPRED's words are in quotation marks. We read its page on 28 December 2026.",
   // The English leaflet's own sentence; the addresses are those of the Spanish one.

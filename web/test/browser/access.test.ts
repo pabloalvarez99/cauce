@@ -237,6 +237,11 @@ test("one tap leads to what to do, past no warning, at 320 px and twice the text
   await browser.send("Network.enable", {});
   await browser.send("Network.setCacheDisabled", { cacheDisabled: true });
   await browser.send("Network.setBypassServiceWorker", { bypass: true });
+  const lacking = async (id: string, lang: "es" | "en") => {
+    const said = await browser.evaluate<string>(`document.getElementById("${id}").innerText.replace(/\\s+/g, " ")`);
+    const read = ["floodAny", "floodNight", "notAgain", "do5", "do6", "stayWeather", "stayAlerts", "signsTitle", "sign1", "sign2", "sign3", "sign4", "sign5"] as const;
+    return read.filter((key) => !said.includes(strings[lang][key]));
+  };
   for (const [script, lang] of [["held", "es"], ["run", "es"], ["run", "en"]] as const) {
     for (const size of ["100%", "200%"]) {
       const at = `script ${script}, ${lang}, ${size}`;
@@ -268,6 +273,7 @@ test("one tap leads to what to do, past no warning, at 320 px and twice the text
       })()`);
       assert.ok(landed[0] > -1 && landed[0] < 100, `${at}: what to do starts at ${landed[0]} px`);
       assert.equal(landed[1], `#ravine ${strings[lang].toSigns}`, at);
+      assert.deepEqual(await lacking("do", lang), [], at);
     }
   }
   // Before the script, a reader of English has the guide in English, with the same way back.
@@ -281,6 +287,16 @@ test("one tap leads to what to do, past no warning, at 320 px and twice the text
   assert.equal(signs[0], strings.en.toSigns);
   assert.ok(signs[1] > -1 && signs[1] < 100, `the signs in English start at ${signs[1]} px`);
   for (const key of ["signsTitle", "sign1", "sign2", "sign3", "sign4", "sign5", "floodNight"] as const) assert.ok(signs[2].includes(strings.en[key]), key);
+  assert.deepEqual(await lacking("do-en", "en"), []);
+  // With the script in English the block as written is gone: a link to it still leads to the signs.
+  await browser.send("Network.setBlockedURLs", { urls: [] });
+  await browser.evaluate(`localStorage.setItem("cauce-lang", "en")`);
+  await browser.send("Page.navigate", { url: "about:blank" });
+  await browser.send("Page.navigate", { url: `${site.url}#signs-en` });
+  await sleep(2000);
+  const [hash, at] = await browser.evaluate<[string, number]>(`[location.hash, document.getElementById("signs").getBoundingClientRect().top]`);
+  assert.equal(hash, "#signs");
+  assert.ok(at > -1 && at < 100, `the signs start at ${at} px`);
 });
 
 /** Processes whose command line names a file under `folder`. */
@@ -394,7 +410,7 @@ test("the script arriving does not take away what is being read, in English or i
       const before = (await tops(text)).filter((y) => y >= -2 && y < 640);
       assert.equal(before.length, 1, `${who} at ${size}: not on screen before the script`);
       await arrive(lang);
-      const after = await tops(text);
+      const after = (await tops(text)).filter((y) => y >= -2 && y < 640);
       // Once, and where it was.
       assert.ok(after.length === 1 && Math.abs(after[0]! - before[0]!) <= 2, `${who} at ${size}: was at ${before[0]}, now at [${after}]`);
     }
@@ -404,7 +420,7 @@ test("the script arriving does not take away what is being read, in English or i
     await arrive("es");
     assert.deepEqual([await tops(en.noCross), await tops(en.floodAny)], [[], []], size);
     await browser.evaluate(`document.querySelector('a[href="#do-en"]').click()`);
-    assert.deepEqual([(await tops(en.noCross)).length, (await tops(en.floodAny)).length], [1, 1], `${size}, after the link`);
+    assert.deepEqual([(await tops(en.noCross)).length, (await tops(en.floodAny)).length], [1, 2], `${size}, after the link`);
 
     // Changing the language while on the English leaves it on screen, said once.
     await written("es", size);
@@ -413,7 +429,7 @@ test("the script arriving does not take away what is being read, in English or i
     await scrollTo("#do-en", en.noCross);
     const before = (await tops(en.noCross))[0]!;
     await browser.evaluate(`document.getElementById("lang").click()`);
-    const after = await tops(en.noCross);
+    const after = (await tops(en.noCross)).filter((y) => y >= -2 && y < 640);
     assert.ok(after.length === 1 && Math.abs(after[0]! - before) <= 2, `language changed at ${size}: was at ${before}, now at [${after}]`);
   }
 });

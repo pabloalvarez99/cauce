@@ -22,7 +22,7 @@ export const SAFETY: Safety[] = [
   ...(["near", "close"] as const).map((town) => ({
     what: `no line is not safety, beside the map of a ${town} town`,
     es: "Que no salga una línea no significa estar a salvo.",
-    en: "No line does not mean you are safe.",
+    en: "You may still be in danger where the map shows no line.",
     above: "#town-map",
     town,
   })),
@@ -346,6 +346,6 @@ export const POSTER: { what: string; es: string; en: string; official?: { es: st
   { what: "firefighters", es: "132Bomberos", en: "132fire brigade" },
   { what: "police", es: "133Carabineros", en: "133police (Carabineros)" },
   { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29" },
-  { what: "not a warning, not checked, not safe", es: "No es un aviso ni una zona de peligro. Nadie lo revisó en terreno. Pueden faltar cauces. Que no salga una línea no significa estar a salvo.", en: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. No line does not mean you are safe." },
+  { what: "not a warning, not checked, not safe", es: "No es un aviso ni una zona de peligro. Nadie lo revisó en terreno. Pueden faltar cauces. Que no salga una línea no significa estar a salvo.", en: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. You may still be in danger where the map shows no line." },
   { what: "who to follow", es: "En una emergencia sigue a SENAPRED", en: "In an emergency follow SENAPRED" },
 ];

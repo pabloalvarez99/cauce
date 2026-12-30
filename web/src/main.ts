@@ -426,7 +426,11 @@ function takeOver(draw: () => void): void {
   draw();
   let now = read;
   if (lang === "en") {
-    for (const e of written) e.remove();
+    for (const e of written) {
+      e.remove();
+      // A link to the English as written still leads to the same part.
+      if (location.hash === `#${e.id}`) location.replace(`#${e.dataset.again}`);
+    }
     now &&= $(now.dataset.again!);
   } else if (!read) {
     // The first line stays: it is the way to the rest.

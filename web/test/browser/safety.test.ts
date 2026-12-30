@@ -480,8 +480,8 @@ test("every place and every result that says there is nothing says that it is no
     "map not loaded": SAFE,
     "map cut": SAFE,
     "place not listed": SAFE,
-    "every map on screen": { es: "Que no salga una línea no significa estar a salvo.", en: "No line does not mean you are safe." },
-    "every sheet on paper": { es: "Que no salga una línea no significa estar a salvo.", en: "No line does not mean you are safe." },
+    "every map on screen": { es: "Que no salga una línea no significa estar a salvo.", en: "You may still be in danger where the map shows no line." },
+    "every sheet on paper": { es: "Que no salga una línea no significa estar a salvo.", en: "You may still be in danger where the map shows no line." },
   };
   const site = await serve(DIST);
   t.after(() => site.close());
@@ -555,11 +555,12 @@ test("an event that does not download leaves it said that this is not being safe
     t.after(site.close);
     await browser.send("Page.navigate", { url: site.url });
     let status = "";
-    for (let i = 0; i < 150 && status !== strings.es.failed; i++) {
+    const failed: string[] = [strings.es.failed, strings.en.failed];
+    for (let i = 0; i < 150 && !failed.includes(status); i++) {
       await sleep(100);
       status = await browser.evaluate<string>("document.getElementById('status')?.textContent ?? ''").catch(() => "");
     }
-    assert.equal(status, strings.es.failed, String(missing));
+    assert.ok(failed.includes(status), `${missing}: ${status}`);
     const under = await browser.evaluate<string>("document.getElementById('before').nextElementSibling.innerText");
     for (const lang of ["es", "en"] as const) assert.ok(under.includes(strings[lang].notLoaded), `${missing} ${lang}`);
   }
