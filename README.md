@@ -1,5 +1,9 @@
 # cauce
 
+**If water or mud is coming: move away now from rivers, streams and ravines, and from streets where water or mud is coming down, without crossing them. If you cannot get away, go up now, onto something solid. Do not wait for it to cut your way.**
+
+**Si viene agua o barro: aléjate ya de ríos, esteros y quebradas, y de las calles por donde baje agua o barro, sin cruzarlos. Si no puedes alejarte, sube ya a algo firme. No esperes a que te corte el paso.**
+
 **In an emergency, call: 131 ambulance, 132 fire brigade (Bomberos), 133 police (Carabineros).** GitHub issues are for problems with the page; nobody reads them right away.
 
 **Ante una emergencia, llama: 131 ambulancia, 132 Bomberos, 133 Carabineros.** Los issues de GitHub son para problemas de la página; nadie los lee al momento.
