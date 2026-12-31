@@ -134,6 +134,7 @@ without our lines. Licence, read on 2026-12-29 on the
 [download page](https://www.bcn.cl/siit/mapas_vectoriales): «Las personas o
 instituciones pueden usar libremente esta información, señalando como fuente a la
 Biblioteca del Congreso Nacional de Chile»; the material is referential only.
+What these terms leave open: [DATA.md](DATA.md#bcns-river-network).
 
 ## Thresholds of 1 and 0.3 km²: rule fixed before computing them in all places
 

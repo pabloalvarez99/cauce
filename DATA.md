@@ -8,7 +8,8 @@ command line tools), and `cauce-scene` writes `data/events/`. All retrieved on
 ## Files in this repository
 
 Every committed data file, all made on 2026-12-28 from the sources below. Each
-may be redistributed with the attribution listed; the code licence (MIT) does
+may be redistributed with the attribution listed (for BCN's network this rests
+on [our reading of its terms](#bcns-river-network)); the code licence (MIT) does
 not cover them.
 
 | File under `data/events/` | Made from | Licence | Attribution |
@@ -30,8 +31,8 @@ not cover them.
 | `channel-check.csv`, `channel-missing.csv` | Town maps and BCN's river network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
 | `*channel-all.csv`, `channel-thresholds.csv` | Every place against BCN's network ([CHANNEL_CHECK.md](CHANNEL_CHECK.md)) | CC BY-SA 4.0 | INE, DEM, BCN |
 | `antofagasta-*`, `coquimbo-*`, `maps-antofagasta/`, `maps-coquimbo/` | The same as the Atacama files, for those regions; Antofagasta without computed lines or distances | CC BY-SA 4.0 | INE, DEM, BCN |
-| `../checks/position.csv`, `position-readings.csv` | 20 lines of BCN's network against Sentinel-2 ([POSITION_CHECK.md](POSITION_CHECK.md)); the images are not in the repository | Free use citing the source; Copernicus Sentinel data terms | Biblioteca del Congreso Nacional de Chile; contains modified Copernicus Sentinel data 2026 |
-| `maps*/<place>/official.u8` (every place; the base of the maps) | BCN's «Red hidrográfica» drawn on the grid of the map | Free use citing the source | Biblioteca del Congreso Nacional de Chile |
+| `../checks/position.csv`, `position-readings.csv` | 20 lines of BCN's network against Sentinel-2 ([POSITION_CHECK.md](POSITION_CHECK.md)); the images are not in the repository | [BCN's terms](#bcns-river-network); Copernicus Sentinel data terms | Biblioteca del Congreso Nacional de Chile; contains modified Copernicus Sentinel data 2026 |
+| `maps*/<place>/official.u8` (every place; the base of the maps) | BCN's «Red hidrográfica» drawn on the grid of the map | [BCN's terms](#bcns-river-network) | Biblioteca del Congreso Nacional de Chile |
 | `maps/<place>/terrain.u16`, `lines.u8`, `blocks.u8`, `meta.json` | DEM at 90 m; cells that drain 1 km² or more; cells that hold the point of a census block | CC BY-SA 4.0 | INE, DEM |
 
 Attributions in full:
@@ -61,7 +62,7 @@ that file). No raw download is committed.
 |---|---|---|---|
 | Elevation, 30 m | Copernicus DEM GLO-30, [AWS open data](https://registry.opendata.aws/copernicus-dem/) | Copernicus DEM licence: free use and redistribution with attribution (below) | Derived scene grid |
 | Elevation profile, 48 points | Copernicus DEM GLO-30, south of Chañaral | Copernicus DEM licence (below) | `crates/shallow/tests/hillside.rs` |
-| River network | [BCN, mapas vectoriales](https://www.bcn.cl/siit/mapas_vectoriales), «Red hidrográfica», read on 2026-12-29 | Free use citing the Biblioteca del Congreso Nacional de Chile; referential only | Comparison of the computed lines; redrawn as `official.u8` |
+| River network | [BCN, mapas vectoriales](https://www.bcn.cl/siit/mapas_vectoriales), «Red hidrográfica», read on 2026-12-29 | [BCN's terms](#bcns-river-network); referential only | Comparison of the computed lines; redrawn as `official.u8` |
 | Census blocks and rural areas, 2024 | [INE](https://censo2024.ine.gob.cl/), cartografía censal, GeoPackage of regions 2, 3 and 4 ([terms](https://www.ine.gob.cl/terminos-de-uso-y-licencia-de-datos-abiertos)) | CC BY-SA 4.0 | Totals by place |
 | Position check, 10 m | Sentinel-2 L2A through [Earth Search](https://earth-search.aws.element84.com/v1) (Element 84), scenes listed in `data/checks/position.csv` | Free and open Copernicus Sentinel data; credit «contains modified Copernicus Sentinel data 2026» | Readings only |
 | Soil, 250 m | [SoilGrids 2.0](https://soilgrids.org), ISRIC | CC BY 4.0 | No |
@@ -73,6 +74,25 @@ that file). No raw download is committed.
 | Radar imagery, 2023 | Sentinel-1 RTC via Microsoft Planetary Computer | CC BY 4.0; contains modified Copernicus Sentinel data 2023 | No |
 | Soil parameters | Rawls, Brakensiek & Miller 1983, table 2 | Published values, cited | In code |
 | 2015 flood peak, about 1000 m3/s | [Wilcox et al. 2016](https://doi.org/10.1002/2016GL069751) | Cited figure | In the scene |
+
+## BCN's river network
+
+The [page of the vector maps](https://www.bcn.cl/siit/mapas_vectoriales), read on
+2026-12-30, says:
+
+> Los mapas vectoriales son puestos a disposición en virtud del principio de transparencia de la función pública. Las
+> personas o instituciones pueden usar libremente esta información, señalando como fuente a la Biblioteca del Congreso
+> Nacional de Chile. El material sólo posee carácter referencial, y bajo ninguna circunstancia debería ser utilizado
+> para realizar trabajos que requieran precisión geodésica.
+
+The page names no licence and does not mention redistribution. This project reads
+«usar libremente» as allowing a redrawn copy that credits BCN. That is this
+project's reading; BCN has not confirmed it.
+
+To do without the copy in this repository, `python3 scripts/fetch.py hydro`
+downloads the original from BCN and `python3 scripts/channel_check.py` redraws
+`official.u8` from it. The second needs the GDAL command line tools and the
+output of `cauce-scene towns`; the order is in [TOWNS.md](TOWNS.md).
 
 ## Flood footprints
 

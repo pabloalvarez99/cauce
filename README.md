@@ -130,4 +130,4 @@ and the simple method they have to beat, is fixed in [SCORING.md](SCORING.md).
 
 ## License
 
-MIT
+The code is MIT. Data keeps its own terms, as listed in [DATA.md](DATA.md).
