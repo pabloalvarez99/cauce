@@ -35,6 +35,15 @@ pub fn u16s(path: &Path, cells: usize) -> Result<Vec<u16>> {
         .collect())
 }
 
+/// A rain or a flow: a number of zero or more. A lost value is written `None` or as a
+/// number such as -9999, and neither may pass for a measurement.
+pub fn amount(text: &str, at: &str) -> Result<f64> {
+    match text.parse::<f64>() {
+        Ok(v) if v.is_finite() && v >= 0.0 => Ok(v),
+        _ => Err(format!("{at}: `{text}` is not a number of zero or more").into()),
+    }
+}
+
 /// Hourly precipitation at the points of a lattice.
 pub struct RainTable {
     pub lattice: cauce_rain::Lattice,
@@ -67,14 +76,8 @@ pub fn rain(path: &Path) -> Result<RainTable> {
         if elevation.parse::<f64>().is_err() {
             return Err(format!("{at}: elevation `{elevation}` is not a number").into());
         }
-        // Rain, freezing level and soil water: none is negative, and a lost value
-        // is written `None` or as a number such as -9999.
-        let mm = match value.parse::<f64>() {
-            Ok(mm) if mm.is_finite() && mm >= 0.0 => mm,
-            _ => {
-                return Err(format!("{at}: `{value}` is not a number of zero or more").into());
-            }
-        };
+        // Rain, freezing level and soil water: none is negative.
+        let mm = amount(value, &at)?;
         // The service answers with its own grid point; snap to 0.25 degrees.
         let key = ((lat * 4.0).round() as i64, (lon * 4.0).round() as i64);
         rows.push((key, hour as usize, mm));

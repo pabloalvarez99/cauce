@@ -49,10 +49,12 @@ fn basin_mean(
 fn daily(path: &Path) -> Result<HashMap<String, f64>> {
     let text = String::from_utf8(io::read(path)?)?;
     text.lines()
+        .enumerate()
         .skip(1)
-        .map(|line| {
+        .map(|(n, line)| {
+            let at = format!("{}: line {}", path.display(), n + 1);
             let (day, value) = line.split_once(',').ok_or("two columns expected")?;
-            Ok((day.to_owned(), value.parse()?))
+            Ok((day.to_owned(), io::amount(value, &at)?))
         })
         .collect()
 }
@@ -206,4 +208,26 @@ pub fn run(work: &Path) -> Result<()> {
         );
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_lost_discharge_is_refused_and_its_line_named() {
+        let path = std::env::temp_dir().join(format!("cauce-flow-{}.csv", std::process::id()));
+        let read = |value: &str| {
+            let text = format!("date,m3_s\n2001-01-01,12.5\n2001-01-02,{value}\n");
+            std::fs::write(&path, text).unwrap();
+            daily(&path)
+        };
+        assert_eq!(read("0").unwrap()["2001-01-02"], 0.0);
+        for value in ["-9999", "-0.1", "NaN", "inf", "NA", ""] {
+            let error = read(value).expect_err(value).to_string();
+            let want = format!("line 3: `{value}` is not a number of zero or more");
+            assert!(error.ends_with(&want), "{error}");
+        }
+        std::fs::remove_file(path).unwrap();
+    }
 }

@@ -33,14 +33,16 @@ struct Flood {
 fn floods(path: &Path) -> Result<Vec<Flood>> {
     let text = String::from_utf8(io::read(path)?)?;
     text.lines()
+        .enumerate()
         .skip(1)
-        .map(|line| {
+        .map(|(n, line)| {
+            let at = format!("{}: line {}", path.display(), n + 1);
             let mut cells = line.split(',');
             let day = cells.next().ok_or("no date")?.to_owned();
-            let peak = cells.next().ok_or("no peak")?.parse()?;
+            let peak = io::amount(cells.next().ok_or("no peak")?, &at)?;
             let before = match cells.next().ok_or("three columns expected")? {
                 "" => None,
-                v => Some(v.parse()?),
+                v => Some(io::amount(v, &at)?),
             };
             Ok(Flood { day, peak, before })
         })
@@ -132,4 +134,34 @@ pub fn run(work: &Path) -> Result<()> {
     let accepted = medians[1] < medians[0] && medians[1] < medians[2];
     println!("0.36 {}", if accepted { "ACCEPTED" } else { "REJECTED" });
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_lost_flood_flow_is_refused_and_its_line_named() {
+        let path = std::env::temp_dir().join(format!("cauce-floods-{}.csv", std::process::id()));
+        let read = |row: String| {
+            let head = "date,peak_m3_s,six_days_before_m3_s";
+            let text = format!("{head}\n2001-01-07,90,3\n{row}\n");
+            std::fs::write(&path, text).unwrap();
+            floods(&path)
+        };
+        // An empty "before" is a gauge with no record that day, and stays so.
+        let good = read("2002-01-07,80,".into()).unwrap();
+        assert_eq!((good[1].peak, good[1].before), (80.0, None));
+        for value in ["-9999", "-0.1", "NaN", "inf"] {
+            for row in [
+                format!("2002-01-07,{value},3"),
+                format!("2002-01-07,80,{value}"),
+            ] {
+                let error = read(row).err().expect(value).to_string();
+                let want = format!("line 3: `{value}` is not a number of zero or more");
+                assert!(error.ends_with(&want), "{error}");
+            }
+        }
+        std::fs::remove_file(path).unwrap();
+    }
 }
