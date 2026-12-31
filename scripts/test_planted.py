@@ -160,12 +160,12 @@ test('deep water', () => assert.equal(classify(2), 'deep'));
 
 
 class TypeScript(unittest.TestCase):
-    def plant(self, find, replace, tests=WATER_TEST, by="deep water", more=None):
+    def plant(self, find, replace, tests=WATER_TEST, by="deep water", more=None, helpers=None):
         tree = folder(self)
         (tree / "package.json").write_text('{"type": "module"}', encoding="utf-8")
         (tree / "water.ts").write_text(WATER, encoding="utf-8")
         files = {"water.test.ts": tests, **(more or {})}
-        for name, text in files.items():
+        for name, text in {**files, **(helpers or {})}.items():
             (tree / name).write_text(text, encoding="utf-8")
         one = fault(find, replace, file="water.ts", test=list(files), caught_by=by)
         return planted.plant([one], tree, dict(os.environ), lambda line: None)
@@ -225,6 +225,22 @@ class TypeScript(unittest.TestCase):
                    "describe(water.classify(2) === 'deep' ? 'water' : 'sand', () => {\n"
                    "  test('deep water', () => assert.equal(water.classify(2), 'deep'));\n});\n")
         self.not_caught("depth > 1", "depth > 3", grouped)
+
+    def test_a_test_that_a_helper_registers_keeps_the_group_of_the_test_file(self):
+        helper = ("import assert from 'node:assert';\nimport { test } from 'node:test';\n"
+                  "import { classify } from './water.ts';\n"
+                  "export const register = () => test('deep water', () => assert.equal(classify(2), 'deep'));\n")
+        grouped = ("import { describe } from 'node:test';\nimport { classify } from './water.ts';\n"
+                   "import { register } from './helper.ts';\n"
+                   "describe(classify(2) === 'deep' ? 'water' : 'sand', () => { register(); });\n")
+        self.not_caught("depth > 1", "depth > 3", grouped, helpers={"helper.ts": helper})
+
+    def test_a_test_that_no_file_of_the_list_holds_is_refused(self):
+        helper = ("import { test } from 'node:test';\n"
+                  "export const register = () => test('deep water', () => {});\n")
+        with self.assertRaisesRegex(planted.Red, "helper.ts"):
+            self.plant("depth > 1", "depth > 3", "import { register } from './helper.ts';\nregister();\n",
+                       helpers={"helper.ts": helper})
 
     def test_what_a_test_prints_is_not_its_verdict(self):
         printed = "console.log('[\"deep water\",\"said no\"]');\n"

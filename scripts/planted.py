@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Proves that the tests can still fail: plants each fault of planted-faults.json, one at a time, in a
 copy of the tree and asks its test command to turn red. The working tree is never written.
+It finds mistakes and does not contain hostile code: it gives no protection from a process that attacks
+on purpose, for example one that stays alive in the background and swaps folders while a test runs.
 
 Every run has a new copy, in a temporary folder made at that moment. The fault goes in before anything
 runs there, and after that the script writes nothing in it: it is deleted, links not followed.
@@ -9,8 +11,9 @@ Each fault names, in `caught_by`, the one test that has to notice it. It is caug
 passes without the fault and, with it, its body runs and says no. Another red test, a pending or
 skipped one, a broken set-up or hook and a file that does not load count for nothing. In Python and
 TypeScript "says no" is a failed assertion (a TypeScript test is its file, groups and name: the same
-ones with and without the fault); in Rust it is any panic inside the test, its set-up
-included, which cannot be told apart. A doctest cannot be named: cargo splits its name at the spaces.
+ones with and without the fault, the file being that of its outermost group and one of `test`); in
+Rust it is any panic inside the test, its set-up included, which cannot be told apart. A doctest cannot be named: cargo splits its name at the
+spaces.
 `test` says where that test is: the arguments of `cargo test`, the Python module or the node test file.
 A fault may only name files and folders inside the copy.
 Red when: the text of a fault is not there exactly once, a named test does not pass without the fault,
@@ -82,6 +85,10 @@ def ask(fault, tree, env, who=None):
     if suffix == ".ts":
         ends = [(test, end) for test, end in map(json.loads, said.splitlines())
                 if test[-1] == name and who in (None, test)]
+        lost = {test[0] for test, _ in ends} - {os.path.normpath(file) for file in fault["test"]}
+        if lost:
+            raise Red(f"{fault['id']}: {name} is registered from {', '.join(sorted(lost))}, which is not in `test`, "
+                      "so its test file is unknown: call it inside a describe() of the test file")
         who, said = ends[0] if len(ends) == 1 else (who, None)
     return code, output, said or None, who
 
