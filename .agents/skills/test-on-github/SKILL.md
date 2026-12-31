@@ -15,6 +15,7 @@ The answer that counts is the `gate` check on your exact commit.
 | Web logic | `./ci.sh web` |
 | Warnings on the page | `./ci.sh "browser safety"` |
 | Keyboard, large text, slow phone | `./ci.sh "browser access"`, `./ci.sh "browser phone"` |
+| Whether the tests can still fail | `./ci.sh mutants` (the faults of `scripts/planted-faults.json`) |
 | Gate scripts | `python3 -B -m unittest discover -s scripts -p 'test_*.py'` |
 
 Browser checks need Chromium or Chrome; `CHROMIUM` sets its path

@@ -1,6 +1,6 @@
 //! Cases where an explicit step can take more water out of a cell than it holds.
 
-use cauce_shallow::{Edges, Solver};
+use cauce_shallow::{Budget, Edges, Solver};
 
 /// A thin layer at the top of a 3 m step (30 m cells), closed walls. The layer
 /// starts at rest, so the step length taken from that state is far too long for
@@ -150,5 +150,26 @@ fn redone_steps_give_the_same_bits_however_they_are_computed() {
             run(threads, skip) == whole,
             "{threads} threads, skip {skip}"
         );
+    }
+}
+
+/// Every run above asks its budget to close; this asks that it can say no.
+#[test]
+fn a_budget_that_lost_or_gained_water_does_not_close() {
+    let sound = Budget {
+        initial: 100.0,
+        rain: 10.0,
+        inflow: 5.0,
+        infiltrated: 3.0,
+        outflow: 2.0,
+        stored: 110.0,
+    };
+    assert!(sound.closes());
+    for off in [-0.001, 0.001] {
+        let budget = Budget {
+            stored: sound.stored + off,
+            ..sound
+        };
+        assert!(!budget.closes(), "{budget:?}");
     }
 }

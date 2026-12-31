@@ -41,6 +41,7 @@ jobs:
         include:
           - { id: rust-web, part: rust + web, cache: rust }
           - { id: browser, part: browser access + browser safety + browser phone, cache: web }
+          - { id: mutants, part: mutants, cache: mutants }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

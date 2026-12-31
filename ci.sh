@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every check this repository has. `./ci.sh` runs all of it; GitHub Actions runs its parts side by side:
-#   ./ci.sh rust | web | browser <access|safety|phone>
+#   ./ci.sh rust | web | browser <access|safety|phone> | mutants
 set -euo pipefail
 cd "$(dirname "$0")"
 # The preview switch lets unfinished water into the page.
@@ -63,6 +63,11 @@ browser() {
   counted "web-browser/$1" "test/browser/$1.test.ts"
 }
 
+# The tests can still fail: faults planted on purpose in a copy of the tree.
+mutants() {
+  ./scripts/planted.py
+}
+
 # gate-parts.txt is the one list of parts: a whole run takes them all, and the gate
 # fails unless gate.yml starts exactly those.
 # Not `mapfile`: the bash that macOS ships (3.2) does not have it.
@@ -71,7 +76,7 @@ while IFS= read -r line || [ -n "$line" ]; do parts+=("$line"); done < gate-part
 
 run() {
   case "$1" in
-    rust | web) "$1" ;;
+    rust | web | mutants) "$1" ;;
     "browser "*)
       if [ -z "${built:-}" ]; then
         (cd web && npm ci --no-audit --no-fund && npm run build)

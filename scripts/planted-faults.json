@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bed-step-wrong-side",
+    "file": "crates/shallow/src/flux.rs",
+    "find": "(r.h[i] + hr) * (z - zr)",
+    "replace": "(r.h[i] + hr) * (z - zl)",
+    "dir": ".",
+    "test": ["cargo", "test", "--locked", "-p", "cauce-shallow", "--lib", "--test", "conservation", "--test", "exact", "--test", "hillside"],
+    "harm": "The push of a step in the ground is taken from the wrong side, so still water starts to move and the map puts it where no flood goes."
+  },
+  {
+    "id": "budget-always-closes",
+    "file": "crates/shallow/src/solver.rs",
+    "find": "self.error().abs() <= 1e-6 * (",
+    "replace": "self.error().abs() <= 1e-1 * (",
+    "dir": ".",
+    "test": ["cargo", "test", "--locked", "-p", "cauce-shallow", "--lib", "--test", "conservation", "--test", "exact", "--test", "hillside"],
+    "harm": "A run that lost a tenth of its water still passes as sound, and a person reads a smaller flood than the one computed."
+  },
+  {
+    "id": "overdraw-unnoticed",
+    "file": "crates/shallow/src/band.rs",
+    "find": "self.dt * rate[i] < -NEGATIVE_M",
+    "replace": "self.dt * rate[i] < -1.0",
+    "dir": ".",
+    "test": ["cargo", "test", "--locked", "-p", "cauce-shallow", "--lib", "--test", "conservation", "--test", "exact", "--test", "hillside"],
+    "harm": "A cell gives away more water than it holds and the clipping invents it, so ground shows as flooded by water that does not exist."
+  },
+  {
+    "id": "nearest-takes-farthest",
+    "file": "crates/scene/src/towns.rs",
+    "find": "best.is_none_or(|b| d < b)",
+    "replace": "best.is_none_or(|b| d > b)",
+    "dir": ".",
+    "test": ["cargo", "test", "--locked", "-p", "cauce-scene"],
+    "harm": "A town is told its closest watercourse is farther than it is, and a person next to a ravine takes it for distant."
+  },
+  {
+    "id": "one-cell-counts-as-found",
+    "file": "scripts/channel_check.py",
+    "find": "return 2 * sum(c in other for c in group) >= len(group)",
+    "replace": "return any(c in other for c in group)",
+    "dir": "scripts",
+    "test": ["python3", "-B", "-m", "unittest", "test_channel_check"],
+    "harm": "An official watercourse touched at one point is reported as found, and a person trusts lines that miss it."
+  },
+  {
+    "id": "very-deep-shown-as-deep",
+    "file": "web/src/water.ts",
+    "find": "h >= CLASSES_M[2] ? 3",
+    "replace": "h >= CLASSES_M[2] * 10 ? 3",
+    "dir": "web",
+    "test": ["node", "--test", "--test-reporter=tap", "test/scene.test.ts"],
+    "harm": "Water over a person's head is coloured as waist deep."
+  }
+]
