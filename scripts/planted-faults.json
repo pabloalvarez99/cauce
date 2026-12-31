@@ -50,6 +50,15 @@
     "harm": "An official watercourse touched at one point is reported as found, and a person trusts lines that miss it."
   },
   {
+    "id": "negative-rain-counts-as-none",
+    "file": "crates/bindings/src/lib.rs",
+    "find": "self.0.push((t, value));",
+    "replace": "self.0.push((t, if value < 0.0 { 0.0 } else { value }));",
+    "dir": ".",
+    "test": ["cargo", "test", "--locked", "-p", "cauce-bindings", "--lib"],
+    "harm": "A negative rain counts as zero, so a lost value written -9999 gives a dry map and a person takes it that it did not rain."
+  },
+  {
     "id": "very-deep-shown-as-deep",
     "file": "web/src/water.ts",
     "find": "h >= CLASSES_M[2] ? 3",
