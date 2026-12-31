@@ -159,10 +159,14 @@ struct Place {
     computed_m: Option<f64>,
 }
 
-fn rows(path: &Path, columns: usize) -> Result<Vec<Vec<String>>> {
+/// The first line `scripts/prepare.py` writes in each table: columns are taken by their place.
+const BLOCKS_HEADER: &str = "comuna\tlocality\tplace\tcategory\tpeople\teast_m\tnorth_m";
+const AREAS_HEADER: &str = "id\tcomuna\tlocality\tplace\tcategory\tpeople";
+
+fn rows(path: &Path, header: &str) -> Result<Vec<Vec<String>>> {
+    let columns = header.split('\t').count();
     let text = String::from_utf8(io::read(path)?)?;
-    text.lines()
-        .skip(1)
+    io::body(path, &text, header)?
         .map(|line| {
             let row: Vec<String> = line.split('\t').map(str::to_owned).collect();
             if row.len() == columns {
@@ -339,7 +343,7 @@ fn build_on(frame: &Frame, work: &Path, out: &Path, region: &str) -> Result<()> 
     let mut places: BTreeMap<[String; 4], Place> = BTreeMap::new();
     // The cells that hold the point of a block, one list per place.
     let mut blocks: BTreeMap<[String; 4], Vec<usize>> = BTreeMap::new();
-    for row in rows(&work.join("blocks.tsv"), 7)? {
+    for row in rows(&work.join("blocks.tsv"), BLOCKS_HEADER)? {
         let people: u32 = row[4].parse()?;
         let point = (row[5].parse()?, row[6].parse()?);
         let Some(cell) = frame.index(point.0, point.1) else {
@@ -457,7 +461,7 @@ fn build_on(frame: &Frame, work: &Path, out: &Path, region: &str) -> Result<()> 
     }
     let (mut rural, mut rural_crossed) = (0, 0);
     let mut areas = Vec::new();
-    for row in rows(&work.join("areas.tsv"), 6)? {
+    for row in rows(&work.join("areas.tsv"), AREAS_HEADER)? {
         let found = crossed.get(&row[0].parse()?).copied();
         let people: u32 = row[5].parse()?;
         rural += people;
@@ -596,7 +600,7 @@ mod tests {
         fs::write(work.join("dem.bin"), dem).unwrap();
         let official: Vec<u8> = cells().map(|(_, j)| u8::from(j == 10)).collect();
         fs::write(root.join(format!("work/hydro/bcn-{region}.bin")), official).unwrap();
-        let mut blocks = String::from("header\n");
+        let mut blocks = format!("{BLOCKS_HEADER}\n");
         for (place, locality, people, i, j) in BLOCKS {
             let (east, north) = VALLEY.centre(j * VALLEY.nx + i);
             writeln!(
@@ -618,8 +622,10 @@ mod tests {
         fs::write(work.join("areas.bin"), areas).unwrap();
         fs::write(
             work.join("areas.tsv"),
-            "header\n3\tC\tL\tSIN CELDAS\tFundo\t30\n2\tC\tL\tLADERA\tFundo\t20\n\
-             1\tC\tL\tFONDO\tFundo\t10\n",
+            format!(
+                "{AREAS_HEADER}\n3\tC\tL\tSIN CELDAS\tFundo\t30\n2\tC\tL\tLADERA\tFundo\t20\n\
+                 1\tC\tL\tFONDO\tFundo\t10\n"
+            ),
         )
         .unwrap();
         build_on(&VALLEY, &work, &root.join("out"), region).unwrap();
@@ -714,6 +720,55 @@ mod tests {
         let meta = fs::read_to_string(map.join("meta.json")).unwrap();
         assert!(!meta.contains("channel_km2"));
         fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_table_of_places_with_another_header_is_refused() {
+        let path = std::env::temp_dir().join(format!("cauce-header-{}.tsv", std::process::id()));
+        // Easting and northing swapped: the block would be read somewhere else.
+        let swapped = "comuna\tlocality\tplace\tcategory\tpeople\tnorth_m\teast_m";
+        fs::write(&path, format!("{swapped}\nC\tL\tP\tAldea\t3\t1\t2\n")).unwrap();
+        let error = rows(&path, BLOCKS_HEADER).unwrap_err().to_string();
+        assert!(
+            error.contains(swapped) && error.contains("expected"),
+            "{error}"
+        );
+        // A file with no header would lose its first row.
+        fs::write(&path, "1\tC\tL\tP\tFundo\t10\n").unwrap();
+        assert!(rows(&path, AREAS_HEADER).is_err());
+        fs::write(&path, format!("{AREAS_HEADER}\n1\tC\tL\tP\tFundo\t10\n")).unwrap();
+        assert_eq!(rows(&path, AREAS_HEADER).unwrap().len(), 1);
+        fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn prepare_names_the_columns_the_build_expects() {
+        let script = include_str!("../../../scripts/prepare.py");
+        let towns = &script[script.find("def towns(region)").unwrap()..];
+        for (table, header) in [("blocks.tsv", BLOCKS_HEADER), ("areas.tsv", AREAS_HEADER)] {
+            let query = &towns[..towns.find(&format!("work / \"{table}\"")).unwrap()];
+            let query = &query[query.rfind("census_table(").unwrap()..];
+            // The names both queries share are in `names`, written once above them.
+            let names = towns
+                .split("names = \"")
+                .nth(1)
+                .unwrap()
+                .lines()
+                .next()
+                .unwrap();
+            let query = query.replace("{names}", names);
+            let written: Vec<&str> = query
+                .split(" AS ")
+                .skip(1)
+                .map(|rest| {
+                    rest.split(|c: char| !c.is_alphanumeric() && c != '_')
+                        .next()
+                        .unwrap()
+                })
+                .filter(|name| !name.is_empty() && *name != "INTEGER")
+                .collect();
+            assert_eq!(written.join("\t"), header, "{table}");
+        }
     }
 
     #[test]
