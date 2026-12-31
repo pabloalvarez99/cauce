@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 import planted
 
@@ -30,9 +31,17 @@ class Twice(unittest.TestCase):
 
 
 def folder(case):
+    """A new folder that git can list, as planted.py copies what git would keep."""
     made = tempfile.TemporaryDirectory()
     case.addCleanup(made.cleanup)
-    return pathlib.Path(made.name)
+    subprocess.run(["git", "init", "-q"], cwd=made.name, check=True)
+    return pathlib.Path(made.name).resolve()
+
+
+def files(root):
+    """Every file below a folder, with what it holds and when it was last written."""
+    return {p.relative_to(root).as_posix(): (p.read_bytes(), p.stat().st_mtime_ns)
+            for p in root.rglob("*") if p.is_file() and ".git" not in p.parts}
 
 
 def fault(find, replace, **other):
@@ -110,7 +119,7 @@ class Rust(unittest.TestCase):
         def one(replace):
             return fault("2 * x", replace, file="src/lib.rs", test=["--lib"], caught_by="doubles")
 
-        env = {**os.environ, "CARGO_TARGET_DIR": str(tree / "target")}
+        env = {**os.environ, "CARGO_TARGET_DIR": str(folder(self))}
         wrong, caught = planted.plant([one("2 * y")], tree, env, lambda line: None)
         self.assertEqual(caught, 0)
         self.assertIn("does not compile", wrong[0])
@@ -126,7 +135,7 @@ def rust_tree(case, code):
     (tree / "Cargo.lock").write_text('version = 4\n\n[[package]]\nname = "tiny"\nversion = "0.0.0"\n',
                                      encoding="utf-8")
     (tree / "src" / "lib.rs").write_text(code, encoding="utf-8")
-    return tree, {**os.environ, "CARGO_TARGET_DIR": str(tree / "target")}
+    return tree, {**os.environ, "CARGO_TARGET_DIR": str(folder(case))}
 
 
 class Doctest(unittest.TestCase):
@@ -205,6 +214,18 @@ class TypeScript(unittest.TestCase):
     def test_a_name_that_two_tests_have_is_refused(self):
         self.not_caught("depth > 1", "depth > 3", WATER_TEST + "test('deep water', () => {});\n", words="control")
 
+    def test_the_same_name_in_another_file_or_group_is_another_test(self):
+        # Without the export, the named test does not load and another of its name appears.
+        other = ("import assert from 'node:assert';\nimport { describe, test } from 'node:test';\n"
+                 "import * as water from './water.ts';\n"
+                 "if (!water.classify) test('deep water', () => assert.fail());\n")
+        self.not_caught("export function", "function", more={"other.test.ts": other})
+        grouped = ("import assert from 'node:assert';\nimport { describe, test } from 'node:test';\n"
+                   "import * as water from './water.ts';\n"
+                   "describe(water.classify(2) === 'deep' ? 'water' : 'sand', () => {\n"
+                   "  test('deep water', () => assert.equal(water.classify(2), 'deep'));\n});\n")
+        self.not_caught("depth > 1", "depth > 3", grouped)
+
     def test_what_a_test_prints_is_not_its_verdict(self):
         printed = "console.log('[\"deep water\",\"said no\"]');\n"
         self.not_caught("export function", "function", WATER_TEST + printed)
@@ -254,58 +275,56 @@ class Named(unittest.TestCase):
         self.assertEqual(planted.plant([fault("2 * x", "3 * x")], self.tree, dict(os.environ), lambda line: None), ([], 1))
 
 
-class Links(unittest.TestCase):
-    """A test that ran may have put a link in the copy: nothing is written through it."""
+class Copies(unittest.TestCase):
+    """Each run has its own copy, and once something ran there the script writes nothing in it."""
 
-    def setUp(self):
-        self.base = folder(self).resolve()
-        self.tree = self.base / "copy"
-        (self.tree / "part").mkdir(parents=True)
-        (self.base / "away").mkdir()
-        self.outside = self.base / "away" / "code_under_test.py"
-        self.outside.write_text(CODE, encoding="utf-8")
-        os.utime(self.outside, (0, 0))
-        (self.tree / "part" / "code_under_test.py").write_text(CODE, encoding="utf-8")
+    def test_nothing_is_written_in_a_copy_after_its_first_test(self):
+        source = folder(self)
+        (source / "code_under_test.py").write_text(CODE, encoding="utf-8")
+        (source / "test_code.py").write_text(TEST, encoding="utf-8")
+        before, first, run = files(source), {}, planted.run
 
-    def plant(self, swap):
-        """The named test passes its assertion and then does `swap`, starting in the folder `part`."""
-        (self.tree / "part" / "test_code.py").write_text(
-            TEST.replace("import code_under_test", "import os\nimport code_under_test")
-            + "".join(f"        {line}\n" for line in swap), encoding="utf-8")
-        try:
-            return planted.plant([fault("2 * x", "3 * x", file="part/code_under_test.py", dir="part")],
-                                 self.tree, dict(os.environ), lambda line: None)
-        finally:
-            self.assertEqual(self.outside.read_text(encoding="utf-8"), CODE)
-            self.assertEqual(self.outside.stat().st_mtime, 0)
+        def watched(command, where, env):
+            first.setdefault(where, files(where))
+            return run(command, where, env)
 
-    def test_a_file_that_became_a_link(self):
-        for link in ("symlink", "link"):
-            swap = ["os.remove('code_under_test.py')", f"os.{link}({str(self.outside)!r}, 'code_under_test.py')"]
-            self.assertEqual(self.plant(swap), ([], 1))
+        faults = [fault("2 * x", "3 * x"), fault("2 * x", "4 * x", id="two")]
+        # The copies are kept, to be read once everything has run.
+        with mock.patch.object(planted, "run", watched), mock.patch.object(planted.shutil, "rmtree") as kept:
+            self.assertEqual(planted.plant(faults, source, dict(os.environ), lambda line: None), ([], 2))
+        for call in kept.call_args_list:
+            self.addCleanup(shutil.rmtree, call.args[0])
+        self.assertEqual(len(first), 3)  # one control and two faults
+        for where, seen in first.items():
+            self.assertFalse(where.is_relative_to(source))
+            self.assertEqual(files(where), seen)
+        self.assertEqual(files(source), before)
 
-    def swapped(self, folder, to, prepare=lambda: None):
-        """The test moves `folder` away and leaves a link to `to` in its place. It steps out first:
-        Windows does not rename the folder a process is in."""
+    def test_a_copy_is_deleted_without_following_the_links_a_test_left(self):
         for kind in FOLDER_LINKS:
-            with self.subTest(kind):
-                self.setUp()
-                prepare()
-                swap = [f"os.chdir({str(self.base)!r})",
-                        f"os.rename({str(self.base / folder)!r}, {str(self.base / 'moved')!r})",
-                        link_folder(kind, self.base / to, self.base / folder)]
-                with self.assertRaisesRegex(planted.Red, "became a link"):
-                    self.plant(swap)
+            for swapped in ("part", "."):
+                with self.subTest(kind=kind, swapped=swapped):
+                    self.swap(kind, swapped)
 
-    def test_a_folder_that_became_a_link(self):
-        self.swapped("copy/part", "away")
-
-    def test_a_copy_that_became_a_link(self):
-        def deeper():
-            (self.base / "away" / "part").mkdir()
-            self.outside = self.outside.rename(self.base / "away" / "part" / "code_under_test.py")
-
-        self.swapped("copy", "away", deeper)
+    def swap(self, kind, swapped):
+        """The test moves a folder of its copy away and leaves a link to `away` in its place."""
+        source, away, seen = folder(self), folder(self), folder(self) / "seen"
+        (away / "kept").write_text("d", encoding="utf-8")
+        (source / "part").mkdir()
+        (source / "part" / "code_under_test.py").write_text(CODE, encoding="utf-8")
+        steps = ["copy = os.path.dirname(os.getcwd())",
+                 f"open({str(seen)!r}, 'w').write(copy)",
+                 "os.chdir(os.path.dirname(copy))",  # Windows does not rename the folder a process is in
+                 f"moved = os.path.normpath(os.path.join(copy, {swapped!r}))",
+                 "os.rename(moved, moved + '-moved')",
+                 link_folder(kind, away, "MOVED").replace("'MOVED'", "moved")]
+        (source / "part" / "test_code.py").write_text(
+            TEST.replace("import code_under_test", "import os\nimport code_under_test")
+            + "".join(f"        {line}\n" for line in steps), encoding="utf-8")
+        one = fault("2 * x", "3 * x", file="part/code_under_test.py", dir="part")
+        self.assertEqual(planted.plant([one], source, dict(os.environ), lambda line: None), ([], 1))
+        self.assertEqual(files(away)["kept"][0], b"d")
+        self.assertFalse(pathlib.Path(seen.read_text()).parent.exists())
 
 
 class Outside(unittest.TestCase):
@@ -353,18 +372,12 @@ class Rest(unittest.TestCase):
 
     def test_the_copy_holds_what_git_would_keep(self):
         source = folder(self)
-        subprocess.run(["git", "init", "-q"], cwd=source, check=True)
         for name, text in ((".gitignore", "ignored\n"), ("tracked", "a"), ("new", "b"), ("ignored", "c")):
             (source / name).write_text(text, encoding="utf-8")
         subprocess.run(["git", "add", ".gitignore", "tracked"], cwd=source, check=True)
-        for kind in FOLDER_LINKS:
-            with self.subTest(kind):
-                away, target = folder(self), folder(self) / "copy"
-                (away / "kept").write_text("d", encoding="utf-8")
-                exec(link_folder(kind, away, target))
-                planted.copy_tree(source, target)
-                self.assertEqual([p.name for p in away.iterdir()], ["kept"])
-                self.assertEqual(sorted(p.name for p in target.iterdir()), [".gitignore", "new", "tracked"])
+        target = folder(self) / "copy"
+        planted.copy_tree(source, target)
+        self.assertEqual(sorted(p.name for p in target.iterdir()), [".gitignore", "new", "tracked"])
 
 
 if __name__ == "__main__":
