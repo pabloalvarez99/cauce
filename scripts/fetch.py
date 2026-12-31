@@ -176,7 +176,11 @@ def daily_discharge(gauge):
         for line in lines:
             cells = [c.strip('"').strip() for c in line.rstrip("\n").split("\t")]
             if cells[0] >= "2000" and cells[column] not in ("", "NA"):
-                series[date.fromisoformat(cells[0])] = float(cells[column])
+                value = float(cells[column])
+                # -9999 and its like would be read as a flow, and lower every "before".
+                if not 0 <= value < float("inf"):
+                    raise ValueError(f"gauge {gauge} on {cells[0]}: {cells[column]!r} is not a flow")
+                series[date.fromisoformat(cells[0])] = value
     return series
 
 

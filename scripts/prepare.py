@@ -8,6 +8,7 @@ Needs the GDAL command line tools; Python standard library only.
 import csv
 import io
 import json
+import math
 import zipfile
 import subprocess
 from pathlib import Path
@@ -54,6 +55,18 @@ FOOTPRINTS = {
 }
 
 
+def amount(text, where):
+    """`text` if it is a number of zero or more. A lost value is `None`, empty or such as -9999,
+    and none of these may pass for a dry hour."""
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        value = math.nan
+    if not (math.isfinite(value) and value >= 0):
+        raise ValueError(f"{where}: {text!r} is not a number of zero or more")
+    return text
+
+
 def rain_table(name, dest, variable="precipitation", column="precip_mm", basin=None):
     points = []
     for part in sorted((DATA / "rain" / name).glob("*.json")):
@@ -65,6 +78,7 @@ def rain_table(name, dest, variable="precipitation", column="precip_mm", basin=N
     rows = [f"lat,lon,elevation_m,hour,{column}"]
     for (lat, lon), point in zip(asked, points):
         for hour, mm in enumerate(point["hourly"][variable]):
+            amount(mm, f"{name}: {variable} at {lat},{lon}, hour {hour}")
             rows.append(f"{lat},{lon},{point['elevation']},{hour},{mm}")
     dest.write_text("\n".join(rows) + "\n")
 
@@ -78,6 +92,7 @@ def discharge_table(work):
         for line in lines:
             cells = [c.strip('"').strip() for c in line.rstrip("\n").split("\t")]
             if cells[0] >= "2000" and cells[column] not in ("", "NA"):
+                amount(cells[column], f"discharge on {cells[0]}")
                 rows.append(f"{cells[0]},{cells[column]}")
     (work / "discharge.csv").write_text("\n".join(rows) + "\n")
 

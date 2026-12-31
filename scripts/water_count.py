@@ -18,6 +18,9 @@ def total(knots, end, value, trapezoid):
     """Integral over [0, end] of a series that holds its first and last values."""
     times = [k["t_s"] for k in knots]
     rates = [k[value] for k in knots]
+    for i, rate in enumerate(rates):
+        if not (isinstance(rate, (int, float)) and 0 <= rate < float("inf")):
+            sys.exit(f"{value} point {i + 1}: {rate!r} is not a number of zero or more")
     if times[0] > 0:
         times, rates = [0, *times], [rates[0] if trapezoid else 0, *rates]
     sum_ = 0.0
@@ -36,6 +39,8 @@ def total(knots, end, value, trapezoid):
 def main():
     scene = json.load(open(sys.argv[1]))
     factor = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
+    if not 0 <= factor < float("inf"):
+        sys.exit(f"factor {factor} is not a number of zero or more")
     grid, end = scene["grid"], scene["duration_s"]
     cells, area = grid["nx"] * grid["ny"], grid["cell_m"] ** 2
     rain = total(scene["rain"], end, "mm_h", False) / 3_600_000 * cells * area * factor
