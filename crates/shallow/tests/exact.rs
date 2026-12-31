@@ -178,7 +178,13 @@ fn check_amount(add: impl Fn(&mut Solver, f64) -> Result<(), Error>) {
         assert_eq!(s.budget(), budget);
         assert_eq!(s.time(), time);
     }
-    add(&mut s, -1.0).unwrap();
+    // Water cannot be added in negative amounts: refused, not rounded up to none.
+    for amount in [-9999.0, -f64::MIN_POSITIVE] {
+        assert_eq!(add(&mut s, amount), Err(Error::Field), "{amount}");
+        assert_eq!(s.depth(), depth);
+        assert_eq!(s.budget(), budget);
+    }
+    add(&mut s, -0.0).unwrap();
     assert_eq!(s.depth(), depth);
     assert_eq!(s.budget(), budget);
 }
@@ -191,6 +197,15 @@ fn rain_must_be_finite() {
 #[test]
 fn inflow_must_be_finite() {
     check_amount(|s, amount| s.add_volume(1, amount));
+}
+
+#[test]
+fn a_rain_field_must_be_finite_and_not_negative() {
+    // The good cell comes first: nothing of a refused field may fall.
+    check_amount(|s, amount| s.add_rain_field(&[0.0, amount]));
+    let mut s = channel(2, 10.0, |_| 0.0);
+    assert_eq!(s.add_rain_field(&[0.01, -9999.0]), Err(Error::Field));
+    assert_eq!(s.volume(), 0.0);
 }
 
 /// Steady rain on a tilted plane: discharge grows linearly downslope and friction

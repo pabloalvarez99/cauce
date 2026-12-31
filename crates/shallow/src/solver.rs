@@ -97,7 +97,9 @@ impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
             Error::Grid => "grid needs cells and a positive spacing",
-            Error::Field => "a field must have nx * ny finite values",
+            Error::Field => {
+                "a field must have nx * ny finite values, and water added cannot be negative"
+            }
             Error::Threads => "could not start the threads",
         })
     }
@@ -292,10 +294,9 @@ impl Solver {
 
     /// Adds a volume of water to one cell, as a point inflow, in cubic metres.
     pub fn add_volume(&mut self, cell: usize, m3: f64) -> Result<(), Error> {
-        if !m3.is_finite() {
+        if !m3.is_finite() || m3 < 0.0 {
             return Err(Error::Field);
         }
-        let m3 = m3.max(0.0);
         self.pour(cell, m3 / self.area());
         self.budget.inflow += m3;
         Ok(())
@@ -303,10 +304,9 @@ impl Solver {
 
     /// Rains the same depth, in metres, on every cell.
     pub fn add_rain(&mut self, metres: f64) -> Result<(), Error> {
-        if !metres.is_finite() {
+        if !metres.is_finite() || metres < 0.0 {
             return Err(Error::Field);
         }
-        let metres = metres.max(0.0);
         for cell in 0..self.depth.len() {
             self.pour(cell, metres);
         }
@@ -317,9 +317,12 @@ impl Solver {
     /// Rains a different depth, in metres, on each cell.
     pub fn add_rain_field(&mut self, metres: &[f64]) -> Result<(), Error> {
         check(metres, self.depth.len())?;
+        if metres.iter().any(|&m| m < 0.0) {
+            return Err(Error::Field);
+        }
         for (cell, &m) in metres.iter().enumerate() {
-            self.pour(cell, m.max(0.0));
-            self.budget.rain += m.max(0.0) * self.area();
+            self.pour(cell, m);
+            self.budget.rain += m * self.area();
         }
         Ok(())
     }

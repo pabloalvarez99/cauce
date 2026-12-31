@@ -5,7 +5,7 @@
 //! water. `CAUCE_SEED=N` runs that seed alone; `CAUCE_SEEDS=N` runs more seeds
 //! than the default.
 //!
-//! Infinite and NaN amounts given to `add_volume` and `add_rain` are left out.
+//! Amounts that `add_volume` and `add_rain` refuse (negative or not finite) are left out.
 
 use std::cell::Cell;
 

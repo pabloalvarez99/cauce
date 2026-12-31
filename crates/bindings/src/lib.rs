@@ -22,6 +22,8 @@ impl Series {
                 "time is not finite"
             } else if !value.is_finite() {
                 "value is not finite"
+            } else if value < 0.0 {
+                "value is negative"
             } else if i > 0 && t <= self.0[i - 1].0 {
                 "times must increase"
             } else {
@@ -121,6 +123,9 @@ impl Run {
         if !self.factor.is_finite() {
             return Err(AdvanceError::InvalidInput("factor is not finite".into()));
         }
+        if self.factor < 0.0 {
+            return Err(AdvanceError::InvalidInput("factor is negative".into()));
+        }
         self.rain.validate("rain")?;
         for (i, (_, series)) in self.inflows.iter().enumerate() {
             series.validate(format_args!("inflow {}", i + 1))?;
@@ -148,14 +153,15 @@ impl Run {
                 return Ok(());
             }
             let rain = self.rain.held(now) * self.factor;
-            if rain > 0.0 || !rain.is_finite() {
+            // Nothing negative gets here; a product too large for f64 is refused below.
+            if rain != 0.0 {
                 self.solver
                     .add_rain(rain * dt / 3.6e6)
                     .map_err(|_| AdvanceError::InvalidInput("rain depth is not finite".into()))?;
             }
             for (i, (cell, series)) in self.inflows.iter().enumerate() {
                 let q = series.linear(now + 0.5 * dt) * self.factor;
-                if q > 0.0 || !q.is_finite() {
+                if q != 0.0 {
                     self.solver.add_volume(*cell, q * dt).map_err(|_| {
                         AdvanceError::InvalidInput(format!("inflow {} volume is not finite", i + 1))
                     })?;
@@ -302,6 +308,37 @@ mod tests {
         let mut run = Run::new(1, 1, 10.0, &[0.0], WALLS, 0.03).unwrap();
         run.rain.push(0.0, f64::NAN);
         abi::advance(&mut run, 0.0);
+    }
+
+    #[test]
+    fn a_negative_rain_or_inflow_is_refused_not_read_as_dry() {
+        // -9999 is how weather records often write a value that was lost.
+        for value in [-9999.0, -1.0, -f64::MIN_POSITIVE] {
+            bad_point(60.0, value, "value is negative");
+        }
+    }
+
+    #[test]
+    fn a_negative_factor_is_refused() {
+        for factor in [-1.0, -f64::MIN_POSITIVE] {
+            let mut run = wet_run();
+            run.factor = factor;
+            refused(run, 1.0, "factor is negative");
+        }
+    }
+
+    #[test]
+    fn minus_zero_is_no_water() {
+        for (value, factor) in [(-0.0, 1.0), (36.0, -0.0)] {
+            let mut run = Run::new(2, 1, 10.0, &[0.0; 2], WALLS, 0.03).unwrap();
+            run.rain.push(0.0, value);
+            let mut river = Series::default();
+            river.push(0.0, value);
+            run.inflows.push((0, river));
+            run.factor = factor;
+            run.advance_to(100.0).unwrap();
+            assert_eq!(run.solver.volume(), 0.0);
+        }
     }
 
     /// `web/test/wasm.test.ts` runs the same case in WASM and expects the same bits.
