@@ -13,6 +13,8 @@ rustup target add wasm32-unknown-unknown
 `ci.sh` is every check there is, and GitHub Actions runs the same file. It needs
 a stable Rust toolchain with rustfmt and clippy, Python 3, Node 22 (the version
 CI uses) and Chromium or Google Chrome (`CHROMIUM=/path` if it is not on `PATH`).
+On x86_64 Linux it
+downloads a pinned `cargo-mutants` when Rust changed (`scripts/mutants.sh`).
 The scripts that download and prepare data also need the GDAL command line tools.
 See the README for running the page and computing an event.
 

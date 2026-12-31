@@ -1,0 +1,6 @@
+# What scripts/mutants.sh leaves out, each with its reason. No mutant is excluded.
+
+# One test is left out: the fingerprint of the engine's results. It turns red for any change of a
+# single bit, so with it every mutant of the solver is "caught" though no test says the water is
+# right. The tests of behaviour have to catch them.
+additional_cargo_test_args = ["--", "--skip", "a_change_of_results_needs_a_new_engine_number"]

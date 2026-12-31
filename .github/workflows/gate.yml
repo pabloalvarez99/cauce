@@ -41,11 +41,14 @@ jobs:
         include:
           - { id: rust-web, part: rust + web, cache: rust }
           - { id: browser, part: browser access + browser safety + browser phone, cache: web }
-          - { id: mutants, part: mutants, cache: mutants }
+          # The diff against main needs its history; 12 minutes is its ceiling.
+          - { id: mutants, part: mutants, cache: mutants, minutes: 12, depth: '0' }
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ matrix.minutes || 20 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: ${{ matrix.depth || '1' }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22

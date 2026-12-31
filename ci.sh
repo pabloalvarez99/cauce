@@ -63,9 +63,11 @@ browser() {
   counted "web-browser/$1" "test/browser/$1.test.ts"
 }
 
-# The tests can still fail: faults planted on purpose in a copy of the tree.
+# The tests can still fail: faults planted on purpose in a copy of the tree, then mutants of the
+# Rust lines this branch changed.
 mutants() {
   ./scripts/planted.py
+  ./scripts/mutants.sh
 }
 
 # gate-parts.txt is the one list of parts: a whole run takes them all, and the gate
