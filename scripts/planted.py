@@ -99,8 +99,9 @@ def copy_tree(source, target):
     from an earlier copy is taken for current."""
     names = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
                            cwd=source, check=True, capture_output=True).stdout.decode("utf-8")
-    # A link left where the copy goes would send every file to wherever it points.
-    if target.is_symlink():
+    # A link left where the copy goes would send every file to wherever it points. A junction of
+    # Windows is one too, and is_symlink() does not see it: what resolve() follows is what counts.
+    if os.path.lexists(target) and target.resolve() != target.parent.resolve() / target.name:
         target.unlink()
     elif target.exists():
         shutil.rmtree(target)

@@ -8,6 +8,16 @@ import unittest
 
 import planted
 
+# Windows has a second way to link a folder, with no rights needed: the junction.
+FOLDER_LINKS = ("symlink", "junction") if os.name == "nt" else ("symlink",)
+
+
+def link_folder(kind, to, at):
+    """The line of Python that makes `at` a link of this kind to the folder `to`."""
+    if kind == "junction":
+        return f"__import__('_winapi').CreateJunction({str(to)!r}, {str(at)!r})"
+    return f"os.symlink({str(to)!r}, {str(at)!r})"
+
 CODE = "def twice(x):\n    return 2 * x  # doubled\n"
 TEST = """import unittest
 import code_under_test
@@ -258,7 +268,7 @@ class Links(unittest.TestCase):
         (self.tree / "part" / "code_under_test.py").write_text(CODE, encoding="utf-8")
 
     def plant(self, swap):
-        """The named test passes its assertion and then does `swap`, in the folder `part`."""
+        """The named test passes its assertion and then does `swap`, starting in the folder `part`."""
         (self.tree / "part" / "test_code.py").write_text(
             TEST.replace("import code_under_test", "import os\nimport code_under_test")
             + "".join(f"        {line}\n" for line in swap), encoding="utf-8")
@@ -274,16 +284,28 @@ class Links(unittest.TestCase):
             swap = ["os.remove('code_under_test.py')", f"os.{link}({str(self.outside)!r}, 'code_under_test.py')"]
             self.assertEqual(self.plant(swap), ([], 1))
 
+    def swapped(self, folder, to, prepare=lambda: None):
+        """The test moves `folder` away and leaves a link to `to` in its place. It steps out first:
+        Windows does not rename the folder a process is in."""
+        for kind in FOLDER_LINKS:
+            with self.subTest(kind):
+                self.setUp()
+                prepare()
+                swap = [f"os.chdir({str(self.base)!r})",
+                        f"os.rename({str(self.base / folder)!r}, {str(self.base / 'moved')!r})",
+                        link_folder(kind, self.base / to, self.base / folder)]
+                with self.assertRaisesRegex(planted.Red, "became a link"):
+                    self.plant(swap)
+
     def test_a_folder_that_became_a_link(self):
-        with self.assertRaisesRegex(planted.Red, "became a link"):
-            self.plant(["os.rename('../part', '../moved')", f"os.symlink({str(self.base / 'away')!r}, '../part')"])
+        self.swapped("copy/part", "away")
 
     def test_a_copy_that_became_a_link(self):
-        away = self.base / "away"
-        (away / "part").mkdir()
-        self.outside = self.outside.rename(away / "part" / "code_under_test.py")
-        with self.assertRaisesRegex(planted.Red, "became a link"):
-            self.plant(["os.rename('../../copy', '../../moved')", f"os.symlink({str(away)!r}, '../../copy')"])
+        def deeper():
+            (self.base / "away" / "part").mkdir()
+            self.outside = self.outside.rename(self.base / "away" / "part" / "code_under_test.py")
+
+        self.swapped("copy", "away", deeper)
 
 
 class Outside(unittest.TestCase):
@@ -330,16 +352,19 @@ class Rest(unittest.TestCase):
         self.assertTrue(planted.too_few(0, 0))
 
     def test_the_copy_holds_what_git_would_keep(self):
-        source, target = folder(self), folder(self) / "copy"
+        source = folder(self)
         subprocess.run(["git", "init", "-q"], cwd=source, check=True)
         for name, text in ((".gitignore", "ignored\n"), ("tracked", "a"), ("new", "b"), ("ignored", "c")):
             (source / name).write_text(text, encoding="utf-8")
         subprocess.run(["git", "add", ".gitignore", "tracked"], cwd=source, check=True)
-        away = folder(self)
-        os.symlink(away, target)
-        planted.copy_tree(source, target)
-        self.assertEqual(list(away.iterdir()), [])
-        self.assertEqual(sorted(p.name for p in target.iterdir()), [".gitignore", "new", "tracked"])
+        for kind in FOLDER_LINKS:
+            with self.subTest(kind):
+                away, target = folder(self), folder(self) / "copy"
+                (away / "kept").write_text("d", encoding="utf-8")
+                exec(link_folder(kind, away, target))
+                planted.copy_tree(source, target)
+                self.assertEqual([p.name for p in away.iterdir()], ["kept"])
+                self.assertEqual(sorted(p.name for p in target.iterdir()), [".gitignore", "new", "tracked"])
 
 
 if __name__ == "__main__":
