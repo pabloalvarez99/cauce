@@ -208,6 +208,12 @@ fn a_rain_field_must_be_finite_and_not_negative() {
     assert_eq!(s.volume(), 0.0);
 }
 
+#[test]
+fn a_refused_amount_says_that_water_cannot_be_negative() {
+    let why = Error::Field.to_string();
+    assert!(why.contains("cannot be negative"), "{why}");
+}
+
 /// Steady rain on a tilted plane: discharge grows linearly downslope and friction
 /// balances gravity, h = (n q / sqrt(S))^(3/5). The sheet is far thinner than the
 /// drop between cells, which is where a plain hydrostatic reconstruction fails.
