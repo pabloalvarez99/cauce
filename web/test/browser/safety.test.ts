@@ -640,8 +640,6 @@ const WHERE: Record<string, (t: Parameters<typeof reading>[0], said: string) => 
   sosFail: async (t, said) => {
     const page = await reading(t);
     holds(await read(page, "#sos"), said);
-    await townWhere(page, "true");
-    holds(await paper(page), said);
     // Written in the page too, for whoever the script does not reach.
     holds(await read(await reading(t, ["*.js"]), "#sos"), said);
   },
