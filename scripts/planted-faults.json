@@ -55,7 +55,8 @@
     "find": "self.0.push((t, value));",
     "replace": "self.0.push((t, if value < 0.0 { 0.0 } else { value }));",
     "dir": ".",
-    "test": ["cargo", "test", "--locked", "-p", "cauce-bindings", "--lib"],
+    "test": ["-p", "cauce-bindings", "--lib"],
+    "caught_by": "tests::a_negative_rain_or_inflow_is_refused_not_read_as_dry",
     "harm": "A negative rain counts as zero, so a lost value written -9999 gives a dry map and a person takes it that it did not rain."
   },
   {
