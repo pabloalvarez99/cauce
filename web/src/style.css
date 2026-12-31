@@ -141,8 +141,6 @@ input[type="checkbox"] { accent-color: var(--ink); }
    town on the front, what to do and whom to follow on the back. */
 @page { margin: 6mm; }
 #poster { display: none; }
-/* Only the sheet for the door says it. */
-.todo [data-t="posterAgain"] { display: none; }
 
 .todo ul.calls, #ravine ul.calls { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .calls a { display: inline-block; padding: .5rem 0; }
@@ -177,7 +175,6 @@ input[type="checkbox"] { accent-color: var(--ink); }
   #poster .todo h3 { display: inline; font-size: 18pt; line-height: 1.05; margin: 0 2mm 0 0; }
   #poster .todo h3 + p { display: inline; }
   #poster .todo h4 { font-size: 11pt; line-height: 1.1; margin: 0; }
-  #poster .todo [data-t="posterAgain"] { display: inline; }
   /* Follows on the same line: the sheet has no room to spare. */
   #poster .run-in { font-size: 10pt; line-height: 1.1; }
   #poster .run-in > * { display: inline; margin: 0 1.5mm 0 0; }

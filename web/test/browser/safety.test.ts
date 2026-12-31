@@ -592,13 +592,21 @@ const WHERE: Record<string, (t: Parameters<typeof reading>[0], said: string) => 
   posterAgain: async (t, said) => {
     const page = await reading(t);
     await townWhere(page, "true");
-    // The line of when to go back follows it on the sheet.
-    holds(await paper(page), `${said} ${SENTENCES.find((s) => s.key === "do6")?.es}`);
+    holds(await read(page, "#town-do"), said);
+    holds(await read(page, "#do"), said);
+    await paper(page);
+    // The line of when to go back follows it on the sheet, on the same line, between the marks of a quotation.
+    assert.equal(await page.evaluate(`(() => {
+      const [again, back] = ["posterAgain", "do6"].map((key) => document.querySelector('#poster [data-t="' + key + '"]'));
+      const marks = ["::before", "::after"].map((at) => getComputedStyle(back, at).content);
+      return [again.nextElementSibling === back, again.getClientRects()[again.getClientRects().length - 1].top === back.getClientRects()[0].top, ...marks].join();
+    })()`), "true,true,open-quote,close-quote");
   },
   do6: async (t, said) => {
     const page = await reading(t);
     await townWhere(page, "true");
     holds(await read(page, "#town-do"), said);
+    assert.equal(await page.evaluate(`document.querySelector('#town-do [data-t="do6"]').tagName`), "Q");
     holds(await paper(page), said);
   },
   noLine: async (t, said) => {
