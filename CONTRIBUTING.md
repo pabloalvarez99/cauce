@@ -50,3 +50,8 @@ Short guides, for people and for coding assistants:
 - [What protects people](.agents/skills/protective-warning/SKILL.md)
 - ["We found none" is a claim](.agents/skills/not-found-is-a-claim/SKILL.md)
 - [Blind review](.agents/skills/blind-review/SKILL.md)
+- [What a design must keep](.agents/skills/design-principles/SKILL.md)
+- [What counts as success](.agents/skills/project-goals/SKILL.md)
+- [Try to disprove it first](.agents/skills/empirical-research/SKILL.md)
+- [Speed, measured](.agents/skills/perf-analysis/SKILL.md)
+- [A guide holds judgment](.agents/skills/create-skill/SKILL.md)
