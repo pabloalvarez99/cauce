@@ -16,6 +16,25 @@ impl Series {
         self.0.push((t, value));
     }
 
+    fn validate(&self, name: impl std::fmt::Display) -> Result<(), AdvanceError> {
+        for (i, &(t, value)) in self.0.iter().enumerate() {
+            let why = if !t.is_finite() {
+                "time is not finite"
+            } else if !value.is_finite() {
+                "value is not finite"
+            } else if i > 0 && t <= self.0[i - 1].0 {
+                "times must increase"
+            } else {
+                continue;
+            };
+            return Err(AdvanceError::InvalidInput(format!(
+                "{name} point {}: {why}",
+                i + 1
+            )));
+        }
+        Ok(())
+    }
+
     /// Value of the last point at or before `t`; zero before the first.
     pub fn held(&self, t: f64) -> f64 {
         self.0
@@ -41,23 +60,28 @@ impl Series {
     }
 }
 
-/// The water on the grid is not what was put in minus what left: the engine is
-/// wrong and nothing it computed here may be used.
 #[derive(Debug)]
-pub struct Unbalanced(pub Budget);
+pub enum AdvanceError {
+    InvalidInput(String),
+    /// The water on the grid is not what was put in minus what left: the engine is
+    /// wrong and nothing it computed here may be used.
+    Unbalanced(Budget),
+}
 
-impl std::fmt::Display for Unbalanced {
+impl std::fmt::Display for AdvanceError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let error = self.0.error();
-        write!(
-            f,
-            "stopped: water balance does not close, {error:e} m3 ({:?})",
-            self.0
-        )
+        match self {
+            Self::InvalidInput(why) => write!(f, "stopped: {why}"),
+            Self::Unbalanced(budget) => write!(
+                f,
+                "stopped: water balance does not close, {:e} m3 ({budget:?})",
+                budget.error()
+            ),
+        }
     }
 }
 
-impl std::error::Error for Unbalanced {}
+impl std::error::Error for AdvanceError {}
 
 /// One simulation: the solver plus what feeds it. `factor` scales rain and inflows alike.
 pub struct Run {
@@ -88,37 +112,53 @@ impl Run {
         })
     }
 
-    /// Runs to `until` and checks that the water still adds up.
-    pub fn advance_to(&mut self, until: f64) -> Result<(), Unbalanced> {
-        self.force_to(until);
+    /// Checks all the forcing before moving any water, then runs to `until`
+    /// and checks that the water still adds up.
+    pub fn advance_to(&mut self, until: f64) -> Result<(), AdvanceError> {
+        if !until.is_finite() {
+            return Err(AdvanceError::InvalidInput("until is not finite".into()));
+        }
+        if !self.factor.is_finite() {
+            return Err(AdvanceError::InvalidInput("factor is not finite".into()));
+        }
+        self.rain.validate("rain")?;
+        for (i, (_, series)) in self.inflows.iter().enumerate() {
+            series.validate(format_args!("inflow {}", i + 1))?;
+        }
+
+        self.force_to(until)?;
         let budget = self.solver.budget();
         if budget.closes() {
             Ok(())
         } else {
-            Err(Unbalanced(budget))
+            Err(AdvanceError::Unbalanced(budget))
         }
     }
 
-    fn force_to(&mut self, until: f64) {
+    fn force_to(&mut self, until: f64) -> Result<(), AdvanceError> {
         loop {
             let now = self.solver.time();
             // Also ends the loop on the rounding left over from the last step.
             if until - now <= 1e-6 {
-                return;
+                return Ok(());
             }
             let limit = self.rain.next_change(now).map_or(until, |at| at.min(until)) - now;
             let dt = self.solver.step(limit.min(PIECE_S));
             if dt <= 0.0 {
-                return;
+                return Ok(());
             }
             let rain = self.rain.held(now) * self.factor;
-            if rain > 0.0 {
-                self.solver.add_rain(rain * dt / 3.6e6);
+            if rain > 0.0 || !rain.is_finite() {
+                self.solver
+                    .add_rain(rain * dt / 3.6e6)
+                    .map_err(|_| AdvanceError::InvalidInput("rain depth is not finite".into()))?;
             }
-            for (cell, series) in &self.inflows {
+            for (i, (cell, series)) in self.inflows.iter().enumerate() {
                 let q = series.linear(now + 0.5 * dt) * self.factor;
-                if q > 0.0 {
-                    self.solver.add_volume(*cell, q * dt);
+                if q > 0.0 || !q.is_finite() {
+                    self.solver.add_volume(*cell, q * dt).map_err(|_| {
+                        AdvanceError::InvalidInput(format!("inflow {} volume is not finite", i + 1))
+                    })?;
                 }
             }
         }
@@ -173,6 +213,95 @@ mod tests {
         run.factor = 2.0;
         run.advance_to(100.0).unwrap();
         assert!((run.solver.volume() - 3.2).abs() < 1e-9);
+    }
+
+    const NON_FINITE: [f64; 3] = [f64::NAN, f64::INFINITY, f64::NEG_INFINITY];
+
+    fn wet_run() -> Run {
+        let mut run = Run::new(2, 1, 10.0, &[0.0; 2], WALLS, 0.03).unwrap();
+        run.solver.set_depth(&[0.5, 0.0]).unwrap();
+        run.rain.push(0.0, 36.0);
+        run
+    }
+
+    fn refused(mut run: Run, until: f64, why: &str) {
+        let budget = run.solver.budget();
+        // An infinite target or amount of water used to keep the loop running.
+        let (send, receive) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let result = run.advance_to(until);
+            send.send((result, run.solver)).unwrap();
+        });
+        let (result, solver) = receive
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .expect("advance_to did not return");
+        let error = result.unwrap_err();
+        assert!(matches!(error, AdvanceError::InvalidInput(_)));
+        assert_eq!(error.to_string(), format!("stopped: {why}"));
+        assert_eq!(solver.steps(), 0);
+        assert_eq!(solver.time(), 0.0);
+        assert_eq!(solver.depth(), &[0.5, 0.0]);
+        assert_eq!(solver.budget(), budget);
+    }
+
+    #[test]
+    fn until_must_be_finite() {
+        for until in NON_FINITE {
+            refused(wet_run(), until, "until is not finite");
+        }
+    }
+
+    #[test]
+    fn factor_must_be_finite() {
+        for factor in NON_FINITE {
+            let mut run = wet_run();
+            run.factor = factor;
+            refused(run, 1.0, "factor is not finite");
+        }
+    }
+
+    fn bad_point(t: f64, value: f64, why: &str) {
+        let mut run = wet_run();
+        run.rain.push(t, value);
+        refused(run, 1.0, &format!("rain point 2: {why}"));
+
+        let mut run = wet_run();
+        run.inflows.push((0, Series::default()));
+        let mut river = Series::default();
+        river.push(-1.0, 2.0);
+        river.push(0.0, 3.0);
+        river.push(t, value);
+        run.inflows.push((1, river));
+        refused(run, 1.0, &format!("inflow 2 point 3: {why}"));
+    }
+
+    #[test]
+    fn rain_and_inflow_values_must_be_finite_even_after_until() {
+        for value in NON_FINITE {
+            bad_point(60.0, value, "value is not finite");
+        }
+    }
+
+    #[test]
+    fn rain_and_inflow_times_must_be_finite() {
+        for t in NON_FINITE {
+            bad_point(t, 1.0, "time is not finite");
+        }
+    }
+
+    #[test]
+    fn rain_and_inflow_times_must_increase_strictly() {
+        for t in [-0.5, 0.0] {
+            bad_point(t, 1.0, "times must increase");
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "stopped: rain point 1: value is not finite")]
+    fn the_page_stops_on_missing_rain_even_at_time_zero() {
+        let mut run = Run::new(1, 1, 10.0, &[0.0], WALLS, 0.03).unwrap();
+        run.rain.push(0.0, f64::NAN);
+        abi::advance(&mut run, 0.0);
     }
 
     /// `web/test/wasm.test.ts` runs the same case in WASM and expects the same bits.

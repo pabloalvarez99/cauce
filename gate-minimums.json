@@ -1,10 +1,10 @@
 {
   "rust:cauce-basin": 10,
-  "rust:cauce-bindings": 6,
+  "rust:cauce-bindings": 12,
   "rust:cauce-rain": 3,
   "rust:cauce-run": 2,
   "rust:cauce-scene": 19,
-  "rust:cauce-shallow": 19,
+  "rust:cauce-shallow": 21,
   "wasm-build": 1,
   "licences": 1,
   "watercourses": 1,

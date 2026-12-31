@@ -60,7 +60,7 @@ impl Default for Params {
 }
 
 /// Where the water is and where it came from, in cubic metres.
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Budget {
     pub initial: f64,
     pub rain: f64,
@@ -291,19 +291,27 @@ impl Solver {
     }
 
     /// Adds a volume of water to one cell, as a point inflow, in cubic metres.
-    pub fn add_volume(&mut self, cell: usize, m3: f64) {
+    pub fn add_volume(&mut self, cell: usize, m3: f64) -> Result<(), Error> {
+        if !m3.is_finite() {
+            return Err(Error::Field);
+        }
         let m3 = m3.max(0.0);
         self.pour(cell, m3 / self.area());
         self.budget.inflow += m3;
+        Ok(())
     }
 
     /// Rains the same depth, in metres, on every cell.
-    pub fn add_rain(&mut self, metres: f64) {
+    pub fn add_rain(&mut self, metres: f64) -> Result<(), Error> {
+        if !metres.is_finite() {
+            return Err(Error::Field);
+        }
         let metres = metres.max(0.0);
         for cell in 0..self.depth.len() {
             self.pour(cell, metres);
         }
         self.budget.rain += metres * self.depth.len() as f64 * self.area();
+        Ok(())
     }
 
     /// Rains a different depth, in metres, on each cell.

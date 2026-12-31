@@ -1,6 +1,6 @@
 //! The solver against solutions known on paper.
 
-use cauce_shallow::{Edge, Edges, Solver};
+use cauce_shallow::{Edge, Edges, Error, Solver};
 
 const G: f64 = 9.806_65;
 
@@ -165,6 +165,34 @@ fn thacker_swinging_surface_converges() {
     assert!(e.iter().all(|r| r.1 < 1e-12), "{e:?}");
 }
 
+fn check_amount(add: impl Fn(&mut Solver, f64) -> Result<(), Error>) {
+    let mut s = channel(2, 10.0, |_| 0.0);
+    s.set_depth(&[0.5, 0.0]).unwrap();
+    s.step(0.1);
+    let depth = s.depth().to_vec();
+    let budget = s.budget();
+    let time = s.time();
+    for amount in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+        assert_eq!(add(&mut s, amount), Err(Error::Field), "{amount}");
+        assert_eq!(s.depth(), depth);
+        assert_eq!(s.budget(), budget);
+        assert_eq!(s.time(), time);
+    }
+    add(&mut s, -1.0).unwrap();
+    assert_eq!(s.depth(), depth);
+    assert_eq!(s.budget(), budget);
+}
+
+#[test]
+fn rain_must_be_finite() {
+    check_amount(Solver::add_rain);
+}
+
+#[test]
+fn inflow_must_be_finite() {
+    check_amount(|s, amount| s.add_volume(1, amount));
+}
+
 /// Steady rain on a tilted plane: discharge grows linearly downslope and friction
 /// balances gravity, h = (n q / sqrt(S))^(3/5). The sheet is far thinner than the
 /// drop between cells, which is where a plain hydrostatic reconstruction fails.
@@ -186,7 +214,7 @@ fn rain_on_a_steep_plane_reaches_the_kinematic_depth() {
     .unwrap();
     s.set_manning(manning);
     for _ in 0..7200 {
-        s.add_rain(rain * 1.0);
+        s.add_rain(rain * 1.0).unwrap();
         s.advance(1.0);
     }
     for i in [25, 50, 75, 90] {
@@ -219,8 +247,8 @@ fn closed_box_conserves_mass_and_the_budget_closes_with_open_edges() {
         let mut s = Solver::new(nx, ny, 30.0, &bed, edges).unwrap();
         s.set_manning(0.04);
         for minute in 0..60 {
-            s.add_rain(if minute < 30 { 0.001 } else { 0.0 });
-            s.add_volume(10 * nx + 25, 500.0);
+            s.add_rain(if minute < 30 { 0.001 } else { 0.0 }).unwrap();
+            s.add_volume(10 * nx + 25, 500.0).unwrap();
             s.take_depth(20 * nx + 3, 0.01);
             s.advance(60.0);
         }
@@ -292,7 +320,7 @@ fn an_uneven_steep_hillside_drains() {
     };
     let mut s = Solver::new(n, 1, dx, &bed, edges).unwrap();
     s.set_manning(0.05);
-    s.add_rain(0.02);
+    s.add_rain(0.02).unwrap();
     s.advance(24.0 * 3600.0);
     let rained = s.budget().rain;
     let deepest = s.depth().iter().copied().fold(0.0, f64::max);

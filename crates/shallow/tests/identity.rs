@@ -43,9 +43,9 @@ fn run(dry: f64, edge: Edge, skip: bool, threads: usize) -> (Vec<u64>, f64) {
     for step in 0..900 {
         let dt = solver.step(5.0);
         least = least.min(solver.active_share());
-        solver.add_volume(5 * NX + 90, 40.0 * dt);
+        solver.add_volume(5 * NX + 90, 40.0 * dt).unwrap();
         if (300..360).contains(&step) {
-            solver.add_rain(2e-5 * dt);
+            solver.add_rain(2e-5 * dt).unwrap();
         }
     }
     let mut bits = vec![

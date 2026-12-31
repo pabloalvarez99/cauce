@@ -37,7 +37,7 @@ fn run(case: &str, n: usize) {
     let mut s = Solver::new(n, n, 30.0, &bed, edges).unwrap();
     s.set_manning(0.04);
     if case == "wet" {
-        s.add_rain(0.02);
+        s.add_rain(0.02).unwrap();
         s.advance(60.0);
     }
     let start = Instant::now();
@@ -45,7 +45,7 @@ fn run(case: &str, n: usize) {
     let count = (20_000_000 / (n * n)).max(20);
     for _ in 0..count {
         if case == "valley" {
-            s.add_volume(2 * n + n / 2, 2000.0);
+            s.add_volume(2 * n + n / 2, 2000.0).unwrap();
         }
         s.step(5.0);
     }

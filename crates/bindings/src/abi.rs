@@ -93,14 +93,18 @@ pub unsafe extern "C" fn cauce_inflow_point(run: *mut Run, t: f64, m3_s: f64) {
 }
 
 /// Runs to `t` and returns the `nx * ny` depths, valid until the next call. Traps,
-/// which the page sees as an exception, if the water no longer adds up.
+/// which the page sees as an exception, on bad input or if the water no longer adds up.
 ///
 /// # Safety
 /// See `cauce_rain`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn cauce_advance(run: *mut Run, t: f64) -> *const f64 {
     // SAFETY: the caller's contract above.
-    let run = unsafe { &mut *run };
+    advance(unsafe { &mut *run }, t)
+}
+
+// Test the trap on the Rust side: a panic cannot unwind across the C boundary.
+pub(super) fn advance(run: &mut Run, t: f64) -> *const f64 {
     if let Err(error) = run.advance_to(t) {
         panic!("{error}");
     }

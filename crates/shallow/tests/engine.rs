@@ -16,8 +16,8 @@ fn a_change_of_results_needs_a_new_engine_number() {
     solver.set_manning(0.04);
     for _ in 0..600 {
         let dt = solver.step(2.0);
-        solver.add_rain(3e-5 * dt);
-        solver.add_volume(nx + 5, 3.0 * dt);
+        solver.add_rain(3e-5 * dt).unwrap();
+        solver.add_volume(nx + 5, 3.0 * dt).unwrap();
     }
     let hash = solver
         .depth()

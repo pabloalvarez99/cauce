@@ -42,7 +42,7 @@ fn an_hour_of_rain_runs_off_a_steep_hillside() {
         while solver.time() < t {
             let dt = solver.step((t - solver.time()).min(5.0));
             if solver.time() <= 3600.0 {
-                solver.add_rain(RAIN * dt);
+                solver.add_rain(RAIN * dt).unwrap();
             }
         }
     };

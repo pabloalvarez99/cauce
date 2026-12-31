@@ -419,14 +419,14 @@ fn run(seed: u64, reached: &mut Reached) {
                 let dt = s.step(max_dt);
                 if forced {
                     if plan.rain > 0.0 {
-                        s.add_rain(plan.rain * dt);
+                        s.add_rain(plan.rain * dt).unwrap();
                     }
                     if !plan.rain_field.is_empty() {
                         let metres: Vec<f64> = plan.rain_field.iter().map(|m| m * dt).collect();
                         s.add_rain_field(&metres).unwrap();
                     }
                     for &(cell, rate) in &plan.inflows {
-                        s.add_volume(cell, rate * dt);
+                        s.add_volume(cell, rate * dt).unwrap();
                     }
                 }
                 if plan.infiltration > 0.0 {
