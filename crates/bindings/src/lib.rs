@@ -341,6 +341,50 @@ mod tests {
         }
     }
 
+    #[test]
+    fn water_too_large_to_count_stops_the_run() {
+        let mut huge = Series::default();
+        huge.push(0.0, f64::MAX);
+
+        let mut run = wet_run();
+        run.rain.push(0.5, f64::MAX);
+        run.factor = 10.0;
+        let error = run.advance_to(1.0).unwrap_err();
+        assert_eq!(error.to_string(), "stopped: rain depth is not finite");
+
+        let mut run = Run::new(2, 1, 10.0, &[0.0; 2], WALLS, 0.03).unwrap();
+        run.inflows.push((0, huge));
+        run.factor = 10.0;
+        let error = run.advance_to(1.0).unwrap_err();
+        assert_eq!(error.to_string(), "stopped: inflow 1 volume is not finite");
+    }
+
+    #[test]
+    fn a_flow_that_rises_in_a_straight_line_delivers_half_of_peak_times_time() {
+        // 0 to 4 m3/s over 200 s is 400 m3, whatever steps the solver takes.
+        let mut run = Run::new(4, 4, 10.0, &[0.0; 16], WALLS, 0.03).unwrap();
+        let mut river = Series::default();
+        river.push(0.0, 0.0);
+        river.push(200.0, 4.0);
+        run.inflows.push((5, river));
+        run.advance_to(200.0).unwrap();
+        assert!(run.solver.steps() > 1);
+        let volume = run.solver.volume();
+        assert!((volume - 400.0).abs() < 1e-6, "{volume}");
+    }
+
+    #[test]
+    fn asking_again_for_the_same_time_takes_no_step() {
+        let mut run = wet_run();
+        run.advance_to(10.0).unwrap();
+        let before = (run.solver.steps(), run.solver.budget());
+        // The second is the same time as a frame clock rounds it.
+        for until in [10.0, 10.0 + 5e-7] {
+            run.advance_to(until).unwrap();
+            assert_eq!((run.solver.steps(), run.solver.budget()), before);
+        }
+    }
+
     /// `web/test/wasm.test.ts` runs the same case in WASM and expects the same bits.
     #[test]
     fn native_bits_match_the_wasm_build() {
