@@ -90,6 +90,35 @@ fn a_table_with_another_first_line_is_refused_and_says_what_it_expected() {
 }
 
 #[test]
+fn a_discharge_that_cannot_be_stops_with_the_file_and_the_day() {
+    let daily: fn(&std::path::Path) -> Result<()> = |p| crate::causes::daily(p).map(drop);
+    let floods: fn(&std::path::Path) -> Result<()> = |p| crate::hypothesis::floods(p).map(drop);
+    for (name, text, read) in [
+        ("q-negative", "date,m3_s\n2023-06-23,-1\n", daily),
+        ("q-nan", "date,m3_s\n2023-06-23,NaN\n", daily),
+        (
+            "q-peak",
+            "date,peak_m3_s,six_days_before_m3_s\n2023-06-23,-1,2\n",
+            floods,
+        ),
+        (
+            "q-before",
+            "date,peak_m3_s,six_days_before_m3_s\n2023-06-23,9,inf\n",
+            floods,
+        ),
+    ] {
+        let path = file(name, text.as_bytes());
+        let why = read(&path).err().map(|e| e.to_string());
+        fs::remove_file(&path).unwrap();
+        let why = why.unwrap_or_else(|| panic!("{name} was accepted"));
+        assert!(
+            why.contains(&format!("cauce-scene-{name}-")) && why.contains("2023-06-23"),
+            "{name}: {why}"
+        );
+    }
+}
+
+#[test]
 fn a_rain_table_with_an_hour_or_a_column_missing_is_refused() {
     let whole = "-27,-70,0,0,1\n-27,-70,0,1,2\n-27,-69.75,0,0,3\n-27,-69.75,0,1,4\n";
     assert_eq!(table("whole", whole).unwrap().mm, [[1.0, 2.0], [3.0, 4.0]]);

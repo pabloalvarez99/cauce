@@ -10,12 +10,16 @@ balance.
 Usage: water_count.py SCENE.json FRAMES.raw [FACTOR]
 """
 import json
+import math
 import sys
 from collections import Counter
 
 
 def total(knots, end, value, trapezoid):
     """Integral over [0, end] of a series that holds its first and last values."""
+    for k in knots:
+        if not 0 <= k[value] < math.inf:
+            sys.exit(f"{value} at hour {k['t_s'] / 3600:g} is {k[value]}: not an amount of water")
     times = [k["t_s"] for k in knots]
     rates = [k[value] for k in knots]
     if times[0] > 0:

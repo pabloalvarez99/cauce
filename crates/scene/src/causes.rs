@@ -51,7 +51,7 @@ pub(crate) fn daily(path: &Path) -> Result<HashMap<String, f64>> {
     io::body(path, &text, "date,m3_s")?
         .map(|line| {
             let (day, value) = line.split_once(',').ok_or("two columns expected")?;
-            Ok((day.to_owned(), value.parse()?))
+            Ok((day.to_owned(), io::discharge(path, day, value)?))
         })
         .collect()
 }

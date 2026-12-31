@@ -24,6 +24,9 @@ impl Series {
                 "value is not finite"
             } else if i > 0 && t <= self.0[i - 1].0 {
                 "times must increase"
+            } else if value < 0.0 {
+                // Less than no water would be run as none, and show too little.
+                &format!("value {value} is negative at hour {}", t / 3600.0)
             } else {
                 continue;
             };
@@ -120,6 +123,9 @@ impl Run {
         }
         if !self.factor.is_finite() {
             return Err(AdvanceError::InvalidInput("factor is not finite".into()));
+        }
+        if self.factor < 0.0 {
+            return Err(AdvanceError::InvalidInput("factor is negative".into()));
         }
         self.rain.validate("rain")?;
         for (i, (_, series)) in self.inflows.iter().enumerate() {
@@ -294,6 +300,14 @@ mod tests {
         for t in [-0.5, 0.0] {
             bad_point(t, 1.0, "times must increase");
         }
+    }
+
+    #[test]
+    fn negative_rain_inflow_or_factor_stops_and_says_which_and_when() {
+        bad_point(5400.0, -36.0, "value -36 is negative at hour 1.5");
+        let mut run = wet_run();
+        run.factor = -1.0;
+        refused(run, 1.0, "factor is negative");
     }
 
     #[test]

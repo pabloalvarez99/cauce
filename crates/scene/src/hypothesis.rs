@@ -36,10 +36,10 @@ pub(crate) fn floods(path: &Path) -> Result<Vec<Flood>> {
         .map(|line| {
             let mut cells = line.split(',');
             let day = cells.next().ok_or("no date")?.to_owned();
-            let peak = cells.next().ok_or("no peak")?.parse()?;
+            let peak = io::discharge(path, &day, cells.next().ok_or("no peak")?)?;
             let before = match cells.next().ok_or("three columns expected")? {
                 "" => None,
-                v => Some(v.parse()?),
+                v => Some(io::discharge(path, &day, v)?),
             };
             Ok(Flood { day, peak, before })
         })

@@ -88,6 +88,14 @@ pub fn body<'a>(path: &Path, text: &'a str, header: &str) -> Result<std::str::Li
     Ok(lines)
 }
 
+/// A river's flow in m3/s as written for `day`: a finite figure, not under zero.
+pub fn discharge(path: &Path, day: &str, cell: &str) -> Result<f64> {
+    match cell.parse::<f64>() {
+        Ok(q) if q.is_finite() && q >= 0.0 => Ok(q),
+        _ => Err(format!("{}: {day}: `{cell}` is not a discharge", path.display()).into()),
+    }
+}
+
 /// Far more than any table of `scripts/prepare.py` holds, and small enough that
 /// a wild figure in a file cannot exhaust the memory: a year of hours, and a
 /// lattice of 16 by 16 degrees.
