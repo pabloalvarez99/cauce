@@ -56,17 +56,36 @@ impl RainTable {
 /// An hourly table of rain, mm. A negative figure is not a dry hour: it stops
 /// the program.
 pub fn rain(path: &Path) -> Result<RainTable> {
-    hourly(path, |mm| (mm < 0.0).then_some("rain is negative"))
+    hourly(path, "precip_mm", |mm| {
+        (mm < 0.0).then_some("rain is negative")
+    })
 }
 
 /// Heights of the 0 °C isotherm, m. Very cold air can put it below sea level.
 pub fn freezing_level(path: &Path) -> Result<RainTable> {
-    hourly(path, |_| None)
+    hourly(path, "freezing_level_m", |_| None)
 }
 
-/// Water in the soil, m3/m3, which cannot be negative.
+/// Water in the soil, m3 in each m3 of it, so from none to all.
 pub fn soil_water(path: &Path) -> Result<RainTable> {
-    hourly(path, |v| (v < 0.0).then_some("soil water is negative"))
+    hourly(path, "m3_m3", |v| {
+        (!(0.0..=1.0).contains(&v)).then_some("soil water is outside 0 to 1")
+    })
+}
+
+/// The lines under the first one, which has to be `header`: columns are taken
+/// by their place, so another order would be read as other figures.
+pub fn body<'a>(path: &Path, text: &'a str, header: &str) -> Result<std::str::Lines<'a>> {
+    let mut lines = text.lines();
+    let first = lines.next().unwrap_or("");
+    if first != header {
+        return Err(format!(
+            "{}: the first line is `{first}`, expected `{header}`",
+            path.display()
+        )
+        .into());
+    }
+    Ok(lines)
 }
 
 /// Far more than any table of `scripts/prepare.py` holds, and small enough that
@@ -119,16 +138,22 @@ fn row(
     Ok((key, hour as usize, value))
 }
 
-/// `refused` says why a finite figure cannot be taken, if it cannot.
-fn hourly(path: &Path, refused: fn(f64) -> Option<&'static str>) -> Result<RainTable> {
+/// `column` names the figures; `refused` says why a finite one cannot be taken,
+/// if it cannot.
+fn hourly(
+    path: &Path,
+    column: &str,
+    refused: fn(f64) -> Option<&'static str>,
+) -> Result<RainTable> {
     let text = String::from_utf8(read(path)?)?;
     let file = path.display();
     let mut rows = Vec::new();
     // South, north, west and east of the rows so far.
     let mut ends: Option<[i64; 4]> = None;
     let mut hours = 0;
+    let header = format!("lat,lon,elevation_m,hour,{column}");
     // The header is the first row of the file.
-    for (number, line) in (2..).zip(text.lines().skip(1)) {
+    for (number, line) in (2..).zip(body(path, &text, &header)?) {
         let at = |why: String| format!("{file}: row {number}: {why}");
         let (key, hour, value) = row(line, refused).map_err(at)?;
         let [south, north, west, east] = ends.unwrap_or([key.0, key.0, key.1, key.1]);

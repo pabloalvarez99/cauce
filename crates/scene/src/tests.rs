@@ -24,29 +24,69 @@ fn a_grid_file_cut_short_or_too_long_is_refused() {
 
 fn read_as(
     name: &str,
+    column: &str,
     rows: &str,
     reader: fn(&std::path::Path) -> Result<io::RainTable>,
 ) -> Result<io::RainTable> {
-    let path = file(name, format!("lat,lon,z,hour,mm\n{rows}").as_bytes());
+    let text = format!("lat,lon,elevation_m,hour,{column}\n{rows}");
+    let path = file(name, text.as_bytes());
     let table = reader(&path);
     fs::remove_file(path).unwrap();
     table
 }
 
 fn table(name: &str, rows: &str) -> Result<io::RainTable> {
-    read_as(name, rows, io::rain)
+    read_as(name, "precip_mm", rows, io::rain)
 }
 
 #[test]
 fn soil_water_cannot_be_negative_and_a_freezing_level_can() {
     let rows = "-27,-70,0,0,-0.2\n";
-    let why = read_as("soil", rows, io::soil_water)
+    let why = read_as("soil", "m3_m3", rows, io::soil_water)
         .err()
         .unwrap()
         .to_string();
-    assert!(why.contains("soil water is negative"), "{why}");
-    let level = read_as("level", rows, io::freezing_level).unwrap();
+    assert!(why.contains("outside 0 to 1"), "{why}");
+    let over = read_as("over", "m3_m3", "-27,-70,0,0,1.2\n", io::soil_water);
+    let why = over.err().unwrap().to_string();
+    assert!(why.contains("outside 0 to 1"), "{why}");
+    let full = read_as("full", "m3_m3", "-27,-70,0,0,1\n", io::soil_water).unwrap();
+    assert_eq!(full.mm, [[1.0]]);
+    let level = read_as("level", "freezing_level_m", rows, io::freezing_level).unwrap();
     assert_eq!(level.mm, [[-0.2]]);
+}
+
+#[test]
+fn a_table_with_another_first_line_is_refused_and_says_what_it_expected() {
+    type Read = fn(&std::path::Path) -> Result<()>;
+    let readers: [(&str, &str, Read); 5] = [
+        ("h-rain", "lat,lon,elevation_m,hour,precip_mm", |p| {
+            io::rain(p).map(drop)
+        }),
+        (
+            "h-level",
+            "lat,lon,elevation_m,hour,freezing_level_m",
+            |p| io::freezing_level(p).map(drop),
+        ),
+        ("h-soil", "lat,lon,elevation_m,hour,m3_m3", |p| {
+            io::soil_water(p).map(drop)
+        }),
+        ("h-daily", "date,m3_s", |p| {
+            crate::causes::daily(p).map(drop)
+        }),
+        ("h-floods", "date,peak_m3_s,six_days_before_m3_s", |p| {
+            crate::hypothesis::floods(p).map(drop)
+        }),
+    ];
+    for (name, header, read) in readers {
+        let path = file(name, b"lon,lat,elevation_m,hour,mm\n-70,-27,0,0,1\n");
+        let why = read(&path).unwrap_err().to_string();
+        fs::remove_file(&path).unwrap();
+        assert!(
+            why.contains(&format!("cauce-scene-{name}-")) && why.contains(header),
+            "{name}: {why}"
+        );
+    }
 }
 
 #[test]

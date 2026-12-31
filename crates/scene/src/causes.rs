@@ -46,10 +46,9 @@ fn basin_mean(
     total / points.len() as f64
 }
 
-fn daily(path: &Path) -> Result<HashMap<String, f64>> {
+pub(crate) fn daily(path: &Path) -> Result<HashMap<String, f64>> {
     let text = String::from_utf8(io::read(path)?)?;
-    text.lines()
-        .skip(1)
+    io::body(path, &text, "date,m3_s")?
         .map(|line| {
             let (day, value) = line.split_once(',').ok_or("two columns expected")?;
             Ok((day.to_owned(), value.parse()?))
