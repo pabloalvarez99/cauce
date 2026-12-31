@@ -184,6 +184,51 @@ fn a_row_that_cannot_be_placed_is_refused_with_the_file_the_row_and_the_reason()
 }
 
 #[test]
+fn a_table_holds_the_hours_of_a_leap_year_and_no_more() {
+    let rows: String = (0..8784).map(|h| format!("-27,-70,0,{h},1\n")).collect();
+    assert_eq!(table("year", &rows).unwrap().mm[0].len(), 8784);
+    let why = table("over-year", &format!("{rows}-27,-70,0,8784,1\n"))
+        .err()
+        .unwrap()
+        .to_string();
+    assert!(why.contains("from 0 to 8783"), "{why}");
+}
+
+#[test]
+fn a_table_holds_64_by_64_points_in_their_places_and_no_more() {
+    let grid = |rows: u32, cols: u32| -> String {
+        (0..rows)
+            .flat_map(|i| (0..cols).map(move |j| (i, j)))
+            .map(|(i, j)| {
+                let lat = -30.0 + f64::from(i) * 0.25;
+                let lon = -75.0 + f64::from(j) * 0.25;
+                format!("{lat},{lon},0,0,{}\n", i * 100 + j)
+            })
+            .collect()
+    };
+    let full = table("grid", &grid(64, 64)).unwrap();
+    let l = &full.lattice;
+    assert_eq!((l.south, l.west, l.rows, l.cols), (-30.0, -75.0, 64, 64));
+    assert_eq!(full.mm[2 * 64 + 3], [203.0]);
+    for (name, rows, cols) in [("wide", 64, 65), ("tall", 65, 64)] {
+        let why = table(name, &grid(rows, cols)).err().unwrap().to_string();
+        assert!(why.contains("passes 4096 points"), "{why}");
+    }
+}
+
+#[test]
+fn a_run_without_its_files_stops_and_names_the_first_one() {
+    let none = std::env::temp_dir().join(format!("cauce-scene-none-{}", std::process::id()));
+    for run in [
+        crate::causes::run(&none),
+        crate::licanten::build(&none, &none),
+    ] {
+        let why = run.unwrap_err().to_string();
+        assert!(why.contains("basin_dem.bin"), "{why}");
+    }
+}
+
+#[test]
 #[should_panic(expected = "index out of bounds")]
 fn an_hour_past_the_table_is_not_read_as_dry() {
     let t = table("past", "-27,-70,0,0,1\n").unwrap();
