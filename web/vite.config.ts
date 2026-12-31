@@ -34,7 +34,7 @@ function written(): Plugin {
           return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;
         })
         .replace('<p id="sos"></p>', () =>
-          `<p id="sos"><span>${escape(fill(s.sos!, { date }))}</span>${numbers.map(({ number }) => call(number, `${number} ${s[`s${number}`]}`)).join("")}</p>`)
+          `<p id="sos"><span>${escape(fill(s.sos!, { date }))}</span>${numbers.map(({ number }) => call(number, `${number} ${s[`s${number}`]}`)).join("")}<span>${escape(s.sosFail!)}</span></p>`)
         .replace('<ul id="numbers"></ul>', () =>
           `<ul id="numbers">${numbers.map(({ number }) => `<li>${call(number, `${number} · ${s[`n${number}`]}`)}</li>`).join("")}</ul>`),
   };

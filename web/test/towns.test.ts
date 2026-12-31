@@ -154,3 +154,15 @@ test("a record is dated as written, and tells no travel time", () => {
   assert.deepEqual(when("2015-03", "es-CL"), ["marzo de 2015"]);
   assert.deepEqual(when("2015-03-24/2015-03-26", "en-GB"), ["24 March 2015", "26 March 2015"]);
 });
+
+test("beside the date of the numbers, both languages say what to do if one fails", () => {
+  assert.equal(strings.es.sosFail, "Si un número no contesta o pudo cambiar, llama al 132 o al 133.");
+  assert.equal(strings.en.sosFail, "If a number does not answer or may have changed, call 132 or 133.");
+});
+
+test("where a dip in the road is named, it is not a way out in an emergency, dry or not", () => {
+  for (const town of ["LA-SERENA", "OVALLE", "VICUNA"]) {
+    const said = readFileSync(new URL(`../../docs/pueblos/${town}.md`, import.meta.url), "utf8").replace(/\s+/g, " ");
+    assert.ok(said.includes("**No cruces un badén con agua, tampoco cuando amaina. En una emergencia no lo cruces, aunque se vea seco, ni para llegar al Punto de Encuentro.**"), town);
+  }
+});

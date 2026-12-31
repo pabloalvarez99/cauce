@@ -292,6 +292,7 @@ export const SAFETY: Safety[] = [
   { what: "header number 134", es: "134 PDI", en: "134 investigations police (PDI)", above: "#towns", href: both("tel:134") },
   { what: "header number 137", es: "137 rescate marítimo", en: "137 sea rescue", above: "#towns", href: both("tel:137") },
   { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29", above: "#towns" },
+  { what: "what to do if a number fails", es: "Si un número no contesta o pudo cambiar, llama al 132 o al 133.", en: "If a number does not answer or may have changed, call 132 or 133.", above: "#towns" },
   { what: "order is not danger", es: "No va de más a menos peligro.", en: "It does not go from more to less danger.", above: "#town" },
   { what: "the comparison was not checked on the ground", es: "Nadie lo revisó en terreno.", en: "Nobody checked it on the ground.", above: "#town" },
   { what: "computed, not checked on the ground (near)", es: "Lo nuestro es calculado, no comprobado en terreno.", en: "Ours is computed, not checked on the ground.", above: "#town-docs", town: "near" },

@@ -280,13 +280,13 @@ function render(): void {
   setText($("lang"), s.other);
   const day = numbers[0]!.consulted;
   const date = lang === "es" ? day.split("-").reverse().join("-") : day;
-  rebuild("sos", [[fill(s.sos, { date })], ...numbers.map(({ number }) => [`${number} ${s[`s${number}` as keyof typeof s]}`, number])], ([text, number]) => {
+  rebuild("sos", [[fill(s.sos, { date })], ...numbers.map(({ number }) => [`${number} ${s[`s${number}` as keyof typeof s]}`, number]), [s.sosFail, ""]], ([text, number]) => {
     const el = document.createElement(number ? "a" : "span");
     if (number) (el as HTMLAnchorElement).href = `tel:${number}`;
     el.textContent = text!;
     return el;
   });
-  setText($("poster-checked"), fill(s.sos, { date }));
+  setText($("poster-checked"), `${fill(s.posterChecked, { date })} ${s.sosFail}`);
   rebuild(
     "numbers",
     numbers.map(({ number, source }) => [number, s[`n${number}` as keyof typeof s], source, s.numberSource]),

@@ -7,5 +7,7 @@
   { "key": "townsUnsaved", "es": "No pudimos cargar el mapa de este lugar. Cuando tengas señal, vuelve a elegirlo. Eso no significa que estés a salvo." },
   { "key": "townsCropped", "es": "El mapa no muestra todo el poblado. Eso no significa que estés a salvo." },
   { "key": "notLoaded", "es": "Esta parte todavía no se carga. Eso no significa que estés a salvo." },
+  { "key": "sosFail", "es": "Si un número no contesta o pudo cambiar, llama al 132 o al 133." },
+  { "key": "posterChecked", "es": "Teléfonos de emergencia consultados el {date}." },
   { "key": "historyNoneNamed", "es": "Ningún registro que encontramos nombra este lugar. Eso no significa que nunca haya pasado." }
 ]

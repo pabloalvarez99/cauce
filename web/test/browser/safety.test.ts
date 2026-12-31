@@ -637,6 +637,19 @@ const WHERE: Record<string, (t: Parameters<typeof reading>[0], said: string) => 
     holds(await read(page, "#towns"), said);
     holds(await read(page, "#before + p"), said);
   },
+  sosFail: async (t, said) => {
+    const page = await reading(t);
+    holds(await read(page, "#sos"), said);
+    await townWhere(page, "true");
+    holds(await paper(page), said);
+    // Written in the page too, for whoever the script does not reach.
+    holds(await read(await reading(t, ["*.js"]), "#sos"), said);
+  },
+  posterChecked: async (t, said) => {
+    const page = await reading(t);
+    await townWhere(page, "true");
+    holds(await paper(page), said.replace("{date}", "29-12-2026"));
+  },
   historyNoneNamed: async (t, said) => {
     const page = await reading(t);
     await townWhere(page, "!document.getElementById('history-none').hidden && !!document.getElementById('town-history').children.length");
