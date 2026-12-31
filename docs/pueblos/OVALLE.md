@@ -73,7 +73,9 @@ que esté protegido.**
 - En el resto de la comuna, SERNAGEOMIN registra en julio de 2022 flujos y
   quebradas activadas. Allí un vehículo
   fue arrastrado en la quebrada El Ingenio al intentar cruzar un badén (pág. 102).
-  **No cruces un badén con agua, tampoco cuando amaina.**
+  **No cruces un badén con agua, tampoco cuando amaina. En una
+  emergencia no lo cruces, aunque se vea seco, ni para llegar al Punto de
+  Encuentro.**
 
 ## En la ciudad, julio de 2022
 

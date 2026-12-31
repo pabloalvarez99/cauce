@@ -120,7 +120,9 @@ En el resto de la comuna:
   Elqui (pág. 17).
 - En julio de 2022, la **quebrada Santa Gracia** cortó la ruta D-305
   (SERNAGEOMIN, pág. 27). Ese badén, en Islón, no tenía indicadores de altura
-  del agua. **No cruces un badén con agua, tampoco cuando amaina.**
+  del agua. **No cruces un badén con agua, tampoco cuando amaina. En una
+  emergencia no lo cruces, aunque se vea seco, ni para llegar al Punto de
+  Encuentro.**
 - El informe del plan intercomunal (2024) decía que había flujos en casi todos
   los cursos de agua y quebradas que llegan al río Elqui (pág. 107).
 
