@@ -183,6 +183,19 @@ mod tests {
         east: Edge::Wall,
     };
 
+    /// `advance_to` with a deadline: a run that is given far too much water takes ever
+    /// shorter steps, and has to fail here rather than keep the tests waiting.
+    fn advanced(mut run: Run, until: f64) -> Run {
+        let (send, receive) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            run.advance_to(until).unwrap();
+            send.send(run).unwrap();
+        });
+        receive
+            .recv_timeout(std::time::Duration::from_secs(60))
+            .expect("advance_to failed or did not return")
+    }
+
     #[test]
     fn series_hold_and_interpolate() {
         let mut s = Series::default();
@@ -204,7 +217,7 @@ mod tests {
         let mut inflow = Series::default();
         inflow.push(0.0, 2.0);
         run.inflows.push((5, inflow));
-        run.advance_to(200.0).unwrap();
+        let run = advanced(run, 200.0);
         assert!(
             (run.solver.volume() - 401.6).abs() < 1e-6,
             "{}",
@@ -217,7 +230,7 @@ mod tests {
         let mut run = Run::new(4, 4, 10.0, &[0.0; 16], WALLS, 0.03).unwrap();
         run.rain.push(0.0, 36.0);
         run.factor = 2.0;
-        run.advance_to(100.0).unwrap();
+        let run = advanced(run, 100.0);
         assert!((run.solver.volume() - 3.2).abs() < 1e-9);
     }
 
@@ -336,7 +349,7 @@ mod tests {
             river.push(0.0, value);
             run.inflows.push((0, river));
             run.factor = factor;
-            run.advance_to(100.0).unwrap();
+            let run = advanced(run, 100.0);
             assert_eq!(run.solver.volume(), 0.0);
         }
     }
@@ -375,8 +388,7 @@ mod tests {
 
     #[test]
     fn asking_again_for_the_same_time_takes_no_step() {
-        let mut run = wet_run();
-        run.advance_to(10.0).unwrap();
+        let mut run = advanced(wet_run(), 10.0);
         let before = (run.solver.steps(), run.solver.budget());
         // The second is the same time as a frame clock rounds it.
         for until in [10.0, 10.0 + 5e-7] {
@@ -400,7 +412,7 @@ mod tests {
         };
         let mut run = Run::new(nx, ny, 10.0, &bed, edges, 0.04).unwrap();
         run.rain.push(0.0, 50.0);
-        run.advance_to(900.0).unwrap();
+        let run = advanced(run, 900.0);
         let hash = run
             .solver
             .depth()
