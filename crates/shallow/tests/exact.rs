@@ -271,6 +271,13 @@ fn closed_box_conserves_mass_and_the_budget_closes_with_open_edges() {
             s.add_rain(if minute < 30 { 0.001 } else { 0.0 }).unwrap();
             s.add_volume(10 * nx + 25, 500.0).unwrap();
             s.take_depth(20 * nx + 3, 0.01);
+            // Before the water moves: with far more of it than was put in, the steps get
+            // so short that the run would not reach the check at the end.
+            let b = s.budget();
+            assert!(
+                b.error().abs() < 1e-11 * (b.rain + b.inflow),
+                "{edge:?} {b:?}"
+            );
             s.advance(60.0);
         }
         let b = s.budget();
