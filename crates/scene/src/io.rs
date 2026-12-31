@@ -56,13 +56,20 @@ impl RainTable {
 pub fn rain(path: &Path) -> Result<RainTable> {
     let text = String::from_utf8(read(path)?)?;
     let mut rows = Vec::new();
-    for line in text.lines().skip(1) {
-        let v: Vec<f64> = line
-            .split(',')
-            .map(str::parse)
-            .collect::<std::result::Result<_, _>>()?;
-        let [lat, lon, _elevation, hour, mm] = v[..] else {
-            return Err("rain.csv: wrong number of columns".into());
+    for (n, line) in text.lines().enumerate().skip(1) {
+        let at = format!("{}: line {}", path.display(), n + 1);
+        let v: Vec<&str> = line.split(',').collect();
+        let [lat, lon, _elevation, hour, value] = v[..] else {
+            return Err(format!("{at}: wrong number of columns").into());
+        };
+        let (lat, lon, hour): (f64, f64, f64) = (lat.parse()?, lon.parse()?, hour.parse()?);
+        // Rain, freezing level and soil water: none is negative, and a lost value
+        // is written `None` or as a number such as -9999.
+        let mm = match value.parse::<f64>() {
+            Ok(mm) if mm.is_finite() && mm >= 0.0 => mm,
+            _ => {
+                return Err(format!("{at}: `{value}` is not a number of zero or more").into());
+            }
         };
         // The service answers with its own grid point; snap to 0.25 degrees.
         let key = ((lat * 4.0).round() as i64, (lon * 4.0).round() as i64);
@@ -93,4 +100,29 @@ pub fn rain(path: &Path) -> Result<RainTable> {
         },
         mm,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_lost_value_is_refused_and_its_line_named() {
+        let path = std::env::temp_dir().join(format!("cauce-rain-{}.csv", std::process::id()));
+        let table = |value: &str| {
+            let text = format!(
+                "lat,lon,elevation_m,hour,precip_mm\n-27,-70,5,0,1.5\n-27,-70,5,1,{value}\n"
+            );
+            fs::write(&path, text).unwrap();
+            rain(&path)
+        };
+        assert_eq!(table("0").unwrap().mm, [[1.5, 0.0]]);
+        assert_eq!(table("-0.0").unwrap().mm, [[1.5, 0.0]]);
+        for value in ["-9999", "-0.1", "None", "", "NaN", "inf"] {
+            let error = table(value).err().expect(value).to_string();
+            let want = format!("line 3: `{value}` is not a number of zero or more");
+            assert!(error.ends_with(&want), "{error}");
+        }
+        fs::remove_file(path).unwrap();
+    }
 }
