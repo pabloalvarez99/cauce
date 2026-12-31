@@ -2,7 +2,11 @@
 """Proves that the tests can still fail: plants each fault of planted-faults.json, one at a time, in a
 copy of the tree and asks its test command to turn red. The working tree is never written.
 
-A fault counts as caught only when its file still compiles (or loads) and a test reports a failure.
+A fault is caught only when its file still compiles (or loads) and a test that ran said no: in Python
+and TypeScript an assertion in a test failed; in Rust a test failed, where a panic of any kind inside
+a test cannot be told from an assertion and counts. A test that did not compile or load, a hook that
+broke and an error outside every test ran no check, so they catch nothing.
+A fault may only name files and folders inside the copy.
 Red when: the text of a fault is not there exactly once, a test command is not green without the fault,
 a fault does not compile, a fault survives, a run takes too long, or fewer faults ran than the
 `planted` minimum of gate-minimums.json.
@@ -21,12 +25,8 @@ FAULTS = ROOT / "scripts" / "planted-faults.json"
 FIELDS = {"id", "file", "find", "replace", "dir", "test", "harm"}
 # The slowest faulted run takes well under a minute on the reference machine.
 SECONDS = 300
-# By the suffix of the faulted file: what a test run that passed something prints, and one that failed.
-MARKS = {
-    ".rs": (r"^test result: ok\. [1-9]", r"^test result: FAILED\."),
-    ".py": (r"^Ran [1-9]\d* tests?", r"^FAILED \(.*failures="),
-    ".ts": (r"^# pass [1-9]", r"^# fail [1-9]"),
-}
+# By the suffix of the faulted file: what a test run that passed something prints.
+PASSED = {".rs": r"^test result: ok\. [1-9]", ".py": r"^Ran [1-9]\d* tests?", ".ts": r"^# pass [1-9]"}
 
 
 class Red(Exception):
@@ -49,6 +49,29 @@ def run(command, folder, env):
         child.communicate()
         raise Red(f"took more than {SECONDS} s: {' '.join(command)}") from None
     return child.returncode, output.replace("\r\n", "\n")
+
+
+def said_no(suffix, output):
+    """Whether the output of a failed run shows a test that ran and said no."""
+    if suffix == ".py":
+        # unittest counts a broken import, setUpClass or setUpModule as an error, never as a failure.
+        return bool(re.search(r"^FAILED \(.*failures=", output, re.M))
+    if suffix == ".rs":
+        # A doctest that does not compile is listed as a failed test, though nothing of it ran.
+        blocks = re.findall(r"^---- (.+?) stdout ----\n(.*?)(?=^---- |^failures:$)", output, re.M | re.S)
+        unbuilt = {name for name, text in blocks if "Couldn't compile the test." in text}
+        return any(name not in unbuilt for name in re.findall(r"^test (.+?) \.\.\. FAILED$", output, re.M))
+    # TAP of node --test. A file that did not load has no assertion's code; a broken hook is
+    # `hookFailed` or a suite, and its tests did not run.
+    entries = re.findall(r"^( *)not ok \d+ - [^\n]*\n\1  ---\n(.*?)^\1  \.\.\.$", output, re.M | re.S)
+    wanted = ("type: 'test'", "failureType: 'testCodeFailure'", "code: 'ERR_ASSERTION'")
+    return any(all(f"{indent}  {line}" in block.split("\n") for line in wanted) for indent, block in entries)
+
+
+def outside(value, tree):
+    """Whether a path of a fault could reach anything that is not in the copy, links followed."""
+    written = pathlib.PureWindowsPath(value)  # reads both separators and drive letters
+    return bool(written.anchor) or ".." in written.parts or not (tree / value).resolve().is_relative_to(tree.resolve())
 
 
 def compile_command(fault):
@@ -91,10 +114,14 @@ def check_list(faults, tree):
         if set(fault) != FIELDS or not all(fault[key] for key in FIELDS - {"replace"}):
             wrong.append(f"{fault.get('id')}: a fault has exactly the fields {', '.join(sorted(FIELDS))}")
             continue
+        away = [fault[key] for key in ("file", "dir") if outside(fault[key], tree)]
+        if away:
+            wrong.append(f"{fault['id']}: {away[0]} is outside the copy")
+            continue
         path = tree / fault["file"]
         if ids.count(fault["id"]) > 1:
             wrong.append(f"{fault['id']}: the id is there twice")
-        if path.suffix not in MARKS or not path.is_file():
+        if path.suffix not in PASSED or not path.is_file():
             wrong.append(f"{fault['id']}: no Rust, Python or TypeScript file {fault['file']}")
             continue
         found = path.read_text(encoding="utf-8").count(fault["find"])
@@ -112,7 +139,7 @@ def plant(faults, tree, env, say=print):
     controls = {(f["dir"], tuple(f["test"]), pathlib.PurePosixPath(f["file"]).suffix) for f in faults}
     for folder, command, suffix in sorted(controls):
         code, output = run(list(command), tree / folder, env)
-        if code or not re.search(MARKS[suffix][0], output, re.M):
+        if code or not re.search(PASSED[suffix], output, re.M):
             say(output[-4000:])
             return [f"the control without a fault is not green: {' '.join(command)}"], 0
         say(f"planted: control green: {' '.join(command)}")
@@ -131,9 +158,9 @@ def plant(faults, tree, env, say=print):
             code, output = run(fault["test"], tree / fault["dir"], env)
             if not code:
                 wrong.append(f"{fault['id']}: SURVIVED. {fault['harm']}")
-            elif not re.search(MARKS[path.suffix][1], output, re.M):
+            elif not said_no(path.suffix, output):
                 say(output[-4000:])
-                wrong.append(f"{fault['id']}: the command failed, but no test reported a failure")
+                wrong.append(f"{fault['id']}: the command failed, but no test that ran said no")
             else:
                 caught += 1
                 say(f"planted: caught {fault['id']}")

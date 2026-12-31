@@ -63,7 +63,17 @@ class Python(unittest.TestCase):
         self.red("does not compile", fault("2 * x", "2 *"))
 
     def test_an_error_that_no_assertion_saw_is_not_caught(self):
-        self.red("no test reported a failure", fault("2 * x", "unknown_name"))
+        self.red("no test that ran said no", fault("2 * x", "unknown_name"))
+
+    def test_a_test_that_could_not_load_is_not_caught(self):
+        (self.tree / "test_code.py").write_text(TEST.replace("import code_under_test", "from code_under_test import twice\nimport code_under_test"), encoding="utf-8")
+        self.red("no test that ran said no", fault("def twice", "def thrice"))
+
+    def test_a_set_up_of_the_class_that_breaks_is_not_caught(self):
+        (self.tree / "test_code.py").write_text(TEST.replace(
+            "    def test_twice", "    @classmethod\n    def setUpClass(cls):\n        assert code_under_test.twice(3) == 6\n\n"
+            "    def test_twice"), encoding="utf-8")
+        self.red("no test that ran said no", fault("2 * x", "3 * x"))
 
     def test_a_control_that_is_red_stops_everything(self):
         (self.tree / "test_code.py").write_text(TEST.replace("6)", "7)"), encoding="utf-8")
@@ -95,6 +105,113 @@ class Rust(unittest.TestCase):
         self.assertEqual(caught, 0)
         self.assertIn("does not compile", wrong[0])
         self.assertEqual(planted.plant([one("3 * x")], tree, env, lambda line: None), ([], 1))
+
+
+def rust_tree(case, code):
+    tree = folder(case)
+    (tree / "src").mkdir()
+    shutil.copyfile(planted.ROOT / "rust-toolchain.toml", tree / "rust-toolchain.toml")
+    (tree / "Cargo.toml").write_text(
+        '[package]\nname = "tiny"\nversion = "0.0.0"\nedition = "2024"\n[workspace]\n', encoding="utf-8")
+    (tree / "Cargo.lock").write_text('version = 4\n\n[[package]]\nname = "tiny"\nversion = "0.0.0"\n',
+                                     encoding="utf-8")
+    (tree / "src" / "lib.rs").write_text(code, encoding="utf-8")
+    return tree, {**os.environ, "CARGO_TARGET_DIR": str(tree / "target")}
+
+
+class Doctest(unittest.TestCase):
+    def test_a_doctest_that_does_not_compile_is_not_caught_and_one_that_fails_is(self):
+        tree, env = rust_tree(self, "/// ```\n/// assert_eq!(tiny::twice(3), 6);\n/// ```\n"
+                                    "pub fn twice(x: u32) -> u32 {\n    2 * x\n}\n")
+
+        def one(find, replace):
+            return fault(find, replace, file="src/lib.rs", test=["cargo", "test", "--locked"])
+
+        wrong, caught = planted.plant([one("fn twice", "fn thrice")], tree, env, lambda line: None)
+        self.assertEqual(caught, 0, wrong)
+        self.assertIn("no test that ran said no", wrong[0])
+        self.assertEqual(planted.plant([one("2 * x", "3 * x")], tree, env, lambda line: None), ([], 1))
+
+
+WATER = "export function classify(depth) {\n  return depth > 1 ? 'deep' : 'shallow';\n}\n"
+WATER_TEST = """import assert from 'node:assert';
+import { beforeEach, before, describe, test } from 'node:test';
+import { classify } from './water.ts';
+
+test('deep water', () => assert.equal(classify(2), 'deep'));
+"""
+
+
+class TypeScript(unittest.TestCase):
+    def plant(self, find, replace, tests=WATER_TEST):
+        tree = folder(self)
+        (tree / "package.json").write_text('{"type": "module"}', encoding="utf-8")
+        (tree / "water.ts").write_text(WATER, encoding="utf-8")
+        (tree / "water.test.ts").write_text(tests, encoding="utf-8")
+        one = fault(find, replace, file="water.ts", test=["node", "--test", "--test-reporter=tap", "water.test.ts"])
+        return planted.plant([one], tree, dict(os.environ), lambda line: None)
+
+    def not_caught(self, find, replace, tests=WATER_TEST):
+        wrong, caught = self.plant(find, replace, tests)
+        self.assertEqual(caught, 0, wrong)
+        self.assertIn("no test that ran said no", wrong[0])
+
+    def test_an_assertion_that_fails_is_caught(self):
+        self.assertEqual(self.plant("depth > 1", "depth > 3"), ([], 1))
+
+    def test_a_test_that_could_not_load_is_not_caught(self):
+        self.not_caught("export function", "function")
+
+    def test_a_hook_that_breaks_is_not_caught(self):
+        for hook in ("before", "beforeEach"):
+            inside = f"{hook}(() => assert.equal(classify(2), 'deep'));\ntest('any', () => {{}});\n"
+            tests = WATER_TEST.split("test('deep")[0]
+            for body in (inside, f"describe('water', () => {{\n{inside}}});\n"):
+                self.not_caught("depth > 1", "depth > 3", tests + body)
+
+    def test_an_assertion_outside_every_test_is_not_caught(self):
+        self.not_caught("depth > 1", "depth > 3",
+                        WATER_TEST.split("test('deep")[0] + "assert.equal(classify(2), 'deep');\ntest('any', () => {});\n")
+
+    def test_an_error_that_no_assertion_saw_is_not_caught(self):
+        self.not_caught("return depth", "return unknown")
+
+
+class Outside(unittest.TestCase):
+    """A fault may only name what is inside the copy."""
+
+    def setUp(self):
+        self.base = folder(self)
+        self.tree = self.base / "copy"
+        self.tree.mkdir()
+        (self.tree / "code_under_test.py").write_text(CODE, encoding="utf-8")
+        (self.tree / "test_code.py").write_text(TEST, encoding="utf-8")
+        self.outside = self.base / "outside.py"
+        self.outside.write_text(CODE, encoding="utf-8")
+        os.utime(self.outside, (0, 0))
+
+    def refused(self, **other):
+        said = []
+        wrong, caught = planted.plant([fault("2 * x", "3 * x", **other)], self.tree, dict(os.environ), said.append)
+        self.assertEqual((caught, said), (0, []))
+        self.assertEqual(len(wrong), 1, wrong)
+        self.assertIn("outside the copy", wrong[0])
+        self.assertEqual(self.outside.stat().st_mtime, 0)
+
+    def test_a_file_with_two_dots(self):
+        self.refused(file="../outside.py")
+
+    def test_an_absolute_file(self):
+        self.refused(file=str(self.outside))
+
+    def test_a_file_behind_a_link(self):
+        os.symlink(self.outside, self.tree / "link.py")
+        self.refused(file="link.py")
+
+    def test_a_folder_that_is_outside(self):
+        os.symlink(self.base, self.tree / "up")
+        for where in ("..", str(self.base), "up"):
+            self.refused(dir=where)
 
 
 class Rest(unittest.TestCase):
