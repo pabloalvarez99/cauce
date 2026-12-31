@@ -374,16 +374,20 @@ mod tests {
 
     #[test]
     fn a_flow_that_rises_in_a_straight_line_delivers_half_of_peak_times_time() {
-        // 0 to 4 m3/s over 200 s is 400 m3, whatever steps the solver takes.
-        let mut run = Run::new(4, 4, 10.0, &[0.0; 16], WALLS, 0.03).unwrap();
-        let mut river = Series::default();
-        river.push(0.0, 0.0);
-        river.push(200.0, 4.0);
-        run.inflows.push((5, river));
-        run.advance_to(200.0).unwrap();
-        assert!(run.solver.steps() > 1);
-        let volume = run.solver.volume();
-        assert!((volume - 400.0).abs() < 1e-6, "{volume}");
+        // 0 to 4 m3/s over 200 s is 400 m3, whatever steps the solver takes; the factor
+        // scales the river as it scales the rain.
+        for (factor, want) in [(1.0, 400.0), (2.0, 800.0)] {
+            let mut run = Run::new(4, 4, 10.0, &[0.0; 16], WALLS, 0.03).unwrap();
+            let mut river = Series::default();
+            river.push(0.0, 0.0);
+            river.push(200.0, 4.0);
+            run.inflows.push((5, river));
+            run.factor = factor;
+            let run = advanced(run, 200.0);
+            assert!(run.solver.steps() > 1);
+            let volume = run.solver.volume();
+            assert!((volume - want).abs() < 1e-6, "{volume}");
+        }
     }
 
     #[test]
