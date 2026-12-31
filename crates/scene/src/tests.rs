@@ -1,0 +1,158 @@
+//! Files cut short or with holes, no rain, snow, flat ground and steps.
+
+use std::path::PathBuf;
+
+use cauce_basin::{Drainage, Grid, drain};
+
+use super::*;
+
+fn file(name: &str, content: &[u8]) -> PathBuf {
+    let path = std::env::temp_dir().join(format!("cauce-scene-{name}-{}", std::process::id()));
+    fs::write(&path, content).unwrap();
+    path
+}
+
+#[test]
+fn a_grid_file_cut_short_or_too_long_is_refused() {
+    for (name, len, good) in [("short", 7, false), ("long", 9, false), ("ok", 8, true)] {
+        let path = file(name, &vec![0; len]);
+        assert_eq!(io::f32s(&path, 2).is_ok(), good, "f32 {len}");
+        assert_eq!(io::u16s(&path, 4).is_ok(), good, "u16 {len}");
+        fs::remove_file(path).unwrap();
+    }
+}
+
+fn table(name: &str, rows: &str) -> Result<io::RainTable> {
+    let path = file(name, format!("lat,lon,z,hour,mm\n{rows}").as_bytes());
+    let table = io::rain(&path);
+    fs::remove_file(path).unwrap();
+    table
+}
+
+#[test]
+fn a_rain_table_with_an_hour_or_a_column_missing_is_refused() {
+    let whole = "-27,-70,0,0,1\n-27,-70,0,1,2\n-27,-69.75,0,0,3\n-27,-69.75,0,1,4\n";
+    assert_eq!(table("whole", whole).unwrap().mm, [[1.0, 2.0], [3.0, 4.0]]);
+    for (name, rows) in [
+        ("hole", "-27,-70,0,0,1\n-27,-70,0,2,2\n"),
+        ("columns", "-27,-70,0,0\n"),
+        ("blank", "-27,-70,0,0,\n"),
+        ("empty", ""),
+    ] {
+        assert!(table(name, rows).is_err(), "{name}");
+    }
+}
+
+#[test]
+#[should_panic(expected = "index out of bounds")]
+fn an_hour_past_the_table_is_not_read_as_dry() {
+    let t = table("past", "-27,-70,0,0,1\n").unwrap();
+    t.at(&t.lattice.weights(-70.0, -27.0), 1);
+}
+
+/// Cells of 90 m in the basin's zone.
+fn frame(nx: usize, ny: usize) -> Frame {
+    Frame {
+        nx,
+        ny,
+        cell: 90.0,
+        west: 400_000.0,
+        north: 7_080_000.0,
+    }
+}
+
+/// Cells in a line, each draining to the one before it.
+fn line(bed: &[f64]) -> (Grid<f64>, Drainage) {
+    let n = bed.len();
+    let dem = Grid::new(n, 1, bed.to_vec());
+    let flow = Drainage {
+        filled: dem.clone(),
+        down: (0..n).map(|k| k.checked_sub(1).map(|d| d as u32)).collect(),
+        order: (0..n as u32).rev().collect(),
+    };
+    (dem, flow)
+}
+
+/// Liquid, fallen and arrived m3 of three hours of `mm` on three cells at 1000 m.
+/// The last cell does not drain to the outlet.
+fn routed(name: &str, mm: f64, freezing_level: f64) -> (f64, f64, f64) {
+    // A fourth, dry hour lets the last water arrive inside the record.
+    let rows: String = (0..3)
+        .map(|h| format!("-26.5,-70,0,{h},{mm}\n"))
+        .chain(["-26.5,-70,0,3,0\n".to_owned()])
+        .collect();
+    let rain = table(name, &rows).unwrap();
+    let dem = Grid::filled(3, 1, 1000.0);
+    let travel = [Some(0.0), Some(900.0), None];
+    let r = route_rain(&frame(3, 1), &dem, &travel, &rain, 4, |_, _| freezing_level);
+    (r.liquid, r.fallen, r.gross.volume.iter().sum())
+}
+
+#[test]
+fn what_arrives_is_the_rain_on_the_cells_that_drain() {
+    // 10 mm an hour, three hours, two cells of 8100 m2.
+    let (liquid, fallen, arrived) = routed("wet", 10.0, 1.0e6);
+    for got in [liquid, fallen, arrived] {
+        assert!((got - 486.0).abs() < 1e-9, "{liquid} {fallen} {arrived}");
+    }
+}
+
+#[test]
+fn snow_falls_but_does_not_run_and_no_rain_sends_nothing() {
+    let (liquid, fallen, arrived) = routed("snow", 10.0, 0.0);
+    assert!((fallen - 486.0).abs() < 1e-9, "{fallen}");
+    assert_eq!((liquid, arrived), (0.0, 0.0));
+    assert_eq!(routed("none", 0.0, 1.0e6), (0.0, 0.0, 0.0));
+}
+
+#[test]
+fn water_is_faster_in_the_channel_and_only_cells_above_the_entry_have_a_time() {
+    // The channel starts at 1 km2, 124 cells of 90 m.
+    let (_, flow) = line(&[0.0, 1.0, 2.0, 3.0]);
+    let f = frame(4, 1);
+    let upstream = [200.0, 200.0, 10.0, 10.0];
+    let t = travel_times(&f, &flow, &upstream, 0, (0.3, 3.0));
+    assert_eq!(t, [Some(0.0), Some(30.0), Some(330.0), Some(630.0)]);
+    let from_2 = travel_times(&f, &flow, &upstream, 2, (0.3, 3.0));
+    assert_eq!(from_2[..3], [None, None, Some(0.0)]);
+}
+
+#[test]
+fn height_above_the_river_is_zero_on_it_and_on_flat_ground() {
+    let (dem, flow) = line(&[5.0, 7.0, 12.0, 20.0]);
+    let upstream = [200.0, 200.0, 10.0, 1.0];
+    assert_eq!(
+        above_drainage(&frame(4, 1), &dem, &flow, &upstream),
+        [0.0, 0.0, 5.0, 13.0]
+    );
+    let flat = Grid::filled(4, 4, 3.0);
+    let flow = drain(&flat, &[false; 16]);
+    let up = flow.accumulate(&[1.0; 16]);
+    assert_eq!(above_drainage(&frame(4, 4), &flat, &flow, &up), [0.0; 16]);
+}
+
+#[test]
+fn flat_ground_is_not_steep_and_both_sides_of_a_step_are() {
+    let f = frame(5, 1);
+    assert_eq!(steep_cells(&f, &[8.0; 5]), [false; 5]);
+    // 15 degrees over 90 m is 24.1 m.
+    assert_eq!(
+        steep_cells(&f, &[0.0, 0.0, 25.0, 25.0, 49.0]),
+        [false, true, true, false, false]
+    );
+}
+
+#[test]
+fn terrain_below_the_sea_survives_the_round_trip() {
+    let out = std::env::temp_dir().join(format!("cauce-scene-terrain-{}", std::process::id()));
+    let bed = [-12.34, 0.0, 0.06, 4321.0];
+    let (offset, scale) = write_terrain(&out, &bed).unwrap();
+    let back = io::u16s(&out.join("terrain.u16"), 4).unwrap();
+    fs::remove_dir_all(out).unwrap();
+    for (&z, &v) in bed.iter().zip(&back) {
+        assert!(
+            (offset + f64::from(v) * scale - z).abs() <= 0.051,
+            "{z} {v}"
+        );
+    }
+}
