@@ -46,11 +46,14 @@ impl Series {
             .map_or(0.0, |p| p.1)
     }
 
-    /// Linear interpolation, holding the end values.
+    /// Linear interpolation, holding the end values. Never outside the two values it
+    /// lies between: rounding alone would put a flow that falls to zero just below it.
     pub fn linear(&self, t: f64) -> f64 {
         let after = self.0.partition_point(|p| p.0 <= t);
         match (after.checked_sub(1).map(|i| self.0[i]), self.0.get(after)) {
-            (Some((t0, v0)), Some(&(t1, v1))) => v0 + (v1 - v0) * (t - t0) / (t1 - t0),
+            (Some((t0, v0)), Some(&(t1, v1))) => {
+                (v0 + (v1 - v0) * (t - t0) / (t1 - t0)).clamp(v0.min(v1), v0.max(v1))
+            }
             (Some(p), None) => p.1,
             (None, Some(p)) => p.1,
             (None, None) => 0.0,
@@ -155,15 +158,20 @@ impl Run {
             let rain = self.rain.held(now) * self.factor;
             // Nothing negative gets here; a product too large for f64 is refused below.
             if rain != 0.0 {
-                self.solver
-                    .add_rain(rain * dt / 3.6e6)
-                    .map_err(|_| AdvanceError::InvalidInput("rain depth is not finite".into()))?;
+                let metres = rain * dt / 3.6e6;
+                self.solver.add_rain(metres).map_err(|_| {
+                    AdvanceError::InvalidInput(format!("a rain depth of {metres} m was refused"))
+                })?;
             }
             for (i, (cell, series)) in self.inflows.iter().enumerate() {
                 let q = series.linear(now + 0.5 * dt) * self.factor;
                 if q != 0.0 {
-                    self.solver.add_volume(*cell, q * dt).map_err(|_| {
-                        AdvanceError::InvalidInput(format!("inflow {} volume is not finite", i + 1))
+                    let m3 = q * dt;
+                    self.solver.add_volume(*cell, m3).map_err(|_| {
+                        AdvanceError::InvalidInput(format!(
+                            "inflow {}: a volume of {m3} m3 was refused",
+                            i + 1
+                        ))
                     })?;
                 }
             }
@@ -363,13 +371,19 @@ mod tests {
         run.rain.push(0.5, f64::MAX);
         run.factor = 10.0;
         let error = run.advance_to(1.0).unwrap_err();
-        assert_eq!(error.to_string(), "stopped: rain depth is not finite");
+        assert_eq!(
+            error.to_string(),
+            "stopped: a rain depth of inf m was refused"
+        );
 
         let mut run = Run::new(2, 1, 10.0, &[0.0; 2], WALLS, 0.03).unwrap();
         run.inflows.push((0, huge));
         run.factor = 10.0;
         let error = run.advance_to(1.0).unwrap_err();
-        assert_eq!(error.to_string(), "stopped: inflow 1 volume is not finite");
+        assert_eq!(
+            error.to_string(),
+            "stopped: inflow 1: a volume of inf m3 was refused"
+        );
     }
 
     #[test]
@@ -398,6 +412,51 @@ mod tests {
         for until in [10.0, 10.0 + 5e-7] {
             run.advance_to(until).unwrap();
             assert_eq!((run.solver.steps(), run.solver.budget()), before);
+        }
+    }
+
+    #[test]
+    fn a_flow_that_falls_to_zero_is_not_rounded_below_it() {
+        // In one step on dry ground the flow is read half way, at the last number before
+        // the river runs dry, where the straight line used to come out at -3.6e-15 m3/s.
+        let until = 0.999_999_999_999_999_9;
+        let mut run = Run::new(2, 1, 10.0, &[0.0; 2], WALLS, 0.03).unwrap();
+        let mut river = Series::default();
+        river.push(0.15, 30.0);
+        river.push(0.5, 0.0);
+        assert_eq!(0.5 * until, 0.5_f64.next_down());
+        run.inflows.push((0, river));
+        let run = advanced(run, until);
+        assert_eq!((run.solver.steps(), run.solver.time()), (1, until));
+    }
+
+    #[test]
+    fn what_is_interpolated_stays_between_its_two_points() {
+        // A fixed linear congruential sequence: the same cases on every run.
+        let mut state = 1_u64;
+        let mut random = move || {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1);
+            (state >> 11) as f64 / (1_u64 << 53) as f64
+        };
+        for case in 0..20_000 {
+            let t0 = 1000.0 * random() - 500.0;
+            let t1 = t0 + 0.001 + 1000.0 * random();
+            // Every other case ends or starts dry, where a rounding goes below zero.
+            let v0 = if case % 4 == 0 { 0.0 } else { 100.0 * random() };
+            let v1 = if case % 4 == 2 { 0.0 } else { 100.0 * random() };
+            let mut s = Series::default();
+            s.push(t0, v0);
+            s.push(t1, v1);
+            let inside = t0 + (t1 - t0) * random();
+            for t in [t0, t0.next_up(), inside, t1.next_down(), t1] {
+                let v = s.linear(t);
+                assert!(
+                    v0.min(v1) <= v && v <= v0.max(v1),
+                    "({t0}, {v0}) to ({t1}, {v1}) at {t}: {v}"
+                );
+            }
         }
     }
 
