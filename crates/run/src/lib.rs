@@ -88,16 +88,22 @@ impl Scene {
             });
         }
 
-        let list = |v: &Value| v.as_array().cloned().unwrap_or_default();
+        // A list that is not there is not a scene without water.
+        let list = |v: &Value, key: &str| {
+            v.as_array()
+                .cloned()
+                .ok_or_else(|| format!("scene: `{key}` must be a list"))
+        };
         let series = |points: &Value, key: &str| -> Result<Series, String> {
             let mut s = Series::default();
-            for p in list(points) {
+            let name = if key == "mm_h" { "rain" } else { "series" };
+            for p in list(points, name)? {
                 s.push(number(&p, "t_s")?, number(&p, key)?);
             }
             Ok(s)
         };
         run.rain = series(&v["rain"], "mm_h")?;
-        for inflow in list(&v["inflows"]) {
+        for inflow in list(&v["inflows"], "inflows")? {
             let (col, row) = (index(&inflow, "col")?, index(&inflow, "row")?);
             if col >= nx || row >= ny {
                 return Err("scene: inflow outside the grid".into());
@@ -200,6 +206,51 @@ mod tests {
             classify(&[0.0, 0.099, 0.11, 0.5, 1.49, 1.5, 9.0]),
             [0, 0, 1, 2, 2, 3, 3]
         );
+    }
+
+    #[test]
+    fn missing_or_negative_water_in_a_scene_stops_it() {
+        let dir = std::env::temp_dir().join(format!("cauce-run-bad-{}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(dir.join("bed.u16"), [0u8; 4]).unwrap();
+        let why = |rain: Value, inflows: Value| {
+            let scene = json!({
+                "grid": {"nx": 2, "ny": 1, "cell_m": 30},
+                "terrain": {"file": "bed.u16", "offset_m": 0, "scale_m": 1},
+                "manning": 0.03,
+                "rain": rain,
+                "inflows": inflows,
+                "duration_s": 1440,
+            });
+            fs::write(dir.join("scene.json"), scene.to_string()).unwrap();
+            match Scene::load(&dir, 1.0, None) {
+                Err(e) => e.to_string(),
+                Ok(mut s) => s.run.advance_to(60.0).unwrap_err().to_string(),
+            }
+        };
+        let river = |series: Value| json!([{"col": 0, "row": 0, "series": series}]);
+        assert_eq!(why(Value::Null, json!([])), "scene: `rain` must be a list");
+        assert_eq!(
+            why(json!([]), Value::Null),
+            "scene: `inflows` must be a list"
+        );
+        assert_eq!(
+            why(json!([]), river(Value::Null)),
+            "scene: `series` must be a list"
+        );
+        assert_eq!(
+            why(json!([{"t_s": 0, "mm_h": null}]), json!([])),
+            "scene: `mm_h` must be a number"
+        );
+        assert_eq!(
+            why(json!([{"t_s": 0, "mm_h": -9999}]), json!([])),
+            "stopped: rain point 1: value is negative"
+        );
+        assert_eq!(
+            why(json!([]), river(json!([{"t_s": 0, "m3_s": -9999}]))),
+            "stopped: inflow 1 point 1: value is negative"
+        );
+        fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
