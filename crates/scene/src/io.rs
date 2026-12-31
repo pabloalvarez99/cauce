@@ -59,49 +59,104 @@ pub fn rain(path: &Path) -> Result<RainTable> {
     hourly(path, |mm| (mm < 0.0).then_some("rain is negative"))
 }
 
-/// An hourly table of anything else, such as freezing levels or soil water.
-pub fn table(path: &Path) -> Result<RainTable> {
+/// Heights of the 0 °C isotherm, m. Very cold air can put it below sea level.
+pub fn freezing_level(path: &Path) -> Result<RainTable> {
     hourly(path, |_| None)
+}
+
+/// Water in the soil, m3/m3, which cannot be negative.
+pub fn soil_water(path: &Path) -> Result<RainTable> {
+    hourly(path, |v| (v < 0.0).then_some("soil water is negative"))
+}
+
+/// Far more than any table of `scripts/prepare.py` holds, and small enough that
+/// a wild figure in a file cannot exhaust the memory: a year of hours, and a
+/// lattice of 16 by 16 degrees.
+const MAX_HOURS: usize = 24 * 366;
+const MAX_CELLS: i64 = 64 * 64;
+
+/// One row, checked: its cell in quarters of a degree, its hour and its value.
+fn row(
+    line: &str,
+    refused: fn(f64) -> Option<&'static str>,
+) -> std::result::Result<((i64, i64), usize, f64), String> {
+    let v: Vec<f64> = line
+        .split(',')
+        .map(|cell| {
+            cell.parse()
+                .map_err(|_| format!("`{cell}` is not a number"))
+        })
+        .collect::<std::result::Result<_, _>>()?;
+    let [lat, lon, elevation, hour, value] = v[..] else {
+        return Err("wrong number of columns".into());
+    };
+    // A NaN is in no range.
+    if !(-90.0..=90.0).contains(&lat) {
+        return Err(format!("latitude {lat} is out of range"));
+    }
+    if !(-180.0..=180.0).contains(&lon) {
+        return Err(format!("longitude {lon} is out of range"));
+    }
+    if !elevation.is_finite() {
+        return Err(format!("elevation {elevation} is not finite"));
+    }
+    if !(0.0..MAX_HOURS as f64).contains(&hour) || hour.fract() != 0.0 {
+        return Err(format!(
+            "hour {hour} is not a whole number from 0 to {}",
+            MAX_HOURS - 1
+        ));
+    }
+    let why = if value.is_finite() {
+        refused(value)
+    } else {
+        Some("value is not finite")
+    };
+    if let Some(why) = why {
+        return Err(format!("hour {hour}: {why} ({value})"));
+    }
+    // The service answers with its own grid point; snap to 0.25 degrees.
+    let key = ((lat * 4.0).round() as i64, (lon * 4.0).round() as i64);
+    Ok((key, hour as usize, value))
 }
 
 /// `refused` says why a finite figure cannot be taken, if it cannot.
 fn hourly(path: &Path, refused: fn(f64) -> Option<&'static str>) -> Result<RainTable> {
     let text = String::from_utf8(read(path)?)?;
+    let file = path.display();
     let mut rows = Vec::new();
-    for line in text.lines().skip(1) {
-        let v: Vec<f64> = line
-            .split(',')
-            .map(str::parse)
-            .collect::<std::result::Result<_, _>>()?;
-        let [lat, lon, _elevation, hour, mm] = v[..] else {
-            return Err("rain.csv: wrong number of columns".into());
-        };
-        let why = if mm.is_finite() {
-            refused(mm)
-        } else {
-            Some("value is not finite")
-        };
-        if let Some(why) = why {
-            return Err(format!("{}: hour {hour}: {why} ({mm})", path.display()).into());
+    // South, north, west and east of the rows so far.
+    let mut ends: Option<[i64; 4]> = None;
+    let mut hours = 0;
+    // The header is the first row of the file.
+    for (number, line) in (2..).zip(text.lines().skip(1)) {
+        let at = |why: String| format!("{file}: row {number}: {why}");
+        let (key, hour, value) = row(line, refused).map_err(at)?;
+        let [south, north, west, east] = ends.unwrap_or([key.0, key.0, key.1, key.1]);
+        let next = [
+            south.min(key.0),
+            north.max(key.0),
+            west.min(key.1),
+            east.max(key.1),
+        ];
+        if (next[1] - next[0] + 1) * (next[3] - next[2] + 1) > MAX_CELLS {
+            return Err(at(format!("the grid passes {MAX_CELLS} points")).into());
         }
-        // The service answers with its own grid point; snap to 0.25 degrees.
-        let key = ((lat * 4.0).round() as i64, (lon * 4.0).round() as i64);
-        rows.push((key, hour as usize, mm));
+        ends = Some(next);
+        hours = hours.max(hour + 1);
+        rows.push((number, key, hour, value));
     }
-    let span = |f: fn(&(i64, i64)) -> i64| {
-        let low = rows.iter().map(|r| f(&r.0)).min().unwrap_or(0);
-        let high = rows.iter().map(|r| f(&r.0)).max().unwrap_or(0);
-        (low, (high - low) as usize + 1)
-    };
-    let (south, nrows) = span(|k| k.0);
-    let (west, cols) = span(|k| k.1);
-    let hours = rows.iter().map(|r| r.1).max().ok_or("rain.csv: empty")? + 1;
+    let [south, north, west, east] = ends.ok_or_else(|| format!("{file}: empty"))?;
+    let (nrows, cols) = ((north - south + 1) as usize, (east - west + 1) as usize);
     let mut mm = vec![vec![f64::NAN; hours]; nrows * cols];
-    for (key, hour, value) in rows {
-        mm[(key.0 - south) as usize * cols + (key.1 - west) as usize][hour] = value;
+    for (number, key, hour, value) in rows {
+        let cell = &mut mm[(key.0 - south) as usize * cols + (key.1 - west) as usize][hour];
+        if !cell.is_nan() {
+            return Err(format!("{file}: row {number}: this point has hour {hour} twice").into());
+        }
+        *cell = value;
     }
     if mm.iter().flatten().any(|v| v.is_nan()) {
-        return Err("rain.csv: the lattice has holes".into());
+        return Err(format!("{file}: the lattice has holes").into());
     }
     Ok(RainTable {
         lattice: cauce_rain::Lattice {

@@ -22,11 +22,31 @@ fn a_grid_file_cut_short_or_too_long_is_refused() {
     }
 }
 
-fn table(name: &str, rows: &str) -> Result<io::RainTable> {
+fn read_as(
+    name: &str,
+    rows: &str,
+    reader: fn(&std::path::Path) -> Result<io::RainTable>,
+) -> Result<io::RainTable> {
     let path = file(name, format!("lat,lon,z,hour,mm\n{rows}").as_bytes());
-    let table = io::rain(&path);
+    let table = reader(&path);
     fs::remove_file(path).unwrap();
     table
+}
+
+fn table(name: &str, rows: &str) -> Result<io::RainTable> {
+    read_as(name, rows, io::rain)
+}
+
+#[test]
+fn soil_water_cannot_be_negative_and_a_freezing_level_can() {
+    let rows = "-27,-70,0,0,-0.2\n";
+    let why = read_as("soil", rows, io::soil_water)
+        .err()
+        .unwrap()
+        .to_string();
+    assert!(why.contains("soil water is negative"), "{why}");
+    let level = read_as("level", rows, io::freezing_level).unwrap();
+    assert_eq!(level.mm, [[-0.2]]);
 }
 
 #[test]
@@ -54,6 +74,38 @@ fn negative_or_infinite_rain_stops_with_the_file_and_the_hour() {
         assert!(
             why.contains(&format!("cauce-scene-{name}-")) && why.contains("hour 1:"),
             "{why}"
+        );
+    }
+}
+
+#[test]
+fn a_row_that_cannot_be_placed_is_refused_with_the_file_the_row_and_the_reason() {
+    // Each is the second row of the file, after a good one for the hour before.
+    for (name, row, reason) in [
+        ("hour-nan", "-27,-70,0,NaN,1", "hour"),
+        ("hour-under", "-27,-70,0,-1,1", "hour"),
+        ("hour-part", "-27,-70,0,1.5,1", "hour"),
+        ("hour-huge", "-27,-70,0,1e15,1", "hour"),
+        ("lat-nan", "NaN,-70,0,1,1", "latitude"),
+        ("lat-huge", "1e18,-70,0,1,1", "latitude"),
+        ("lon-inf", "-27,inf,0,1,1", "longitude"),
+        ("lon-out", "-27,-181,0,1,1", "longitude"),
+        ("height-nan", "-27,-70,NaN,1,1", "elevation"),
+        ("twice", "-27,-70,0,0,2", "twice"),
+        ("same-cell", "-27.01,-70,0,0,1", "twice"),
+        ("far", "40,100,0,1,1", "grid"),
+        ("letters", "-27,-70,0,one,1", "number"),
+        ("short", "-27,-70,0,1", "columns"),
+    ] {
+        let why = table(name, &format!("-27,-70,0,0,1\n{row}\n"))
+            .err()
+            .unwrap_or_else(|| panic!("{name} was accepted"))
+            .to_string();
+        assert!(
+            why.contains(&format!("cauce-scene-{name}-"))
+                && why.contains(": row 3")
+                && why.contains(reason),
+            "{name}: {why}"
         );
     }
 }
