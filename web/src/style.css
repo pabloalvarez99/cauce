@@ -139,8 +139,10 @@ input[type="checkbox"] { accent-color: var(--ink); }
 }
 /* The sheet of one town, for a neighbours' board or a school: black on white, that
    town on the front, what to do and whom to follow on the back. */
-@page { margin: 8mm; }
+@page { margin: 6mm; }
 #poster { display: none; }
+/* Only the sheet for the door says it. */
+.todo [data-t="posterAgain"] { display: none; }
 
 .todo ul.calls, #ravine ul.calls { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .calls a { display: inline-block; padding: .5rem 0; }
@@ -158,10 +160,10 @@ input[type="checkbox"] { accent-color: var(--ink); }
   #poster > * { flex: none; }
   #poster h1 { font-size: 22pt; line-height: 1.05; margin: 0; }
   #poster h2 { font-size: 19pt; line-height: 1.05; margin: 1.5mm 0 0; border-top: 2pt solid #000; padding-top: 1mm; }
-  #poster p { margin: .5mm 0; }
+  #poster p { margin: .3mm 0; }
   #poster .big-line { font-size: 18pt; line-height: 1.03; letter-spacing: -.01em; font-weight: 500; }
   /* What to do has the full width; where the water may come from shares what is left with the map. */
-  #poster .where { flex: 1 1 auto; display: flex; gap: 4mm; border-top: 2pt solid #000; margin-top: 1mm; padding-top: 1mm; }
+  #poster .where { flex: 1 1 auto; display: flex; gap: 4mm; border-top: 2pt solid #000; margin-top: .5mm; padding-top: .5mm; }
   #poster .where > div { flex: 1 1 0; }
   #poster figure:not([hidden]) { margin: 0; text-align: center; display: flex; flex-direction: column; flex: 0 0 28%; min-width: 0; }
   #poster canvas { flex: 1 1 0; min-height: 27mm; width: 100%; object-fit: contain; border: 0; background: none; }
@@ -171,10 +173,11 @@ input[type="checkbox"] { accent-color: var(--ink); }
   #poster li { text-align: center; font-size: 11pt; line-height: 1.1; flex: 1; }
   #poster li b { font-size: 24pt; line-height: 1; }
   #poster .from, #poster .note { font-size: 10pt; line-height: 1.1; margin: .3mm 0; color: #000; }
-  #poster .todo { border-top: 2pt solid #000; margin-top: 1mm; }
+  #poster .todo { border-top: 2pt solid #000; margin-top: .5mm; }
   #poster .todo h3 { display: inline; font-size: 18pt; line-height: 1.05; margin: 0 2mm 0 0; }
   #poster .todo h3 + p { display: inline; }
   #poster .todo h4 { font-size: 11pt; line-height: 1.1; margin: 0; }
+  #poster .todo [data-t="posterAgain"] { display: inline; }
   /* Follows on the same line: the sheet has no room to spare. */
   #poster .run-in { font-size: 10pt; line-height: 1.1; }
   #poster .run-in > * { display: inline; margin: 0 1.5mm 0 0; }

@@ -195,6 +195,7 @@ function renderPlans(found: Plan[], place: string): void {
 
 /** The picker, and the sheet of the town picked. No address, no location: a list. */
 function renderTown(): void {
+  document.querySelector("#towns .not-loaded")?.remove();
   const s = strings[lang];
   const region = REGIONS[regionInput.value as keyof typeof REGIONS];
   const { towns, check, computed } = region;
@@ -450,6 +451,7 @@ function run(id: string): void {
       for (const el of document.querySelectorAll<HTMLElement>("#event .controls, #event figcaption")) el.hidden = !data.frames;
       if (!data.frames) status = null;
       $("event").hidden = false;
+      document.querySelector("#before + .not-loaded")?.remove();
       chart = new Chart(canvas, data.scene, data.terrain, data.observed);
       $("seen").hidden = !data.observed;
       document.querySelector<HTMLElement>(".nodata")!.hidden = !data.observed?.includes(255);

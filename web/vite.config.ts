@@ -16,15 +16,19 @@ function written(): Plugin {
   const date = numbers[0]!.consulted.split("-").reverse().join("-");
   const call = (number: string, text: string) => `<a href="tel:${number}">${escape(text)}</a>`;
   const todo = () => readFileSync(join(import.meta.dirname, "src/todo.html"), "utf8").trimEnd();
+  const en = strings.en as Record<string, string>;
+  // Until the script fills that part: empty must not read as nothing there.
+  const notLoaded = `<p class="reading not-loaded"><span>${escape(s.notLoaded!)}</span> <span lang="en">${escape(en.notLoaded!)}</span></p>`;
   return {
     name: "written",
     transformIndexHtml: (html) =>
       html
         // What to do is written once (src/todo.html) and put the same on every place that says it.
         .replaceAll("<!--todo-->", todo)
+        .replaceAll("<!--not-loaded-->", () => notLoaded)
         // The same in English, there until the script takes over (src/main.ts removes it): on a
         // bad signal the module may not arrive, and then <noscript> shows nothing either.
-        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape((strings.en as Record<string, string>)[key]!)}</`)}</div>`)
+        .replace("<!--todo-en-->", () => `<div id="do-en" class="until-script" lang="en" tabindex="-1">${todo().replace(/ data-t="(\w+)"([^<>]*)><\//g, (_, key, after) => `${after}>${escape(en[key]!)}</`)}</div>`)
         .replace(/<(\w+)([^<>]*?) data-t="(\w+)"([^<>]*)><\/\1>/g, (_, tag, before, key, after) => {
           if (!(key in s)) throw new Error(`index.html: no string "${key}"`);
           return `<${tag}${before} data-t="${key}"${after}>${escape(s[key]!)}</${tag}>`;

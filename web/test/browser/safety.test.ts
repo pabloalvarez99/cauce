@@ -138,7 +138,7 @@ test("the sheet for the door: every town fits one side and says what protects", 
   // is what many printers hold here.
   const papers = [["carta", 8.5, 11], ["oficio", 8.5, 12.99], ["A4", 8.27, 11.69]] as const;
   // The margins of style.css, in inches, do not count as room to spare.
-  const margins = 16 / 25.4;
+  const margins = 12 / 25.4;
   const spilled: string[] = [];
   const pick = (region: string) =>
     browser.evaluate<string[]>(`(() => { const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change")); return [...document.getElementById("town").options].map((o) => o.value).filter(Boolean); })()`);
@@ -214,7 +214,7 @@ test("each town names the evacuation plan it has, or says that none was found", 
   await open(site.url, "phone");
   const read = (file: string) => readFileSync(new URL(`../../../data/towns/${file}`, import.meta.url), "utf8");
   const known = plans(read("plans.csv"));
-  const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED.", en: "We found no official plan to download; ask your town hall or SENAPRED." };
+  const none = { es: "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED. Eso no significa que estés a salvo.", en: "We found no official plan to download; ask your town hall or SENAPRED. That does not mean you are safe." };
   const ask = { es: "No sabemos si sigue vigente ni si cubre tu calle: confírmalo en tu municipalidad.", en: "It may be out of date or miss your street. Check with your town hall." };
   const crossing = {
     es: "Ojo: la ruta de ese plano cruza la quebrada {}. En una emergencia no la cruces, aunque se vea seca. Tampoco para llegar al Punto de Encuentro. Quédate de tu lado y aléjate del cauce.",
