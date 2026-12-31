@@ -27,6 +27,22 @@ test("a scene without limits, source or with a place outside is rejected", () =>
   assert.throws(() => parseScene({ ...good, places: [{ name: "p", col: 3, row: 0 }] }), /places/);
 });
 
+test("rain or inflow that is missing or negative is rejected, not drawn dry", () => {
+  const rain = (mm_h: unknown) => ({ ...good, rain: [{ t_s: 0, mm_h: 1 }, { t_s: 60, mm_h }] });
+  const river = (m3_s: unknown) => ({ ...good, inflows: [{ col: 0, row: 0, series: [{ t_s: 0, m3_s }] }] });
+  for (const value of [0, -0, 36]) {
+    assert.doesNotThrow(() => parseScene(rain(value)));
+    assert.doesNotThrow(() => parseScene(river(value)));
+  }
+  for (const value of [-9999, -0.1, null, undefined, "3", NaN, Infinity]) {
+    assert.throws(() => parseScene(rain(value)), /rain point 2: mm_h/, `${value}`);
+    assert.throws(() => parseScene(river(value)), /inflow 1 point 1: m3_s/, `${value}`);
+  }
+  assert.throws(() => parseScene({ ...good, rain: null }), /invalid scene: rain/);
+  assert.throws(() => parseScene({ ...good, inflows: undefined }), /invalid scene: inflows/);
+  assert.throws(() => parseScene({ ...good, rain: [{ mm_h: 1 }] }), /rain point 1: time/);
+});
+
 test("terrain is little-endian with offset and scale", () => {
   const bytes = new Uint8Array(12);
   bytes.set([2, 0, 0, 1]);

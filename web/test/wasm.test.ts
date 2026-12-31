@@ -18,6 +18,18 @@ test("the compiled solver keeps the rain that falls in a closed box", async () =
   for (const h of engine.depth()) assert.ok(Math.abs(h - 0.001) < 1e-9, `${h}`);
 });
 
+test("the engine refuses a rain that WebAssembly would read as none", async () => {
+  const module = readFileSync(new URL("../src/cauce.wasm", import.meta.url));
+  const scene = {
+    grid: { nx: 2, ny: 1, cell_m: 10 },
+    manning: 0.03,
+    edges: { north: "wall", south: "wall", west: "wall", east: "wall" },
+    rain: [{ t_s: 0, mm_h: null }],
+    inflows: [],
+  } as unknown as Scene;
+  await assert.rejects(makeEngine(module, scene, new Float32Array(2), 1), /rain point 1: mm_h/);
+});
+
 // The same case and constant as `native_bits_match_the_wasm_build` in Rust.
 test("the WASM solver gives the same bits as the native one", async () => {
   const module = readFileSync(new URL("../src/cauce.wasm", import.meta.url));

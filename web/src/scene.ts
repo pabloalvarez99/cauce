@@ -31,6 +31,23 @@ function check(ok: unknown, what: string): asserts ok {
   if (!ok) throw new Error(`invalid scene: ${what}`);
 }
 
+/**
+ * Rejects rain or inflow that is missing or negative. It must run before the values reach the
+ * solver: WebAssembly reads `null` as 0, which would pass for no water.
+ */
+export function checkForcing({ rain, inflows }: Pick<Scene, "rain" | "inflows">): void {
+  const series = <K extends string>(points: Record<K | "t_s", number>[], key: K, name: string) => {
+    check(Array.isArray(points), name);
+    points.forEach((p, i) => {
+      check(Number.isFinite(p.t_s), `${name} point ${i + 1}: time`);
+      check(Number.isFinite(p[key]) && p[key] >= 0, `${name} point ${i + 1}: ${key}`);
+    });
+  };
+  series(rain, "mm_h", "rain");
+  check(Array.isArray(inflows), "inflows");
+  inflows.forEach((inflow, i) => series(inflow.series, "m3_s", `inflow ${i + 1}`));
+}
+
 /** Rejects a scene that would be drawn wrong or shown without its source and limits. */
 export function parseScene(value: unknown): Scene {
   const s = value as Scene;
@@ -48,7 +65,8 @@ export function parseScene(value: unknown): Scene {
   const inside = (p: { col: number; row: number }) =>
     p.col >= 0 && p.col < nx && p.row >= 0 && p.row < ny;
   check(s.places?.every(inside), "places");
-  check(s.inflows?.every(inside), "inflows");
+  checkForcing(s);
+  check(s.inflows.every(inside), "inflows");
   return s;
 }
 

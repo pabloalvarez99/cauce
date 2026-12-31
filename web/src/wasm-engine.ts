@@ -1,5 +1,5 @@
 import type { Engine } from "./engine.ts";
-import type { Scene } from "./scene.ts";
+import { checkForcing, type Scene } from "./scene.ts";
 
 interface Exports {
   memory: WebAssembly.Memory;
@@ -20,6 +20,7 @@ export async function makeEngine(
   rainFactor: number,
   still?: Float64Array,
 ): Promise<Engine & { bits(): bigint }> {
+  checkForcing(scene);
   const wasm = (await WebAssembly.instantiate(module)).instance.exports as unknown as Exports;
   const { nx, ny, cell_m } = scene.grid;
   const n = nx * ny;
