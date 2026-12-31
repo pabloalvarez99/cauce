@@ -1,0 +1,11 @@
+[
+  { "key": "posterAgain", "es": "Puede venir más de una vez: aléjate de la zona afectada. No vuelvas porque bajó, ni a buscar a alguien." },
+  { "key": "do6", "es": "Vuelve a tu hogar cuando las autoridades indiquen que es seguro hacerlo." },
+  { "key": "noLine", "es": "Que no salga una línea no significa estar a salvo." },
+  { "key": "planNone", "es": "No encontramos un plano oficial para descargar; pídelo en tu municipalidad o a SENAPRED. Eso no significa que estés a salvo." },
+  { "key": "planOnly", "es": "Ese plano cubre solo {sector}, no el resto de {town}. Eso no significa que estés a salvo." },
+  { "key": "townsUnsaved", "es": "No pudimos cargar el mapa de este lugar. Cuando tengas señal, vuelve a elegirlo. Eso no significa que estés a salvo." },
+  { "key": "townsCropped", "es": "El mapa no muestra todo el poblado. Eso no significa que estés a salvo." },
+  { "key": "notLoaded", "es": "Esta parte todavía no se carga. Eso no significa que estés a salvo." },
+  { "key": "historyNoneNamed", "es": "Ningún registro que encontramos nombra este lugar. Eso no significa que nunca haya pasado." }
+]

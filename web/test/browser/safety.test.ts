@@ -534,3 +534,124 @@ test("what happened before: every place says a record names it, only its comuna,
   }
   assert.equal(places, 2 * 151);
 });
+
+// Each of these sentences is fixed letter by letter (test/safety-sentences.json), and is held
+// against what the built page and the sheet for the door show, not against the source.
+const SENTENCES = JSON.parse(readFileSync(new URL("../safety-sentences.json", import.meta.url), "utf8")) as { key: string; es: string }[];
+
+/** A browser of its own, in Spanish, that asks the server for everything and may be refused. */
+async function reading(t: { after: (f: () => unknown) => void }, blocked: string[] = []): Promise<Browser> {
+  const site = await serve(DIST);
+  const page = await launch();
+  t.after(async () => {
+    await page.close();
+    site.close();
+  });
+  await page.send("Emulation.setDeviceMetricsOverride", { ...SCREENS.phone, deviceScaleFactor: 1 });
+  await page.send("Network.enable", {});
+  await page.send("Network.setCacheDisabled", { cacheDisabled: true });
+  await page.send("Network.setBypassServiceWorker", { bypass: true });
+  await page.send("Network.setBlockedURLs", { urls: blocked });
+  await page.send("Page.navigate", { url: site.url });
+  const scripted = !blocked.includes("*.js");
+  for (let i = 0; ; i++) {
+    assert.ok(i < 150, "the page did not load");
+    await sleep(100);
+    const ready = scripted ? "!!document.getElementById('title')?.textContent" : "document.readyState === 'complete'";
+    if (await page.evaluate(ready).catch(() => false)) break;
+  }
+  if (scripted) await page.evaluate(`document.documentElement.lang.startsWith("es") || document.getElementById("lang").click()`);
+  return page;
+}
+
+/** What is read in an element, or nothing if it is not shown. */
+const read = (page: Browser, selector: string) =>
+  page.evaluate<string>(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); return e?.checkVisibility() ? e.innerText.replace(/\\s+/g, " ").trim() : ""; })()`);
+
+/** Picks town after town until `found` holds. */
+async function townWhere(page: Browser, found: string, loads = false): Promise<void> {
+  for (const region of ["atacama", "coquimbo", "antofagasta"]) {
+    const values = await page.evaluate<string[]>(`(() => { const r = document.getElementById("region"); r.value = "${region}"; r.dispatchEvent(new Event("change")); return [...document.getElementById("town").options].map((o) => o.value).filter(Boolean); })()`);
+    for (const value of values) {
+      await page.evaluate(`(() => { const s = document.getElementById("town"); s.value = ${JSON.stringify(value)}; s.dispatchEvent(new Event("change")); })()`);
+      if (loads) for (let i = 0; i < 50 && (await page.evaluate("document.getElementById('town-figure').hidden")); i++) await sleep(100);
+      if (await page.evaluate(found)) return;
+    }
+  }
+  throw new Error(`no town where ${found}`);
+}
+
+const paper = async (page: Browser) => {
+  await page.send("Emulation.setEmulatedMedia", { media: "print" });
+  return read(page, "#poster");
+};
+const holds = (shown: string, said: string) => assert.ok(shown.includes(said), `not read: ${said}\nin: ${shown}`);
+
+/** For each sentence, how to bring it before a reader and hold it against what is there. */
+const WHERE: Record<string, (t: Parameters<typeof reading>[0], said: string) => Promise<void>> = {
+  posterAgain: async (t, said) => {
+    const page = await reading(t);
+    await townWhere(page, "true");
+    // The line of when to go back follows it on the sheet.
+    holds(await paper(page), `${said} ${SENTENCES.find((s) => s.key === "do6")?.es}`);
+  },
+  do6: async (t, said) => {
+    const page = await reading(t);
+    await townWhere(page, "true");
+    holds(await read(page, "#town-do"), said);
+    holds(await paper(page), said);
+  },
+  noLine: async (t, said) => {
+    const page = await reading(t);
+    await townWhere(page, "!document.getElementById('town-figure').hidden", true);
+    holds(await read(page, "#town-figure"), said);
+    holds(await paper(page), said);
+  },
+  planNone: async (t, said) => {
+    const page = await reading(t);
+    await townWhere(page, "!document.getElementById('town-plans').children.length");
+    assert.equal(await read(page, "#town-plan"), said);
+    holds(await paper(page), said);
+  },
+  planOnly: async (t, said) => {
+    const page = await reading(t);
+    // Copiapó has the plan of one sector of it.
+    await townWhere(page, "document.getElementById('town-name').textContent.startsWith('COPIAPÓ (')");
+    const filled = said.replace("{sector}", "Paipote").replace("{town}", "COPIAPÓ");
+    holds(await read(page, "#town-plan"), filled);
+    holds(await paper(page), filled);
+  },
+  townsUnsaved: async (t, said) => {
+    const page = await reading(t, ["*/towns/*"]);
+    await townWhere(page, "true");
+    for (let i = 0; i < 100 && !(await read(page, "#town-unsaved")); i++) await sleep(100);
+    assert.equal(await read(page, "#town-unsaved"), said);
+  },
+  townsCropped: async (t, said) => {
+    const page = await reading(t);
+    await townWhere(page, "!document.getElementById('town-figure').hidden && !document.getElementById('town-cropped').hidden", true);
+    assert.equal(await read(page, "#town-cropped"), said);
+  },
+  notLoaded: async (t, said) => {
+    const page = await reading(t, ["*.js"]);
+    holds(await read(page, "#towns"), said);
+    holds(await read(page, "#before + p"), said);
+  },
+  historyNoneNamed: async (t, said) => {
+    const page = await reading(t);
+    await townWhere(page, "!document.getElementById('history-none').hidden && !!document.getElementById('town-history').children.length");
+    assert.equal(await read(page, "#history-none"), said);
+  },
+};
+
+test("the list of fixed sentences is whole", () => {
+  assert.deepEqual(SENTENCES.map((s) => s.key).sort(), Object.keys(WHERE).sort());
+});
+
+for (const [key, where] of Object.entries(WHERE)) {
+  test(`fixed sentence, read letter by letter: ${key}`, async (t) => {
+    const said = SENTENCES.find((s) => s.key === key)?.es;
+    assert.ok(said, `${key} is not in the list`);
+    await where(t, said);
+  });
+}
