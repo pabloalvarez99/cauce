@@ -52,7 +52,14 @@ impl Series {
         let after = self.0.partition_point(|p| p.0 <= t);
         match (after.checked_sub(1).map(|i| self.0[i]), self.0.get(after)) {
             (Some((t0, v0)), Some(&(t1, v1))) => {
-                (v0 + (v1 - v0) * (t - t0) / (t1 - t0)).clamp(v0.min(v1), v0.max(v1))
+                let (rise, run) = ((v1 - v0) * (t - t0), t1 - t0);
+                let v = if rise.is_finite() && run.is_finite() {
+                    v0 + rise / run
+                } else {
+                    // Halved, no difference of two finite times overflows.
+                    v0 + (v1 - v0) * ((t / 2.0 - t0 / 2.0) / (t1 / 2.0 - t0 / 2.0))
+                };
+                v.clamp(v0.min(v1), v0.max(v1))
             }
             (Some(p), None) => p.1,
             (None, Some(p)) => p.1,
@@ -458,6 +465,51 @@ mod tests {
                 );
             }
         }
+    }
+
+    /// 30 to 0 m3/s between two times that far apart is 15 m3/s for the first second.
+    fn half_way_between_far_times(far: f64) {
+        let mut run = Run::new(2, 1, 10.0, &[0.0; 2], WALLS, 0.03).unwrap();
+        let mut river = Series::default();
+        river.push(-far, 30.0);
+        river.push(far, 0.0);
+        run.inflows.push((0, river));
+        let volume = advanced(run, 1.0).solver.volume();
+        assert!((volume - 15.0).abs() < 1e-9, "{volume}");
+    }
+
+    #[test]
+    fn a_flow_between_times_1e307_apart_is_not_lost() {
+        half_way_between_far_times(1e307);
+    }
+
+    #[test]
+    fn a_flow_between_times_1e308_apart_is_not_lost() {
+        half_way_between_far_times(1e308);
+    }
+
+    /// The line between two points `(seconds, value)`, read at `t`.
+    fn between(a: (f64, f64), b: (f64, f64), t: f64, want: f64) {
+        let mut s = Series::default();
+        s.push(a.0, a.1);
+        s.push(b.0, b.1);
+        let v = s.linear(t);
+        assert!(
+            (v / want - 1.0).abs() < 1e-12,
+            "{a:?} {b:?} at {t:e}: {v:e}"
+        );
+    }
+
+    #[test]
+    fn times_too_far_apart_to_subtract_are_interpolated() {
+        between((-1e308, 30.0), (1e308, 0.0), 5e307, 7.5);
+        between((-1e308, 0.0), (1e308, 1.0), 0.0, 0.5);
+    }
+
+    #[test]
+    fn a_large_flow_over_a_long_interval_is_interpolated() {
+        between((0.0, 1e308), (10.0, 0.0), 5.0, 5e307);
+        between((0.0, 0.0), (10.0, 1e308), 2.5, 2.5e307);
     }
 
     /// `web/test/wasm.test.ts` runs the same case in WASM and expects the same bits.
