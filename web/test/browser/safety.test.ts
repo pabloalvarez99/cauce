@@ -594,7 +594,7 @@ const WHERE: Record<string, (t: Parameters<typeof reading>[0], said: string) => 
     await townWhere(page, "true");
     holds(await read(page, "#town-do"), said);
     holds(await read(page, "#do"), said);
-    await paper(page);
+    holds(await paper(page), said);
     // The line of when to go back follows it on the sheet, on the same line, between the marks of a quotation.
     assert.equal(await page.evaluate(`(() => {
       const [again, back] = ["posterAgain", "do6"].map((key) => document.querySelector('#poster [data-t="' + key + '"]'));

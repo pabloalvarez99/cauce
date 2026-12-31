@@ -340,5 +340,6 @@ export const POSTER: { what: string; es: string; en: string; official?: { es: st
   { what: "police", es: "133Carabineros", en: "133police (Carabineros)" },
   { what: "when the numbers were checked", es: "consultados el 29-12-2026", en: "checked 2026-12-29" },
   { what: "not a warning, not checked, not safe", es: "No es un aviso ni una zona de peligro. Nadie lo revisó en terreno. Pueden faltar cauces. Que no salga una línea no significa estar a salvo.", en: "This is not a warning or a danger zone. Nobody checked it on site. Watercourses may be missing. No line does not mean you are safe." },
+  { what: "it can come again (door)", es: "Puede venir más de una vez: aléjate de la zona afectada. No vuelvas porque bajó, ni a buscar a alguien.", en: "It can come more than once: move away from the affected area. Do not go back because it went down, not even to look for someone." },
   { what: "who to follow", es: "En una emergencia sigue a SENAPRED", en: "In an emergency follow SENAPRED" },
 ];
