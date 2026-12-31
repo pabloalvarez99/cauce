@@ -98,7 +98,7 @@ pub fn build(work: &Path, out: &Path) -> Result<()> {
     } = catchment(work)?;
     let km2 = BASIN.cell * BASIN.cell / 1e6;
     let rain = io::rain(&work.join("rain.csv"))?;
-    let freezing = io::rain(&work.join("freezing.csv"))?;
+    let freezing = io::table(&work.join("freezing.csv"))?;
     let travel = travel_times(&BASIN, &flow, &upstream, gauge, SPEEDS);
     let routed = route_rain(&BASIN, &dem, &travel, &rain, HOURS, |near, hour| {
         freezing.at(near, hour)

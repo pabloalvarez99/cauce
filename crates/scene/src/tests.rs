@@ -44,6 +44,21 @@ fn a_rain_table_with_an_hour_or_a_column_missing_is_refused() {
 }
 
 #[test]
+fn negative_or_infinite_rain_stops_with_the_file_and_the_hour() {
+    for (name, value) in [("negative", "-0.1"), ("infinite", "inf"), ("nan", "NaN")] {
+        let rows = format!("-27,-70,0,0,1\n-27,-70,0,1,{value}\n");
+        let why = table(name, &rows)
+            .err()
+            .unwrap_or_else(|| panic!("{name} was accepted"))
+            .to_string();
+        assert!(
+            why.contains(&format!("cauce-scene-{name}-")) && why.contains("hour 1:"),
+            "{why}"
+        );
+    }
+}
+
+#[test]
 #[should_panic(expected = "index out of bounds")]
 fn an_hour_past_the_table_is_not_read_as_dry() {
     let t = table("past", "-27,-70,0,0,1\n").unwrap();

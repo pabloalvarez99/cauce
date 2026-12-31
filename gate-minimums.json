@@ -3,7 +3,7 @@
   "rust:cauce-bindings": 12,
   "rust:cauce-rain": 8,
   "rust:cauce-run": 6,
-  "rust:cauce-scene": 28,
+  "rust:cauce-scene": 29,
   "rust:cauce-shallow": 21,
   "wasm-build": 1,
   "licences": 1,

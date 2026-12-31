@@ -53,7 +53,19 @@ impl RainTable {
     }
 }
 
+/// An hourly table of rain, mm. A negative figure is not a dry hour: it stops
+/// the program.
 pub fn rain(path: &Path) -> Result<RainTable> {
+    hourly(path, |mm| (mm < 0.0).then_some("rain is negative"))
+}
+
+/// An hourly table of anything else, such as freezing levels or soil water.
+pub fn table(path: &Path) -> Result<RainTable> {
+    hourly(path, |_| None)
+}
+
+/// `refused` says why a finite figure cannot be taken, if it cannot.
+fn hourly(path: &Path, refused: fn(f64) -> Option<&'static str>) -> Result<RainTable> {
     let text = String::from_utf8(read(path)?)?;
     let mut rows = Vec::new();
     for line in text.lines().skip(1) {
@@ -64,6 +76,14 @@ pub fn rain(path: &Path) -> Result<RainTable> {
         let [lat, lon, _elevation, hour, mm] = v[..] else {
             return Err("rain.csv: wrong number of columns".into());
         };
+        let why = if mm.is_finite() {
+            refused(mm)
+        } else {
+            Some("value is not finite")
+        };
+        if let Some(why) = why {
+            return Err(format!("{}: hour {hour}: {why} ({mm})", path.display()).into());
+        }
         // The service answers with its own grid point; snap to 0.25 degrees.
         let key = ((lat * 4.0).round() as i64, (lon * 4.0).round() as i64);
         rows.push((key, hour as usize, mm));
