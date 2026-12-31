@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mutants of the Rust lines this branch changed since origin/main (on main itself, the last commit's):
+# Mutants of the Rust lines this branch changed since origin/main (on main itself, the last push's):
 # each must be caught by a test.
 # One that survives, or that runs out of time, is red. Exclusions, with their reason, are in
 # .cargo/mutants.toml. The faults of scripts/planted.py run before this and are never zero work.
@@ -13,9 +13,20 @@ asset=cargo-mutants-x86_64-unknown-linux-gnu.tar.gz
 base=$(git merge-base origin/main HEAD) ||
   { echo "mutants: no common commit with origin/main; fetch it, with its history" >&2; exit 1; }
 # On main itself (the push that lands a merge) nothing is ahead of origin/main, and zero lines would
-# pass for tested. What the last commit brought, against its first parent, counts then.
+# pass for tested. What the push brought counts then. GitHub writes where it started from in the file
+# of the event (`before`, all zeros for a new branch). Anywhere else nobody knows that, and only the
+# last commit is taken, against its first parent.
 if [ "$base" = "$(git rev-parse HEAD)" ]; then
-  base=$(git rev-parse --verify HEAD^1) || { echo "mutants: HEAD has no parent to compare with" >&2; exit 1; }
+  before=
+  if [ -n "${GITHUB_EVENT_PATH:-}" ]; then
+    before=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("before", ""))' "$GITHUB_EVENT_PATH")
+  fi
+  if [[ $before =~ [^0] ]]; then
+    base=$(git merge-base "$before" HEAD) ||
+      { echo "mutants: the push started from $before, which is not in this history" >&2; exit 1; }
+  else
+    base=$(git rev-parse --verify HEAD^1) || { echo "mutants: HEAD has no parent to compare with" >&2; exit 1; }
+  fi
 fi
 mkdir -p target/tools
 diff=target/tools/mutants.diff
