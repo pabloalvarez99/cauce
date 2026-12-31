@@ -27,7 +27,7 @@ def folder(case):
 
 def fault(find, replace, **other):
     return {"id": "one", "file": "code_under_test.py", "find": find, "replace": replace, "dir": ".",
-            "test": ["python3", "-B", "-m", "unittest", "test_code"], "harm": "A wrong figure.", **other}
+            "test": ["test_code"], "caught_by": "Twice.test_twice", "harm": "A wrong figure.", **other}
 
 
 class Python(unittest.TestCase):
@@ -63,17 +63,17 @@ class Python(unittest.TestCase):
         self.red("does not compile", fault("2 * x", "2 *"))
 
     def test_an_error_that_no_assertion_saw_is_not_caught(self):
-        self.red("no test that ran said no", fault("2 * x", "unknown_name"))
+        self.red("did not run and say no", fault("2 * x", "unknown_name"))
 
     def test_a_test_that_could_not_load_is_not_caught(self):
         (self.tree / "test_code.py").write_text(TEST.replace("import code_under_test", "from code_under_test import twice\nimport code_under_test"), encoding="utf-8")
-        self.red("no test that ran said no", fault("def twice", "def thrice"))
+        self.red("did not run and say no", fault("def twice", "def thrice"))
 
     def test_a_set_up_of_the_class_that_breaks_is_not_caught(self):
         (self.tree / "test_code.py").write_text(TEST.replace(
             "    def test_twice", "    @classmethod\n    def setUpClass(cls):\n        assert code_under_test.twice(3) == 6\n\n"
             "    def test_twice"), encoding="utf-8")
-        self.red("no test that ran said no", fault("2 * x", "3 * x"))
+        self.red("did not run and say no", fault("2 * x", "3 * x"))
 
     def test_a_control_that_is_red_stops_everything(self):
         (self.tree / "test_code.py").write_text(TEST.replace("6)", "7)"), encoding="utf-8")
@@ -98,7 +98,7 @@ class Rust(unittest.TestCase):
             "#[test]\nfn doubles() {\n    assert_eq!(twice(3), 6);\n}\n", encoding="utf-8")
 
         def one(replace):
-            return fault("2 * x", replace, file="src/lib.rs", test=["cargo", "test", "--locked"])
+            return fault("2 * x", replace, file="src/lib.rs", test=["--lib"], caught_by="doubles")
 
         env = {**os.environ, "CARGO_TARGET_DIR": str(tree / "target")}
         wrong, caught = planted.plant([one("2 * y")], tree, env, lambda line: None)
@@ -120,17 +120,15 @@ def rust_tree(case, code):
 
 
 class Doctest(unittest.TestCase):
-    def test_a_doctest_that_does_not_compile_is_not_caught_and_one_that_fails_is(self):
+    def test_a_doctest_cannot_be_the_test_that_notices(self):
+        # cargo splits the name at its spaces, so it runs nothing; a doctest that does not compile
+        # would otherwise be listed as a failed test.
         tree, env = rust_tree(self, "/// ```\n/// assert_eq!(tiny::twice(3), 6);\n/// ```\n"
                                     "pub fn twice(x: u32) -> u32 {\n    2 * x\n}\n")
-
-        def one(find, replace):
-            return fault(find, replace, file="src/lib.rs", test=["cargo", "test", "--locked"])
-
-        wrong, caught = planted.plant([one("fn twice", "fn thrice")], tree, env, lambda line: None)
+        one = fault("fn twice", "fn thrice", file="src/lib.rs", test=["--doc"], caught_by="src/lib.rs - twice (line 1)")
+        wrong, caught = planted.plant([one], tree, env, lambda line: None)
         self.assertEqual(caught, 0, wrong)
-        self.assertIn("no test that ran said no", wrong[0])
-        self.assertEqual(planted.plant([one("2 * x", "3 * x")], tree, env, lambda line: None), ([], 1))
+        self.assertIn("control", wrong[0])
 
 
 WATER = "export function classify(depth) {\n  return depth > 1 ? 'deep' : 'shallow';\n}\n"
@@ -143,18 +141,20 @@ test('deep water', () => assert.equal(classify(2), 'deep'));
 
 
 class TypeScript(unittest.TestCase):
-    def plant(self, find, replace, tests=WATER_TEST):
+    def plant(self, find, replace, tests=WATER_TEST, by="deep water", more=None):
         tree = folder(self)
         (tree / "package.json").write_text('{"type": "module"}', encoding="utf-8")
         (tree / "water.ts").write_text(WATER, encoding="utf-8")
-        (tree / "water.test.ts").write_text(tests, encoding="utf-8")
-        one = fault(find, replace, file="water.ts", test=["node", "--test", "--test-reporter=tap", "water.test.ts"])
+        files = {"water.test.ts": tests, **(more or {})}
+        for name, text in files.items():
+            (tree / name).write_text(text, encoding="utf-8")
+        one = fault(find, replace, file="water.ts", test=list(files), caught_by=by)
         return planted.plant([one], tree, dict(os.environ), lambda line: None)
 
-    def not_caught(self, find, replace, tests=WATER_TEST):
-        wrong, caught = self.plant(find, replace, tests)
+    def not_caught(self, find, replace, tests=WATER_TEST, words="did not run and say no", **other):
+        wrong, caught = self.plant(find, replace, tests, **other)
         self.assertEqual(caught, 0, wrong)
-        self.assertIn("no test that ran said no", wrong[0])
+        self.assertIn(words, wrong[0])
 
     def test_an_assertion_that_fails_is_caught(self):
         self.assertEqual(self.plant("depth > 1", "depth > 3"), ([], 1))
@@ -167,14 +167,123 @@ class TypeScript(unittest.TestCase):
             inside = f"{hook}(() => assert.equal(classify(2), 'deep'));\ntest('any', () => {{}});\n"
             tests = WATER_TEST.split("test('deep")[0]
             for body in (inside, f"describe('water', () => {{\n{inside}}});\n"):
-                self.not_caught("depth > 1", "depth > 3", tests + body)
+                self.not_caught("depth > 1", "depth > 3", tests + body, by="any")
 
     def test_an_assertion_outside_every_test_is_not_caught(self):
         self.not_caught("depth > 1", "depth > 3",
-                        WATER_TEST.split("test('deep")[0] + "assert.equal(classify(2), 'deep');\ntest('any', () => {});\n")
+                        WATER_TEST.split("test('deep")[0] + "assert.equal(classify(2), 'deep');\ntest('any', () => {});\n",
+                        by="any")
 
     def test_an_error_that_no_assertion_saw_is_not_caught(self):
         self.not_caught("return depth", "return unknown")
+
+
+    def test_another_test_in_red_does_not_count(self):
+        other = "test('shallow water', () => assert.equal(classify(0), 'shallow'));\n"
+        self.not_caught("'shallow';", "'dry';", WATER_TEST + other, words="SURVIVED")
+
+    def test_a_pending_assertion_does_not_hide_a_file_that_did_not_load(self):
+        todo = "import assert from 'node:assert';\nimport { test } from 'node:test';\ntest.todo('known', () => assert.equal(3, 2));\n"
+        self.not_caught("export function", "function", more={"todo.test.ts": todo})
+
+    def test_a_pending_test_cannot_be_the_one_that_notices(self):
+        for pending in ("test.todo('pending', () => assert.equal(classify(2), 'deep'));\n",
+                        "describe.todo('s', () => { test('pending', () => assert.equal(classify(2), 'deep')); });\n",
+                        "test.skip('pending', () => {});\n"):
+            self.not_caught("depth > 1", "depth > 3", WATER_TEST + pending, words="control", by="pending")
+
+    def test_a_name_that_two_tests_have_is_refused(self):
+        self.not_caught("depth > 1", "depth > 3", WATER_TEST + "test('deep water', () => {});\n", words="control")
+
+    def test_what_a_test_prints_is_not_its_verdict(self):
+        printed = "console.log('[\"deep water\",\"said no\"]');\n"
+        self.not_caught("export function", "function", WATER_TEST + printed)
+
+
+class Named(unittest.TestCase):
+    """Only the body of the named test, run and saying no, catches a fault."""
+
+    def setUp(self):
+        self.tree = folder(self)
+        (self.tree / "code_under_test.py").write_text(CODE, encoding="utf-8")
+
+    def plant(self, methods, **other):
+        (self.tree / "test_code.py").write_text(TEST.split("    def test_twice")[0] + methods, encoding="utf-8")
+        return planted.plant([fault("2 * x", "3 * x", **other)], self.tree, dict(os.environ), lambda line: None)
+
+    def not_caught(self, methods, words="did not run and say no", **other):
+        wrong, caught = self.plant(methods, **other)
+        self.assertEqual(caught, 0, wrong)
+        self.assertIn(words, wrong[0])
+
+    RIGHT = "        self.assertEqual(code_under_test.twice(3), 6)\n"
+
+    def test_a_set_up_or_tear_down_that_says_no_is_not_caught(self):
+        for hook in ("setUp", "tearDown"):
+            self.not_caught(f"    def {hook}(self):\n{self.RIGHT}\n    def test_twice(self):\n        pass\n",
+                            words="did not run and say no")
+
+    def test_another_test_in_red_does_not_count(self):
+        self.not_caught(f"    def test_twice(self):\n        pass\n\n    def test_other(self):\n{self.RIGHT}", words="SURVIVED")
+
+    def test_a_skipped_or_expected_failure_cannot_be_the_one_that_notices(self):
+        for mark in ("skip('later')", "expectedFailure"):
+            self.not_caught(f"    @unittest.{mark}\n    def test_twice(self):\n        self.fail()\n", words="control")
+
+    def test_a_name_that_is_not_there_is_red(self):
+        self.not_caught(f"    def test_twice(self):\n{self.RIGHT}", words="control", caught_by="Twice.test_thrice")
+
+    def test_a_subtest_that_says_no_is_caught(self):
+        body = f"    def test_twice(self):\n        with self.subTest():\n    {self.RIGHT}"
+        self.assertEqual(self.plant(body), ([], 1))
+
+    def test_an_async_body_that_says_no_is_caught(self):
+        (self.tree / "test_code.py").write_text(
+            TEST.replace("TestCase", "IsolatedAsyncioTestCase").replace("def test_twice", "async def test_twice"),
+            encoding="utf-8")
+        self.assertEqual(planted.plant([fault("2 * x", "3 * x")], self.tree, dict(os.environ), lambda line: None), ([], 1))
+
+
+class Links(unittest.TestCase):
+    """A test that ran may have put a link in the copy: nothing is written through it."""
+
+    def setUp(self):
+        self.base = folder(self).resolve()
+        self.tree = self.base / "copy"
+        (self.tree / "part").mkdir(parents=True)
+        (self.base / "away").mkdir()
+        self.outside = self.base / "away" / "code_under_test.py"
+        self.outside.write_text(CODE, encoding="utf-8")
+        os.utime(self.outside, (0, 0))
+        (self.tree / "part" / "code_under_test.py").write_text(CODE, encoding="utf-8")
+
+    def plant(self, swap):
+        """The named test passes its assertion and then does `swap`, in the folder `part`."""
+        (self.tree / "part" / "test_code.py").write_text(
+            TEST.replace("import code_under_test", "import os\nimport code_under_test")
+            + "".join(f"        {line}\n" for line in swap), encoding="utf-8")
+        try:
+            return planted.plant([fault("2 * x", "3 * x", file="part/code_under_test.py", dir="part")],
+                                 self.tree, dict(os.environ), lambda line: None)
+        finally:
+            self.assertEqual(self.outside.read_text(encoding="utf-8"), CODE)
+            self.assertEqual(self.outside.stat().st_mtime, 0)
+
+    def test_a_file_that_became_a_link(self):
+        for link in ("symlink", "link"):
+            swap = ["os.remove('code_under_test.py')", f"os.{link}({str(self.outside)!r}, 'code_under_test.py')"]
+            self.assertEqual(self.plant(swap), ([], 1))
+
+    def test_a_folder_that_became_a_link(self):
+        with self.assertRaisesRegex(planted.Red, "became a link"):
+            self.plant(["os.rename('../part', '../moved')", f"os.symlink({str(self.base / 'away')!r}, '../part')"])
+
+    def test_a_copy_that_became_a_link(self):
+        away = self.base / "away"
+        (away / "part").mkdir()
+        self.outside = self.outside.rename(away / "part" / "code_under_test.py")
+        with self.assertRaisesRegex(planted.Red, "became a link"):
+            self.plant(["os.rename('../../copy', '../../moved')", f"os.symlink({str(away)!r}, '../../copy')"])
 
 
 class Outside(unittest.TestCase):
@@ -226,7 +335,10 @@ class Rest(unittest.TestCase):
         for name, text in ((".gitignore", "ignored\n"), ("tracked", "a"), ("new", "b"), ("ignored", "c")):
             (source / name).write_text(text, encoding="utf-8")
         subprocess.run(["git", "add", ".gitignore", "tracked"], cwd=source, check=True)
+        away = folder(self)
+        os.symlink(away, target)
         planted.copy_tree(source, target)
+        self.assertEqual(list(away.iterdir()), [])
         self.assertEqual(sorted(p.name for p in target.iterdir()), [".gitignore", "new", "tracked"])
 
 
