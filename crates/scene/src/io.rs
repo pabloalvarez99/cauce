@@ -59,10 +59,14 @@ pub fn rain(path: &Path) -> Result<RainTable> {
     for (n, line) in text.lines().enumerate().skip(1) {
         let at = format!("{}: line {}", path.display(), n + 1);
         let v: Vec<&str> = line.split(',').collect();
-        let [lat, lon, _elevation, hour, value] = v[..] else {
+        let [lat, lon, elevation, hour, value] = v[..] else {
             return Err(format!("{at}: wrong number of columns").into());
         };
         let (lat, lon, hour): (f64, f64, f64) = (lat.parse()?, lon.parse()?, hour.parse()?);
+        // Not used, but a row with anything else there is not a row of this table.
+        if elevation.parse::<f64>().is_err() {
+            return Err(format!("{at}: elevation `{elevation}` is not a number").into());
+        }
         // Rain, freezing level and soil water: none is negative, and a lost value
         // is written `None` or as a number such as -9999.
         let mm = match value.parse::<f64>() {
@@ -121,6 +125,24 @@ mod tests {
         for value in ["-9999", "-0.1", "None", "", "NaN", "inf"] {
             let error = table(value).err().expect(value).to_string();
             let want = format!("line 3: `{value}` is not a number of zero or more");
+            assert!(error.ends_with(&want), "{error}");
+        }
+        fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn an_elevation_that_is_not_a_number_is_refused_and_its_line_named() {
+        let path = std::env::temp_dir().join(format!("cauce-height-{}.csv", std::process::id()));
+        let table = |elevation: &str| {
+            let text = format!("lat,lon,elevation_m,hour,precip_mm\n-27,-70,{elevation},0,1.5\n");
+            fs::write(&path, text).unwrap();
+            rain(&path)
+        };
+        // Ground below the sea is ground all the same.
+        assert_eq!(table("-12.5").unwrap().mm, [[1.5]]);
+        for elevation in ["None", "", "high"] {
+            let error = table(elevation).err().expect(elevation).to_string();
+            let want = format!("line 2: elevation `{elevation}` is not a number");
             assert!(error.ends_with(&want), "{error}");
         }
         fs::remove_file(path).unwrap();
