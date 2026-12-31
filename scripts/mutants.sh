@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Mutants of the Rust lines this branch changed since origin/main: each must be caught by a test.
+# Mutants of the Rust lines this branch changed since origin/main (on main itself, the last commit's):
+# each must be caught by a test.
 # One that survives, or that runs out of time, is red. Exclusions, with their reason, are in
 # .cargo/mutants.toml. The faults of scripts/planted.py run before this and are never zero work.
 set -euo pipefail
@@ -11,6 +12,11 @@ asset=cargo-mutants-x86_64-unknown-linux-gnu.tar.gz
 
 base=$(git merge-base origin/main HEAD) ||
   { echo "mutants: no common commit with origin/main; fetch it, with its history" >&2; exit 1; }
+# On main itself (the push that lands a merge) nothing is ahead of origin/main, and zero lines would
+# pass for tested. What the last commit brought, against its first parent, counts then.
+if [ "$base" = "$(git rev-parse HEAD)" ]; then
+  base=$(git rev-parse --verify HEAD^1) || { echo "mutants: HEAD has no parent to compare with" >&2; exit 1; }
+fi
 mkdir -p target/tools
 diff=target/tools/mutants.diff
 # cargo-mutants reads a/ and b/ paths. A git setting (diff.mnemonicPrefix, diff.noprefix) writes others,
