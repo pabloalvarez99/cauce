@@ -1,9 +1,11 @@
-# Once a day on main, and by hand: macOS, Windows and the same digest as Linux. It informs; nothing
+# Twice a day on main, and by hand: macOS, Windows and the same digest as Linux. It informs; nothing
 # waits for it. Ubuntu's full run is gate.yml's.
 name: portable
 on:
   schedule:
     - cron: '30 7 * * *'
+    # GitHub does not always have a free Mac in the morning: a second chance twelve hours later.
+    - cron: '20 19 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,13 +18,19 @@ defaults:
   run:
     shell: bash
 jobs:
-  digest:
+  # One job for macOS: GitHub often has no free Mac, and two jobs needed two.
+  system:
+    name: "${{ matrix.system }}: ${{ matrix.what }}"
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:
+          - { system: ubuntu, what: digest, os: ubuntu-latest, digest: true, minutes: 30 }
+          - { system: macos, what: digest and checks, os: macos-latest, digest: true, checks: true, minutes: 60 }
+          - { system: windows, what: digest, os: windows-latest, digest: true, minutes: 30 }
+          - { system: windows, what: checks, os: windows-latest, checks: true, minutes: 45 }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: ${{ matrix.minutes }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -32,6 +40,7 @@ jobs:
       # Each test asserts a constant: the same bits here as on every other system.
       # A filter that matches nothing also passes, so the count is checked.
       - name: native bits
+        if: matrix.digest
         run: |
           cargo test --locked -p cauce-shallow --test engine 2>&1 | tee engine.txt
           grep -q 'test result: ok. 1 passed' engine.txt
@@ -40,28 +49,35 @@ jobs:
           cargo test --locked --release -p cauce-shallow --test engine --test identity 2>&1 | tee release.txt
           test "$(grep -c 'test result: ok. 1 passed' release.txt)" = 2
       - name: wasm bits
+        if: matrix.digest
         run: |
           cd web
           node scripts/wasm.ts
           node --test --test-reporter=tap --test-name-pattern='same bits' test/wasm.test.ts | tee wasm.txt
           grep -q '^# pass 1$' wasm.txt
-  portable:
-    name: portable-${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-      - run: rustup toolchain install
       # Everything that needs no browser.
-      - run: ./ci.sh "rust + web"
+      - if: matrix.checks
+        run: ./ci.sh "rust + web"
       # No browser here: only that the test server gives the built page at its root.
-      - run: |
+      - if: matrix.checks
+        run: |
           cd web
           node --input-type=module -e "const { serve } = await import('./test/browser/serve.ts'); const s = await serve('dist'); const r = await fetch(s.url); console.log('root', r.status); s.close(); process.exit(r.ok ? 0 : 1)"
+  # Always runs and says, system by system: passed, failed or no machine. Only the first is green.
+  report:
+    name: report
+    if: ${{ always() }}
+    needs: [system]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '.jobs[] | tojson' > jobs.jsonl
+          ./scripts/portable_report.py < jobs.jsonl
+        env:
+          GH_TOKEN: ${{ github.token }}
