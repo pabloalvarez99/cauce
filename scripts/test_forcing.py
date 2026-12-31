@@ -73,7 +73,7 @@ class Forcing(unittest.TestCase):
 
         self.assertEqual(total(3), 40)
         for mm in LOST:
-            with self.assertRaisesRegex(SystemExit, "mm_h point 2"):
+            with self.assertRaisesRegex(SystemExit, "mm_h at hour 0.00277778"):
                 total(mm)
 
 

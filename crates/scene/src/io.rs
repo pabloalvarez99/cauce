@@ -35,7 +35,7 @@ pub fn u16s(path: &Path, cells: usize) -> Result<Vec<u16>> {
         .collect())
 }
 
-/// A rain or a flow: a number of zero or more. A lost value is written `None` or as a
+/// A rain, a flow or a freezing level: a number of zero or more. A lost value is written `None` or as a
 /// number such as -9999, and neither may pass for a measurement.
 pub fn amount(text: &str, at: &str) -> Result<f64> {
     match text.parse::<f64>() {
@@ -62,40 +62,127 @@ impl RainTable {
     }
 }
 
+/// An hourly table of rain, mm.
 pub fn rain(path: &Path) -> Result<RainTable> {
-    let text = String::from_utf8(read(path)?)?;
-    let mut rows = Vec::new();
-    for (n, line) in text.lines().enumerate().skip(1) {
-        let at = format!("{}: line {}", path.display(), n + 1);
-        let v: Vec<&str> = line.split(',').collect();
-        let [lat, lon, elevation, hour, value] = v[..] else {
-            return Err(format!("{at}: wrong number of columns").into());
-        };
-        let (lat, lon, hour): (f64, f64, f64) = (lat.parse()?, lon.parse()?, hour.parse()?);
-        // Not used, but a row with anything else there is not a row of this table.
-        if elevation.parse::<f64>().is_err() {
-            return Err(format!("{at}: elevation `{elevation}` is not a number").into());
-        }
-        // Rain, freezing level and soil water: none is negative.
-        let mm = amount(value, &at)?;
-        // The service answers with its own grid point; snap to 0.25 degrees.
-        let key = ((lat * 4.0).round() as i64, (lon * 4.0).round() as i64);
-        rows.push((key, hour as usize, mm));
+    hourly(path, "precip_mm", amount)
+}
+
+/// Heights of the 0 °C isotherm, m. None is negative: -9999 is a lost value.
+pub fn freezing_level(path: &Path) -> Result<RainTable> {
+    hourly(path, "freezing_level_m", amount)
+}
+
+/// Water in the soil, m3 in each m3 of it, so from none to all.
+pub fn soil_water(path: &Path) -> Result<RainTable> {
+    hourly(path, "m3_m3", |text, at| match text.parse::<f64>() {
+        Ok(v) if (0.0..=1.0).contains(&v) => Ok(v),
+        _ => Err(format!("{at}: soil water is outside 0 to 1 (`{text}`)").into()),
+    })
+}
+
+/// The lines under the first one, which has to be `header`: columns are taken
+/// by their place, so another order would be read as other figures.
+pub fn body<'a>(path: &Path, text: &'a str, header: &str) -> Result<std::str::Lines<'a>> {
+    let mut lines = text.lines();
+    let first = lines.next().unwrap_or("");
+    if first != header {
+        return Err(format!(
+            "{}: the first line is `{first}`, expected `{header}`",
+            path.display()
+        )
+        .into());
     }
-    let span = |f: fn(&(i64, i64)) -> i64| {
-        let low = rows.iter().map(|r| f(&r.0)).min().unwrap_or(0);
-        let high = rows.iter().map(|r| f(&r.0)).max().unwrap_or(0);
-        (low, (high - low) as usize + 1)
+    Ok(lines)
+}
+
+/// Far more than any table of `scripts/prepare.py` holds, and small enough that
+/// a wild figure in a file cannot exhaust the memory: a year of hours, and a
+/// lattice of 16 by 16 degrees.
+const MAX_HOURS: usize = 24 * 366;
+const MAX_CELLS: i64 = 64 * 64;
+
+/// Reads one figure, or says at `at` why it cannot be taken.
+type Figure = fn(&str, &str) -> Result<f64>;
+
+/// One row, checked: its cell in quarters of a degree, its hour and its value.
+/// `at` is the file and the line.
+fn row(line: &str, file: &str, number: usize, figure: Figure) -> Result<((i64, i64), usize, f64)> {
+    let at = format!("{file}: line {number}");
+    let cells: Vec<&str> = line.split(',').collect();
+    let [lat, lon, elevation, hour, value] = cells[..] else {
+        return Err(format!("{at}: wrong number of columns").into());
     };
-    let (south, nrows) = span(|k| k.0);
-    let (west, cols) = span(|k| k.1);
-    let hours = rows.iter().map(|r| r.1).max().ok_or("rain.csv: empty")? + 1;
+    let parse = |name: &str, cell: &str| {
+        cell.parse::<f64>()
+            .map_err(|_| format!("{at}: {name} `{cell}` is not a number"))
+    };
+    let (lat, lon) = (parse("latitude", lat)?, parse("longitude", lon)?);
+    // Not used, but a row with anything else there is not a row of this table.
+    let elevation = parse("elevation", elevation)?;
+    let hour = parse("hour", hour)?;
+    // A NaN is in no range.
+    if !(-90.0..=90.0).contains(&lat) {
+        return Err(format!("{at}: latitude {lat} is out of range").into());
+    }
+    if !(-180.0..=180.0).contains(&lon) {
+        return Err(format!("{at}: longitude {lon} is out of range").into());
+    }
+    if !elevation.is_finite() {
+        return Err(format!("{at}: elevation {elevation} is not finite").into());
+    }
+    if !(0.0..MAX_HOURS as f64).contains(&hour) || hour.fract() != 0.0 {
+        return Err(format!(
+            "{at}: hour {hour} is not a whole number from 0 to {}",
+            MAX_HOURS - 1
+        )
+        .into());
+    }
+    let value = figure(value, &format!("{file}: hour {hour}: line {number}"))?;
+    // The service answers with its own grid point; snap to 0.25 degrees.
+    let key = ((lat * 4.0).round() as i64, (lon * 4.0).round() as i64);
+    Ok((key, hour as usize, value))
+}
+
+/// `column` names the figures and `figure` reads them.
+fn hourly(path: &Path, column: &str, figure: Figure) -> Result<RainTable> {
+    let text = String::from_utf8(read(path)?)?;
+    let file = path.display().to_string();
+    let mut rows = Vec::new();
+    // South, north, west and east of the rows so far.
+    let mut ends: Option<[i64; 4]> = None;
+    let mut hours = 0;
+    let header = format!("lat,lon,elevation_m,hour,{column}");
+    // The header is the first line of the file.
+    for (number, line) in (2..).zip(body(path, &text, &header)?) {
+        let (key, hour, value) = row(line, &file, number, figure)?;
+        let [south, north, west, east] = ends.unwrap_or([key.0, key.0, key.1, key.1]);
+        let next = [
+            south.min(key.0),
+            north.max(key.0),
+            west.min(key.1),
+            east.max(key.1),
+        ];
+        if (next[1] - next[0] + 1) * (next[3] - next[2] + 1) > MAX_CELLS {
+            return Err(
+                format!("{file}: line {number}: the grid passes {MAX_CELLS} points").into(),
+            );
+        }
+        ends = Some(next);
+        hours = hours.max(hour + 1);
+        rows.push((number, key, hour, value));
+    }
+    let [south, north, west, east] = ends.ok_or_else(|| format!("{file}: empty"))?;
+    let (nrows, cols) = ((north - south + 1) as usize, (east - west + 1) as usize);
     let mut mm = vec![vec![f64::NAN; hours]; nrows * cols];
-    for (key, hour, value) in rows {
-        mm[(key.0 - south) as usize * cols + (key.1 - west) as usize][hour] = value;
+    for (number, key, hour, value) in rows {
+        let cell = &mut mm[(key.0 - south) as usize * cols + (key.1 - west) as usize][hour];
+        if !cell.is_nan() {
+            return Err(format!("{file}: line {number}: this point has hour {hour} twice").into());
+        }
+        *cell = value;
     }
     if mm.iter().flatten().any(|v| v.is_nan()) {
-        return Err("rain.csv: the lattice has holes".into());
+        return Err(format!("{file}: the lattice has holes").into());
     }
     Ok(RainTable {
         lattice: cauce_rain::Lattice {

@@ -10,17 +10,19 @@ balance.
 Usage: water_count.py SCENE.json FRAMES.raw [FACTOR]
 """
 import json
+import math
 import sys
 from collections import Counter
 
 
-def total(knots, end, value, trapezoid):
+def total(knots, end, value, trapezoid, scene="scene"):
     """Integral over [0, end] of a series that holds its first and last values."""
+    for k in knots:
+        v = k[value]
+        if not (isinstance(v, (int, float)) and 0 <= v < math.inf):
+            sys.exit(f"{scene}: {value} at hour {k['t_s'] / 3600:g} is {v!r}: not an amount of water")
     times = [k["t_s"] for k in knots]
     rates = [k[value] for k in knots]
-    for i, rate in enumerate(rates):
-        if not (isinstance(rate, (int, float)) and 0 <= rate < float("inf")):
-            sys.exit(f"{value} point {i + 1}: {rate!r} is not a number of zero or more")
     if times[0] > 0:
         times, rates = [0, *times], [rates[0] if trapezoid else 0, *rates]
     sum_ = 0.0
@@ -43,8 +45,8 @@ def main():
         sys.exit(f"factor {factor} is not a number of zero or more")
     grid, end = scene["grid"], scene["duration_s"]
     cells, area = grid["nx"] * grid["ny"], grid["cell_m"] ** 2
-    rain = total(scene["rain"], end, "mm_h", False) / 3_600_000 * cells * area * factor
-    inflow = sum(total(s["series"], end, "m3_s", True) for s in scene["inflows"]) * factor
+    rain = total(scene["rain"], end, "mm_h", False, sys.argv[1]) / 3_600_000 * cells * area * factor
+    inflow = sum(total(s["series"], end, "m3_s", True, sys.argv[1]) for s in scene["inflows"]) * factor
 
     data = open(sys.argv[2], "rb").read()
     if len(data) % cells:

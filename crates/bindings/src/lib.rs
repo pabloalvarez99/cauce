@@ -23,7 +23,8 @@ impl Series {
             } else if !value.is_finite() {
                 "value is not finite"
             } else if value < 0.0 {
-                "value is negative"
+                // Less than no water would be run as none, and show too little.
+                &format!("value {value} is negative at hour {}", t / 3600.0)
             } else if i > 0 && t <= self.0[i - 1].0 {
                 "times must increase"
             } else {
@@ -134,7 +135,8 @@ impl Run {
             return Err(AdvanceError::InvalidInput("factor is not finite".into()));
         }
         if self.factor < 0.0 {
-            return Err(AdvanceError::InvalidInput("factor is negative".into()));
+            let why = format!("factor {} is negative", self.factor);
+            return Err(AdvanceError::InvalidInput(why));
         }
         self.rain.validate("rain")?;
         for (i, (_, series)) in self.inflows.iter().enumerate() {
@@ -331,6 +333,14 @@ mod tests {
     }
 
     #[test]
+    fn negative_rain_inflow_or_factor_stops_and_says_which_and_when() {
+        bad_point(5400.0, -36.0, "value -36 is negative at hour 1.5");
+        let mut run = wet_run();
+        run.factor = -1.0;
+        refused(run, 1.0, "factor -1 is negative");
+    }
+
+    #[test]
     #[should_panic(expected = "stopped: rain point 1: value is not finite")]
     fn the_page_stops_on_missing_rain_even_at_time_zero() {
         let mut run = Run::new(1, 1, 10.0, &[0.0], WALLS, 0.03).unwrap();
@@ -342,7 +352,8 @@ mod tests {
     fn a_negative_rain_or_inflow_is_refused_not_read_as_dry() {
         // -9999 is how weather records often write a value that was lost.
         for value in [-9999.0, -1.0, -f64::MIN_POSITIVE] {
-            bad_point(60.0, value, "value is negative");
+            let why = format!("value {value} is negative at hour {}", 60.0 / 3600.0);
+            bad_point(60.0, value, &why);
         }
     }
 
@@ -351,7 +362,7 @@ mod tests {
         for factor in [-1.0, -f64::MIN_POSITIVE] {
             let mut run = wet_run();
             run.factor = factor;
-            refused(run, 1.0, "factor is negative");
+            refused(run, 1.0, &format!("factor {factor} is negative"));
         }
     }
 

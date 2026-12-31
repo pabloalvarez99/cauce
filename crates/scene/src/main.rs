@@ -8,6 +8,8 @@ mod io;
 mod licanten;
 mod observed;
 mod score;
+#[cfg(test)]
+mod tests;
 mod towns;
 
 use std::fmt::Write as _;

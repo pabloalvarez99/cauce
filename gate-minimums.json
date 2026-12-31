@@ -1,9 +1,9 @@
 {
-  "rust:cauce-basin": 10,
-  "rust:cauce-bindings": 12,
-  "rust:cauce-rain": 3,
-  "rust:cauce-run": 2,
-  "rust:cauce-scene": 19,
+  "rust:cauce-basin": 14,
+  "rust:cauce-bindings": 13,
+  "rust:cauce-rain": 8,
+  "rust:cauce-run": 6,
+  "rust:cauce-scene": 35,
   "rust:cauce-shallow": 22,
   "wasm-build": 1,
   "licences": 1,
@@ -12,7 +12,7 @@
   "web-browser/access": 10,
   "web-browser/safety": 18,
   "web-browser/phone": 1,
-  "scripts-tests": 74,
+  "scripts-tests": 76,
   "history": 1,
   "planted": 7
 }

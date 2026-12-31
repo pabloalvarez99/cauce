@@ -244,11 +244,11 @@ mod tests {
         );
         assert_eq!(
             why(json!([{"t_s": 0, "mm_h": -9999}]), json!([])),
-            "stopped: rain point 1: value is negative"
+            "stopped: rain point 1: value -9999 is negative at hour 0"
         );
         assert_eq!(
             why(json!([]), river(json!([{"t_s": 0, "m3_s": -9999}]))),
-            "stopped: inflow 1 point 1: value is negative"
+            "stopped: inflow 1 point 1: value -9999 is negative at hour 0"
         );
         fs::remove_dir_all(dir).unwrap();
     }

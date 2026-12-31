@@ -155,13 +155,13 @@ def towns(region):
     if not source.exists():
         with zipfile.ZipFile(DATA / "census" / census_file(code)) as z:
             z.extract(source.name, census)
-    names = "COMUNA, COALESCE(LOCALIDAD, ''), COALESCE(ENTIDAD, ''), CATEGORIA"
+    names = "COMUNA AS comuna, COALESCE(LOCALIDAD, '') AS locality, COALESCE(ENTIDAD, '') AS place, CATEGORIA AS category"
     point = "ST_Transform(ST_PointOnSurface(SHAPE), 32719)"
     # One point per urban or village block: blocks are about a hectare.
-    census_table(source, f"SELECT {names}, CAST(n_per AS INTEGER), ST_X({point}), ST_Y({point}) "
+    census_table(source, f"SELECT {names}, CAST(n_per AS INTEGER) AS people, ST_X({point}) AS east_m, ST_Y({point}) AS north_m "
                  "FROM Manzanas_CPV24 WHERE n_per > 0 ORDER BY OBJECTID", work / "blocks.tsv")
     # Rural census areas are too large to be a point: keep their outline.
-    census_table(source, f"SELECT OBJECTID + 0 AS id, {names}, CAST(n_per AS INTEGER) "
+    census_table(source, f"SELECT OBJECTID + 0 AS id, {names}, CAST(n_per AS INTEGER) AS people "
                  "FROM Entidades_CPV24 WHERE n_per > 0 ORDER BY OBJECTID", work / "areas.tsv")
     areas = work / "areas.bin"
     if not areas.exists():

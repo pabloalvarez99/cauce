@@ -46,14 +46,13 @@ fn basin_mean(
     total / points.len() as f64
 }
 
-fn daily(path: &Path) -> Result<HashMap<String, f64>> {
+pub(crate) fn daily(path: &Path) -> Result<HashMap<String, f64>> {
     let text = String::from_utf8(io::read(path)?)?;
-    text.lines()
-        .enumerate()
-        .skip(1)
+    (2..)
+        .zip(io::body(path, &text, "date,m3_s")?)
         .map(|(n, line)| {
-            let at = format!("{}: line {}", path.display(), n + 1);
             let (day, value) = line.split_once(',').ok_or("two columns expected")?;
+            let at = format!("{}: {day}: line {n}", path.display());
             Ok((day.to_owned(), io::amount(value, &at)?))
         })
         .collect()
@@ -79,7 +78,7 @@ pub fn run(work: &Path) -> Result<()> {
     let cells: Vec<usize> = (0..travel.len()).filter(|&k| travel[k].is_some()).collect();
     let area = cells.len() as f64 * BASIN.cell * BASIN.cell;
     let rain = io::rain(&work.join("rain.csv"))?;
-    let forecast = io::rain(&work.join("freezing.csv"))?;
+    let forecast = io::freezing_level(&work.join("freezing.csv"))?;
     // Every 20th cell is enough for a basin mean.
     let points: Vec<_> = cells
         .iter()
@@ -177,7 +176,7 @@ pub fn run(work: &Path) -> Result<()> {
         basin_mean(&points, &before, hours - 14 * 24..hours)
     );
     for depth in ["0_to_7", "7_to_28", "28_to_100"] {
-        let soil = io::rain(&work.join(format!("soil_{depth}cm.csv")))?;
+        let soil = io::soil_water(&work.join(format!("soil_{depth}cm.csv")))?;
         println!(
             "ERA5 soil water {depth} cm, m3/m3: 1 May {:.2}, 19 June {:.2}",
             basin_mean(&points, &soil, 0..1),

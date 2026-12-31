@@ -24,21 +24,24 @@ const GAUGE_RADIUS_M: f64 = 1500.0;
 const AREA_MATAQUITO: f64 = 5686.0;
 const AREA_ITATA: f64 = 4510.0;
 
-struct Flood {
+pub(crate) struct Flood {
     day: String,
     peak: f64,
     before: Option<f64>,
 }
 
-fn floods(path: &Path) -> Result<Vec<Flood>> {
+pub(crate) fn floods(path: &Path) -> Result<Vec<Flood>> {
     let text = String::from_utf8(io::read(path)?)?;
-    text.lines()
-        .enumerate()
-        .skip(1)
+    (2..)
+        .zip(io::body(
+            path,
+            &text,
+            "date,peak_m3_s,six_days_before_m3_s",
+        )?)
         .map(|(n, line)| {
-            let at = format!("{}: line {}", path.display(), n + 1);
             let mut cells = line.split(',');
             let day = cells.next().ok_or("no date")?.to_owned();
+            let at = format!("{}: {day}: line {n}", path.display());
             let peak = io::amount(cells.next().ok_or("no peak")?, &at)?;
             let before = match cells.next().ok_or("three columns expected")? {
                 "" => None,
